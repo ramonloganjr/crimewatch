@@ -151,7 +151,8 @@ The platform implements the BETTERGOV.PH national design guidelines (bettergov.p
 **Affiliation:** CrimeWatch is a BetterGov.PH project. The phase banner carries the official disclaimer in both languages: it is independent, not a government website, and not affiliated with the PNP, the PSA or any government agency.
 
 ### Data-visualisation system
-- **Sequential map ramp** (navy, light→dark): `#93B1F1 #5E8DEA #2F68DF #0A44BD #08286E` — validated: monotone lightness, adjacent ΔL ≥ 0.06, light end 2.14:1 on paper, single hue.
+- **Crime-rate map gradient** (continuous, `src/lib/map-scale.ts`): light blue for zero to deep red for the highest regional figure in the year shown — `#D8ECFF #BDD5FF #B1B9F6 #AE9CE4 #AD7ECA #AB60A8 #A74180 #9E1F52 #890122`, computed in OKLCH with lightness falling evenly (0.935 → 0.400) while the hue turns through violet and magenta, interpolated in OKLab. Validated: monotone lightness, adjacent ΔL ≥ 0.06. Used only for rates of recorded incidents; the light end deliberately recedes towards the page because it stands for zero. The deep red end sits next to the brand's red ink, an owner-approved exception to "red only for alerts".
+- **Sequential navy classes** (light→dark): `#93B1F1 #5E8DEA #2F68DF #0A44BD #08286E` — validated: monotone lightness, adjacent ΔL ≥ 0.06, light end 2.14:1 on paper, single hue. Used for mapped figures that are not crime levels (clearance, sense of safety, jails) and for the heatmap, pooled over all years.
 - **Categorical palette** (fixed order, never cycled): `#0B4FD9 #EB6834 #1BAF7A #EDA100 #E87BA4 #008300 #6250D6 #E34948` — validated on white: adjacent CVD ΔE ≥ 9.1 (target ≥ 8), normal-vision ΔE ≥ 19.6; slots 3–5 are below 3:1 contrast, so every chart ships direct labels or a table view. Compared regions use slots 1–4 and keep their slot when another region is removed (colour follows the region). All-pairs forms (bubble, strip) name every highlighted series.
 - **Diverging** (change between years): blue = lower, orange = higher, neutral gray at zero; labelled "lower"/"higher", never better/worse.
 - **Treemap tiles:** light tints of slots 1 and 2 (`#D6E2FB`, `#FDE0D2`) so ink labels stay ≥ 9:1.
@@ -249,7 +250,9 @@ Crimes against persons (murder, homicide, physical injuries, special complex cri
 - **Accessibility:** each region is a focusable `role="button"` with an `aria-label` giving name, value, year and status; Enter/Space toggles comparison; adjacent table holds the same data.
 - **Missing data:** SVG hatch pattern + legend entry "No data published".
 - **NIR:** not drawn (not in police data through 2024), explained under the map.
-- **Drill-down (implemented):** pointing at or selecting a region fills a details panel with its figure, the national figure, the regional median, its change since the comparison year, a link to the region page and its provinces and highly urbanised cities (population only: the official crime tables stop at the region). Map and heatmap share one set of colour classes across all years.
+- **One map, two places:** the homepage (`HomeMap.tsx`) and the dashboard use the same `ChoroplethMap` component, the same loader (`useMapBundle`: one request for `/data/v1/dashboard.json` and the geometry, after consent) and the same data and colour functions (`src/lib/map-data.ts`, `src/lib/map-scale.ts`), so a region has the same colour for the same figure on both; a test compares them.
+- **Legend:** for crime rates, a gradient bar from 0 to the year's highest regional figure with round ticks, a mark for every region, the national figure (▲) and a label for the region under the pointer or focus; hatched "no figure published" key; a note that redder means more incidents recorded per person, not a less safe place.
+- **Drill-down (implemented):** pointing at or selecting a region fills a details panel with its figure, the national figure, the regional median, its change since the comparison year (dashboard), a link to the region page and its provinces and highly urbanised cities (population only: the official crime tables stop at the region).
 - **Planned:** province layer (when provincial crime data exist) using the same component with PSGC province codes and `latest/` boundary vintages.
 
 ---
@@ -470,6 +473,7 @@ A full audit of pages, routes, components and data. What was found and fixed:
 ## 19. Brand and localisation, November 2026
 
 ### Brand
+- **Link previews.** Every page carries `og:title`, `og:description`, `og:url`, `og:image` (with `secure_url`, type, real width and height, and alt text) and the matching Twitter/X card tags (`summary_large_image`, title, description, image, alt), all as absolute https URLs on `SITE_URL` (default `https://crimewatch.bettergov.ph`). `npm run audit:site` fails if any tag is missing, relative, off-site or not https, if the image is missing from the build, or if its real size differs from the declared one.
 - **Name.** *CrimeWatch* everywhere: page titles, Open Graph and Twitter tags, JSON-LD (`publisher`: BetterGov.PH), both web app manifests, accessible names, download file names, docs and licence. "CrimeWatch PH" is gone from the code, the catalogue and the published data.
 - **Disclaimer.** The phase banner carries the project owner's wording: "CrimeWatch by BetterGov.PH is an independent, open-source civic project. It is not a government website and has no affiliation with the PNP, PSA, or any government agency." A test pins it, and its Filipino translation, in `tests/i18n.test.ts`.
 - **Footer.** The owner's description of the project (also pinned by a test) and, opposite the licence line, the BetterGov.PH mark linking to bettergov.ph, labelled "A project of" so the link reads "A project of BetterGov.PH".
@@ -482,6 +486,7 @@ A full audit of pages, routes, components and data. What was found and fixed:
 | `public/apple-touch-icon.png` (180, opaque) | iOS home screen. |
 | `public/icons/icon-192.png`, `icon-512.png`, `icon-maskable-512.png` | App icons; the maskable one keeps the glyph inside the 80% safe zone. |
 | `public/og.png`, `og-fil.png` (1200×630) | Sharing previews, one per language, with `og:image:alt`. |
+| `public/og-home.png` (1200×600) | The English homepage's sharing preview: `crime-watch-logo/og.png`, copied unchanged by `npm run icons`; its 2:1 shape is X's large-card size and is shown nearly uncropped elsewhere. |
 | `src/assets/brand/bettergov-logo.svg` | Footer mark. The export's empty margins are cropped from the viewBox (the drawing and its proportions are untouched), so it aligns with the text beside it; its width and height attributes come from that viewBox. |
 
 ### Localisation architecture
@@ -528,7 +533,7 @@ Official figures are annual, national and regional (17 regions plus the national
 
 | Requested form | Built as | Data | Why this form |
 |---|---|---|---|
-| Choropleth | Regional map, rates and percentages only, classes shared with the heatmap across all years, drill-down panel | Any mappable regional indicator | Province, city and municipal layers need crime figures that are not published; places show population only |
+| Choropleth | Regional map on the homepage and the dashboard (one implementation): crime rates on a light-blue-to-deep-red gradient from zero to the year's highest region, other figures on navy classes; gradient legend with every region marked; drill-down panel | Any mappable regional indicator | Province, city and municipal layers need crime figures that are not published; places show population only |
 | Heatmap | Region × year ARIA grid with the national row | Every regional indicator | Shows coverage gaps (hatched "not published by region") as clearly as values |
 | Ridgeline | One ridge per region's own series on a shared zero-based scale | Indicators with ≥ 3 years of regional figures (murder rate 2016–2024 is the longest) | A smoothed density over 17 values per year would invent shape; the series themselves are real |
 | Time series | Lines with keyboard crosshair, year-on-year change in the readout, indexed view | All | Indexing compares regions of different size on one axis without a second y-axis |

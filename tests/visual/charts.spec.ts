@@ -56,3 +56,13 @@ test('region: comparison with other regions', async ({ page }) => {
   await page.evaluate(() => document.fonts.ready);
   await shot(page, '[data-standing="poi_index_rate"]', 'region-standing');
 });
+
+test('home: crime map', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('section[aria-labelledby=home-map-h]').scrollIntoViewIfNeeded();
+  const map = page.locator('[data-home-map]');
+  await expect(map.locator('svg[role=group] path[role=button]')).toHaveCount(17);
+  await page.evaluate(() => document.fonts.ready);
+  await page.mouse.move(0, 0);
+  await shot(page, 'section[aria-labelledby=home-map-h]', 'home-crime-map');
+});

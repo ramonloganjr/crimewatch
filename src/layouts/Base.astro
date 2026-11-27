@@ -28,14 +28,23 @@ interface Props {
    * notice saying a reviewed translation is coming.
    */
   untranslated?: boolean;
+  /**
+   * Sharing image for this page (Open Graph and Twitter/X cards), as a
+   * site-relative path with its real size. Defaults to the brand card in
+   * the page's language (1200×630).
+   */
+  ogImage?: { src: string; width: number; height: number; alt: string };
 }
 // Every page is shown only after the data disclaimer is acknowledged
 // (DisclaimerGate.astro); there is deliberately no way to opt a page out.
-const { title, description, jsonLd = [], noindex = false, untranslated = false } = Astro.props;
+const { title, description, jsonLd = [], noindex = false, untranslated = false, ogImage } = Astro.props;
 const consent = { key: DISCLAIMER_STORAGE_KEY, version: DISCLAIMER_VERSION };
 const { lang, t, path } = getI18n(Astro.currentLocale);
 const fullTitle = title === SITE_NAME ? `${SITE_NAME} — ${t('base.titleSuffix')}` : `${title} | ${SITE_NAME}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+// Link previews need absolute URLs; Astro.site is SITE_URL (astro.config.mjs).
+const share = ogImage ?? { src: lang === 'fil' ? '/og-fil.png' : '/og.png', width: 1200, height: 630, alt: t('base.ogImageAlt') };
+const shareUrl = new URL(share.src, Astro.site).toString();
 const neutral = splitLang(Astro.url.pathname).path;
 const alternates = LOCALES.map(l => ({ lang: l, href: new URL(localizePath(neutral, l), Astro.site).toString() }));
 
@@ -102,15 +111,19 @@ const ld = [
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={new URL(lang === 'fil' ? '/og-fil.png' : '/og.png', Astro.site)} />
+    <meta property="og:image" content={shareUrl} />
+    {shareUrl.startsWith('https://') && <meta property="og:image:secure_url" content={shareUrl} />}
     <meta property="og:image:type" content="image/png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={t('base.ogImageAlt')} />
+    <meta property="og:image:width" content={String(share.width)} />
+    <meta property="og:image:height" content={String(share.height)} />
+    <meta property="og:image:alt" content={share.alt} />
     <meta property="og:locale" content={OG_LOCALE[lang]} />
     {HAS_FIL_ROUTES && LOCALES.filter(l => l !== lang).map(l => <meta property="og:locale:alternate" content={OG_LOCALE[l]} />)}
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image:alt" content={t('base.ogImageAlt')} />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={shareUrl} />
+    <meta name="twitter:image:alt" content={share.alt} />
     {lang === 'fil' ? <link rel="manifest" href="/fil/manifest.webmanifest" /> : pwaInfo && <Fragment set:html={pwaInfo.webManifest.linkTag} />}
     <script type="application/ld+json" set:html={JSON.stringify(ld.length === 1 ? ld[0] : ld)} />
     <script>

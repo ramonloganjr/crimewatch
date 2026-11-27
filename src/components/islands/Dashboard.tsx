@@ -14,19 +14,20 @@
  * come into view.
  */
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import type { Topology } from 'topojson-specification';
 import { ArrowDownIcon, ArrowRightIcon, ArrowUpIcon, CopyIcon, DownloadIcon, InfoIcon, TriangleAlertIcon, XIcon } from 'lucide-react';
-import type { Indicator, Observation, QaIssue, Region } from '../../lib/types';
+import type { Indicator, Observation } from '../../lib/types';
 import { flagLabel, formatChange, formatDate, formatPointChange, formatValue, noData, statusLabel, statusShort, unitLabel } from '../../lib/format';
 import { getI18n, hasKey, type Key, type Lang } from '../../i18n/client';
 import { qaMessage } from '../../lib/quality-rules';
 import { changeBetween, quantileBreaks, summarize, type Change } from '../../lib/stats';
 import { CATEGORICAL, NATIONAL, SEQUENTIAL } from '../../lib/viz';
-import ChoroplethMap, { type MapDatum } from './ChoroplethMap';
+import ChoroplethMap from './ChoroplethMap';
+import { hasValue, indexObservations, mapDataFor, mapScaleFor, type MapBundle } from '../../lib/map-data';
+import { useMapBundle } from '../charts/useMapBundle';
 import ErrorBoundary from './ErrorBoundary';
 import TrendChart, { type TrendSeries } from './TrendChart';
 import { ChartFrame, Legend, Segmented, type ChartMeta } from '../charts/Frame';
-import { useConsent, useInView } from '../charts/hooks';
+import { useInView } from '../charts/hooks';
 import Heatmap from '../charts/Heatmap';
 import Ridgeline from '../charts/Ridgeline';
 import DivergingBars, { type ChangeRow } from '../charts/DivergingBars';
@@ -34,17 +35,7 @@ import Distribution from '../charts/Distribution';
 import Bubble, { type BubbleDatum } from '../charts/Bubble';
 import type { Cell, RegionPeriodData, RowDef } from '../charts/types';
 
-interface Bundle {
-  generatedAt: string;
-  indicators: Indicator[];
-  regions: Omit<Region, 'aliases'>[];
-  observations: Observation[];
-  completeness: Record<string, Record<string, number>>;
-  seriesBreaks: { id: string; indicators: string[]; year: number; note: string; source: string }[];
-  issues: QaIssue[];
-  datasets: { id: string; title: string; table: string; webUrl: string; sourceLine: string; sourceLastUpdated: string | null; retrievedAt?: string }[];
-  places?: { s: string; n: string; t: string; r: string; pop: number | null }[];
-}
+type Bundle = MapBundle;
 
 type TimeView = 'lines' | 'heatmap' | 'ridges';
 const MAX_COMPARE = 4;
@@ -67,22 +58,6 @@ const COUNT_FOR: Record<string, string> = {
   all_incidents_rate: 'all_incidents',
 };
 const DEFAULT_INDICATOR = 'poi_index_rate';
-const hasValue = (o?: Observation) => !!o && (o.s === 'ok' || o.s === 'zero');
-
-/** Give up on a request after this long, so a stalled connection ends in a clear error, not an endless spinner. */
-const LOAD_TIMEOUT_MS = 20_000;
-
-async function loadJson<T>(url: string, signal: AbortSignal): Promise<T> {
-  const res = await fetch(url, { signal });
-  if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
-  return (await res.json()) as T;
-}
-
-function isBundle(b: unknown): b is Bundle {
-  const x = b as Bundle | null;
-  return !!x && Array.isArray(x.indicators) && Array.isArray(x.regions) && Array.isArray(x.observations) && Array.isArray(x.datasets);
-}
-
 function readUrl() {
   if (typeof window === 'undefined') return { i: DEFAULT_INDICATOR, y: '', b: '', c: [] as string[], v: 'lines' as TimeView };
   const q = new URLSearchParams(window.location.search);
@@ -138,9 +113,10 @@ function Section({ id, title, lede, children, aside }: { id: string; title: stri
 function DashboardView({ lang: langProp }: { lang?: Lang }) {
   const { lang, t, path, pick, note } = getI18n(langProp);
   const groupLabel = (g: string) => (GROUP_KEY[g] ? t(GROUP_KEY[g]) : g);
-  const [bundle, setBundle] = useState<Bundle | null>(null);
-  const [topo, setTopo] = useState<Topology | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  // The same loader and data as every other map on the site; nothing is
+  // fetched until the data disclaimer has been acknowledged.
+  const { bundle, topo, error: loadError, retry } = useMapBundle();
+  const error = loadError ? t(loadError === 'timeout' ? 'dash.loadTimeout' : 'dash.loadError') : null;
   const initial = useMemo(readUrl, []);
   const [ind, setInd] = useState(initial.i);
   const [year, setYear] = useState(initial.y);
@@ -155,49 +131,11 @@ function DashboardView({ lang: langProp }: { lang?: Lang }) {
   const [picked, setPicked] = useState<string | null>(null);
   const [sort, setSort] = useState<{ key: 'region' | 'value'; dir: 1 | -1 }>({ key: 'region', dir: 1 });
   const [announce, setAnnounce] = useState('');
-  const [attempt, setAttempt] = useState(0);
-  // Nothing is fetched until the data disclaimer has been acknowledged.
-  const consented = useConsent();
-
-  useEffect(() => {
-    if (!consented) return;
-    const ctrl = new AbortController();
-    let cancelled = false;
-    let timedOut = false;
-    const timer = setTimeout(() => {
-      timedOut = true;
-      ctrl.abort();
-    }, LOAD_TIMEOUT_MS);
-    setError(null);
-    Promise.all([loadJson<unknown>('/data/v1/dashboard.json', ctrl.signal), loadJson<Topology>('/geo/regions.topo.json', ctrl.signal)])
-      .then(([b, topology]) => {
-        if (!isBundle(b) || !topology?.objects?.['regions']) throw new Error('Unexpected data format');
-        if (cancelled) return;
-        setBundle(b);
-        setTopo(topology);
-      })
-      .catch(err => {
-        if (cancelled) return;
-        console.error('Dashboard data failed to load', err);
-        setError(timedOut ? t('dash.loadTimeout') : t('dash.loadError'));
-      })
-      .finally(() => clearTimeout(timer));
-    return () => {
-      cancelled = true;
-      clearTimeout(timer);
-      ctrl.abort();
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [attempt, consented]);
 
   const regions = bundle?.regions ?? [];
   const slugToCode = useMemo(() => new Map(regions.map(r => [r.slug, r.psgc])), [regions]);
   const codeToRegion = useMemo(() => new Map(regions.map(r => [r.psgc, r])), [regions]);
-  const index = useMemo(() => {
-    const m = new Map<string, Observation>();
-    for (const o of bundle?.observations ?? []) m.set(`${o.i}|${o.g}|${o.p}`, o);
-    return m;
-  }, [bundle]);
+  const index = useMemo(() => indexObservations(bundle?.observations ?? []), [bundle]);
 
   const regionalIndicators = useMemo(() => {
     if (!bundle) return [];
@@ -248,7 +186,7 @@ function DashboardView({ lang: langProp }: { lang?: Lang }) {
         </p>
         <button
           type="button"
-          onClick={() => setAttempt(a => a + 1)}
+          onClick={retry}
           className="mt-3 inline-flex h-11 items-center gap-2 border border-ed-navy bg-white px-4 text-sm font-medium text-ed-navy hover:bg-ed-navy hover:text-white"
         >
           {t('dash.retry')}
@@ -349,21 +287,19 @@ function DashboardView({ lang: langProp }: { lang?: Lang }) {
   });
   if (sort.key === 'region' && sort.dir === -1) sorted.reverse();
 
-  // One set of colour classes for every year, shared by the map and the heatmap.
-  // Classes come from the regional values; the legend's range also covers the
-  // national row of the heatmap, so no value is ever outside its class label.
+  // The heatmap's navy classes, pooled over every year so colours compare
+  // across years; the legend's range also covers the national row.
   const pooled = bundle.observations.filter(o => o.i === indicator.id && o.g !== 'PH' && hasValue(o) && codeToRegion.get(o.g)?.mapped).map(o => o.v!);
   const shown = [...pooled, ...bundle.observations.filter(o => o.i === indicator.id && o.g === 'PH' && hasValue(o)).map(o => o.v!)];
   const sharedBreaks = quantileBreaks(pooled);
-  const domain: [number, number] | undefined = pooled.length ? [Math.min(...pooled), Math.max(...pooled)] : undefined;
   const heatDomain: [number, number] | undefined = shown.length ? [Math.min(...shown), Math.max(...shown)] : undefined;
 
-  const mapData: Record<string, MapDatum | undefined> = {};
-  for (const r of regions) {
-    const o = get(r.psgc);
-    if (o) mapData[r.psgc] = { v: hasValue(o) ? o.v : null, s: o.s, ...(o.f ? { flags: o.f } : {}) };
-  }
+  // Map data and colours come from the shared map module, so this map and the
+  // homepage map always agree.
+  const mapData = mapDataFor(index, regions, indicator.id, activeYear);
+  const mapScale = mapScaleFor(indicator, bundle.observations, regions, activeYear);
   const names = Object.fromEntries(regions.map(r => [r.psgc, r.name]));
+  const shortNames = Object.fromEntries(regions.map(r => [r.psgc, r.short]));
   const completeness = bundle.completeness[indicator.id]?.[activeYear];
   const published = regions.filter(r => r.mapped && hasValue(get(r.psgc))).length;
   const mapped = regions.filter(r => r.mapped).length;
@@ -659,11 +595,12 @@ function DashboardView({ lang: langProp }: { lang?: Lang }) {
               label={indLabel}
               selected={compareCodes}
               onToggle={toggle}
-              breaks={sharedBreaks}
-              {...(domain ? { domain } : {})}
+              scale={mapScale}
+              shortNames={shortNames}
+              national={hasValue(get('PH')) ? get('PH')!.v : null}
               highlight={hoverRow}
               onHover={setHoverRow}
-              legendNote={allYears.length > 1 ? t('viz.map.legendShared', { from: years[0] ?? activeYear, to: years.at(-1) ?? activeYear }) : undefined}
+              legendNote={mapScale.kind === 'classes' && allYears.length > 1 ? t('viz.map.legendShared', { from: years[0] ?? activeYear, to: years.at(-1) ?? activeYear }) : undefined}
               lang={lang}
             />
           ) : (

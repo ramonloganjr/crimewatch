@@ -10,6 +10,7 @@ import Eyebrow from '../components/ui/Eyebrow.astro';
 import ArrowLink from '../components/ui/ArrowLink.astro';
 import Flag from '../components/ui/Flag.astro';
 import PlaceSearch from '../components/islands/PlaceSearch.tsx';
+import HomeMap from '../components/islands/HomeMap.tsx';
 import LatestStrip from '../components/data/LatestStrip.astro';
 import { latest, site } from '../lib/site';
 import { formatObs, formatDate } from '../lib/format';
@@ -28,7 +29,11 @@ const coverage = [
   { level: t('home.cov.barangay'), status: 'no', detail: t('home.cov.barangayDetail') },
 ];
 ---
-<Base title="CrimeWatch" description={t('home.description')}>
+<Base
+  title="CrimeWatch"
+  description={t('home.description')}
+  ogImage={lang === 'en' ? { src: '/og-home.png', width: 1200, height: 600, alt: t('home.ogImageAlt') } : undefined}
+>
   <PageMasthead variant="hero" title={t('home.title')} lede={t('home.lede')}>
     <div class="max-w-3xl">
       <PlaceSearch client:idle regions={regionsLite} big onDark label={t('home.searchLabel')} lang={lang} />
@@ -36,7 +41,19 @@ const coverage = [
     </div>
   </PageMasthead>
 
-  <Container class="mt-14 max-md:mt-8">
+  {/* The crime map: the same map, data and colours as the dashboard (HomeMap.tsx). */}
+  <section class="mt-14 max-md:mt-8" aria-labelledby="home-map-h">
+    <Container>
+      <SectionHeader label={t('home.map.h')} id="home-map-h">
+        {t('home.map.meta')} · <a href={path('/dashboard/')} class="text-ed-navy underline underline-offset-2 hover:text-ed-red">{t('home.openDashboard')}</a>
+      </SectionHeader>
+      <div class="border-t-4 border-ed-navy pt-6">
+        <HomeMap client:visible lang={lang} />
+      </div>
+    </Container>
+  </section>
+
+  <Container class="mt-16 max-md:mt-10">
     <SectionHeader label={t('home.national')}>
       {t('home.latestYear')} · <a href={path('/national/')} class="text-ed-navy underline underline-offset-2 hover:text-ed-red">{t('home.allNational')}</a>
     </SectionHeader>

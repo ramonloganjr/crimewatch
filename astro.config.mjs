@@ -9,7 +9,7 @@ import { webManifest } from './src/lib/pwa.ts';
 
 // Set SITE_URL in the deployment environment (e.g. Vercel project settings)
 // so canonical URLs, Open Graph tags and the sitemap point at the real domain.
-const site = process.env.SITE_URL ?? 'https://crimewatchph.vercel.app';
+const site = process.env.SITE_URL ?? 'https://crimewatch.bettergov.ph';
 
 export default defineConfig({
   site,

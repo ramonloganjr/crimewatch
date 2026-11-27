@@ -51,3 +51,16 @@ test('national crime mix, zoomed into a group, passes WCAG 2.2 AA and fits', asy
   await page.waitForTimeout(600);
   await check(page);
 });
+
+for (const path of ['/', '/fil/']) {
+  test(`${path}: the homepage crime map passes WCAG 2.2 AA and fits`, async ({ page }) => {
+    await page.goto(path);
+    // The map hydrates when its section scrolls into view.
+    await page.locator('section[aria-labelledby=home-map-h]').scrollIntoViewIfNeeded();
+    const map = page.locator('[data-home-map]');
+    await expect(map.locator('svg[role=group] path[role=button]')).toHaveCount(17);
+    await map.locator('path[data-region="1300000000"]').hover();
+    await page.waitForTimeout(600);
+    await check(page);
+  });
+}

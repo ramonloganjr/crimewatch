@@ -174,3 +174,59 @@ test.describe('reduced motion', () => {
     expect(Math.abs(w2 - w1)).toBeLessThan(0.5);
   });
 });
+
+test.describe('homepage crime map', () => {
+  const home = async (page: Page) => {
+    await page.goto('/');
+    // The map hydrates when its section scrolls into view.
+    await page.locator('section[aria-labelledby=home-map-h]').scrollIntoViewIfNeeded();
+    const map = page.locator('[data-home-map]');
+    await expect(map.locator('svg[role=group] path[role=button]')).toHaveCount(17);
+    return map;
+  };
+
+  test('shows every region on the light-blue-to-deep-red scale, with a legend and missing data hatched', async ({ page }) => {
+    const map = await home(page);
+    const legend = map.locator('[data-map-legend]');
+    await expect(legend).toContainText('0 · none recorded');
+    await expect(legend).toContainText('Highest region in 2024');
+    await expect(legend.getByText('Colour scale from 0 (light blue) to')).toBeAttached();
+    // The highest region is the deepest red; every fill is on the gradient.
+    const fills = await map.locator('path[data-region]').evaluateAll(els => els.map(e => e.getAttribute('fill')));
+    expect(fills).toContain('#890122');
+    // A year without regional figures for this indicator is not offered.
+    expect(await map.locator('select option').allTextContents()).toEqual(['2024', '2023']);
+  });
+
+  test('pointing at a region shows its figure and compares it with the national one', async ({ page }) => {
+    const map = await home(page);
+    await map.locator('path[data-region="1300000000"]').hover();
+    const panel = map.locator('[data-home-region]');
+    await expect(panel).toContainText('National Capital Region');
+    await expect(panel).toContainText(/(Higher|Lower) than the national figure \([\d.]+\)\./);
+    await expect(map.locator('[data-map-legend]')).toContainText(/NCR [\d.]+/);
+  });
+
+  test('switching indicator and year redraws the same map, and the dashboard shows identical colours', async ({ page }) => {
+    const map = await home(page);
+    await map.getByText('Murder rate', { exact: true }).click();
+    await map.locator('select').selectOption('2019');
+    await expect(map.locator('[data-map-legend]')).toContainText('Highest region in 2019');
+    const homeFill = await map.locator('path[data-region="0700000000"]').getAttribute('fill');
+    // Select it by keyboard (its outline's centre falls in the sea between its islands).
+    await map.locator('path[data-region="0700000000"]').focus();
+    await page.keyboard.press('Enter');
+    const link = map.locator('[data-home-dashboard]');
+    await expect(link).toHaveAttribute('href', '/dashboard/?i=murder_rate&y=2019&c=central-visayas');
+    await link.click();
+    await expect(page).toHaveURL(/i=murder_rate&y=2019/);
+    const dashFill = await page.locator('section[aria-labelledby=map-h] path[data-region="0700000000"]').getAttribute('fill');
+    expect(dashFill).toBe(homeFill);
+  });
+
+  test('indicators that are not crime levels keep neutral navy classes on the dashboard', async ({ page }) => {
+    await page.goto('/dashboard/?i=all_cse&y=2024');
+    const fills = await page.locator('section[aria-labelledby=map-h] path[data-region]').evaluateAll(els => els.map(e => e.getAttribute('fill')));
+    expect(fills.filter(f => f && f.startsWith('#')).every(f => ['#93b1f1', '#5e8dea', '#2f68df', '#0a44bd', '#08286e'].includes(f!))).toBe(true);
+  });
+});

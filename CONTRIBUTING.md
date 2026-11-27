@@ -17,7 +17,7 @@ Thank you for helping make Philippine public safety data easier to understand. A
 - Plain language, calm tone. No "dangerous", "crime-ridden", "safest" or "hotspot" for places.
 - No commentary attributing trends to any official, administration or party.
 - Regions in geographic order by default; no rankings; raw counts never on maps.
-- Follow the BETTERGOV.PH design guidelines; do not add colours outside the tokens in `src/styles/global.css`. Red is reserved for urgent alerts.
+- Follow the BETTERGOV.PH design guidelines; do not add colours outside the tokens in `src/styles/global.css`. Red is reserved for urgent alerts and for the top of the crime-rate map gradient (`src/lib/map-scale.ts`); use those scales, never ad-hoc colours, for maps.
 
 ## Workflow
 

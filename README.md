@@ -72,6 +72,7 @@ It is a static site: fast on slow connections, installable, readable offline, an
 
 | Area | What it offers |
 |---|---|
+| **Homepage map** | The crime map up front: index crime, murder or all-incident rates by region for any published year, the national figure, region details and a link that opens the same view in the dashboard. |
 | **Dashboard** | One row of filters (indicator, year, comparison year) driving linked views: choropleth with region drill-down, change between two years, spread across regions, population–count–rate bubbles, and lines, heatmap or ridgeline over time. Shareable URLs; CSV and JSON export of exactly what is shown. |
 | **National** | Headline figures; crime by type as a zoomable treemap and a stacked area; violence; clearance and solution efficiency; public safety; drugs; justice and jails. |
 | **Latest figures** | Official 2025 releases, provisional PNP statements with a monthly calendar, SWS victimization surveys and independent monitoring, each in its own clearly labelled tier. |
@@ -139,7 +140,7 @@ Each chart form answers a question the data can answer honestly. See "How the ch
 
 | Chart | Where | What it shows |
 |---|---|---|
-| Choropleth with drill-down | Dashboard | Rates and percentages by region; region details with links to its provinces and cities |
+| Crime map with drill-down | Homepage, dashboard | One shared map: crime rates on a light-blue (zero) to deep-red (highest region) gradient, other figures on navy classes; every region marked on the legend; region details with links to provinces and cities |
 | Heatmap (ARIA grid) | Dashboard | Every region and year at once, including where figures are not published by region |
 | Ridgeline | Dashboard | Each region's own trend on one shared scale |
 | Lines (values or indexed) | Dashboard, national, regions | National and selected regions over time, with year-on-year change |
@@ -239,9 +240,9 @@ src/
     layout/            masthead, footer, consent gate, long-form layout
     ui/                BetterGov-style building blocks
     data/              server-rendered data sections and charts
-    islands/           Dashboard, ChoroplethMap, TrendChart, CrimeMix, PlaceSearch
+    islands/           Dashboard, HomeMap, ChoroplethMap, TrendChart, CrimeMix, PlaceSearch
     charts/            chart frame, heatmap, ridgeline, change bars, distribution, bubble
-  lib/                 data access, formatting, statistics, colours, brand, disclaimer
+  lib/                 data access, map data and colour scales, formatting, statistics, colours, brand, disclaimer
   i18n/                catalogues, sync and review tooling
   styles/global.css    design tokens and base styles
 tests/                 unit (Vitest), e2e/, a11y/ and visual/ (Playwright)
@@ -252,7 +253,7 @@ docs/BLUEPRINT.md      development blueprint
 
 | Variable | Purpose |
 |---|---|
-| `SITE_URL` | Canonical URL for the sitemap, canonical links and Open Graph tags (default `https://crimewatchph.vercel.app`) |
+| `SITE_URL` | Canonical URL for the sitemap, canonical links and Open Graph tags (default `https://crimewatch.bettergov.ph`) |
 | `PUBLIC_REPO_URL` | Repository URL for the footer's GitHub link and the "report an error" link (default in `src/lib/brand.ts`) |
 
 The output is plain static files and can be deployed to any static host. `vercel.json` sets the build command, output directory, trailing slashes, security headers and cache rules. A full build takes about a minute.

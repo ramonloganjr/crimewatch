@@ -10,6 +10,8 @@
  *   public/icons/icon-{192,512}.png               PWA icons, rounded tile
  *   public/icons/icon-maskable-512.png            PWA maskable icon, full bleed
  *   public/og.png, public/og-fil.png              1200×630 sharing images, per language
+ *   public/og-home.png                            the homepage's sharing image: crime-watch-logo/og.png,
+ *                                                 copied byte for byte (1200×600)
  *   src/assets/brand/bettergov-logo.svg           BetterGov.PH mark for the footer (white, on dark)
  *
  * The artwork is used as drawn: only its markup is tidied (XML prolog, ids
@@ -18,7 +20,7 @@
  */
 import sharp from 'sharp';
 import { resolve } from 'node:path';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { ROOT } from './lib/io.ts';
 
 const SRC = resolve(ROOT, 'crime-watch-logo');
@@ -178,6 +180,8 @@ async function main() {
 
   await png(og(logoOnDark, OG_COPY.en)).toFile(resolve(PUBLIC, 'og.png'));
   await png(og(logoOnDark, OG_COPY.fil)).toFile(resolve(PUBLIC, 'og-fil.png'));
+  // The homepage's own sharing image, supplied as finished artwork.
+  copyFileSync(resolve(ROOT, 'crime-watch-logo', 'og.png'), resolve(PUBLIC, 'og-home.png'));
   console.log('Brand assets written to src/assets/brand and public/');
 }
 

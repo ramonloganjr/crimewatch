@@ -5182,8 +5182,8 @@
       "status": "translated"
     },
     "viz.method.classes": {
-      "en": "Five classes, each holding about the same number of region-year values over all the years shown. The map uses the same classes.",
-      "fil": "Limang klase, bawat isa ay may halos parehong dami ng halaga ng rehiyon-taon sa lahat ng taong ipinapakita. Ganito rin ang mga klase sa mapa.",
+      "en": "Five classes, each holding about the same number of region-year values over all the years shown.",
+      "fil": "Limang klase, bawat isa ay may halos parehong dami ng halaga ng rehiyon-taon sa lahat ng taong ipinapakita.",
       "status": "translated"
     },
     "viz.method.ridge": {
@@ -5472,8 +5472,8 @@
       "status": "translated"
     },
     "method.charts.1": {
-      "en": "<strong>Map and heatmap.</strong> Only rates and percentages are mapped, never counts. Colours come from five classes that each hold about the same number of region-year values; the map and the heatmap share the same classes across all years, so a colour always means the same range. Hatched areas have no published figure.",
-      "fil": "<strong>Mapa at heatmap.</strong> Mga antas at porsiyento lamang ang inilalagay sa mapa, hindi kailanman ang bilang. Nagmumula ang mga kulay sa limang klase na bawat isa ay may halos parehong dami ng halaga ng rehiyon-taon; iisang hanay ng klase ang gamit ng mapa at ng heatmap sa lahat ng taon, kaya iisang saklaw ang ibig sabihin ng bawat kulay. Walang inilathalang numero ang mga lugar na may guhit.",
+      "en": "<strong>Map and heatmap.</strong> Only rates and percentages are mapped, never counts. Crime rates are coloured on a continuous gradient from light blue (zero recorded incidents) to deep red (the highest regional figure in the year shown); its lightness falls evenly, so equal differences look equal and redder always means a higher rate. The legend marks every region and the national figure on that scale. Other mapped figures (clearance, sense of safety, jails) are not crime levels, so they keep neutral navy classes. The heatmap uses navy classes pooled over all years, so its colours compare across years. Hatched areas have no published figure.",
+      "fil": "<strong>Mapa at heatmap.</strong> Mga antas at porsiyento lamang ang inilalagay sa mapa, hindi kailanman ang bilang. Kinukulayan ang mga antas ng krimen sa tuloy-tuloy na gradient mula mapusyaw na asul (walang naitalang insidente) hanggang matingkad na pula (ang pinakamataas na numero ng rehiyon sa taong ipinapakita); pantay ang pagdilim nito, kaya magkamukha ang magkakaparehong pagkakaiba at laging mas mataas na antas ang mas pula. Minamarkahan ng gabay ang bawat rehiyon at ang pambansang numero sa sukat na iyon. Hindi antas ng krimen ang ibang numero sa mapa (clearance, pakiramdam ng kaligtasan, kulungan), kaya nananatili ang mga ito sa neutral na navy na klase. Gumagamit ang heatmap ng mga navy na klase na pinagsama mula sa lahat ng taon, kaya maihahambing ang mga kulay nito sa bawat taon. Walang inilathalang numero ang mga lugar na may guhit.",
       "status": "translated"
     },
     "method.charts.2": {
@@ -5554,6 +5554,106 @@
     "gate.noscript.body": {
       "en": "CrimeWatch shows its pages only after you read and acknowledge its data disclaimer, and it needs JavaScript to show the disclaimer and record your acknowledgment in this browser. Turn on JavaScript, then reload this page.",
       "fil": "Ipinapakita lamang ng CrimeWatch ang mga pahina nito kapag nabasa at kinilala mo na ang paunawa nito sa datos, at kailangan nito ng JavaScript para ipakita ang paunawa at itala ang iyong pagkilala sa browser na ito. Buksan ang JavaScript, saka i-reload ang pahinang ito.",
+      "status": "translated"
+    },
+    "viz.map.scaleAria": {
+      "en": "Colour scale from 0 (light blue) to {max} (deep red), the highest regional figure in {year}.",
+      "fil": "Sukat ng kulay mula 0 (mapusyaw na asul) hanggang {max} (matingkad na pula), ang pinakamataas na numero ng rehiyon noong {year}.",
+      "status": "translated"
+    },
+    "viz.map.low": {
+      "en": "0 · none recorded",
+      "fil": "0 · walang naitala",
+      "status": "translated"
+    },
+    "viz.map.high": {
+      "en": "Highest region in {year}",
+      "fil": "Pinakamataas na rehiyon noong {year}",
+      "status": "translated"
+    },
+    "viz.map.regionMark": {
+      "en": "A region",
+      "fil": "Isang rehiyon",
+      "status": "translated"
+    },
+    "viz.map.nationalMark": {
+      "en": "Philippines ({value})",
+      "fil": "Pilipinas ({value})",
+      "status": "translated"
+    },
+    "viz.map.gradientNote": {
+      "en": "Colour shows the recorded rate, from light blue (zero) to deep red (the highest regional figure in {year}). Redder means more incidents recorded per person, not a less safe place. Hatched areas have no published figure.",
+      "fil": "Ipinapakita ng kulay ang naitalang antas, mula mapusyaw na asul (zero) hanggang matingkad na pula (ang pinakamataas na numero ng rehiyon noong {year}). Kapag mas pula, mas maraming insidenteng naitala bawat tao, hindi mas mapanganib na lugar. Walang inilathalang numero ang mga lugar na may guhit.",
+      "status": "translated"
+    },
+    "viz.home.show": {
+      "en": "Show",
+      "fil": "Ipakita",
+      "status": "translated"
+    },
+    "viz.home.mapAria": {
+      "en": "Map: {label}, {year}. Select a region to see its figures.",
+      "fil": "Mapa: {label}, {year}. Pumili ng rehiyon para makita ang mga numero nito.",
+      "status": "translated"
+    },
+    "viz.home.range": {
+      "en": "Range across regions",
+      "fil": "Saklaw sa mga rehiyon",
+      "status": "translated"
+    },
+    "viz.home.median": {
+      "en": "Median {value}",
+      "fil": "Median {value}",
+      "status": "translated"
+    },
+    "viz.home.aboveNational": {
+      "en": "Higher than the national figure ({national}).",
+      "fil": "Mas mataas kaysa sa pambansang numero ({national}).",
+      "status": "translated"
+    },
+    "viz.home.belowNational": {
+      "en": "Lower than the national figure ({national}).",
+      "fil": "Mas mababa kaysa sa pambansang numero ({national}).",
+      "status": "translated"
+    },
+    "viz.home.equalNational": {
+      "en": "The same as the national figure ({national}).",
+      "fil": "Kapareho ng pambansang numero ({national}).",
+      "status": "translated"
+    },
+    "viz.home.hint": {
+      "en": "Point at or select a region on the map to see its figure and how it compares with the national one.",
+      "fil": "Ituro o piliin ang isang rehiyon sa mapa para makita ang numero nito at kung paano ito ihahambing sa pambansang numero.",
+      "status": "translated"
+    },
+    "viz.home.caution": {
+      "en": "These are incidents recorded by the police. Differences between regions also reflect how much is reported and recorded, so the colours do not show how safe a place is.",
+      "fil": "Mga insidenteng naitala ng pulisya ang mga ito. Sinasalamin din ng pagkakaiba ng mga rehiyon kung gaano karami ang iniuulat at itinatala, kaya hindi ipinapakita ng mga kulay kung gaano kaligtas ang isang lugar.",
+      "status": "translated"
+    },
+    "viz.home.dashboard": {
+      "en": "Explore in the dashboard",
+      "fil": "Tuklasin sa dashboard",
+      "status": "translated"
+    },
+    "viz.home.howToRead": {
+      "en": "How to read this map",
+      "fil": "Paano basahin ang mapang ito",
+      "status": "translated"
+    },
+    "home.map.h": {
+      "en": "The crime map",
+      "fil": "Ang mapa ng krimen",
+      "status": "translated"
+    },
+    "home.map.meta": {
+      "en": "Recorded crime rates by region, from official figures",
+      "fil": "Mga naitalang antas ng krimen ayon sa rehiyon, mula sa opisyal na numero",
+      "status": "translated"
+    },
+    "home.ogImageAlt": {
+      "en": "The CrimeWatch homepage: crime and public safety in the Philippines, by the numbers, with a search for any region, province, city or municipality.",
+      "fil": "Ang homepage ng CrimeWatch: krimen at kaligtasang pampubliko sa Pilipinas, ayon sa mga numero, na may paghahanap para sa anumang rehiyon, lalawigan, lungsod o munisipalidad.",
       "status": "translated"
     }
   }

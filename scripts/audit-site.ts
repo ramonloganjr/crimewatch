@@ -17,7 +17,7 @@ import { AUTHOR, PUBLISHER } from '../src/lib/brand.ts';
 
 const ROOT = process.cwd();
 const DIST = join(ROOT, 'dist');
-const SITE_ORIGINS = ['https://crimewatchph.vercel.app', process.env.SITE_URL].filter(Boolean) as string[];
+const SITE_ORIGINS = [...new Set(['https://crimewatch.bettergov.ph', 'https://crimewatchph.vercel.app', process.env.SITE_URL].filter(Boolean) as string[])];
 const CHECK_EXTERNAL = process.argv.includes('--external');
 /** Visible text shorter than this inside <main> means a page rendered blank. */
 const MIN_MAIN_TEXT = 120;
@@ -183,6 +183,57 @@ const isType = (n: unknown, type: string): n is Node => !!n && typeof n === 'obj
  * organisation, never the other way round. The author's name is metadata
  * only: it must not appear anywhere in the page body (text or attributes).
  */
+/** Width and height of a PNG from its header, cached per file. */
+const pngSizes = new Map<string, [number, number] | null>();
+function pngSize(file: string): [number, number] | null {
+  if (!pngSizes.has(file)) {
+    const b = existsSync(file) ? readFileSync(file) : null;
+    pngSizes.set(file, b && b.length > 24 && b.readUInt32BE(12) === 0x49484452 ? [b.readUInt32BE(16), b.readUInt32BE(20)] : null);
+  }
+  return pngSizes.get(file)!;
+}
+
+/**
+ * Link previews (Open Graph and Twitter/X cards) on every page: title,
+ * description, page URL and image present; URLs absolute, on the site's
+ * own origin, and https; the image exists in the build, is the size the
+ * tags declare, and is the same image for both card formats.
+ */
+function checkSocial(page: string, html: string) {
+  const meta = (attr: 'property' | 'name', key: string) => {
+    // Keys contain only letters, ':' and '_', none of them special in a regular expression.
+    const m = new RegExp(`<meta ${attr}="${key}" content="([^"]*)"`).exec(html);
+    return m ? decode(m[1]!) : null;
+  };
+  const required: [string, string | null][] = [
+    ['og:title', meta('property', 'og:title')],
+    ['og:description', meta('property', 'og:description')],
+    ['og:url', meta('property', 'og:url')],
+    ['og:image', meta('property', 'og:image')],
+    ['og:image:alt', meta('property', 'og:image:alt')],
+    ['twitter:card', meta('name', 'twitter:card')],
+    ['twitter:title', meta('name', 'twitter:title')],
+    ['twitter:description', meta('name', 'twitter:description')],
+    ['twitter:image', meta('name', 'twitter:image')],
+  ];
+  for (const [k, v] of required) if (!v) add('error', 'social', page, `missing ${k}`);
+  const image = meta('property', 'og:image');
+  const url = meta('property', 'og:url');
+  for (const [k, v] of [['og:url', url], ['og:image', image], ['twitter:image', meta('name', 'twitter:image')]] as const) {
+    if (v && !/^https:\/\//.test(v)) add('error', 'social', page, `${k} is not an absolute https URL: ${v}`);
+    if (v && !SITE_ORIGINS.some(o => v.startsWith(o + '/'))) add('error', 'social', page, `${k} points off the site: ${v}`);
+  }
+  if (image && meta('name', 'twitter:image') !== image) add('error', 'social', page, 'twitter:image differs from og:image');
+  if (image) {
+    const origin = SITE_ORIGINS.find(o => image.startsWith(o + '/'));
+    const file = origin ? join(DIST, ...image.slice(origin.length).split('/')) : '';
+    const size = file ? pngSize(file) : null;
+    if (!size) add('error', 'social', page, `sharing image not found in the build: ${image}`);
+    else if (String(size[0]) !== meta('property', 'og:image:width') || String(size[1]) !== meta('property', 'og:image:height'))
+      add('error', 'social', page, `sharing image is ${size[0]}×${size[1]} but the tags say ${meta('property', 'og:image:width')}×${meta('property', 'og:image:height')}`);
+  }
+}
+
 function checkAuthorship(page: string, html: string, ld: Node[]) {
   const metas = [...html.matchAll(/<meta name="author" content="([^"]*)"/g)].map(m => decode(m[1]!));
   if (metas.length !== 1 || metas[0] !== AUTHOR.name) add('error', 'metadata', page, `expected one <meta name="author" content="${AUTHOR.name}">, found ${JSON.stringify(metas)}`);
@@ -256,6 +307,7 @@ function checkPage(file: string) {
     }
   }
   checkAuthorship(page, html, ld);
+  checkSocial(page, html);
 
   // Links and assets. Skip attributes inside <script> and island props.
   const markup = html.replace(/<script\b(?![^>]*\ssrc=)[\s\S]*?<\/script>/gi, '').replace(/\sprops="[^"]*"/g, '');
