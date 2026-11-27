@@ -86,5 +86,11 @@ export default defineConfig({
   ],
   vite: {
     plugins: [tailwindcss()],
+    build: {
+      // Never inline fonts as data: URLs: the Content-Security-Policy in
+      // vercel.json allows fonts only from the site itself (font-src 'self').
+      // Other small assets may still be inlined as usual.
+      assetsInlineLimit: filePath => (/\.(woff2?|ttf|otf)$/i.test(filePath) ? false : undefined),
+    },
   },
 });

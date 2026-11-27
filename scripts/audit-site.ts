@@ -454,6 +454,10 @@ async function main() {
   const pages = all.filter(f => f.endsWith('.html'));
   for (const f of pages) checkPage(f);
   checkData();
+  // The Content-Security-Policy (vercel.json) allows fonts only from the site
+  // itself, so a font inlined as a data: URL would be blocked in production.
+  for (const f of all.filter(x => x.endsWith('.css')))
+    if (/url\(\s*["']?data:font\//.test(readFileSync(f, 'utf8'))) add('error', 'csp', '/' + relative(DIST, f).split(sep).join('/'), "a font is inlined as a data: URL, which font-src 'self' blocks");
   const externalResults = CHECK_EXTERNAL ? await checkExternal() : undefined;
 
   const errors = issues.filter(i => i.level === 'error');
