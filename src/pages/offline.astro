@@ -5,7 +5,7 @@ import Container from '../components/ui/Container.astro';
 import { getI18n } from '../i18n';
 const { t, path } = getI18n(Astro.currentLocale);
 ---
-<Base gated={false} title={t('offline.title')} description={t('offline.description')} noindex>
+<Base title={t('offline.title')} description={t('offline.description')} noindex>
   <PageMasthead title={t('offline.title')} lede={t('offline.lede')} />
   <Container class="mt-10">
     <div class="prose-ed">

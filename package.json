@@ -19,6 +19,8 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test --config playwright.e2e.config.ts",
     "test:a11y": "playwright test --config playwright.a11y.config.ts",
+    "test:visual": "playwright test --config playwright.visual.config.ts",
+    "test:browsers": "playwright test --config playwright.browsers.config.ts",
     "test:lighthouse": "lhci autorun",
     "audit:site": "tsx scripts/audit-site.ts",
     "audit:links": "tsx scripts/audit-site.ts --external",

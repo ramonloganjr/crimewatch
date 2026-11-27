@@ -28,6 +28,7 @@ This blueprint describes the system as built in this repository and the path bey
 17. [2025–2026 data and the curated tier](#17-20252026-data-and-the-curated-tier)
 18. [System audit, November 2026](#18-system-audit-november-2026)
 19. [Brand and localisation, November 2026](#19-brand-and-localisation-november-2026)
+20. [Data visualisation, November 2026](#20-data-visualisation-november-2026)
 
 ---
 
@@ -90,7 +91,7 @@ Turn fragmented, official Philippine crime and public-safety statistics into ver
 | Decision | Choice | Why |
 |---|---|---|
 | Rendering | **Static-first** (Astro, full prerender) | Zero server cost, CDN-cacheable, SEO-complete HTML, works on 2G, no attack surface beyond static files |
-| Interactivity | **Islands** (React 19) only where needed: dashboard, charts, search | Pages read fully without JavaScript; JS loads `client:visible`/`client:idle` |
+| Interactivity | **Islands** (React 19) only where needed: dashboard, charts, search | Pages are complete HTML; JavaScript is needed to acknowledge the data disclaimer (§19), and islands load `client:visible`/`client:idle` |
 | Data store | **Git-versioned files**, no database | Every published number is reproducible from a commit; diffs are reviewable; free |
 | API | **Static JSON/CSV under `/data/v1/`** | No keys, no rate limits, CORS-open, offline-cacheable; versioned path for breaking changes |
 | Ingestion | **Scheduled GitHub Action → pull request** | Human review before publication; full audit trail |
@@ -151,7 +152,11 @@ The platform implements the BETTERGOV.PH national design guidelines (bettergov.p
 
 ### Data-visualisation system
 - **Sequential map ramp** (navy, light→dark): `#93B1F1 #5E8DEA #2F68DF #0A44BD #08286E` — validated: monotone lightness, adjacent ΔL ≥ 0.06, light end 2.14:1 on paper, single hue.
-- **Categorical comparison palette** (fixed order, never cycled, max 4 compared regions): `#0B4FD9 #EB6834 #1BAF7A #EDA100` — validated: CVD ΔE ≥ 9.1 (target ≥ 8), normal-vision ΔE ≥ 22.9; two slots below 3:1 contrast so every chart ships legend + table view.
+- **Categorical palette** (fixed order, never cycled): `#0B4FD9 #EB6834 #1BAF7A #EDA100 #E87BA4 #008300 #6250D6 #E34948` — validated on white: adjacent CVD ΔE ≥ 9.1 (target ≥ 8), normal-vision ΔE ≥ 19.6; slots 3–5 are below 3:1 contrast, so every chart ships direct labels or a table view. Compared regions use slots 1–4 and keep their slot when another region is removed (colour follows the region). All-pairs forms (bubble, strip) name every highlighted series.
+- **Diverging** (change between years): blue = lower, orange = higher, neutral gray at zero; labelled "lower"/"higher", never better/worse.
+- **Treemap tiles:** light tints of slots 1 and 2 (`#D6E2FB`, `#FDE0D2`) so ink labels stay ≥ 9:1.
+- **Motion:** only transitions between two correct states or a mark growing from its zero baseline when a browser-drawn chart first appears; ends on the exact value; off under `prefers-reduced-motion`. Server-rendered charts never animate on hydration.
+- **Source of truth:** `src/lib/viz.ts` (colours) and `src/lib/stats.ts` (statistics and layout).
 - **National reference line** in Ink.
 - **Missing data** = 45° hatch pattern, never a pale fill.
 - **Marks:** 2px lines, 4px markers with 2px surface ring, ≤16px bars with 4px rounded data end; hairline solid gridlines; one y-axis only.
@@ -244,7 +249,8 @@ Crimes against persons (murder, homicide, physical injuries, special complex cri
 - **Accessibility:** each region is a focusable `role="button"` with an `aria-label` giving name, value, year and status; Enter/Space toggles comparison; adjacent table holds the same data.
 - **Missing data:** SVG hatch pattern + legend entry "No data published".
 - **NIR:** not drawn (not in police data through 2024), explained under the map.
-- **Planned:** province layer (when provincial data exist) using the same component with PSGC province codes and `latest/` boundary vintages; small-multiple maps for year comparison.
+- **Drill-down (implemented):** pointing at or selecting a region fills a details panel with its figure, the national figure, the regional median, its change since the comparison year, a link to the region page and its provinces and highly urbanised cities (population only: the official crime tables stop at the region). Map and heatmap share one set of colour classes across all years.
+- **Planned:** province layer (when provincial crime data exist) using the same component with PSGC province codes and `latest/` boundary vintages.
 
 ---
 
@@ -254,14 +260,19 @@ Crimes against persons (murder, homicide, physical injuries, special complex cri
 |---|---|
 | Indicator select | Grouped by theme; only indicators with regional data |
 | Year select | Years with ≥ 1 regional value for the indicator; default latest |
+| Compare with | Earlier year for the change view; only years with regional values; default the previous one |
 | Map | Rates/percentages only; counts show a notice with a one-click switch to the rate |
 | Region table | Geographic order by default; sortable by value; national row pinned; change vs previous year; flags (preliminary, large change, reclassified, pre-2024 structure); "check source" warnings |
 | Comparison | Up to 4 regions via map or checkbox; chips to remove; screen-reader announcements via `aria-live` |
-| Trend chart | National reference + compared regions; method-change markers; crosshair tooltip; table view |
+| Linked views | Pointing at a region in the map, table or any chart highlights it everywhere and fills the region details panel |
+| Change view | Diverging bars, percent change (points for percentages), "not comparable" across a series break, national row first |
+| Spread view | Box (quartiles, type 7) + every region as a dot + national ring; Tukey outliers named; ←/→/↑/↓ |
+| Size and rate | Bubble: population (log) × rate, area = count; only for rates computed from a count and the same population; national reference line |
+| Over time | Lines (national + compared regions, values or indexed to a common base), heatmap (an ARIA grid; Enter sets the year; values on demand), ridgeline (≥ 3 years) |
 | Availability | "n of 17 regions published" with bar |
 | Caveat | Indicator description, formula for derived rates, "read with care" notice |
 | Export | CSV and JSON of exactly the current view, with sources; Copy link |
-| State | URL query `?i=&y=&c=` — shareable, bookmarkable |
+| State | URL query `?i=&y=&b=&c=&v=` — shareable, bookmarkable |
 | Sources | Dataset citations with links; per-year quality notes |
 | No-JS | Static table fallback in `<noscript>` |
 
@@ -365,6 +376,12 @@ Maintained in `data/registry/sources.json`, rendered at `/sources/`.
 | Translation | Every interface string, indicator, classification and data label has a published Filipino translation; placeholders and markup survive; the browser catalogue matches the server's; every quality message rebuilds word for word from its template; period labels reproduce the recorded ones | `tests/i18n.test.ts`, `tests/periods.test.ts`, `tests/published.test.ts`, CI |
 | Browser smoke | 17 page types load without script errors or blank content, and every island hydrates. Filipino: 15 pages render in Filipino with alternates, the toggle works by keyboard, the dashboard shows identical figures in both languages. Dashboard: loading placeholder, error message with retry and fallback links, recovery after retry, year-not-available notice. Place search: results, `?q=` and the no-JavaScript form, unavailable index | `tests/e2e/` (Playwright, `npm run test:e2e`), CI |
 | Lighthouse | Mobile, simulated slow 4G, median of 3 runs on `/`, `/dashboard/`, `/regions/ncr/`: accessibility, best practices, SEO ≥ 0.95; performance ≥ 0.85 | `lighthouserc.json` (`npm run test:lighthouse`), CI |
+| Chart statistics | Quartiles, fences, change, ticks, class breaks, squarified treemap (areas exactly proportional, no overlap), stacking (incomplete periods left out) | `tests/stats.test.ts` |
+| Chart data | Crime types add up to the published index, non-index and total in every year; the stacked area sums to the published index total; the combined carnapping series equals the two published lines; the calendar holds only printed one-month figures | `tests/charts.test.ts` |
+| Chart behaviour | Linked highlighting, colour kept per region, change view, heatmap grid keys, missing ≠ low, ridgeline/bubble keyboard, indexed lines, treemap year and zoom, stacked area → treemap, calendar gaps and conflict, region strip without ranks, reduced motion | `tests/e2e/charts.spec.ts` |
+| Chart accessibility | axe WCAG 2.2 AA and no horizontal scroll with every dashboard section drawn, for each over-time view, a percentage indicator, Filipino, and the treemap zoomed, at 1280/768/360 px | `tests/a11y/charts.spec.ts` |
+| Visual regression | 10 chart screenshots × 3 widths, motion off, compared with per-machine reference images | `tests/visual/` (`npm run test:visual`; not in CI because images differ by OS) |
+| Cross-browser | The browser tests in Firefox, WebKit and iPhone-sized Safari | `playwright.browsers.config.ts` (`npm run test:browsers`) |
 
 ### Data validation rules run on every build
 Structure (error) · nil before a category existed (a law not yet enacted, a line not yet published) shown as not applicable, with counts recorded before it flagged (note / warning) · nil-for-every-region reclassification (note) · cross-table reconciliation (warning on disagreement) · cleared/solved ≤ recorded and ratio recomputation (warning) · published-rate vs recomputed-rate consistency, 30% tolerance (warning) · regional sums vs national with known explanations (note) · large changes without documented method change (warning) · completeness per indicator-year.
@@ -491,10 +508,49 @@ A full audit of pages, routes, components and data. What was found and fixed:
 - **Links that leave the site** open in a new tab with `rel="noopener noreferrer"` (`EXTERNAL_LINK` in `src/lib/links.ts`), show an up-right arrow and tell screen readers "(opens in a new tab)" (`ExternalHint.astro`). `Button` and `ArrowLink` take `external`; `Button` sets it for any absolute URL. The site audit fails on any `target="_blank"` link without `noopener`.
 
 ### Data disclaimer and acknowledgment
-- **What visitors see.** On a first visit, and after any material change, a modal dialog (`DisclaimerGate.astro`, native `<dialog>`) states the terms in four points — information only, independent verification, limitation of liability, responsible use — and links to the full disclaimer (`/disclaimer/`), the privacy notice, the methodology and the data sources. "Agree and continue" is enabled only once the acknowledgment checkbox is ticked; "Decline" replaces the page content with a notice that offers to review the terms again and links to the official sources (`DeclinedNotice.astro`). Escape does not dismiss the dialog; focus is held inside it and the page behind is inert.
-- **Where it applies.** Every data page, on direct visits and on navigation: an inline script sets `<html data-gate>` before first paint, and the main content stays hidden until the visitor agrees. The pages that explain the terms (disclaimer, privacy, methodology, sources, accessibility, about, offline, not-found) stay readable (`gated={false}` on `Base`), so the terms can be read before agreeing. Without JavaScript a notice states the terms and the content stays available; if the gate's script fails, it fails open rather than locking public data away.
-- **Consent record.** `{ version, acceptedAt }` in `localStorage` (`crimewatch.disclaimer`), falling back to `sessionStorage`; nothing that identifies anyone, no cookie, never sent anywhere. A decline lasts for the browser session. The privacy notice says so.
+- **What visitors see.** On a first visit, and after any material change, every page shows only a modal dialog (`DisclaimerGate.astro`, native `<dialog>`) over a plain navy backdrop: the terms in four points (information only, independent verification, limitation of liability, responsible use) and, behind "Read the full disclaimer", the complete text (`DisclaimerTerms.astro`, shared with `/disclaimer/`), so every term can be read before agreeing. "Agree and continue" is enabled only once the acknowledgment checkbox is ticked. Escape does not dismiss the dialog, focus is held inside it, and if a browser closes it anyway it opens again.
+- **Declining** stores nothing and replaces the page with `about:blank` (`location.replace`, so Back does not return to it). A note under the buttons says so before anyone chooses.
+- **Every page, fail closed.** There is no ungated page and no way to opt one out. An inline script at the top of `<head>` (Base.astro) sets `<html data-gate="granted">` before first paint only when a valid acknowledgment of the current version is stored; global.css hides every child of `<body>` except the gate unless that attribute is present. No JavaScript, a script error, or a missing, outdated or malformed record all leave the page hidden; without JavaScript a notice explains that it is needed. While hidden, the gate script also sets `hidden` on the page's elements, so reader views and unstyled views show nothing either.
+- **Bypass checks.** The gate re-checks when a page is restored from the back/forward cache, and when another tab stores or removes the acknowledgment. `tests/e2e/gate.spec.ts` covers direct URLs to every page type in both languages (including the 404 and offline pages), refresh, history, a second tab, a forced close of the dialog, outdated and malformed records, keyboard use, Filipino and JavaScript turned off; `tests/a11y/gate.spec.ts` runs axe on the dialog, collapsed and expanded, at three widths.
+- **Consent record.** `{ version, acceptedAt }` in `localStorage` (`crimewatch.disclaimer`), falling back to `sessionStorage`; nothing that identifies anyone, no cookie, never sent anywhere. The privacy notice says so.
 - **Versioning.** `DISCLAIMER_VERSION` in `src/lib/disclaimer.ts` is the date the current terms took effect; a stored acknowledgment of any other version is ignored, so visitors are asked again. `tests/disclaimer.test.ts` fingerprints the English terms and fails on any change until a maintainer decides whether it is material (bump the version) or not (keep it), and records the new fingerprint.
-- **Tests.** `tests/e2e/gate.spec.ts` (first visit, checkbox rule, agree, decline, direct URLs and navigation, renewal after a version change, keyboard, Filipino) and `tests/a11y/gate.spec.ts` (axe on the open dialog and the declined notice, at three widths). The other suites start as a visitor who has acknowledged the current version.
+- **Limits.** The gate is enforced in the browser. The HTML and the open-data files under `/data/v1/` are static files: a client that ignores scripts (curl, view-source, a scraper) still receives them, and search engines see only the dialog, so pages will largely drop out of search results. Enforcing consent on the server would need Vercel Routing Middleware (or an equivalent edge function) that checks a consent cookie before serving HTML, which would also change the privacy notice (a cookie) and the open-data API (no longer open).
 - **Legal note.** The wording follows common practice for open-data disclaimers and is limited "to the extent permitted by applicable law". It has not been reviewed by a lawyer; have Philippine counsel review it before relying on it.
+
+---
+
+## 20. Data visualisation, November 2026
+
+The charts were rebuilt as one system: a shared frame, palette, statistics module and motion rules, then each chart form chosen for a question the data can answer. Accuracy came before form: every requested chart type was checked against what the official tables actually contain, and the ones the data cannot support honestly were adapted or left out, with the reason stated on the Methodology page.
+
+### What the data supports
+Official figures are annual, national and regional (17 regions plus the national total); nothing below the region carries a crime figure; monthly figures exist only as a handful of provisional PNP statements.
+
+| Requested form | Built as | Data | Why this form |
+|---|---|---|---|
+| Choropleth | Regional map, rates and percentages only, classes shared with the heatmap across all years, drill-down panel | Any mappable regional indicator | Province, city and municipal layers need crime figures that are not published; places show population only |
+| Heatmap | Region × year ARIA grid with the national row | Every regional indicator | Shows coverage gaps (hatched "not published by region") as clearly as values |
+| Ridgeline | One ridge per region's own series on a shared zero-based scale | Indicators with ≥ 3 years of regional figures (murder rate 2016–2024 is the longest) | A smoothed density over 17 values per year would invent shape; the series themselves are real |
+| Time series | Lines with keyboard crosshair, year-on-year change in the readout, indexed view | All | Indexing compares regions of different size on one axis without a second y-axis |
+| Stacked area | Index crime by type, counts or shares | PSA Table 17.2, 2018–2024 | Types add up exactly to the published index total every year (tested) |
+| Treemap | Peace-and-order crime by group and type, zoomable, year by year | PSA Tables 17.1–17.3 | Parts reconcile with the published totals; any gap would be its own "not itemised" tile |
+| Bubble | Population (log) × rate, area = count | Rates CrimeWatch computes from a count and the same population | Population density is not shown: no official land-area table is used |
+| Diverging bars | Change between two chosen years by region | Every regional indicator | "Not comparable" across a documented change in method; points for percentages |
+| Distribution | Box (quartiles, type 7) + dots + national ring, Tukey outliers named | Every regional indicator | 17 values a year are enough for quartiles, not for density curves |
+| Calendar heatmap | Monthly calendar of provisional PNP focus-crime totals, 2025–2026 | 8 months with a one-month total printed in a cited report | Months without a figure are hatched; longer periods are kept whole; the conflicting January 2026 figures are both shown. Daily data are not published openly |
+| Geospatial drill-down | National → region (figures) → provinces and HUCs (population, links) | Regions; places directory | Stops where the official crime tables stop |
+| Region pages | "Compared with other regions" strips | Latest year per indicator | Above/below the median and the national figure, never a rank |
+
+### Conventions
+- **Measure first.** Every chart's eyebrow states what is counted (recorded incidents, rate per 100,000 people, percentage, survey estimate, percent change, index). The dashboard adds a sentence on what a rate or a count does and does not show.
+- **Transparency block.** "About this chart" lists the source table with a link, period, unit, coverage, the source's last update and CrimeWatch's retrieval date, the method (formula, quartile rule, class rule, scale) and limitations (indicator caveats and every documented change in method).
+- **Missing is never low.** Hatching, "not published by region" text and gaps in lines; stacks leave out a period with a missing part rather than understate the whole.
+- **Language.** "Higher/lower", "above/below the median", "unusually far from the other regions"; no ranks, no "safest/most dangerous". Bubble and change views carry a note that correlation and recorded change are not causation or prevalence.
+- **Interaction.** One filter row (indicator, year, comparison year) scopes every view; hover or keyboard focus on a region highlights it in all views; selected regions keep their colour; state lives in the URL (`?i=&y=&b=&c=&v=`). Each chart is one tab stop with arrow-key navigation and a live readout; tooltips repeat what the table views hold.
+- **Progressive rendering.** Dashboard sections below the first screen are drawn when scrolled near (placeholders keep their height, CLS 0). Server-rendered charts (national, region, latest) are complete HTML before any script runs; the treemap lays out in percentages so it fits any screen before it is measured.
+
+### Verification (27 November 2026)
+112 unit tests (including the new statistics and chart-data suites), `astro check` 0 errors, site audit 0 errors on 3,518 pages, 78 browser tests (including the consent gate), 189 accessibility checks at three widths (all chart views drawn), 30 visual reference images stable across runs, Lighthouse 1.0 in every category on `/`, `/dashboard/` and `/regions/ncr/` in all nine runs (LCP about 1 s, CLS 0, TBT under 100 ms), measured with the consent gate on.
+
+**Open items.** The dashboard now loads about 130 KB of compressed JavaScript, above the planned 120 KB budget; the planned switch from React to Preact in islands (§12) would recover about 50 KB. Firefox and WebKit runs (`npm run test:browsers`) need `npx playwright install firefox webkit` on this machine. The Filipino chart text is published as `translated` and awaits native-speaker review like the rest of the catalogue.
 

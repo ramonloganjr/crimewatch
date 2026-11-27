@@ -1,0 +1,136 @@
+---
+/**
+ * Calendar of the monthly focus-crime totals the PNP has announced for 2025
+ * and 2026 (provisional, as reported in the news). One cell per month:
+ * - a figure, coloured by size, where a briefing stated a one-month total
+ *   (including the month it was compared with);
+ * - both figures and a warning where two reports disagree;
+ * - hatched where no one-month figure was announced. Most months have none,
+ *   and the calendar shows that gap rather than filling it.
+ * Totals for longer periods are listed beneath the year they fall in, at the
+ * months they cover. They are never split into months.
+ * Static HTML: no JavaScript is needed to read it.
+ */
+import { curated } from '../../lib/site';
+import { niceTicks, classOf } from '../../lib/stats';
+import { monthlyFigures } from '../../lib/calendar';
+import { SEQUENTIAL, inkOn } from '../../lib/viz';
+import { formatDate, formatValue, periodLabel } from '../../lib/format';
+import { getI18n } from '../../i18n';
+
+const { lang, t, data } = getI18n(Astro.currentLocale);
+const { pnp } = curated;
+const YEARS = ['2025', '2026'];
+const n = (v: number) => formatValue(v, 'count');
+const { months, spans: uniqueSpans } = monthlyFigures(pnp.records, YEARS);
+
+const values = [...months.values()].flat().map(e => e.value);
+const ticks = niceTicks(Math.min(...values), Math.max(...values), 3);
+const breaks = ticks.slice(1, -1);
+const ramp = [SEQUENTIAL[0], SEQUENTIAL[2], SEQUENTIAL[4]].slice(0, breaks.length + 1);
+const legend = ramp.map((c, i) => ({ color: c!, from: ticks[i]!, to: ticks[i + 1]! }));
+
+// Sources, numbered in the order they first appear.
+const sourceIds = [...new Set([...[...months.values()].flat().map(e => e.source), ...uniqueSpans.map(s => s.source)])];
+const mark = (id: string) => sourceIds.indexOf(id) + 1;
+const latestPublished = sourceIds.map(id => pnp.sources[id]!.published).sort().at(-1)!;
+const monthName = (ym: string, style: 'short' | 'long') =>
+  new Date(`${ym}-01T00:00:00+08:00`).toLocaleDateString(t('locale.intl'), { month: style, timeZone: 'Asia/Manila' });
+const period = (p: { start: string; end: string; label: string }) => periodLabel(p, lang, data('curated', 'pnp.periods', p.label, p.label));
+const col = (iso: string) => Number(iso.slice(5, 7));
+---
+<figure class="m-0 font-sans-ed" aria-labelledby="cal-title">
+  <figcaption class="mb-3">
+    <span class="mb-1 block font-mono-ed text-[10px] font-medium uppercase tracking-[0.14em] text-ed-navy">{t('viz.cal.measure')}</span>
+    <span id="cal-title" class="block font-serif-ed text-[18px] font-semibold leading-snug text-ed-ink">{t('viz.cal.title')}</span>
+    <span class="mt-1 block max-w-measure text-[13px] leading-relaxed text-ed-ink-3">{t('viz.cal.subtitle', { count: months.size })}</span>
+  </figcaption>
+
+  <div class="space-y-6">
+    {YEARS.map(y => (
+      <section aria-labelledby={`cal-${y}`}>
+        <h3 id={`cal-${y}`} class="mb-2 font-mono-ed text-[11px] font-medium uppercase tracking-[0.14em] text-ed-ink-2">{y}</h3>
+        <ol class="m-0 grid list-none grid-cols-12 gap-[2px] p-0 max-md:grid-cols-4">
+          {Array.from({ length: 12 }, (_, i) => {
+            const ym = `${y}-${String(i + 1).padStart(2, '0')}`;
+            const entries = months.get(ym) ?? [];
+            const distinct = [...new Set(entries.map(e => e.value))];
+            // A month that had not ended by the latest briefing cannot have a total yet.
+            const notYet = new Date(Date.UTC(Number(y), i + 1, 0)).toISOString().slice(0, 10) > latestPublished;
+            const conflict = distinct.length > 1;
+            const fill = distinct.length === 1 ? ramp[Math.min(ramp.length - 1, classOf(distinct[0]!, breaks))]! : null;
+            return (
+              <li
+                class:list={[
+                  'relative flex min-h-[64px] flex-col justify-between rounded-[3px] p-1.5 transition-shadow duration-150 hover:shadow-[inset_0_0_0_2px_#0c1b33]',
+                  !fill && !conflict && !notYet && 'no-data-swatch',
+                  notYet && 'border border-dashed border-ed-rule-strong bg-white',
+                  conflict && 'border-2 border-warning-500 bg-warning-50',
+                ]}
+                style={fill ? `background:${fill};color:${inkOn(fill)}` : undefined}
+              >
+                <span class="font-mono-ed text-[10px] uppercase tracking-[0.08em]">
+                  <abbr title={monthName(ym, 'long')} class="no-underline">{monthName(ym, 'short')}</abbr>
+                </span>
+                {distinct.length === 1 ? (
+                  <span class="text-[13px] font-semibold tabular-nums">
+                    {n(distinct[0]!)}
+                    <sup class="ml-0.5 text-[9px] font-normal">{entries.map(e => mark(e.source)).join(',')}</sup>
+                  </span>
+                ) : conflict ? (
+                  <span class="text-[12px] font-semibold leading-tight tabular-nums text-ed-ink">
+                    {entries.map(e => (
+                      <span class="block">
+                        {n(e.value)}<sup class="ml-0.5 text-[9px] font-normal">{mark(e.source)}</sup>
+                      </span>
+                    ))}
+                    <span class="visually-hidden">{t('lp.flag.conflicting-reports')}</span>
+                  </span>
+                ) : (
+                  notYet ? <span class="text-[11px] leading-tight text-ed-ink-3">{t('viz.cal.notYet')}</span> : <span class="visually-hidden">{t('viz.cal.none')}</span>
+                )}
+              </li>
+            );
+          })}
+        </ol>
+        {uniqueSpans.filter(s => s.start.startsWith(y)).length > 0 && (
+          <ul class="m-0 mt-1 grid list-none grid-cols-12 gap-[2px] p-0 max-md:block" aria-label={t('viz.cal.spansLabel', { year: y })}>
+            {uniqueSpans.filter(s => s.start.startsWith(y)).map(s => (
+              <li
+                class="mt-[2px] rounded-[3px] border-l-[3px] border-ed-navy bg-ed-paper-2 px-2 py-1 text-[12px] text-ed-ink-2 max-md:mt-1"
+                style={`grid-column:${col(s.start)} / ${s.end.startsWith(y) ? col(s.end) + 1 : 13}`}
+              >
+                <span class="font-semibold tabular-nums text-ed-ink">{n(s.value)}</span>
+                <sup class="ml-0.5 text-[9px]">{mark(s.source)}</sup> · {period(s)}
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+    ))}
+  </div>
+
+  <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[12px] text-ed-ink-2" role="group" aria-label={t('chart.legend')}>
+    {legend.map(l => (
+      <span class="inline-flex items-center gap-1.5">
+        <span class="inline-block h-3 w-5 rounded-[2px]" style={`background:${l.color}`} aria-hidden="true"></span>
+        <span class="tabular-nums">{n(l.from)}–{n(l.to)}</span>
+      </span>
+    ))}
+    <span class="inline-flex items-center gap-1.5"><span class="no-data-swatch inline-block h-3 w-5 border border-ed-rule-strong" aria-hidden="true"></span>{t('viz.cal.none')}</span>
+    <span class="inline-flex items-center gap-1.5"><span class="inline-block h-3 w-5 border-2 border-warning-500 bg-warning-50" aria-hidden="true"></span>{t('lp.flag.conflicting-reports')}</span>
+    <span class="inline-flex items-center gap-1.5"><span class="inline-block h-3 w-5 border border-dashed border-ed-rule-strong" aria-hidden="true"></span>{t('viz.cal.notYet')}</span>
+  </div>
+
+  <ol class="m-0 mt-4 list-decimal space-y-0.5 pl-5 text-[12px] leading-relaxed text-ed-ink-3">
+    {sourceIds.map(id => {
+      const s = pnp.sources[id]!;
+      return (
+        <li>
+          <a href={s.url} target="_blank" rel="noopener noreferrer" class="text-ed-ink-3 underline hover:text-ed-navy">{s.outlet}<span class="visually-hidden"> {t('common.newTab')}</span></a>, {formatDate(s.published, lang)}
+        </li>
+      );
+    })}
+  </ol>
+  <p class="m-0 mt-2 max-w-measure text-[12px] leading-relaxed text-ed-ink-3">{t('viz.cal.note')}</p>
+</figure>

@@ -20,6 +20,7 @@ import SourceNote from '../components/ui/SourceNote.astro';
 import TableScroll from '../components/ui/TableScroll.astro';
 import ArrowLink from '../components/ui/ArrowLink.astro';
 import TrendChart from '../components/islands/TrendChart.tsx';
+import MonthlyCalendar from '../components/data/MonthlyCalendar.astro';
 import { breakdownLabel, curated, obs, PUBLISHER_LD, site, breakdownsFor } from '../lib/site';
 import { SERIES_COLORS, NATIONAL_COLOR } from '../lib/charts';
 import { formatChange, formatDate, formatMonth, listJoin, periodLabel } from '../lib/format';
@@ -340,7 +341,8 @@ const tierFlag = (tier: Tier) => ({ variant: TIERS[tier].variant, label: tierLab
   <Container class="mt-14">
     <div class="mb-2"><Flag variant={tierFlag('provisional').variant}>{tierFlag('provisional').label}</Flag></div>
     <SectionHeader label={t('lp.pnp26.h')} id="pnp-2026">{t('lp.pnp26.meta')}</SectionHeader>
-    <TableScroll label={t('lp.pnp26.tableLabel')}>
+    <MonthlyCalendar />
+    <TableScroll label={t('lp.pnp26.tableLabel')} class="mt-10">
       <table class="w-full min-w-[980px] border-collapse font-sans-ed text-[14px]">
         <caption class="visually-hidden">{t('lp.pnp26.caption')}</caption>
         <thead>

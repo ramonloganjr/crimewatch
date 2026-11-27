@@ -52,7 +52,7 @@ Terms the translation keeps consistent. PNP and legal category names stay in Eng
 
 ## Status
 
-- Interface strings: 876 — 0 reviewed, 876 translated awaiting review, 0 drafts (not shown), 0 not yet translated.
+- Interface strings: 1053 — 0 reviewed, 1053 translated awaiting review, 0 drafts (not shown), 0 not yet translated.
 - Long-form pages shown in English: 0.
 
 ## 1. Not shown in Filipino
@@ -359,7 +359,7 @@ None: every interface string has a published translation.
 - [ ] `sources.missing` — “Know of an official dataset we have missed? &lt;a href="{url}">Tell us&lt;/a>, with a link to where it is published.” → **May alam ka bang opisyal na dataset na hindi namin naisama? &lt;a href="{url}">Sabihin sa amin&lt;/a>, kasama ang link kung saan ito inilathala.**
 - [ ] `about.bettergov.body` — “BetterGov.PH is a volunteer-driven civic technology movement that makes Philippine government data easier to find, understand and use. See who is behind it, what else it builds, and how you can take part.” → **Ang BetterGov.PH ay isang kilusan ng civic technology na pinatatakbo ng mga boluntaryo, na ginagawang mas madaling hanapin, unawain at gamitin ang datos ng pamahalaan ng Pilipinas. Alamin kung sino ang nasa likod nito, ano pa ang binubuo nito, at paano ka makikibahagi.**
 
-### Interface text (587)
+### Interface text (764)
 
 - [ ] `locale.intl` — “en-PH” → **fil-PH**
 - [ ] `statusShort.not_available` — “No data” → **Walang datos**
@@ -886,7 +886,7 @@ None: every interface string has a published translation.
 - [ ] `footer.volunteer` — “Volunteer” → **Magboluntaryo**
 - [ ] `footer.github` — “GitHub” → **GitHub**
 - [ ] `nav.disclaimer` — “Data disclaimer” → **Paunawa sa datos**
-- [ ] `privacy.offline.consent` — “When you acknowledge the data disclaimer, the site saves that acknowledgment — the disclaimer's version and the time you agreed — in your browser's local storage, so it does not ask again on later visits. It contains nothing that identifies you, is never sent to us, and is removed when you clear the site's data. If you decline, that choice is kept only until you close the browser.” → **Kapag kinilala mo ang paunawa sa datos, sine-save ng site ang pagkilalang iyon — ang bersiyon ng paunawa at ang oras ng iyong pagsang-ayon — sa local storage ng iyong browser, para hindi ka na tanungin muli sa mga susunod mong pagbisita. Wala itong anumang makapagpapakilala sa iyo, hindi kailanman ipinapadala sa amin, at nabubura kapag binura mo ang datos ng site. Kung tumanggi ka, pananatilihin lang ang pasyang iyon hanggang isara mo ang browser.**
+- [ ] `privacy.offline.consent` — “When you acknowledge the data disclaimer, the site saves that acknowledgment — the disclaimer's version and the time you agreed — in your browser's local storage, so it does not ask again on later visits. It contains nothing that identifies you, is never sent to us, and is removed when you clear the site's data. If you decline, nothing is saved: the site is replaced by a blank page, and you will be asked again the next time you open it.” → **Kapag kinilala mo ang paunawa sa datos, sine-save ng site ang pagkilalang iyon — ang bersiyon ng paunawa at ang oras ng iyong pagsang-ayon — sa local storage ng iyong browser, para hindi ka na tanungin muli sa mga susunod mong pagbisita. Wala itong anumang makapagpapakilala sa iyo, hindi kailanman ipinapadala sa amin, at nabubura kapag binura mo ang datos ng site. Kung tumanggi ka, walang itinatabi: papalitan ng blangkong pahina ang site, at tatanungin ka muli sa susunod mong pagbukas nito.**
 - [ ] `gate.eyebrow` — “Before you continue” → **Bago ka magpatuloy**
 - [ ] `gate.title` — “Data disclaimer and terms of acknowledgment” → **Paunawa sa datos at pagkilala sa mga tuntunin**
 - [ ] `gate.intro` — “CrimeWatch by BetterGov.PH is an independent, nonpartisan civic technology initiative. Please read and acknowledge the following before you use the site.” → **Ang CrimeWatch ng BetterGov.PH ay isang independiyente at walang kinikilingang inisyatiba ng civic technology. Basahin at kilalanin ang mga sumusunod bago gamitin ang site.**
@@ -894,20 +894,11 @@ None: every interface string has a published translation.
 - [ ] `gate.point.verify` — “&lt;strong>Verify independently.&lt;/strong> Reasonable efforts are made to keep the information accurate, complete, reliable and up to date, but errors, omissions and revisions happen. Check every figure against the original publication of the agency that released it before you rely on it.” → **&lt;strong>Patunayan nang sarili.&lt;/strong> Sinisikap na mapanatiling tumpak, kumpleto, maaasahan at napapanahon ang impormasyon, pero maaaring may mali, kulang o binagong numero. Suriin ang bawat numero laban sa orihinal na publikasyon ng ahensiyang naglabas nito bago ka umasa rito.**
 - [ ] `gate.point.liability` — “&lt;strong>Limitation of liability.&lt;/strong> To the extent permitted by applicable law, the founder, developers, contributors and maintainers of CrimeWatch, and BetterGov.PH, are not liable for any inaccuracy or omission, any misinterpretation, any unauthorized use of the data, or any decision made on the basis of it.” → **&lt;strong>Limitasyon ng pananagutan.&lt;/strong> Hanggang sa pinahihintulutan ng umiiral na batas, walang pananagutan ang tagapagtatag, mga developer, mga kontribyutor at mga tagapangasiwa ng CrimeWatch, at ang BetterGov.PH, sa anumang kamalian o kakulangan, anumang maling pagbasa, anumang hindi awtorisadong paggamit ng datos, o anumang desisyong ginawa batay rito.**
 - [ ] `gate.point.use` — “&lt;strong>Use it responsibly.&lt;/strong> Figures describe recorded events across whole areas, not the safety of a place or the conduct of any person. Cite the original source, and never use the data to label communities or to identify individuals.” → **&lt;strong>Gamitin nang responsable.&lt;/strong> Inilalarawan ng mga numero ang mga naitalang pangyayari sa buong lugar, hindi ang kaligtasan ng isang lugar o ang asal ng sinumang tao. Banggitin ang orihinal na pinagmulan, at huwag kailanman gamitin ang datos para lagyan ng tatak ang mga komunidad o kilalanin ang mga indibidwal.**
-- [ ] `gate.readMore` — “Read more” → **Magbasa pa**
-- [ ] `gate.link.disclaimer` — “Full disclaimer” → **Buong paunawa**
-- [ ] `gate.link.privacy` — “Privacy notice” → **Abiso sa privacy**
 - [ ] `gate.checkbox` — “I have read and understood this disclaimer, and I agree to its terms.” → **Nabasa at naunawaan ko ang paunawang ito, at sumasang-ayon ako sa mga tuntunin nito.**
 - [ ] `gate.hint` — “Tick the checkbox to continue.” → **Lagyan ng tsek ang kahon para magpatuloy.**
 - [ ] `gate.agree` — “Agree and continue” → **Sumang-ayon at magpatuloy**
 - [ ] `gate.decline` — “Decline” → **Tumanggi**
-- [ ] `gate.version` — “Disclaimer version of {date}. Your choice is saved only in this browser and is never sent to us. If the terms change materially, you will be asked again.” → **Bersiyon ng paunawa noong {date}. Sa browser na ito lang sine-save ang iyong pasya at hindi kailanman ipinapadala sa amin. Kung magbago nang malaki ang mga tuntunin, tatanungin ka muli.**
-- [ ] `gate.noscript` — “By using CrimeWatch you accept its &lt;a href="{url}">data disclaimer&lt;/a>: the figures are for information only, should be verified against their official sources, and are provided without warranty.” → **Sa paggamit ng CrimeWatch, tinatanggap mo ang &lt;a href="{url}">paunawa sa datos&lt;/a> nito: para sa impormasyon lamang ang mga numero, dapat patunayan laban sa kanilang opisyal na pinagmulan, at ibinibigay nang walang garantiya.**
-- [ ] `gate.declined.title` — “You declined the data disclaimer” → **Tinanggihan mo ang paunawa sa datos**
-- [ ] `gate.declined.body` — “CrimeWatch shows its figures and charts only to visitors who acknowledge the disclaimer. You can read how the platform works, review the terms again, or go straight to the official sources.” → **Ipinapakita lang ng CrimeWatch ang mga numero at tsart nito sa mga bisitang kumikilala sa paunawa. Maaari mong basahin kung paano gumagana ang plataporma, suriin muli ang mga tuntunin, o dumiretso sa mga opisyal na pinagmulan.**
-- [ ] `gate.declined.review` — “Review the disclaimer again” → **Suriin muli ang paunawa**
-- [ ] `gate.declined.explain` — “How CrimeWatch works” → **Paano gumagana ang CrimeWatch**
-- [ ] `gate.declined.official` — “Official sources” → **Mga opisyal na pinagmulan**
+- [ ] `gate.version` — “Disclaimer version of {date}. Your acknowledgment is saved only in this browser and is never sent to us. If the terms change materially, you will be asked again.” → **Bersiyon ng paunawa noong {date}. Sa browser na ito lang sine-save ang iyong pagkilala at hindi kailanman ipinapadala sa amin. Kung magbago nang malaki ang mga tuntunin, tatanungin ka muli.**
 - [ ] `disclaimer.title` — “Data disclaimer and terms of use” → **Paunawa sa datos at mga tuntunin ng paggamit**
 - [ ] `disclaimer.description` — “The terms under which CrimeWatch by BetterGov.PH publishes crime and public safety statistics: information only, independent verification, limitation of liability, responsible use, and how changes are made.” → **Ang mga tuntunin kung saan inilalathala ng CrimeWatch ng BetterGov.PH ang estadistika ng krimen at kaligtasang pampubliko: para sa impormasyon lamang, sariling pagpapatunay, limitasyon ng pananagutan, responsableng paggamit, at kung paano ginagawa ang mga pagbabago.**
 - [ ] `disclaimer.lede` — “The terms under which CrimeWatch publishes its figures. Please read them before you rely on, quote or share anything from this site.” → **Ang mga tuntunin kung saan inilalathala ng CrimeWatch ang mga numero nito. Basahin ang mga ito bago ka umasa, sumipi o magbahagi ng anuman mula sa site na ito.**
@@ -948,6 +939,192 @@ None: every interface string has a published translation.
 - [ ] `disclaimer.changes.p` — “This disclaimer may be updated. When a change is material, its version date changes and every visitor is asked to read and acknowledge it again before continuing. Corrections that do not change its meaning do not require a new acknowledgment.” → **Maaaring i-update ang paunawang ito. Kapag malaki ang pagbabago, nagbabago ang petsa ng bersiyon nito at hinihiling sa bawat bisita na basahin at kilalanin itong muli bago magpatuloy. Hindi kailangan ng bagong pagkilala para sa mga pagwawastong hindi nagbabago sa kahulugan nito.**
 - [ ] `disclaimer.contact.h` — “Questions and corrections” → **Mga tanong at pagwawasto**
 - [ ] `disclaimer.contact.p` — “To report an error or ask about these terms, see &lt;a href="{contact}">how to contact the project&lt;/a>.” → **Para mag-ulat ng mali o magtanong tungkol sa mga tuntuning ito, tingnan ang &lt;a href="{contact}">paano makipag-ugnayan sa proyekto&lt;/a>.**
+- [ ] `viz.about` — “About this chart” → **Tungkol sa tsart na ito**
+- [ ] `viz.meta.period` — “Period” → **Panahon**
+- [ ] `viz.meta.unit` — “Unit” → **Yunit**
+- [ ] `viz.meta.coverage` — “Coverage” → **Saklaw**
+- [ ] `viz.meta.updated` — “Updated” → **Na-update**
+- [ ] `viz.meta.updatedBySource` — “Updated by the source on {date}” → **In-update ng pinagmulan noong {date}**
+- [ ] `viz.meta.retrieved` — “Retrieved by CrimeWatch on {date}” → **Kinuha ng CrimeWatch noong {date}**
+- [ ] `viz.meta.method` — “Method” → **Paraan**
+- [ ] `viz.meta.limits` — “Limitations” → **Mga limitasyon**
+- [ ] `viz.meta.coverageRegions` — “{count} of {total} regions have a figure for {year}.” → **{count} sa {total} rehiyon ang may numero para sa {year}.**
+- [ ] `viz.measure.recorded-incidents` — “Recorded incidents” → **Naitalang insidente**
+- [ ] `viz.measure.cleared-incidents` — “Cleared incidents” → **Mga insidenteng na-clear**
+- [ ] `viz.measure.solved-incidents` — “Solved incidents” → **Mga insidenteng nalutas**
+- [ ] `viz.measure.efficiency-ratio` — “Efficiency ratio (%)” → **Ratio ng efficiency (%)**
+- [ ] `viz.measure.rate` — “Rate per 100,000 people” → **Antas bawat 100,000 katao**
+- [ ] `viz.measure.perception-survey` — “Survey estimate” → **Tantiya mula sa survey**
+- [ ] `viz.measure.complaints-investigated` — “Complaints investigated” → **Mga reklamong inimbestigahan**
+- [ ] `viz.measure.reported-cases` — “Reported cases” → **Mga iniulat na kaso**
+- [ ] `viz.measure.enforcement-activity` — “Enforcement activity” → **Gawain sa pagpapatupad ng batas**
+- [ ] `viz.measure.arrests` — “Arrests” → **Mga pag-aresto**
+- [ ] `viz.measure.custody-population` — “People in custody” → **Mga taong nakakulong**
+- [ ] `viz.measure.facilities` — “Facilities” → **Mga pasilidad**
+- [ ] `viz.measure.congestion-rate` — “Congestion rate (%)” → **Antas ng siksikan (%)**
+- [ ] `viz.measure.budget` — “Budget” → **Badyet**
+- [ ] `viz.measure.population` — “Population” → **Populasyon**
+- [ ] `viz.measure.share` — “Share of total (%)” → **Bahagi ng kabuuan (%)**
+- [ ] `viz.measure.pctChange` — “Percent change” → **Porsiyento ng pagbabago**
+- [ ] `viz.measure.pointChange` — “Change in percentage points” → **Pagbabago sa percentage points**
+- [ ] `viz.measure.rateAndCount` — “Rate, count and population” → **Antas, bilang at populasyon**
+- [ ] `viz.measure.index` — “Index (base year = 100)” → **Index (batayang taon = 100)**
+- [ ] `viz.measureNote.rate` — “A rate divides recorded incidents by population, so regions of different size can be compared. It describes recorded events in an area, not the risk to any one person.” → **Hinahati ng antas ang mga naitalang insidente sa populasyon, kaya maihahambing ang mga rehiyong magkakaiba ang laki. Inilalarawan nito ang mga naitalang pangyayari sa isang lugar, hindi ang panganib sa sinumang tao.**
+- [ ] `viz.measureNote.count` — “A count is the number of incidents recorded. It rises with population and with how much is reported and recorded, so on its own it does not show how common crime is.” → **Ang bilang ay ang dami ng naitalang insidente. Tumataas ito kasabay ng populasyon at ng dami ng iniuulat at itinatala, kaya hindi nito ipinapakita nang mag-isa kung gaano kalaganap ang krimen.**
+- [ ] `viz.measureNote.other` — “Read the definition above: this figure is not a count of crime.” → **Basahin ang kahulugan sa itaas: hindi bilang ng krimen ang numerong ito.**
+- [ ] `viz.map.legendShared` — “Darker means a higher value. The same classes are used for every year from {from} to {to}, and in the heatmap, so a colour always means the same range.” → **Mas madilim, mas mataas ang halaga. Iisang hanay ng klase ang ginagamit sa bawat taon mula {from} hanggang {to}, at sa heatmap, kaya iisang saklaw ang ibig sabihin ng bawat kulay.**
+- [ ] `viz.dash.compareWith` — “Compare with” → **Ihambing sa**
+- [ ] `viz.dash.noEarlier` — “No earlier year” → **Walang mas naunang taon**
+- [ ] `viz.dash.selection` — “Highlighted regions” → **Mga naka-highlight na rehiyon**
+- [ ] `viz.dash.selectionHint` — “Select up to four regions on the map or in the table. They keep their colour in every chart.” → **Pumili ng hanggang apat na rehiyon sa mapa o sa talahanayan. Pareho ang kulay nila sa bawat tsart.**
+- [ ] `viz.dash.compareTitle` — “How regions compare” → **Paghahambing ng mga rehiyon**
+- [ ] `viz.dash.compareLede` — “How far apart the regional figures are each year, and how population, recorded counts and rates relate. Differences between regions can reflect reporting and recording as well as crime.” → **Gaano kalayo ang agwat ng mga numero ng rehiyon bawat taon, at ang ugnayan ng populasyon, bilang ng naitala at antas. Maaaring dahil sa pag-uulat at pagtatala, hindi lamang sa krimen, ang pagkakaiba ng mga rehiyon.**
+- [ ] `viz.panel.eyebrow` — “Region details” → **Detalye ng rehiyon**
+- [ ] `viz.panel.since` — “Change since {year}” → **Pagbabago mula {year}**
+- [ ] `viz.panel.open` — “Open the {name} page” → **Buksan ang pahina ng {name}**
+- [ ] `viz.panel.below` — “Official crime figures stop at the region. Population figures for its {count} provinces and highly urbanised cities:” → **Hanggang rehiyon lamang ang opisyal na numero ng krimen. Mga numero ng populasyon para sa {count} lalawigan at highly urbanized city nito:**
+- [ ] `viz.panel.more` — “and {count} more on the region page” → **at {count} pa sa pahina ng rehiyon**
+- [ ] `viz.panel.empty` — “Point at or select a region on the map, in the table or in a chart to see its figures here, with links to its provinces and cities.” → **Ituro o piliin ang isang rehiyon sa mapa, sa talahanayan o sa isang tsart para makita rito ang mga numero nito, kasama ang mga link sa mga lalawigan at lungsod nito.**
+- [ ] `viz.div.title` — “Change between {from} and {to}” → **Pagbabago mula {from} hanggang {to}**
+- [ ] `viz.div.titleNone` — “Change between two years” → **Pagbabago sa pagitan ng dalawang taon**
+- [ ] `viz.div.ledePct` — “Percentage change in the published figure, region by region. Choose the earlier year in “Compare with”.” → **Porsiyento ng pagbabago sa inilathalang numero, bawat rehiyon. Piliin ang mas naunang taon sa “Ihambing sa”.**
+- [ ] `viz.div.ledePoints` — “Change in percentage points, region by region. Choose the earlier year in “Compare with”.” → **Pagbabago sa percentage points, bawat rehiyon. Piliin ang mas naunang taon sa “Ihambing sa”.**
+- [ ] `viz.div.chartTitle` — “{indicator}: change from {from} to {to}” → **{indicator}: pagbabago mula {from} hanggang {to}**
+- [ ] `viz.div.summary` — “Higher in {higher} and lower in {lower} of {total} regions. Sorted from the largest rise to the largest fall.” → **Mas mataas sa {higher} at mas mababa sa {lower} sa {total} rehiyon. Nakaayos mula sa pinakamalaking pagtaas hanggang sa pinakamalaking pagbaba.**
+- [ ] `viz.div.lower` — “Lower than {year}” → **Mas mababa kaysa {year}**
+- [ ] `viz.div.higher` — “Higher than {year}” → **Mas mataas kaysa {year}**
+- [ ] `viz.div.notComparable` — “Not comparable: method changed” → **Hindi maihahambing: nagbago ang paraan**
+- [ ] `viz.div.noFigure` — “No figure for one of the years” → **Walang numero sa isa sa mga taon**
+- [ ] `viz.div.listLabel` — “Change from {from} to {to}, by region” → **Pagbabago mula {from} hanggang {to}, bawat rehiyon**
+- [ ] `viz.div.rowHigher` — “{name}: {change}, higher in {to} ({toValue}) than in {from} ({fromValue})” → **{name}: {change}, mas mataas noong {to} ({toValue}) kaysa noong {from} ({fromValue})**
+- [ ] `viz.div.rowLower` — “{name}: {change}, lower in {to} ({toValue}) than in {from} ({fromValue})” → **{name}: {change}, mas mababa noong {to} ({toValue}) kaysa noong {from} ({fromValue})**
+- [ ] `viz.div.rowSame` — “{name}: no change between {from} and {to} ({toValue})” → **{name}: walang pagbabago mula {from} hanggang {to} ({toValue})**
+- [ ] `viz.div.rowBreak` — “{name}: {from} and {to} are not comparable because the method changed” → **{name}: hindi maihahambing ang {from} at {to} dahil nagbago ang paraan**
+- [ ] `viz.div.rowMissing` — “{name}: no figure for {from} or {to}” → **{name}: walang numero para sa {from} o {to}**
+- [ ] `viz.div.tickPoints` — “{value} pts” → **{value} pts**
+- [ ] `viz.div.caution` — “A change in a recorded figure can come from changes in reporting, recording or police activity, not only from a change in crime. In regions with few incidents, a handful of cases can make a large percentage change.” → **Maaaring dahil sa pagbabago sa pag-uulat, pagtatala o gawain ng pulisya, hindi lamang sa pagbabago ng krimen, ang pagbabago sa naitalang numero. Sa mga rehiyong kaunti ang insidente, kayang magdulot ng iilang kaso ng malaking porsiyento ng pagbabago.**
+- [ ] `viz.div.onlyOne` — “Only {year} has regional figures for this indicator, so there is no earlier year to compare with.” → **Ang {year} lamang ang may numero ng rehiyon para sa indicator na ito, kaya walang mas naunang taon na maihahambing.**
+- [ ] `viz.dist.title` — “{indicator}: spread across regions” → **{indicator}: agwat ng mga rehiyon**
+- [ ] `viz.dist.subtitle` — “Each dot is a region. The box holds the middle half of regions and the line inside it is the median; named dots lie unusually far from the rest.” → **Bawat tuldok ay isang rehiyon. Nasa kahon ang gitnang kalahati ng mga rehiyon at ang linya sa loob nito ay ang median; malayo sa karamihan ang mga tuldok na may pangalan.**
+- [ ] `viz.dist.keys` — “Use the arrow keys to move between years and regions.” → **Gamitin ang mga arrow key para lumipat sa mga taon at rehiyon.**
+- [ ] `viz.dist.median` — “Regional median” → **Median ng mga rehiyon**
+- [ ] `viz.dist.middleHalf` — “Middle half of regions” → **Gitnang kalahati ng mga rehiyon**
+- [ ] `viz.dist.outlier` — “Unusually far from the other regions: read the source notes.” → **Malayo sa ibang rehiyon: basahin ang mga tala ng pinagmulan.**
+- [ ] `viz.dist.legendRegion` — “A region” → **Isang rehiyon**
+- [ ] `viz.dist.legendBox` — “Middle half and median” → **Gitnang kalahati at median**
+- [ ] `viz.dist.legendOutlier` — “Named: far from the rest” → **May pangalan: malayo sa karamihan**
+- [ ] `viz.bubble.title` — “Population, recorded incidents and rate by region, {year}” → **Populasyon, naitalang insidente at antas bawat rehiyon, {year}**
+- [ ] `viz.bubble.subtitle` — “Across: population (log scale). Up: rate per 100,000 people. Bubble area: {count}.” → **Pahalang: populasyon (log scale). Pataas: antas bawat 100,000 katao. Laki ng bula: {count}.**
+- [ ] `viz.bubble.keys` — “Use the arrow keys to step through the regions from the smallest population to the largest.” → **Gamitin ang mga arrow key para isa-isahin ang mga rehiyon mula sa pinakamaliit hanggang sa pinakamalaking populasyon.**
+- [ ] `viz.bubble.xAxis` — “Population” → **Populasyon**
+- [ ] `viz.bubble.population` — “Population” → **Populasyon**
+- [ ] `viz.bubble.national` — “Philippines: {value}” → **Pilipinas: {value}**
+- [ ] `viz.bubble.sizeLegend` — “Bubble area shows {measure}” → **Ipinapakita ng laki ng bula ang {measure}**
+- [ ] `viz.bubble.describe` — “{name}: rate {rate}, {count} recorded, population {population}” → **{name}: antas {rate}, {count} naitala, populasyon {population}**
+- [ ] `viz.bubble.caution` — “Population and the rate are shown together, not as cause and effect. A higher rate does not mean a place is unsafe for any one person.” → **Magkasamang ipinapakita ang populasyon at antas, hindi bilang sanhi at bunga. Hindi ibig sabihin ng mas mataas na antas na hindi ligtas ang isang lugar para sa sinumang tao.**
+- [ ] `viz.bubble.noDensity` — “Population density is not shown, because this site uses no official land-area figures.” → **Hindi ipinapakita ang densidad ng populasyon dahil walang opisyal na numero ng sukat ng lupa na ginagamit ang site na ito.**
+- [ ] `viz.bubble.unavailable` — “This chart needs a count and a rate computed from the same population, so it is available for these indicators:” → **Kailangan ng tsart na ito ang bilang at antas na kinuwenta mula sa parehong populasyon, kaya magagamit lamang ito sa mga indicator na ito:**
+- [ ] `viz.time.lede` — “The national figure with the regions you highlight, every region as a heatmap, or every region's trend as a ridge.” → **Ang pambansang numero kasama ang mga rehiyong pinili mo, lahat ng rehiyon bilang heatmap, o ang takbo ng bawat rehiyon bilang ridge.**
+- [ ] `viz.time.show` — “Show as” → **Ipakita bilang**
+- [ ] `viz.time.lines` — “Lines” → **Linya**
+- [ ] `viz.time.heatmap` — “Heatmap” → **Heatmap**
+- [ ] `viz.time.ridges` — “Ridgeline” → **Ridgeline**
+- [ ] `viz.trend.scale` — “Scale” → **Sukat**
+- [ ] `viz.trend.values` — “Published values” → **Inilathalang halaga**
+- [ ] `viz.trend.indexed` — “Indexed (first year = 100)” → **Index (unang taon = 100)**
+- [ ] `viz.trend.indexedNote` — “Each line is shown relative to its own value in {year} (= 100), so a line at 80 is 20% below its {year} level.” → **Ipinapakita ang bawat linya kaugnay ng sarili nitong halaga noong {year} (= 100), kaya ang linya sa 80 ay 20% na mas mababa sa antas nito noong {year}.**
+- [ ] `viz.trend.keys` — “Use the left and right arrow keys to read each year.” → **Gamitin ang kaliwa at kanang arrow key para basahin ang bawat taon.**
+- [ ] `viz.heatmap.title` — “{indicator} by region and year” → **{indicator} bawat rehiyon at taon**
+- [ ] `viz.heatmap.subtitle` — “Darker cells are higher values; hatched cells have no published figure. Select a cell to show that year in every view.” → **Mas madilim ang selda, mas mataas ang halaga; walang inilathalang numero ang mga seldang may guhit. Pumili ng selda para ipakita ang taong iyon sa lahat ng tsart.**
+- [ ] `viz.heatmap.keys` — “Use the arrow keys to move between cells and Enter to show that year.” → **Gamitin ang mga arrow key para lumipat sa mga selda at Enter para ipakita ang taong iyon.**
+- [ ] `viz.heatmap.pick` — “Select to show {year} in every view” → **Piliin para ipakita ang {year} sa lahat ng tsart**
+- [ ] `viz.heatmap.showValues` — “Show values in cells” → **Ipakita ang mga halaga sa mga selda**
+- [ ] `viz.ridge.title` — “{indicator}: each region's trend” → **{indicator}: takbo ng bawat rehiyon**
+- [ ] `viz.ridge.subtitle` — “One ridge per region on a shared scale, so heights can be compared. A break in a ridge is a year with no published figure.” → **Isang ridge bawat rehiyon sa iisang sukat, kaya maihahambing ang taas. Ang putol sa ridge ay taong walang inilathalang numero.**
+- [ ] `viz.ridge.keys` — “Use the up and down arrow keys to move between regions, left and right between years.” → **Gamitin ang pataas at pababang arrow key para lumipat sa mga rehiyon, at ang kaliwa at kanan para sa mga taon.**
+- [ ] `viz.ridge.scaleNote` — “The tallest ridge stands for {max}. The figure to the right of each ridge is its latest value.” → **Ang pinakamataas na ridge ay katumbas ng {max}. Ang numero sa kanan ng bawat ridge ay ang pinakahuling halaga nito.**
+- [ ] `viz.method.pctChange` — “Change = (later value − earlier value) ÷ earlier value × 100.” → **Pagbabago = (huling halaga − naunang halaga) ÷ naunang halaga × 100.**
+- [ ] `viz.method.pointChange` — “Change = later percentage − earlier percentage, in percentage points.” → **Pagbabago = huling porsiyento − naunang porsiyento, sa percentage points.**
+- [ ] `viz.method.breaks` — “Pairs of years separated by a documented change in method are marked “not comparable” and get no bar.” → **Ang mga pares ng taon na pinaghihiwalay ng dokumentadong pagbabago sa paraan ay minarkahang “hindi maihahambing” at walang bar.**
+- [ ] `viz.method.quartiles` — “Quartiles use linear interpolation between ranked values (the method of the spreadsheet function QUARTILE.INC). The box spans the first to the third quartile.” → **Gumagamit ang quartile ng linear interpolation sa pagitan ng mga nakaranggong halaga (ang paraan ng spreadsheet function na QUARTILE.INC). Ang kahon ay mula sa unang hanggang sa ikatlong quartile.**
+- [ ] `viz.method.outliers` — “Named regions lie more than 1.5 times the height of the box beyond it (Tukey's rule). Unusual does not mean wrong: read the source notes.” → **Ang mga rehiyong may pangalan ay higit sa 1.5 beses ng taas ng kahon ang layo mula rito (Tukey's rule). Hindi ibig sabihin ng hindi pangkaraniwan na mali ito: basahin ang mga tala ng pinagmulan.**
+- [ ] `viz.method.bubbleArea` — “Bubble area, not radius, is proportional to the recorded count.” → **Ang laki (area) ng bula, hindi ang radius, ang katumbas ng naitalang bilang.**
+- [ ] `viz.method.logScale` — “Population uses a logarithmic scale so that small and large regions both fit; equal distances are equal ratios.” → **Gumagamit ang populasyon ng logarithmic scale para magkasya ang maliliit at malalaking rehiyon; magkapareho ang ratio ng magkakaparehong layo.**
+- [ ] `viz.method.classes` — “Five classes, each holding about the same number of region-year values over all the years shown. The map uses the same classes.” → **Limang klase, bawat isa ay may halos parehong dami ng halaga ng rehiyon-taon sa lahat ng taong ipinapakita. Ganito rin ang mga klase sa mapa.**
+- [ ] `viz.method.ridge` — “Ridges share one vertical scale starting at zero; no smoothing is applied.” → **Iisang patayong sukat na nagsisimula sa zero ang gamit ng mga ridge; walang smoothing.**
+- [ ] `viz.method.index` — “Index = value ÷ value in the base year × 100. A series is not indexed across a documented change in method.” → **Index = halaga ÷ halaga sa batayang taon × 100. Hindi ini-index ang serye sa kabila ng dokumentadong pagbabago sa paraan.**
+- [ ] `viz.mix.title` — “What was recorded in {year}” → **Ano ang naitala noong {year}**
+- [ ] `viz.mix.titleZoom` — “{group} recorded in {year}, by type” → **{group} na naitala noong {year}, ayon sa uri**
+- [ ] `viz.mix.subtitle` — “Every peace-and-order incident the PNP recorded ({total}), split into index and non-index crime and then by type. Area is proportional to the number recorded.” → **Bawat insidente ng peace and order na naitala ng PNP ({total}), hinati sa index at non-index crime at saka ayon sa uri. Katumbas ng laki ang dami ng naitala.**
+- [ ] `viz.mix.aria` — “Treemap of peace-and-order crimes recorded in {year}. Use the arrow keys to read each type, Enter to zoom into its group and Escape to zoom out.” → **Treemap ng mga krimen sa peace and order na naitala noong {year}. Gamitin ang mga arrow key para basahin ang bawat uri, Enter para palakihin ang grupo nito at Escape para bumalik.**
+- [ ] `viz.mix.tileDescribe` — “{name}: {value}, {shareGroup} of {group}, {shareAll} of all peace-and-order crimes” → **{name}: {value}, {shareGroup} ng {group}, {shareAll} ng lahat ng krimen sa peace and order**
+- [ ] `viz.mix.zoomOut` — “Back to {group}” → **Bumalik sa {group}**
+- [ ] `viz.mix.zoomHint` — “select to zoom in” → **piliin para palakihin**
+- [ ] `viz.mix.notItemised` — “Not itemised in the source” → **Hindi hinimay sa pinagmulan**
+- [ ] `viz.mix.notItemisedTip` — “The published total is larger than the sum of the published types by this amount.” → **Mas malaki ng ganitong halaga ang inilathalang kabuuan kaysa sa kabuuan ng mga inilathalang uri.**
+- [ ] `viz.mix.ofGroup` — “Share of {group}” → **Bahagi ng {group}**
+- [ ] `viz.mix.ofAll` — “Share of all” → **Bahagi ng lahat**
+- [ ] `viz.mix.vsPrev` — “Change from {year}” → **Pagbabago mula {year}**
+- [ ] `viz.mix.breakTip` — “The way this type is counted changed this year, so it is not compared with the year before.” → **Nagbago ngayong taon ang paraan ng pagbilang sa uring ito, kaya hindi ito inihahambing sa nakaraang taon.**
+- [ ] `viz.mix.areaNote` — “Small tiles are labelled in the table. Non-index crime includes many offences recorded when police make an arrest, such as drug and firearms violations, so its size reflects enforcement as well as crime.” → **Nasa talahanayan ang label ng maliliit na tile. Kasama sa non-index crime ang maraming paglabag na naitatala kapag may inaresto ang pulisya, gaya ng paglabag sa batas sa droga at baril, kaya sinasalamin ng laki nito ang pagpapatupad ng batas, hindi lamang ang krimen.**
+- [ ] `viz.mix.tableTitle` — “Peace-and-order crimes by type, {year}” → **Mga krimen sa peace and order ayon sa uri, {year}**
+- [ ] `viz.mix.colGroup` — “Group” → **Grupo**
+- [ ] `viz.mix.colShareGroup` — “Share of group” → **Bahagi ng grupo**
+- [ ] `viz.mix.colShareAll` — “Share of all” → **Bahagi ng lahat**
+- [ ] `viz.stack.title` — “Index crimes by type, {from}–{to}” → **Index crimes ayon sa uri, {from}–{to}**
+- [ ] `viz.stack.titleShare` — “Index crimes by type as a share of all index crimes, {from}–{to}” → **Index crimes ayon sa uri bilang bahagi ng lahat ng index crimes, {from}–{to}**
+- [ ] `viz.stack.subtitle` — “Each band is one type; the top edge is the index-crime total. Select a year to show it in the treemap.” → **Isang uri ang bawat banda; ang itaas na gilid ang kabuuan ng index crimes. Pumili ng taon para ipakita ito sa treemap.**
+- [ ] `viz.stack.show` — “Show” → **Ipakita**
+- [ ] `viz.stack.counts` — “Counts” → **Bilang**
+- [ ] `viz.stack.shares` — “Shares (%)” → **Bahagi (%)**
+- [ ] `viz.stack.total` — “Index crimes, total” → **Kabuuang index crimes**
+- [ ] `viz.stack.tableTitle` — “Index crimes by type and year” → **Index crimes ayon sa uri at taon**
+- [ ] `viz.stack.aria` — “Stacked area chart of index crimes by type.” → **Stacked area chart ng index crimes ayon sa uri.**
+- [ ] `viz.stack.keys` — “Use the left and right arrow keys to read each year and Enter to show it in the treemap.” → **Gamitin ang kaliwa at kanang arrow key para basahin ang bawat taon at Enter para ipakita ito sa treemap.**
+- [ ] `viz.stack.pick` — “Select to show {year} in the treemap” → **Piliin para ipakita ang {year} sa treemap**
+- [ ] `viz.stack.combinedNote` — “\* Carnapping adds up the published motor-vehicle and motorcycle lines from 2023, when the PNP began counting motorcycles separately; before 2023 the motor-vehicle line already included motorcycles.” → **\* Pinagsasama ng carnapping ang inilathalang linya ng motor vehicle at motorsiklo mula 2023, nang simulang bilangin nang hiwalay ng PNP ang mga motorsiklo; bago ang 2023, kasama na ang mga motorsiklo sa linya ng motor vehicle.**
+- [ ] `viz.stack.carnapping` — “Carnapping (all motor vehicles) \*” → **Carnapping (lahat ng sasakyang de-motor) \***
+- [ ] `viz.cal.measure` — “Provisional · as reported” → **Pansamantala · ayon sa ulat**
+- [ ] `viz.cal.title` — “Focus crimes per month, as announced by the PNP” → **Focus crimes bawat buwan, ayon sa anunsiyo ng PNP**
+- [ ] `viz.cal.subtitle` — “One cell per month. Only {count} months have a one-month total stated in a briefing; the rest are hatched rather than estimated. Totals for longer periods are listed under the months they cover.” → **Isang selda bawat buwan. {count} buwan lamang ang may kabuuang pang-isang buwan na binanggit sa isang briefing; may guhit ang iba sa halip na tantiyahin. Nakalista sa ilalim ng mga buwang saklaw nito ang mga kabuuan para sa mas mahahabang panahon.**
+- [ ] `viz.cal.none` — “No figure announced” → **Walang inanunsiyong numero**
+- [ ] `viz.cal.notYet` — “Not yet reported” → **Wala pang ulat**
+- [ ] `viz.cal.spansLabel` — “Totals announced for longer periods in {year}” → **Mga kabuuang inanunsiyo para sa mas mahahabang panahon noong {year}**
+- [ ] `viz.cal.note` — “The small numbers point to the news report each figure was read from. Figures are never added up or split: a total for several months is shown only for those months together. Daily figures are not published openly.” → **Tinutukoy ng maliliit na numero ang ulat ng balita kung saan binasa ang bawat numero. Hindi kailanman pinagsasama o hinahati ang mga numero: ipinapakita lamang nang magkakasama ang kabuuan para sa ilang buwan. Hindi hayagang inilalathala ang mga pang-araw-araw na numero.**
+- [ ] `viz.standing.h` — “Compared with other regions” → **Kumpara sa ibang rehiyon**
+- [ ] `viz.standing.meta` — “Latest year for each indicator” → **Pinakahuling taon ng bawat indicator**
+- [ ] `viz.standing.summary.above` — “{value} in {year}: above the median of the {count} regions ({median}).” → **{value} noong {year}: mas mataas sa median ng {count} rehiyon ({median}).**
+- [ ] `viz.standing.summary.below` — “{value} in {year}: below the median of the {count} regions ({median}).” → **{value} noong {year}: mas mababa sa median ng {count} rehiyon ({median}).**
+- [ ] `viz.standing.summary.equal` — “{value} in {year}: equal to the median of the {count} regions ({median}).” → **{value} noong {year}: kapareho ng median ng {count} rehiyon ({median}).**
+- [ ] `viz.standing.national.above` — “Above the national figure ({national}).” → **Mas mataas sa pambansang numero ({national}).**
+- [ ] `viz.standing.national.below` — “Below the national figure ({national}).” → **Mas mababa sa pambansang numero ({national}).**
+- [ ] `viz.standing.national.equal` — “Equal to the national figure ({national}).” → **Kapareho ng pambansang numero ({national}).**
+- [ ] `viz.standing.this` — “This region” → **Ang rehiyong ito**
+- [ ] `viz.standing.others` — “Other regions” → **Ibang rehiyon**
+- [ ] `viz.standing.band` — “Middle half of regions and median” → **Gitnang kalahati ng mga rehiyon at median**
+- [ ] `viz.standing.note` — “Rates and percentages only, so regions of different size can be compared. Being above or below the median describes recorded figures, not how safe a place is.” → **Mga antas at porsiyento lamang, kaya maihahambing ang mga rehiyong magkakaiba ang laki. Inilalarawan ng pagiging mas mataas o mas mababa sa median ang mga naitalang numero, hindi kung gaano kaligtas ang isang lugar.**
+- [ ] `viz.mix.colType` — “Type” → **Uri**
+- [ ] `viz.ridge.tooShort` — “Ridgelines need at least three years of regional figures to show a trend; this indicator has {count}. The heatmap and lines show every year that is published.” → **Kailangan ng ridgeline ng hindi bababa sa tatlong taon ng numero ng rehiyon para makita ang takbo; {count} lamang ang mayroon ang indicator na ito. Ipinapakita ng heatmap at mga linya ang bawat taong may inilathalang numero.**
+- [ ] `viz.ridge.tryLongest` — “Show the murder rate, the longest regional series” → **Ipakita ang antas ng murder, ang pinakamahabang serye ng rehiyon**
+- [ ] `method.charts.h` — “How the charts work” → **Paano gumagana ang mga tsart**
+- [ ] `method.charts.intro` — “Every chart draws only published figures, says what it counts (recorded incidents, a rate per 100,000 people, a percentage or a survey estimate), and lists its source, period, coverage, dates and method under “About this chart”. Every chart can also be read as a table, and every interactive chart works with a keyboard.” → **Mga inilathalang numero lamang ang iginuguhit ng bawat tsart, sinasabi nito kung ano ang binibilang (naitalang insidente, antas bawat 100,000 katao, porsiyento o tantiya mula sa survey), at inililista nito ang pinagmulan, panahon, saklaw, petsa at paraan sa ilalim ng “Tungkol sa tsart na ito”. Mababasa rin bilang talahanayan ang bawat tsart, at gumagana sa keyboard ang bawat interactive na tsart.**
+- [ ] `method.charts.1` — “&lt;strong>Map and heatmap.&lt;/strong> Only rates and percentages are mapped, never counts. Colours come from five classes that each hold about the same number of region-year values; the map and the heatmap share the same classes across all years, so a colour always means the same range. Hatched areas have no published figure.” → **&lt;strong>Mapa at heatmap.&lt;/strong> Mga antas at porsiyento lamang ang inilalagay sa mapa, hindi kailanman ang bilang. Nagmumula ang mga kulay sa limang klase na bawat isa ay may halos parehong dami ng halaga ng rehiyon-taon; iisang hanay ng klase ang gamit ng mapa at ng heatmap sa lahat ng taon, kaya iisang saklaw ang ibig sabihin ng bawat kulay. Walang inilathalang numero ang mga lugar na may guhit.**
+- [ ] `method.charts.2` — “&lt;strong>Change between two years.&lt;/strong> Percent change for counts and rates, and the difference in percentage points for percentages. A pair of years separated by a documented change in method is shown as “not comparable”, never as a bar. A change in a recorded figure can come from reporting, recording or police activity, not only from crime.” → **&lt;strong>Pagbabago sa pagitan ng dalawang taon.&lt;/strong> Porsiyento ng pagbabago para sa bilang at antas, at ang diperensiya sa percentage points para sa mga porsiyento. Ipinapakitang “hindi maihahambing”, hindi kailanman bilang bar, ang pares ng taon na pinaghihiwalay ng dokumentadong pagbabago sa paraan. Ang pagbabago sa naitalang numero ay maaaring dulot ng pag-uulat, pagtatala o gawain ng pulisya, hindi lamang ng krimen.**
+- [ ] `method.charts.3` — “&lt;strong>Spread across regions.&lt;/strong> Each region is a dot. The box spans the first to the third quartile (linear interpolation, as in the spreadsheet function QUARTILE.INC) and the line inside it is the median. Regions more than 1.5 times the box height beyond the box are named (Tukey's rule): unusual among the regions compared, which is a reason to read the source notes, not a verdict on the place.” → **&lt;strong>Agwat ng mga rehiyon.&lt;/strong> Isang tuldok ang bawat rehiyon. Mula sa unang hanggang sa ikatlong quartile ang kahon (linear interpolation, gaya ng spreadsheet function na QUARTILE.INC) at ang linya sa loob nito ay ang median. Pinapangalanan ang mga rehiyong higit sa 1.5 beses ng taas ng kahon ang layo mula rito (Tukey's rule): hindi pangkaraniwan sa mga rehiyong inihahambing, na dahilan para basahin ang mga tala ng pinagmulan, hindi hatol sa lugar.**
+- [ ] `method.charts.4` — “&lt;strong>Population, count and rate.&lt;/strong> Population runs across on a logarithmic scale, the rate runs up, and the area of each bubble (not its radius) is the recorded count. It is offered only for rates that CrimeWatch computes from a count and the same population, so the three numbers agree. It shows why counts and rates rank regions differently; it does not show that population causes crime.” → **&lt;strong>Populasyon, bilang at antas.&lt;/strong> Pahalang ang populasyon sa logarithmic scale, pataas ang antas, at ang area ng bawat bula (hindi ang radius nito) ang naitalang bilang. Inaalok lamang ito para sa mga antas na kinukuwenta ng CrimeWatch mula sa isang bilang at sa parehong populasyon, kaya nagtutugma ang tatlong numero. Ipinapakita nito kung bakit magkaiba ang ayos ng mga rehiyon ayon sa bilang at ayon sa antas; hindi nito ipinapakitang ang populasyon ang sanhi ng krimen.**
+- [ ] `method.charts.5` — “&lt;strong>Lines, ridgeline and index.&lt;/strong> Lines connect published years only and break where a year is missing. The ridgeline draws each region's own series on one shared scale starting at zero, without smoothing. The indexed view divides each series by its value in the first year all series share (= 100) and is never computed across a change in method.” → **&lt;strong>Linya, ridgeline at index.&lt;/strong> Pinagdudugtong lamang ng mga linya ang mga taong may inilathalang numero at pinuputol kung saan may nawawalang taon. Iginuguhit ng ridgeline ang sariling serye ng bawat rehiyon sa iisang sukat na nagsisimula sa zero, nang walang smoothing. Hinahati ng indexed view ang bawat serye sa halaga nito sa unang taong pareho ng lahat ng serye (= 100) at hindi kailanman kinukuwenta sa kabila ng pagbabago sa paraan.**
+- [ ] `method.charts.6` — “&lt;strong>Treemap and stacked area.&lt;/strong> Tile and band sizes are proportional to the published counts by crime type. The types add up exactly to the published index and non-index totals in every year (a test checks this); if they ever did not, the difference would be shown as its own “not itemised” tile. The only combined series is carnapping, the sum of the motor-vehicle and motorcycle lines from 2023, when the PNP began publishing them separately.” → **&lt;strong>Treemap at stacked area.&lt;/strong> Katumbas ng inilathalang bilang ayon sa uri ng krimen ang laki ng tile at banda. Eksaktong nagsusuma sa inilathalang kabuuan ng index at non-index ang mga uri sa bawat taon (sinusuri ito ng isang test); kung hindi man, ipapakita ang diperensiya bilang sariling tile na “hindi hinimay”. Ang carnapping lamang ang pinagsamang serye: ang kabuuan ng linya ng motor vehicle at motorsiklo mula 2023, nang simulang ilathala ng PNP nang hiwalay ang mga ito.**
+- [ ] `method.charts.7` — “&lt;strong>Monthly calendar.&lt;/strong> Shows the one-month focus-crime totals the PNP has stated in briefings, as reported in the news. Months without a stated figure are hatched, totals for longer periods are kept whole, and conflicting figures for the same month are both shown.” → **&lt;strong>Buwanang kalendaryo.&lt;/strong> Ipinapakita ang mga kabuuan ng focus crimes para sa isang buwan na binanggit ng PNP sa mga briefing, ayon sa ulat ng balita. May guhit ang mga buwang walang binanggit na numero, buo ang mga kabuuan para sa mas mahahabang panahon, at parehong ipinapakita ang magkasalungat na numero para sa iisang buwan.**
+- [ ] `method.charts.8` — “&lt;strong>Colour, motion and access.&lt;/strong> Colours come from the BetterGov.PH palette and were checked for colour-vision deficiency; colour is never the only cue, because values, labels or tables always carry the same information. Movement only ever shows a change from one correct state to another, ends on the exact value, and is switched off when your device asks for reduced motion.” → **&lt;strong>Kulay, galaw at akses.&lt;/strong> Nagmumula ang mga kulay sa palette ng BetterGov.PH at sinuri para sa color-vision deficiency; hindi kailanman ang kulay lamang ang palatandaan, dahil laging dala rin ng mga halaga, label o talahanayan ang parehong impormasyon. Ipinapakita lamang ng galaw ang pagbabago mula sa isang tamang kalagayan patungo sa isa pa, nagtatapos sa eksaktong halaga, at pinapatay kapag humiling ang iyong device ng reduced motion.**
+- [ ] `method.charts.notShown` — “Some charts are not offered because the data for them does not exist in open, official form:” → **May ilang tsart na hindi inaalok dahil walang bukas at opisyal na datos para sa mga ito:**
+- [ ] `method.charts.not.1` — “Daily or weekly patterns: no daily or weekly crime figures are published openly.” → **Pang-araw-araw o lingguhang padron: walang hayagang inilalathalang pang-araw-araw o lingguhang numero ng krimen.**
+- [ ] `method.charts.not.2` — “Maps or comparisons below the region: the official crime tables stop at the region; provinces and cities carry population figures only.” → **Mapa o paghahambing sa ibaba ng rehiyon: hanggang rehiyon lamang ang opisyal na talahanayan ng krimen; numero ng populasyon lamang ang mayroon ang mga lalawigan at lungsod.**
+- [ ] `method.charts.not.3` — “Population density: this site uses no official land-area figures.” → **Densidad ng populasyon: walang opisyal na numero ng sukat ng lupa na ginagamit ang site na ito.**
+- [ ] `method.charts.not.4` — “Forecasts, fitted trend lines or smoothed curves: the charts show published figures only.” → **Mga forecast, fitted trend line o smoothed curve: mga inilathalang numero lamang ang ipinapakita ng mga tsart.**
+- [ ] `gate.fullTerms` — “Read the full disclaimer” → **Basahin ang buong paunawa**
+- [ ] `gate.declineHint` — “Declining leaves CrimeWatch and opens a blank page. Nothing is saved, and you will be asked again next time.” → **Kapag tumanggi ka, aalis ka sa CrimeWatch at magbubukas ang isang blangkong pahina. Walang itinatabi, at tatanungin ka muli sa susunod.**
+- [ ] `gate.noscript.title` — “JavaScript is needed to continue” → **Kailangan ng JavaScript para magpatuloy**
+- [ ] `gate.noscript.body` — “CrimeWatch shows its pages only after you read and acknowledge its data disclaimer, and it needs JavaScript to show the disclaimer and record your acknowledgment in this browser. Turn on JavaScript, then reload this page.” → **Ipinapakita lamang ng CrimeWatch ang mga pahina nito kapag nabasa at kinilala mo na ang paunawa nito sa datos, at kailangan nito ng JavaScript para ipakita ang paunawa at itala ang iyong pagkilala sa browser na ito. Buksan ang JavaScript, saka i-reload ang pahinang ito.**
 
 ## 3. Indicator, classification and data labels
 

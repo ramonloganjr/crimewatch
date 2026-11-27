@@ -11,6 +11,7 @@ import SourceNote from '../../components/ui/SourceNote.astro';
 import Flag from '../../components/ui/Flag.astro';
 import TrendChart from '../../components/islands/TrendChart.tsx';
 import RegionJails from '../../components/data/RegionJails.astro';
+import RegionStanding from '../../components/data/RegionStanding.astro';
 import { change, indicator, latest, obs, places, PUBLISHER_LD, series, site } from '../../lib/site';
 import { regionVsNation, trend, SERIES_COLORS } from '../../lib/charts';
 import { flagLabel, formatChange, formatObs, formatPointChange, formatValue, placeTypeLabel } from '../../lib/format';
@@ -125,6 +126,13 @@ const jsonLd = [
           </tbody>
         </table>
       </TableScroll>
+    </Container>
+  )}
+
+  {hasCrime && (
+    <Container class="mt-14 max-md:mt-10">
+      <SectionHeader label={t('viz.standing.h')} id="standing">{t('viz.standing.meta')}</SectionHeader>
+      <RegionStanding geo={g} indicators={['poi_index_rate', 'murder_rate', 'all_incidents_rate', 'all_cse', 'poi_index_cce', 'feel_safe']} />
     </Container>
   )}
 

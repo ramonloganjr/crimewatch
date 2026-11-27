@@ -16,7 +16,7 @@ const toc = (
   ] as [string, Key][]
 ).map(([id, key]) => ({ id, label: t(key) }));
 ---
-<Base gated={false} title={t('nav.accessibility')} description={t('a11y.description')}>
+<Base title={t('nav.accessibility')} description={t('a11y.description')}>
   <PageMasthead title={t('nav.accessibility')} lede={t('a11y.lede')} />
   <LongForm toc={toc}>
     <h2 id="built-in">{t('a11y.built.h')}</h2>

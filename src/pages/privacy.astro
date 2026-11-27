@@ -14,7 +14,7 @@ const toc = (
   ] as [string, Key][]
 ).map(([id, key]) => ({ id, label: t(key) }));
 ---
-<Base gated={false} title={t('nav.privacy')} description={t('privacy.description')}>
+<Base title={t('nav.privacy')} description={t('privacy.description')}>
   <PageMasthead title={t('nav.privacy')} lede={t('privacy.lede')} />
   <LongForm toc={toc}>
     <h2 id="collect">{t('privacy.collect.h')}</h2>

@@ -1,0 +1,176 @@
+/**
+ * The chart views, in a real browser: linked highlighting across the
+ * dashboard, keyboard use, comparisons that respect changes in method,
+ * the national crime mix, the monthly calendar, the region comparison,
+ * and reduced motion. Run against the built site (`npm run build`).
+ */
+import { test, expect, type Page } from '@playwright/test';
+
+/** Wait until the island holding `selector` has hydrated (islands below the fold hydrate when visible). */
+const hydrated = (page: Page, selector: string) =>
+  page.waitForFunction(sel => {
+    const island = document.querySelector(sel)?.closest('astro-island');
+    return !!island && !island.hasAttribute('ssr');
+  }, selector);
+
+const reveal = async (page: Page, headingId: string) => {
+  await page.locator(`#${headingId}`).scrollIntoViewIfNeeded();
+  await page.waitForTimeout(150);
+};
+
+test.describe('dashboard views', () => {
+  test('pointing at a region highlights it on the map and in the details panel', async ({ page }) => {
+    await page.goto('/dashboard/?i=poi_index_rate&y=2024');
+    const ncr = page.locator('svg[role=group] path[role=button][aria-label^="National Capital Region"]');
+    await ncr.hover();
+    await expect(ncr).toHaveAttribute('stroke', '#0C1B33');
+    await expect(page.locator('[data-region-panel]')).toContainText('National Capital Region');
+    await expect(page.locator('[data-region-panel]').getByRole('link', { name: 'Open the NCR page' })).toHaveAttribute('href', '/regions/ncr/');
+  });
+
+  test('a selected region keeps its colour when another is removed', async ({ page }) => {
+    await page.goto('/dashboard/?i=poi_index_rate&y=2024&c=ncr,car');
+    const chip = (name: string) => page.getByRole('list', { name: 'Highlighted regions' }).getByRole('button', { name: new RegExp(name) });
+    const swatch = (name: string) => chip(name).locator('span').first();
+    const carColour = await swatch('Cordillera').evaluate(el => getComputedStyle(el).backgroundColor);
+    await chip('National Capital Region').click();
+    await expect(chip('National Capital Region')).toHaveCount(0);
+    expect(await swatch('Cordillera').evaluate(el => getComputedStyle(el).backgroundColor)).toBe(carColour);
+    await expect(page).toHaveURL(/[?&]c=car(&|$)/);
+  });
+
+  test('change between years lists every region and states the comparison', async ({ page }) => {
+    await page.goto('/dashboard/?i=poi_index_rate&y=2024');
+    await reveal(page, 'change-h');
+    const list = page.getByRole('list', { name: 'Change from 2023 to 2024, by region' });
+    await expect(list.getByRole('listitem')).toHaveCount(18);
+    // Table 17.3 derived rate: Davao Region rose by more than half (flagged for review).
+    await expect(list).toContainText('Davao Region: +50.2%, higher in 2024');
+  });
+
+  test('offers only years with regional figures to compare with', async ({ page }) => {
+    // Regional figures start in 2020, after the 2020 change in what is counted,
+    // so no comparison here crosses it (tests/stats.test.ts covers the rule).
+    await page.goto('/dashboard/?i=all_incidents_rate&y=2024&b=2020');
+    await reveal(page, 'change-h');
+    await expect(page.getByRole('list', { name: /Change from 2020 to 2024/ })).toBeVisible();
+    // The comparison year selector offers only years with regional figures.
+    const options = await page.locator('#dash-base option').allTextContents();
+    expect(options).toEqual(['2023', '2022', '2021', '2020']);
+  });
+
+  test('the heatmap is a table that works with the arrow keys and sets the year', async ({ page }) => {
+    await page.goto('/dashboard/?i=murder_rate&y=2024&v=heatmap');
+    await reveal(page, 'time-h');
+    const grid = page.getByRole('grid', { name: 'Murder victims per 100,000 population by region and year' });
+    await expect(grid).toBeVisible();
+    await expect(grid.getByRole('row')).toHaveCount(1 + 1 + 18); // header, Philippines, regions
+    const first = grid.locator('[role=gridcell][tabindex="0"]');
+    await first.focus();
+    await page.keyboard.press('ArrowLeft');
+    await page.keyboard.press('ArrowLeft');
+    await expect(grid.locator('[role=gridcell]:focus')).toContainText(/Philippines: [\d.]+ in 2022/);
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(/[?&]y=2022/);
+    await expect(page.locator('#dash-year')).toHaveValue('2022');
+  });
+
+  test('missing regional figures are shown as missing, never as low values', async ({ page }) => {
+    await page.goto('/dashboard/?i=poi_index_rate&y=2024&v=heatmap');
+    await reveal(page, 'time-h');
+    const cell = page.getByRole('gridcell', { name: /National Capital Region: not published by region for 2020/i });
+    await expect(cell).toHaveClass(/no-data-swatch/);
+  });
+
+  test('the ridgeline and the bubble chart respond to the keyboard', async ({ page }) => {
+    await page.goto('/dashboard/?i=poi_index_rate&y=2024&v=ridges');
+    await reveal(page, 'time-h');
+    await expect(page.getByText(/Ridgelines need at least three years/)).toBeVisible();
+    await page.getByRole('button', { name: /Show the murder rate/ }).click();
+    await expect(page).toHaveURL(/i=murder_rate/);
+    const ridges = page.getByRole('group', { name: /each region's trend/ });
+    await ridges.focus();
+    await page.keyboard.press('ArrowDown');
+    await expect(page.locator('[aria-live=polite]').filter({ hasText: /Cordillera Administrative Region: [\d.]+ in 2024/ })).toHaveCount(1);
+
+    await page.goto('/dashboard/?i=poi_index_rate&y=2024');
+    await reveal(page, 'compare-h');
+    const bubble = page.getByRole('group', { name: /Population, recorded incidents and rate by region, 2024/ });
+    await bubble.focus();
+    await page.keyboard.press('ArrowRight');
+    await expect(page.getByText(/: rate [\d.]+, [\d,]+ recorded, population [\d.,]+[KM]?/)).toBeAttached();
+  });
+
+  test('the line chart can show every series relative to its first year', async ({ page }) => {
+    await page.goto('/dashboard/?i=murder_rate&y=2024&c=ncr');
+    await reveal(page, 'time-h');
+    await page.getByText('Indexed (first year = 100)').click();
+    await expect(page.getByText('Each line is shown relative to its own value in 2016 (= 100)')).toBeVisible();
+  });
+});
+
+test.describe('national crime mix', () => {
+  test('the treemap follows the year and zooms into a group', async ({ page }) => {
+    await page.goto('/national/');
+    const treemap = page.getByRole('group', { name: /Treemap of peace-and-order crimes recorded in/ });
+    await treemap.scrollIntoViewIfNeeded();
+    await hydrated(page, '[aria-label^="Treemap"]');
+    await expect(page.locator('[data-tile="special-laws"]')).toBeVisible();
+    await page.getByRole('group', { name: 'Year', exact: true }).getByText('2019', { exact: true }).click();
+    await expect(page.getByText('What was recorded in 2019')).toBeVisible();
+    // 2019 has no separate "other non-index" line (counted elsewhere before 2020).
+    await expect(page.locator('[data-tile="other-nonindex"]')).toHaveCount(0);
+    await treemap.focus();
+    await page.keyboard.press('ArrowRight');
+    await page.keyboard.press('Enter');
+    await expect(page.getByRole('button', { name: 'Back to Peace and order crimes' })).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('button', { name: 'Back to Peace and order crimes' })).toHaveCount(0);
+  });
+
+  test('picking a year in the stacked area shows it in the treemap', async ({ page }) => {
+    await page.goto('/national/');
+    const area = page.getByRole('group', { name: /Stacked area chart of index crimes by type/ });
+    await area.scrollIntoViewIfNeeded();
+    await hydrated(page, '[aria-label^="Stacked area"]');
+    await area.focus();
+    await page.keyboard.press('ArrowLeft');
+    await page.keyboard.press('Enter');
+    await expect(page.getByText('What was recorded in 2023')).toBeVisible();
+    await page.getByText('Shares (%)').click();
+    await expect(page.getByText('Index crimes by type as a share of all index crimes, 2018–2024')).toBeVisible();
+  });
+});
+
+test('the monthly calendar shows announced months, gaps and the conflicting January', async ({ page }) => {
+  await page.goto('/latest/');
+  const cal = page.locator('figure', { has: page.locator('#cal-title') });
+  await cal.scrollIntoViewIfNeeded();
+  const y2026 = cal.locator('section', { has: page.locator('#cal-2026') });
+  await expect(y2026.getByRole('listitem').first()).toContainText('2,449');
+  await expect(y2026.getByRole('listitem').first()).toContainText('2,581');
+  await expect(y2026.getByRole('listitem').first()).toContainText('Two different figures reported for this period');
+  await expect(cal.locator('section', { has: page.locator('#cal-2025') }).getByRole('listitem').nth(1)).toHaveClass(/no-data-swatch/);
+});
+
+test('a region page places the region among all regions without ranking it', async ({ page }) => {
+  await page.goto('/regions/central-visayas/');
+  const strip = page.locator('[data-standing="poi_index_rate"]');
+  await strip.scrollIntoViewIfNeeded();
+  await expect(strip).toContainText(/in 2024: (above|below|equal to) the median of the 17 regions/);
+  await expect(strip).not.toContainText(/rank|safest|most dangerous/i);
+});
+
+test.describe('reduced motion', () => {
+  test.use({ reducedMotion: 'reduce' });
+  test('charts appear at their final values at once', async ({ page }) => {
+    await page.goto('/dashboard/?i=poi_index_rate&y=2024');
+    await reveal(page, 'change-h');
+    const bar = page.getByRole('list', { name: /Change from 2023 to 2024/ }).locator('li').nth(1).locator('span.absolute.top-0');
+    const w1 = await bar.evaluate(el => el.getBoundingClientRect().width);
+    await page.waitForTimeout(700);
+    const w2 = await bar.evaluate(el => el.getBoundingClientRect().width);
+    expect(w1).toBeGreaterThan(0);
+    expect(Math.abs(w2 - w1)).toBeLessThan(0.5);
+  });
+});

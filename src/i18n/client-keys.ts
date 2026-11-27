@@ -19,6 +19,7 @@ export const CLIENT_PREFIXES = [
   'dash.',
   'map.',
   'chart.',
+  'viz.',
   'island.',
   'search.',
   'common.',
@@ -26,4 +27,7 @@ export const CLIENT_PREFIXES = [
   'nav.',
 ] as const;
 
-export const isClientKey = (key: string) => CLIENT_PREFIXES.some(p => key.startsWith(p));
+/** Chart text rendered only on the server (static Astro charts): not shipped to the browser. */
+export const SERVER_ONLY_PREFIXES = ['viz.cal.', 'viz.standing.'] as const;
+
+export const isClientKey = (key: string) => CLIENT_PREFIXES.some(p => key.startsWith(p)) && !SERVER_ONLY_PREFIXES.some(p => key.startsWith(p));

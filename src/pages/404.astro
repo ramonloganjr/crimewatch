@@ -8,7 +8,7 @@ import { getI18n } from '../i18n';
 const { lang, t, path } = getI18n(Astro.currentLocale);
 const regionsLite = site.regions.map(r => ({ psgc: r.psgc, name: r.name, slug: r.slug }));
 ---
-<Base gated={false} title={t('notFound.title')} description={t('notFound.description')} noindex>
+<Base title={t('notFound.title')} description={t('notFound.description')} noindex>
   <PageMasthead title={t('notFound.title')} lede={t('notFound.lede')} />
   <Container class="mt-10">
     <div class="max-w-measure">

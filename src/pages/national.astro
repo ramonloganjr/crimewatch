@@ -9,23 +9,21 @@ import Notice from '../components/ui/Notice.astro';
 import SourceNote from '../components/ui/SourceNote.astro';
 import BarList from '../components/ui/BarList.astro';
 import TrendChart from '../components/islands/TrendChart.tsx';
+import CrimeMix from '../components/islands/CrimeMix.tsx';
 import NationalLatest from '../components/data/NationalLatest.astro';
 import { breakdownLabel, breakdownsFor, breakNote, latest, obs, series, seriesBreaksFor } from '../lib/site';
-import { trend, SERIES_COLORS } from '../lib/charts';
+import { crimeMixProps, trend, SERIES_COLORS } from '../lib/charts';
 import { formatObs, noData, statusShort } from '../lib/format';
 import { getI18n } from '../i18n';
 
 const { lang, t, html, path } = getI18n(Astro.currentLocale);
-const typeYear = latest('poi_by_type', 'PH', 'murder')?.p ?? '2024';
-const indexTypes = breakdownsFor('poi_by_type').filter(b => b.order <= 9);
-const nonIndexTypes = breakdownsFor('poi_by_type').filter(b => b.order > 9);
 const typeYears = [...new Set(series('poi_by_type', 'PH', 'murder').map(o => o.p))];
 const psiTypes = breakdownsFor('psi_by_type');
 const psiYear = latest('psi_total', 'PH')?.p ?? '2024';
 const vawYears = [...new Set(series('vaw_cases', 'PH').map(o => o.p))];
 const vawTypes = breakdownsFor('vaw_cases').filter(b => !b.parent);
 
-const barRows = (bs: typeof indexTypes, indicatorId: string, year: string) =>
+const barRows = (bs: ReturnType<typeof breakdownsFor>, indicatorId: string, year: string) =>
   bs.map(b => {
     const o = obs(indicatorId, 'PH', year, b.id);
     return {
@@ -93,10 +91,7 @@ const typeRange = `${typeYears[0]}–${typeYears.at(-1)}`;
     <SectionHeader label={t('national.byType')} id="by-type">
       {typeRange}
     </SectionHeader>
-    <div class="grid gap-12 lg:grid-cols-2">
-      <BarList title={t('national.byType.index', { year: typeYear })} rows={barRows(indexTypes, 'poi_by_type', typeYear)} unit="count" />
-      <BarList title={t('national.byType.nonIndex', { year: typeYear })} rows={barRows(nonIndexTypes, 'poi_by_type', typeYear)} unit="count" />
-    </div>
+    <CrimeMix client:visible lang={lang} {...crimeMixProps(lang)} />
     <TableScroll class="mt-10" label={t('national.byType.caption', { range: typeRange })}>
       <table class="w-full min-w-[720px] border-collapse font-sans-ed text-[14px]">
         <caption class="mb-3 text-left font-serif-ed text-[18px] font-semibold text-ed-ink">{t('national.byType.caption', { range: typeRange })}</caption>

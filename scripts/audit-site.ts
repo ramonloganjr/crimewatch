@@ -209,7 +209,9 @@ function checkPage(file: string) {
   const title = /<title>([\s\S]*?)<\/title>/.exec(html)?.[1]?.trim();
   if (!title) add('error', 'document', page, 'missing or empty <title>');
   if (!/<meta name="description" content="[^"]{20,}"/.test(html)) add('error', 'document', page, 'missing or short meta description');
-  const h1 = (html.match(/<h1[\s>]/g) ?? []).length;
+  // The consent gate's <noscript> notice has its own h1: it is shown only
+  // when scripts are off, and then the page's own content is hidden.
+  const h1 = (html.replace(/<noscript>[\s\S]*?<\/noscript>/g, '').match(/<h1[\s>]/g) ?? []).length;
   if (h1 !== 1) add('error', 'document', page, `${h1} <h1> elements (expected 1)`);
 
   const main = /<main\b[^>]*>([\s\S]*?)<\/main>/.exec(html)?.[1];

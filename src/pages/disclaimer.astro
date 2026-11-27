@@ -1,85 +1,25 @@
 ---
 /**
- * The full data disclaimer and terms of use. Readable without acknowledging
- * it (gated={false}): visitors must be able to read the terms before they
- * agree to them. The short version is the dialog in DisclaimerGate.astro.
+ * The full data disclaimer and terms of use. Like every page it sits behind
+ * the consent dialog, which carries the same text (DisclaimerTerms.astro),
+ * so the terms can be read in full before anyone agrees to them.
  */
 import Base from '../layouts/Base.astro';
 import PageMasthead from '../components/layout/PageMasthead.astro';
 import LongForm from '../components/layout/LongForm.astro';
-import { DISCLAIMER_VERSION } from '../lib/disclaimer';
+import DisclaimerTerms from '../components/layout/DisclaimerTerms.astro';
+import { DISCLAIMER_SECTIONS, DISCLAIMER_VERSION } from '../lib/disclaimer';
 import { formatDate } from '../lib/format';
-import { getI18n, type Key } from '../i18n';
+import { getI18n } from '../i18n';
 
-const { lang, t, html, path } = getI18n(Astro.currentLocale);
-const keys = (prefix: string, n: number) => Array.from({ length: n }, (_, i) => `${prefix}.${i + 1}` as Key);
-const links = {
-  sources: path('/sources/'),
-  methodology: path('/methodology/'),
-  data: path('/data/'),
-  privacy: path('/privacy/'),
-  contact: path('/about/#corrections'),
-};
-const sections: [string, Key][] = [
-  ['purpose', 'disclaimer.purpose.h'],
-  ['accuracy', 'disclaimer.accuracy.h'],
-  ['official-status', 'disclaimer.official.h'],
-  ['advice', 'disclaimer.advice.h'],
-  ['liability', 'disclaimer.liability.h'],
-  ['responsible-use', 'disclaimer.use.h'],
-  ['links', 'disclaimer.links.h'],
-  ['privacy', 'disclaimer.privacy.h'],
-  ['changes', 'disclaimer.changes.h'],
-  ['contact', 'disclaimer.contact.h'],
-];
-const toc = sections.map(([id, key]) => ({ id, label: t(key) }));
+const { lang, t } = getI18n(Astro.currentLocale);
+const toc = DISCLAIMER_SECTIONS.map(([id, key]) => ({ id, label: t(key) }));
 ---
-<Base title={t('disclaimer.title')} description={t('disclaimer.description')} gated={false}>
+<Base title={t('disclaimer.title')} description={t('disclaimer.description')}>
   <PageMasthead title={t('disclaimer.title')} lede={t('disclaimer.lede')}>
     <p class="m-0 font-mono-ed text-[11px] uppercase tracking-[0.14em] text-ed-ink-3">{t('disclaimer.meta', { date: formatDate(DISCLAIMER_VERSION, lang) })}</p>
   </PageMasthead>
   <LongForm toc={toc}>
-    <h2 id="purpose">{t('disclaimer.purpose.h')}</h2>
-    <p>{t('disclaimer.purpose.p1')}</p>
-    <p set:html={html('disclaimer.purpose.p2', links)} />
-
-    <h2 id="accuracy">{t('disclaimer.accuracy.h')}</h2>
-    <p>{t('disclaimer.accuracy.p1')}</p>
-    <ul>
-      {keys('disclaimer.accuracy.item', 3).map(k => <li>{t(k)}</li>)}
-    </ul>
-    <p set:html={html('disclaimer.accuracy.verify', links)} />
-
-    <h2 id="official-status">{t('disclaimer.official.h')}</h2>
-    <p>{t('disclaimer.official.p')}</p>
-
-    <h2 id="advice">{t('disclaimer.advice.h')}</h2>
-    <p>{t('disclaimer.advice.p')}</p>
-
-    <h2 id="liability">{t('disclaimer.liability.h')}</h2>
-    <p>{t('disclaimer.liability.p1')}</p>
-    <p>{t('disclaimer.liability.p2')}</p>
-    <ul>
-      {keys('disclaimer.liability.item', 5).map(k => <li>{t(k)}</li>)}
-    </ul>
-    <p>{t('disclaimer.liability.p3')}</p>
-
-    <h2 id="responsible-use">{t('disclaimer.use.h')}</h2>
-    <ul>
-      {keys('disclaimer.use.item', 4).map(k => <li>{t(k)}</li>)}
-    </ul>
-    <p set:html={html('disclaimer.use.p', links)} />
-
-    <h2 id="links">{t('disclaimer.links.h')}</h2>
-    <p>{t('disclaimer.links.p')}</p>
-
-    <h2 id="privacy">{t('disclaimer.privacy.h')}</h2>
-    <p set:html={html('disclaimer.privacy.p', links)} />
-
-    <h2 id="changes">{t('disclaimer.changes.h')}</h2>
-    <p>{t('disclaimer.changes.p')}</p>
-
-    <h2 id="contact">{t('disclaimer.contact.h')}</h2>
-    <p set:html={html('disclaimer.contact.p', links)} />
+    <DisclaimerTerms variant="page" />
   </LongForm>
 </Base>

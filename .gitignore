@@ -33,3 +33,6 @@ playwright-report-e2e/
 
 # local AI tooling
 .claude/
+
+# visual regression reference images (per machine; see playwright.visual.config.ts)
+tests/visual/__screenshots__/

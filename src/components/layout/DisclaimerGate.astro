@@ -1,213 +1,230 @@
 ---
 /**
- * Data disclaimer and terms of acknowledgment (first visit, and again after
- * a material change; see src/lib/disclaimer.ts).
+ * Consent gate: the data disclaimer must be acknowledged before any page of
+ * the site is shown. It applies to every page, in both languages.
  *
- * - A native modal <dialog>: focus is moved into it and kept there, the page
- *   behind is inert, and it cannot be dismissed with Escape — the reader
- *   chooses "Agree and continue" (enabled once the checkbox is ticked) or
- *   "Decline".
- * - The inline script sits right after the dialog, at the top of <body>, so
- *   it runs before anything is painted and opens the dialog at once. Figures are never
- *   shown before the choice is made, on direct visits and on every page
- *   reached by navigation. It marks <html data-gate="pending|declined">;
- *   global.css hides the main content in both states.
- * - Pages that explain the terms (gated={false} in Base: the full
- *   disclaimer, privacy, methodology, sources, accessibility, about) stay
- *   readable, so the terms can be read before agreeing.
- * - If the script fails, the page stays usable: public data is never
- *   locked away by a bug. Without JavaScript, a notice states the terms.
+ * How it holds:
+ * - Fail closed. global.css hides everything on the page except this gate
+ *   until <html data-gate="granted">, which only the script in Base.astro's
+ *   <head> sets, before first paint, when a valid acknowledgment of the
+ *   current DISCLAIMER_VERSION is stored. No JavaScript, a script error or a
+ *   missing or outdated acknowledgment all leave the content hidden. While
+ *   it is hidden, the content's elements also carry `hidden`, so reader
+ *   views and unstyled views show nothing either.
+ * - A native modal <dialog>: focus stays inside it, the page behind is inert,
+ *   and Escape does not dismiss it (if a browser closes it anyway, it opens
+ *   again). The full disclaimer is inside the dialog, so it can be read in
+ *   full before agreeing; "Agree and continue" is enabled only once the
+ *   checkbox is ticked.
+ * - Declining stores nothing and replaces the page with about:blank.
+ * - Re-checked whenever the page is shown again (back/forward cache, browser
+ *   history) and when another tab changes the acknowledgment.
+ * Limits: this is enforced in the browser. The HTML and the open-data files
+ * are still static files on the server; see docs/BLUEPRINT.md §19.
  */
 import Button from '../ui/Button.astro';
 import Container from '../ui/Container.astro';
-import { DISCLAIMER_DECLINED_KEY, DISCLAIMER_STORAGE_KEY, DISCLAIMER_VERSION } from '../../lib/disclaimer';
+import DisclaimerTerms from './DisclaimerTerms.astro';
+import { DISCLAIMER_STORAGE_KEY, DISCLAIMER_VERSION } from '../../lib/disclaimer';
 import { formatDate } from '../../lib/format';
 import { getI18n, type Key } from '../../i18n';
 
-interface Props {
-  /** Whether this page requires the acknowledgment. */
-  gated: boolean;
-}
-const { gated } = Astro.props;
-const { lang, t, html, path } = getI18n(Astro.currentLocale);
+const { lang, t, html } = getI18n(Astro.currentLocale);
 const points: Key[] = ['gate.point.purpose', 'gate.point.verify', 'gate.point.liability', 'gate.point.use'];
-const readMore = [
-  { label: t('gate.link.disclaimer'), href: path('/disclaimer/') },
-  { label: t('gate.link.privacy'), href: path('/privacy/') },
-  { label: t('nav.methodology'), href: path('/methodology/') },
-  { label: t('nav.sources'), href: path('/sources/') },
-];
-const config = { key: DISCLAIMER_STORAGE_KEY, declinedKey: DISCLAIMER_DECLINED_KEY, version: DISCLAIMER_VERSION, gated };
-const link = 'text-ed-navy underline underline-offset-2 hover:text-ed-navy-2';
+const config = { key: DISCLAIMER_STORAGE_KEY, version: DISCLAIMER_VERSION };
 ---
-
-{gated && (
-  <>
-    <noscript>
-      <div class="border-b border-ed-rule bg-ed-paper-2">
-        <Container class="py-3 font-sans-ed text-[14px] text-ed-ink-2">
-          <p class="m-0" set:html={html('gate.noscript', { url: path('/disclaimer/') })} />
-        </Container>
-      </div>
-    </noscript>
-
-    <dialog
-      id="cw-gate"
-      aria-labelledby="cw-gate-title"
-      aria-describedby="cw-gate-intro"
-      class="m-auto max-h-[calc(100dvh-2rem)] w-[min(42rem,calc(100vw-2rem))] overflow-y-auto border-0 border-t-4 border-ed-navy bg-white p-0 text-ed-ink backdrop:bg-ed-navy-ink/80"
-    >
-      <div class="p-8 font-sans-ed max-md:p-5">
-        <p class="m-0 font-mono-ed text-[11px] font-medium uppercase tracking-[0.14em] text-ed-navy">{t('gate.eyebrow')}</p>
-        <h2 id="cw-gate-title" tabindex="-1" autofocus class="mt-2 font-serif-ed text-[26px] font-bold leading-tight tracking-[-0.01em] text-ed-ink outline-none max-md:text-[22px]">{t('gate.title')}</h2>
-        <p id="cw-gate-intro" class="mt-3 text-[16px] leading-relaxed text-ed-ink-2">{t('gate.intro')}</p>
-
-        <ul class="mt-5 list-none space-y-3 border-t border-ed-rule p-0 pt-5 text-[15px] leading-relaxed text-ed-ink-2 [&_strong]:font-semibold [&_strong]:text-ed-ink">
-          {points.map(k => <li class="border-l-2 border-ed-navy pl-3" set:html={html(k)} />)}
-        </ul>
-
-        <nav aria-label={t('gate.readMore')} class="mt-5 text-[14px]">
-          <span class="font-mono-ed text-[11px] uppercase tracking-[0.14em] text-ed-ink-3">{t('gate.readMore')}</span>
-          <ul class="m-0 mt-1.5 flex list-none flex-wrap gap-x-5 gap-y-1 p-0">
-            {readMore.map(l => <li><a href={l.href} class={link}>{l.label}</a></li>)}
-          </ul>
-        </nav>
-
-        <div class="mt-6 border-t border-ed-rule pt-5">
-          <label for="cw-gate-check" class="flex cursor-pointer items-start gap-3 text-[15px] font-medium leading-snug text-ed-ink">
-            <input id="cw-gate-check" type="checkbox" class="mt-0.5 size-5 shrink-0 cursor-pointer accent-ed-navy" />
-            <span>{t('gate.checkbox')}</span>
-          </label>
-          <div class="mt-5 flex flex-wrap items-center gap-3 max-md:flex-col max-md:items-stretch">
-            <Button id="cw-gate-agree" disabled aria-describedby="cw-gate-hint" class="disabled:cursor-not-allowed disabled:border-ed-rule-strong disabled:bg-ed-paper-3 disabled:text-ed-ink-2">{t('gate.agree')}</Button>
-            <Button id="cw-gate-decline" variant="ghost">{t('gate.decline')}</Button>
-            <span id="cw-gate-hint" class="text-[13px] text-ed-ink-3 max-md:order-first">{t('gate.hint')}</span>
-          </div>
+<div class="cw-gate-keep">
+  <noscript>
+    <div class="min-h-screen bg-ed-paper-2 py-16 font-sans-ed max-md:py-10">
+      <Container>
+        <div class="max-w-measure">
+          <p class="m-0 font-mono-ed text-[11px] font-medium uppercase tracking-[0.14em] text-ed-navy">{t('gate.eyebrow')}</p>
+          <h1 class="mt-2 font-serif-ed text-[clamp(26px,4vw,36px)] font-bold leading-tight text-ed-ink">{t('gate.noscript.title')}</h1>
+          <p class="mt-4 text-[17px] leading-relaxed text-ed-ink-2">{t('gate.noscript.body')}</p>
         </div>
+      </Container>
+    </div>
+  </noscript>
 
-        <p class="mt-6 text-[12px] leading-relaxed text-ed-ink-3">{t('gate.version', { date: formatDate(DISCLAIMER_VERSION, lang) })}</p>
+  <dialog
+    id="cw-gate"
+    aria-labelledby="cw-gate-title"
+    aria-describedby="cw-gate-intro"
+    class="m-auto max-h-[calc(100dvh-2rem)] w-[min(42rem,calc(100vw-2rem))] overflow-y-auto border-0 border-t-4 border-ed-navy bg-white p-0 text-ed-ink backdrop:bg-ed-navy-ink"
+  >
+    <div class="p-8 font-sans-ed max-md:p-5">
+      <p class="m-0 font-mono-ed text-[11px] font-medium uppercase tracking-[0.14em] text-ed-navy">{t('gate.eyebrow')}</p>
+      <h2 id="cw-gate-title" tabindex="-1" autofocus class="mt-2 font-serif-ed text-[26px] font-bold leading-tight tracking-[-0.01em] text-ed-ink outline-none max-md:text-[22px]">{t('gate.title')}</h2>
+      <p id="cw-gate-intro" class="mt-3 text-[16px] leading-relaxed text-ed-ink-2">{t('gate.intro')}</p>
+
+      <ul class="mt-5 list-none space-y-3 border-t border-ed-rule p-0 pt-5 text-[15px] leading-relaxed text-ed-ink-2 [&_strong]:font-semibold [&_strong]:text-ed-ink">
+        {points.map(k => <li class="border-l-2 border-ed-navy pl-3" set:html={html(k)} />)}
+      </ul>
+
+      <details class="group mt-5 border border-ed-rule">
+        <summary class="flex min-h-[44px] cursor-pointer items-center justify-between gap-3 px-4 text-[14px] font-medium text-ed-navy hover:bg-ed-navy-tint">
+          {t('gate.fullTerms')}
+          <span aria-hidden="true" class="text-ed-ink-3 transition-transform duration-150 group-open:rotate-180">▾</span>
+        </summary>
+        <div class="border-t border-ed-rule px-4 pb-4 pt-3 text-[14px] leading-relaxed text-ed-ink-2 [&_strong]:font-semibold [&_strong]:text-ed-ink">
+          <DisclaimerTerms variant="dialog" />
+        </div>
+      </details>
+
+      <div class="mt-6 border-t border-ed-rule pt-5">
+        <label for="cw-gate-check" class="flex cursor-pointer items-start gap-3 text-[15px] font-medium leading-snug text-ed-ink">
+          <input id="cw-gate-check" type="checkbox" class="mt-0.5 size-5 shrink-0 cursor-pointer accent-ed-navy" />
+          <span>{t('gate.checkbox')}</span>
+        </label>
+        <div class="mt-5 flex flex-wrap items-center gap-3 max-md:flex-col max-md:items-stretch">
+          <Button id="cw-gate-agree" disabled aria-describedby="cw-gate-hint" class="disabled:cursor-not-allowed disabled:border-ed-rule-strong disabled:bg-ed-paper-3 disabled:text-ed-ink-2">{t('gate.agree')}</Button>
+          <Button id="cw-gate-decline" variant="ghost" aria-describedby="cw-gate-decline-hint">{t('gate.decline')}</Button>
+          <span id="cw-gate-hint" class="text-[13px] text-ed-ink-3 max-md:order-first">{t('gate.hint')}</span>
+        </div>
+        <p id="cw-gate-decline-hint" class="m-0 mt-3 text-[13px] leading-relaxed text-ed-ink-3">{t('gate.declineHint')}</p>
       </div>
-    </dialog>
-    <script is:inline define:vars={{ config }}>
-      (function () {
-        var root = document.documentElement;
-        function store(name) {
+
+      <p class="mt-6 text-[12px] leading-relaxed text-ed-ink-3">{t('gate.version', { date: formatDate(DISCLAIMER_VERSION, lang) })}</p>
+    </div>
+  </dialog>
+  <script is:inline define:vars={{ config }}>
+    (function () {
+      var root = document.documentElement;
+      function store(name) {
+        try {
+          var s = window[name];
+          var probe = '__cw';
+          s.setItem(probe, probe);
+          s.removeItem(probe);
+          return s;
+        } catch (e) {
+          return null;
+        }
+      }
+      var local = store('localStorage');
+      var session = store('sessionStorage');
+      function granted() {
+        var stores = [local, session];
+        for (var i = 0; i < stores.length; i++) {
+          if (!stores[i]) continue;
           try {
-            var s = window[name];
-            var probe = '__cw';
-            s.setItem(probe, probe);
-            s.removeItem(probe);
-            return s;
+            var rec = JSON.parse(stores[i].getItem(config.key) || 'null');
+            if (rec && rec.version === config.version && typeof rec.acceptedAt === 'string') return true;
+          } catch (e) {}
+        }
+        return false;
+      }
+      // Hide or show everything but the gate. The stylesheet already hides it
+      // until consent; `hidden` also keeps it out of reader and unstyled views.
+      function setContent(show) {
+        var kids = document.body ? document.body.children : [];
+        for (var i = 0; i < kids.length; i++) {
+          var el = kids[i];
+          if (el.classList.contains('cw-gate-keep') || el.tagName === 'SCRIPT') continue;
+          if (show) {
+            if (el.hasAttribute('data-cw-hidden')) {
+              el.removeAttribute('hidden');
+              el.removeAttribute('data-cw-hidden');
+            }
+          } else if (!el.hasAttribute('hidden')) {
+            el.setAttribute('hidden', '');
+            el.setAttribute('data-cw-hidden', '');
+          }
+        }
+      }
+      function apply(ok) {
+        root.setAttribute('data-gate', ok ? 'granted' : 'pending');
+        setContent(ok);
+      }
+
+      var dlg = document.getElementById('cw-gate');
+      try {
+        var box = document.getElementById('cw-gate-check');
+        var agree = document.getElementById('cw-gate-agree');
+        var decline = document.getElementById('cw-gate-decline');
+        var hint = document.getElementById('cw-gate-hint');
+        var accepting = false;
+        function sync() {
+          agree.disabled = !box.checked;
+          // The hint explains the disabled button; it goes once the box is ticked.
+          hint.style.visibility = box.checked ? 'hidden' : '';
+        }
+        function openGate() {
+          apply(false);
+          box.checked = false;
+          sync();
+          if (dlg.open) return;
+          try {
+            dlg.showModal();
           } catch (e) {
-            return null;
+            dlg.setAttribute('open', '');
           }
         }
-        var local = store('localStorage');
-        var session = store('sessionStorage');
-        function acknowledged() {
-          var stores = [local, session];
-          for (var i = 0; i < stores.length; i++) {
-            if (!stores[i]) continue;
-            try {
-              var rec = JSON.parse(stores[i].getItem(config.key) || 'null');
-              if (rec && rec.version === config.version) return true;
-            } catch (e) {}
-          }
-          return false;
+        function closeGate() {
+          apply(true);
+          if (dlg.open) dlg.close();
         }
-        function declined() {
-          return !!session && session.getItem(config.declinedKey) === config.version;
-        }
-        function state() {
-          return acknowledged() ? null : declined() ? 'declined' : 'pending';
-        }
-        function apply(s) {
-          if (s) root.setAttribute('data-gate', s);
-          else root.removeAttribute('data-gate');
-        }
-        apply(state());
-        if (!root.hasAttribute('data-gate')) return;
-
-        function focusDeclined() {
-          function go() {
-            var el = document.getElementById('cw-declined-title');
-            if (el) el.focus();
-          }
-          if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go, { once: true });
-          else go();
+        function check() {
+          if (granted()) closeGate();
+          else openGate();
         }
 
-        function setup() {
+        box.addEventListener('change', sync);
+        // Acknowledgment is required: Escape does not dismiss the dialog...
+        dlg.addEventListener('cancel', function (e) {
+          e.preventDefault();
+        });
+        // ...and if the browser closes it anyway, it comes back.
+        dlg.addEventListener('close', function () {
+          if (!accepting && !granted()) setTimeout(openGate, 0);
+        });
+        agree.addEventListener('click', function () {
+          if (!box.checked) return;
+          var rec = JSON.stringify({ version: config.version, acceptedAt: new Date().toISOString() });
+          var saved = false;
           try {
-            var dlg = document.getElementById('cw-gate');
-            var box = document.getElementById('cw-gate-check');
-            var agree = document.getElementById('cw-gate-agree');
-            var decline = document.getElementById('cw-gate-decline');
-            var hint = document.getElementById('cw-gate-hint');
-            function sync() {
-              agree.disabled = !box.checked;
-              // The hint explains the disabled button; it goes once the box is ticked.
-              hint.style.visibility = box.checked ? 'hidden' : '';
+            if (local) {
+              local.setItem(config.key, rec);
+              saved = true;
             }
-            function open() {
-              apply('pending');
-              box.checked = false;
-              sync();
-              if (!dlg.open) dlg.showModal();
-            }
-            box.addEventListener('change', sync);
-            // Acknowledgment is required: Escape does not dismiss the dialog.
-            dlg.addEventListener('cancel', function (e) {
-              e.preventDefault();
-            });
-            agree.addEventListener('click', function () {
-              if (!box.checked) return;
-              var rec = JSON.stringify({ version: config.version, acceptedAt: new Date().toISOString() });
-              var saved = false;
-              try {
-                if (local) { local.setItem(config.key, rec); saved = true; }
-              } catch (e) {}
-              try {
-                if (!saved && session) session.setItem(config.key, rec);
-                if (session) session.removeItem(config.declinedKey);
-              } catch (e) {}
-              dlg.close();
-              apply(null);
-              var main = document.getElementById('main');
-              if (main) main.focus();
-            });
-            decline.addEventListener('click', function () {
-              try {
-                if (session) session.setItem(config.declinedKey, config.version);
-              } catch (e) {}
-              dlg.close();
-              apply('declined');
-              focusDeclined();
-            });
-            // "Review the disclaimer again" sits in the main content, parsed after this script.
-            document.addEventListener('click', function (e) {
-              var t = e.target;
-              if (t && t.closest && t.closest('[data-gate-review]')) open();
-            });
-            // Back/forward cache: the choice may have been made on another page.
-            window.addEventListener('pageshow', function (e) {
-              if (!e.persisted) return;
-              var s = state();
-              if (!s && dlg.open) dlg.close();
-              apply(s);
-            });
-            if (root.getAttribute('data-gate') === 'pending') open();
-            else focusDeclined();
-          } catch (err) {
-            // Never lock public data away because of a bug.
-            apply(null);
+          } catch (e) {}
+          try {
+            if (!saved && session) session.setItem(config.key, rec);
+          } catch (e) {}
+          accepting = true;
+          closeGate();
+          accepting = false;
+          var main = document.getElementById('main');
+          if (main) main.focus();
+        });
+        // Declining leaves the site: nothing is stored, and the page is
+        // replaced by a blank one.
+        decline.addEventListener('click', function () {
+          try {
+            window.location.replace('about:blank');
+          } catch (e) {
+            window.location.href = 'about:blank';
           }
-        }
-        // This script follows the dialog's markup, so the dialog can open at once,
-        // before the rest of the page and its scripts have loaded.
-        setup();
-      })();
-    </script>
-  </>
-)}
-
+        });
+        // Shown again from the back/forward cache or browser history: check again.
+        window.addEventListener('pageshow', function (e) {
+          if (e.persisted) check();
+        });
+        // Acknowledged, or cleared, in another tab.
+        window.addEventListener('storage', function (e) {
+          if (e.key === config.key || e.key === null) check();
+        });
+        // The content after this script has not been parsed yet: mark it once it has.
+        document.addEventListener('DOMContentLoaded', function () {
+          setContent(root.getAttribute('data-gate') === 'granted');
+        });
+        if (granted()) apply(true);
+        else openGate();
+      } catch (err) {
+        // Fail closed: keep the content hidden and the terms on screen.
+        root.setAttribute('data-gate', 'pending');
+        if (dlg && !dlg.open) dlg.setAttribute('open', '');
+      }
+    })();
+  </script>
+</div>

@@ -478,7 +478,13 @@ writeJson(
     completeness: complete,
     seriesBreaks: breaks,
     issues: issues.filter(i => i.severity === 'warning' && !/^\[/.test(i.message)),
-    datasets: datasetMeta.map(d => ({ id: d.id, title: d.title, table: d.table, webUrl: d.webUrl, sourceLine: d.sourceLine, sourceLastUpdated: d.sourceLastUpdated })),
+    datasets: datasetMeta.map(d => ({ id: d.id, title: d.title, table: d.table, webUrl: d.webUrl, sourceLine: d.sourceLine, sourceLastUpdated: d.sourceLastUpdated, retrievedAt: d.retrievedAt })),
+    // Drill-down below the region: provinces and highly urbanised cities.
+    // The official crime tables stop at the region, so these carry
+    // population only, never a crime figure.
+    places: census.places
+      .filter(p => p.type === 'province' || p.type === 'huc' || p.type === 'special-geographic-area')
+      .map(p => ({ s: p.slug, n: p.name, t: p.type, r: p.region, pop: p.pop['2024'] ?? null })),
   },
   false
 );

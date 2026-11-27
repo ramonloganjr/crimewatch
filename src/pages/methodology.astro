@@ -19,6 +19,7 @@ const sections: [string, Key][] = [
   ['clearance', 'method.clearance.h'],
   ['validation', 'method.validation.h'],
   ['geography', 'method.geography.h'],
+  ['charts', 'method.charts.h'],
   ['updates', 'method.updates.h'],
   ['limitations', 'method.limitations.h'],
   ['tiers', 'method.tiers.short'],
@@ -26,7 +27,7 @@ const sections: [string, Key][] = [
 const toc = sections.map(([id, key]) => ({ id, label: t(key) }));
 const links = { sources: path('/sources/'), classification: path('/classification/'), quality: path('/data/#quality') };
 ---
-<Base gated={false} title={t('nav.methodology')} description={t('method.description')}>
+<Base title={t('nav.methodology')} description={t('method.description')}>
   <PageMasthead title={t('nav.methodology')} lede={t('method.lede')} />
   <LongForm toc={toc}>
       <h2 id="principles">{t('method.principles.h')}</h2>
@@ -84,6 +85,16 @@ const links = { sources: path('/sources/'), classification: path('/classificatio
 
       <h2 id="geography">{t('method.geography.h')}</h2>
       <p>{t('method.geography.p')}</p>
+
+      <h2 id="charts">{t('method.charts.h')}</h2>
+      <p>{t('method.charts.intro')}</p>
+      <ul>
+        {keys('method.charts', 8).map(k => <li set:html={html(k)} />)}
+      </ul>
+      <p>{t('method.charts.notShown')}</p>
+      <ul>
+        {keys('method.charts.not', 4).map(k => <li>{t(k)}</li>)}
+      </ul>
 
       <h2 id="updates">{t('method.updates.h')}</h2>
       <ol>

@@ -4362,8 +4362,8 @@
       "status": "translated"
     },
     "privacy.offline.consent": {
-      "en": "When you acknowledge the data disclaimer, the site saves that acknowledgment — the disclaimer's version and the time you agreed — in your browser's local storage, so it does not ask again on later visits. It contains nothing that identifies you, is never sent to us, and is removed when you clear the site's data. If you decline, that choice is kept only until you close the browser.",
-      "fil": "Kapag kinilala mo ang paunawa sa datos, sine-save ng site ang pagkilalang iyon — ang bersiyon ng paunawa at ang oras ng iyong pagsang-ayon — sa local storage ng iyong browser, para hindi ka na tanungin muli sa mga susunod mong pagbisita. Wala itong anumang makapagpapakilala sa iyo, hindi kailanman ipinapadala sa amin, at nabubura kapag binura mo ang datos ng site. Kung tumanggi ka, pananatilihin lang ang pasyang iyon hanggang isara mo ang browser.",
+      "en": "When you acknowledge the data disclaimer, the site saves that acknowledgment — the disclaimer's version and the time you agreed — in your browser's local storage, so it does not ask again on later visits. It contains nothing that identifies you, is never sent to us, and is removed when you clear the site's data. If you decline, nothing is saved: the site is replaced by a blank page, and you will be asked again the next time you open it.",
+      "fil": "Kapag kinilala mo ang paunawa sa datos, sine-save ng site ang pagkilalang iyon — ang bersiyon ng paunawa at ang oras ng iyong pagsang-ayon — sa local storage ng iyong browser, para hindi ka na tanungin muli sa mga susunod mong pagbisita. Wala itong anumang makapagpapakilala sa iyo, hindi kailanman ipinapadala sa amin, at nabubura kapag binura mo ang datos ng site. Kung tumanggi ka, walang itinatabi: papalitan ng blangkong pahina ang site, at tatanungin ka muli sa susunod mong pagbukas nito.",
       "status": "translated"
     },
     "gate.eyebrow": {
@@ -4401,21 +4401,6 @@
       "fil": "<strong>Gamitin nang responsable.</strong> Inilalarawan ng mga numero ang mga naitalang pangyayari sa buong lugar, hindi ang kaligtasan ng isang lugar o ang asal ng sinumang tao. Banggitin ang orihinal na pinagmulan, at huwag kailanman gamitin ang datos para lagyan ng tatak ang mga komunidad o kilalanin ang mga indibidwal.",
       "status": "translated"
     },
-    "gate.readMore": {
-      "en": "Read more",
-      "fil": "Magbasa pa",
-      "status": "translated"
-    },
-    "gate.link.disclaimer": {
-      "en": "Full disclaimer",
-      "fil": "Buong paunawa",
-      "status": "translated"
-    },
-    "gate.link.privacy": {
-      "en": "Privacy notice",
-      "fil": "Abiso sa privacy",
-      "status": "translated"
-    },
     "gate.checkbox": {
       "en": "I have read and understood this disclaimer, and I agree to its terms.",
       "fil": "Nabasa at naunawaan ko ang paunawang ito, at sumasang-ayon ako sa mga tuntunin nito.",
@@ -4437,38 +4422,8 @@
       "status": "translated"
     },
     "gate.version": {
-      "en": "Disclaimer version of {date}. Your choice is saved only in this browser and is never sent to us. If the terms change materially, you will be asked again.",
-      "fil": "Bersiyon ng paunawa noong {date}. Sa browser na ito lang sine-save ang iyong pasya at hindi kailanman ipinapadala sa amin. Kung magbago nang malaki ang mga tuntunin, tatanungin ka muli.",
-      "status": "translated"
-    },
-    "gate.noscript": {
-      "en": "By using CrimeWatch you accept its <a href=\"{url}\">data disclaimer</a>: the figures are for information only, should be verified against their official sources, and are provided without warranty.",
-      "fil": "Sa paggamit ng CrimeWatch, tinatanggap mo ang <a href=\"{url}\">paunawa sa datos</a> nito: para sa impormasyon lamang ang mga numero, dapat patunayan laban sa kanilang opisyal na pinagmulan, at ibinibigay nang walang garantiya.",
-      "status": "translated"
-    },
-    "gate.declined.title": {
-      "en": "You declined the data disclaimer",
-      "fil": "Tinanggihan mo ang paunawa sa datos",
-      "status": "translated"
-    },
-    "gate.declined.body": {
-      "en": "CrimeWatch shows its figures and charts only to visitors who acknowledge the disclaimer. You can read how the platform works, review the terms again, or go straight to the official sources.",
-      "fil": "Ipinapakita lang ng CrimeWatch ang mga numero at tsart nito sa mga bisitang kumikilala sa paunawa. Maaari mong basahin kung paano gumagana ang plataporma, suriin muli ang mga tuntunin, o dumiretso sa mga opisyal na pinagmulan.",
-      "status": "translated"
-    },
-    "gate.declined.review": {
-      "en": "Review the disclaimer again",
-      "fil": "Suriin muli ang paunawa",
-      "status": "translated"
-    },
-    "gate.declined.explain": {
-      "en": "How CrimeWatch works",
-      "fil": "Paano gumagana ang CrimeWatch",
-      "status": "translated"
-    },
-    "gate.declined.official": {
-      "en": "Official sources",
-      "fil": "Mga opisyal na pinagmulan",
+      "en": "Disclaimer version of {date}. Your acknowledgment is saved only in this browser and is never sent to us. If the terms change materially, you will be asked again.",
+      "fil": "Bersiyon ng paunawa noong {date}. Sa browser na ito lang sine-save ang iyong pagkilala at hindi kailanman ipinapadala sa amin. Kung magbago nang malaki ang mga tuntunin, tatanungin ka muli.",
       "status": "translated"
     },
     "disclaimer.title": {
@@ -4669,6 +4624,936 @@
     "disclaimer.contact.p": {
       "en": "To report an error or ask about these terms, see <a href=\"{contact}\">how to contact the project</a>.",
       "fil": "Para mag-ulat ng mali o magtanong tungkol sa mga tuntuning ito, tingnan ang <a href=\"{contact}\">paano makipag-ugnayan sa proyekto</a>.",
+      "status": "translated"
+    },
+    "viz.about": {
+      "en": "About this chart",
+      "fil": "Tungkol sa tsart na ito",
+      "status": "translated"
+    },
+    "viz.meta.period": {
+      "en": "Period",
+      "fil": "Panahon",
+      "status": "translated"
+    },
+    "viz.meta.unit": {
+      "en": "Unit",
+      "fil": "Yunit",
+      "status": "translated"
+    },
+    "viz.meta.coverage": {
+      "en": "Coverage",
+      "fil": "Saklaw",
+      "status": "translated"
+    },
+    "viz.meta.updated": {
+      "en": "Updated",
+      "fil": "Na-update",
+      "status": "translated"
+    },
+    "viz.meta.updatedBySource": {
+      "en": "Updated by the source on {date}",
+      "fil": "In-update ng pinagmulan noong {date}",
+      "status": "translated"
+    },
+    "viz.meta.retrieved": {
+      "en": "Retrieved by CrimeWatch on {date}",
+      "fil": "Kinuha ng CrimeWatch noong {date}",
+      "status": "translated"
+    },
+    "viz.meta.method": {
+      "en": "Method",
+      "fil": "Paraan",
+      "status": "translated"
+    },
+    "viz.meta.limits": {
+      "en": "Limitations",
+      "fil": "Mga limitasyon",
+      "status": "translated"
+    },
+    "viz.meta.coverageRegions": {
+      "en": "{count} of {total} regions have a figure for {year}.",
+      "fil": "{count} sa {total} rehiyon ang may numero para sa {year}.",
+      "status": "translated"
+    },
+    "viz.measure.recorded-incidents": {
+      "en": "Recorded incidents",
+      "fil": "Naitalang insidente",
+      "status": "translated"
+    },
+    "viz.measure.cleared-incidents": {
+      "en": "Cleared incidents",
+      "fil": "Mga insidenteng na-clear",
+      "status": "translated"
+    },
+    "viz.measure.solved-incidents": {
+      "en": "Solved incidents",
+      "fil": "Mga insidenteng nalutas",
+      "status": "translated"
+    },
+    "viz.measure.efficiency-ratio": {
+      "en": "Efficiency ratio (%)",
+      "fil": "Ratio ng efficiency (%)",
+      "status": "translated"
+    },
+    "viz.measure.rate": {
+      "en": "Rate per 100,000 people",
+      "fil": "Antas bawat 100,000 katao",
+      "status": "translated"
+    },
+    "viz.measure.perception-survey": {
+      "en": "Survey estimate",
+      "fil": "Tantiya mula sa survey",
+      "status": "translated"
+    },
+    "viz.measure.complaints-investigated": {
+      "en": "Complaints investigated",
+      "fil": "Mga reklamong inimbestigahan",
+      "status": "translated"
+    },
+    "viz.measure.reported-cases": {
+      "en": "Reported cases",
+      "fil": "Mga iniulat na kaso",
+      "status": "translated"
+    },
+    "viz.measure.enforcement-activity": {
+      "en": "Enforcement activity",
+      "fil": "Gawain sa pagpapatupad ng batas",
+      "status": "translated"
+    },
+    "viz.measure.arrests": {
+      "en": "Arrests",
+      "fil": "Mga pag-aresto",
+      "status": "translated"
+    },
+    "viz.measure.custody-population": {
+      "en": "People in custody",
+      "fil": "Mga taong nakakulong",
+      "status": "translated"
+    },
+    "viz.measure.facilities": {
+      "en": "Facilities",
+      "fil": "Mga pasilidad",
+      "status": "translated"
+    },
+    "viz.measure.congestion-rate": {
+      "en": "Congestion rate (%)",
+      "fil": "Antas ng siksikan (%)",
+      "status": "translated"
+    },
+    "viz.measure.budget": {
+      "en": "Budget",
+      "fil": "Badyet",
+      "status": "translated"
+    },
+    "viz.measure.population": {
+      "en": "Population",
+      "fil": "Populasyon",
+      "status": "translated"
+    },
+    "viz.measure.share": {
+      "en": "Share of total (%)",
+      "fil": "Bahagi ng kabuuan (%)",
+      "status": "translated"
+    },
+    "viz.measure.pctChange": {
+      "en": "Percent change",
+      "fil": "Porsiyento ng pagbabago",
+      "status": "translated"
+    },
+    "viz.measure.pointChange": {
+      "en": "Change in percentage points",
+      "fil": "Pagbabago sa percentage points",
+      "status": "translated"
+    },
+    "viz.measure.rateAndCount": {
+      "en": "Rate, count and population",
+      "fil": "Antas, bilang at populasyon",
+      "status": "translated"
+    },
+    "viz.measure.index": {
+      "en": "Index (base year = 100)",
+      "fil": "Index (batayang taon = 100)",
+      "status": "translated"
+    },
+    "viz.measureNote.rate": {
+      "en": "A rate divides recorded incidents by population, so regions of different size can be compared. It describes recorded events in an area, not the risk to any one person.",
+      "fil": "Hinahati ng antas ang mga naitalang insidente sa populasyon, kaya maihahambing ang mga rehiyong magkakaiba ang laki. Inilalarawan nito ang mga naitalang pangyayari sa isang lugar, hindi ang panganib sa sinumang tao.",
+      "status": "translated"
+    },
+    "viz.measureNote.count": {
+      "en": "A count is the number of incidents recorded. It rises with population and with how much is reported and recorded, so on its own it does not show how common crime is.",
+      "fil": "Ang bilang ay ang dami ng naitalang insidente. Tumataas ito kasabay ng populasyon at ng dami ng iniuulat at itinatala, kaya hindi nito ipinapakita nang mag-isa kung gaano kalaganap ang krimen.",
+      "status": "translated"
+    },
+    "viz.measureNote.other": {
+      "en": "Read the definition above: this figure is not a count of crime.",
+      "fil": "Basahin ang kahulugan sa itaas: hindi bilang ng krimen ang numerong ito.",
+      "status": "translated"
+    },
+    "viz.map.legendShared": {
+      "en": "Darker means a higher value. The same classes are used for every year from {from} to {to}, and in the heatmap, so a colour always means the same range.",
+      "fil": "Mas madilim, mas mataas ang halaga. Iisang hanay ng klase ang ginagamit sa bawat taon mula {from} hanggang {to}, at sa heatmap, kaya iisang saklaw ang ibig sabihin ng bawat kulay.",
+      "status": "translated"
+    },
+    "viz.dash.compareWith": {
+      "en": "Compare with",
+      "fil": "Ihambing sa",
+      "status": "translated"
+    },
+    "viz.dash.noEarlier": {
+      "en": "No earlier year",
+      "fil": "Walang mas naunang taon",
+      "status": "translated"
+    },
+    "viz.dash.selection": {
+      "en": "Highlighted regions",
+      "fil": "Mga naka-highlight na rehiyon",
+      "status": "translated"
+    },
+    "viz.dash.selectionHint": {
+      "en": "Select up to four regions on the map or in the table. They keep their colour in every chart.",
+      "fil": "Pumili ng hanggang apat na rehiyon sa mapa o sa talahanayan. Pareho ang kulay nila sa bawat tsart.",
+      "status": "translated"
+    },
+    "viz.dash.compareTitle": {
+      "en": "How regions compare",
+      "fil": "Paghahambing ng mga rehiyon",
+      "status": "translated"
+    },
+    "viz.dash.compareLede": {
+      "en": "How far apart the regional figures are each year, and how population, recorded counts and rates relate. Differences between regions can reflect reporting and recording as well as crime.",
+      "fil": "Gaano kalayo ang agwat ng mga numero ng rehiyon bawat taon, at ang ugnayan ng populasyon, bilang ng naitala at antas. Maaaring dahil sa pag-uulat at pagtatala, hindi lamang sa krimen, ang pagkakaiba ng mga rehiyon.",
+      "status": "translated"
+    },
+    "viz.panel.eyebrow": {
+      "en": "Region details",
+      "fil": "Detalye ng rehiyon",
+      "status": "translated"
+    },
+    "viz.panel.since": {
+      "en": "Change since {year}",
+      "fil": "Pagbabago mula {year}",
+      "status": "translated"
+    },
+    "viz.panel.open": {
+      "en": "Open the {name} page",
+      "fil": "Buksan ang pahina ng {name}",
+      "status": "translated"
+    },
+    "viz.panel.below": {
+      "en": "Official crime figures stop at the region. Population figures for its {count} provinces and highly urbanised cities:",
+      "fil": "Hanggang rehiyon lamang ang opisyal na numero ng krimen. Mga numero ng populasyon para sa {count} lalawigan at highly urbanized city nito:",
+      "status": "translated"
+    },
+    "viz.panel.more": {
+      "en": "and {count} more on the region page",
+      "fil": "at {count} pa sa pahina ng rehiyon",
+      "status": "translated"
+    },
+    "viz.panel.empty": {
+      "en": "Point at or select a region on the map, in the table or in a chart to see its figures here, with links to its provinces and cities.",
+      "fil": "Ituro o piliin ang isang rehiyon sa mapa, sa talahanayan o sa isang tsart para makita rito ang mga numero nito, kasama ang mga link sa mga lalawigan at lungsod nito.",
+      "status": "translated"
+    },
+    "viz.div.title": {
+      "en": "Change between {from} and {to}",
+      "fil": "Pagbabago mula {from} hanggang {to}",
+      "status": "translated"
+    },
+    "viz.div.titleNone": {
+      "en": "Change between two years",
+      "fil": "Pagbabago sa pagitan ng dalawang taon",
+      "status": "translated"
+    },
+    "viz.div.ledePct": {
+      "en": "Percentage change in the published figure, region by region. Choose the earlier year in “Compare with”.",
+      "fil": "Porsiyento ng pagbabago sa inilathalang numero, bawat rehiyon. Piliin ang mas naunang taon sa “Ihambing sa”.",
+      "status": "translated"
+    },
+    "viz.div.ledePoints": {
+      "en": "Change in percentage points, region by region. Choose the earlier year in “Compare with”.",
+      "fil": "Pagbabago sa percentage points, bawat rehiyon. Piliin ang mas naunang taon sa “Ihambing sa”.",
+      "status": "translated"
+    },
+    "viz.div.chartTitle": {
+      "en": "{indicator}: change from {from} to {to}",
+      "fil": "{indicator}: pagbabago mula {from} hanggang {to}",
+      "status": "translated"
+    },
+    "viz.div.summary": {
+      "en": "Higher in {higher} and lower in {lower} of {total} regions. Sorted from the largest rise to the largest fall.",
+      "fil": "Mas mataas sa {higher} at mas mababa sa {lower} sa {total} rehiyon. Nakaayos mula sa pinakamalaking pagtaas hanggang sa pinakamalaking pagbaba.",
+      "status": "translated"
+    },
+    "viz.div.lower": {
+      "en": "Lower than {year}",
+      "fil": "Mas mababa kaysa {year}",
+      "status": "translated"
+    },
+    "viz.div.higher": {
+      "en": "Higher than {year}",
+      "fil": "Mas mataas kaysa {year}",
+      "status": "translated"
+    },
+    "viz.div.notComparable": {
+      "en": "Not comparable: method changed",
+      "fil": "Hindi maihahambing: nagbago ang paraan",
+      "status": "translated"
+    },
+    "viz.div.noFigure": {
+      "en": "No figure for one of the years",
+      "fil": "Walang numero sa isa sa mga taon",
+      "status": "translated"
+    },
+    "viz.div.listLabel": {
+      "en": "Change from {from} to {to}, by region",
+      "fil": "Pagbabago mula {from} hanggang {to}, bawat rehiyon",
+      "status": "translated"
+    },
+    "viz.div.rowHigher": {
+      "en": "{name}: {change}, higher in {to} ({toValue}) than in {from} ({fromValue})",
+      "fil": "{name}: {change}, mas mataas noong {to} ({toValue}) kaysa noong {from} ({fromValue})",
+      "status": "translated"
+    },
+    "viz.div.rowLower": {
+      "en": "{name}: {change}, lower in {to} ({toValue}) than in {from} ({fromValue})",
+      "fil": "{name}: {change}, mas mababa noong {to} ({toValue}) kaysa noong {from} ({fromValue})",
+      "status": "translated"
+    },
+    "viz.div.rowSame": {
+      "en": "{name}: no change between {from} and {to} ({toValue})",
+      "fil": "{name}: walang pagbabago mula {from} hanggang {to} ({toValue})",
+      "status": "translated"
+    },
+    "viz.div.rowBreak": {
+      "en": "{name}: {from} and {to} are not comparable because the method changed",
+      "fil": "{name}: hindi maihahambing ang {from} at {to} dahil nagbago ang paraan",
+      "status": "translated"
+    },
+    "viz.div.rowMissing": {
+      "en": "{name}: no figure for {from} or {to}",
+      "fil": "{name}: walang numero para sa {from} o {to}",
+      "status": "translated"
+    },
+    "viz.div.tickPoints": {
+      "en": "{value} pts",
+      "fil": "{value} pts",
+      "status": "translated"
+    },
+    "viz.div.caution": {
+      "en": "A change in a recorded figure can come from changes in reporting, recording or police activity, not only from a change in crime. In regions with few incidents, a handful of cases can make a large percentage change.",
+      "fil": "Maaaring dahil sa pagbabago sa pag-uulat, pagtatala o gawain ng pulisya, hindi lamang sa pagbabago ng krimen, ang pagbabago sa naitalang numero. Sa mga rehiyong kaunti ang insidente, kayang magdulot ng iilang kaso ng malaking porsiyento ng pagbabago.",
+      "status": "translated"
+    },
+    "viz.div.onlyOne": {
+      "en": "Only {year} has regional figures for this indicator, so there is no earlier year to compare with.",
+      "fil": "Ang {year} lamang ang may numero ng rehiyon para sa indicator na ito, kaya walang mas naunang taon na maihahambing.",
+      "status": "translated"
+    },
+    "viz.dist.title": {
+      "en": "{indicator}: spread across regions",
+      "fil": "{indicator}: agwat ng mga rehiyon",
+      "status": "translated"
+    },
+    "viz.dist.subtitle": {
+      "en": "Each dot is a region. The box holds the middle half of regions and the line inside it is the median; named dots lie unusually far from the rest.",
+      "fil": "Bawat tuldok ay isang rehiyon. Nasa kahon ang gitnang kalahati ng mga rehiyon at ang linya sa loob nito ay ang median; malayo sa karamihan ang mga tuldok na may pangalan.",
+      "status": "translated"
+    },
+    "viz.dist.keys": {
+      "en": "Use the arrow keys to move between years and regions.",
+      "fil": "Gamitin ang mga arrow key para lumipat sa mga taon at rehiyon.",
+      "status": "translated"
+    },
+    "viz.dist.median": {
+      "en": "Regional median",
+      "fil": "Median ng mga rehiyon",
+      "status": "translated"
+    },
+    "viz.dist.middleHalf": {
+      "en": "Middle half of regions",
+      "fil": "Gitnang kalahati ng mga rehiyon",
+      "status": "translated"
+    },
+    "viz.dist.outlier": {
+      "en": "Unusually far from the other regions: read the source notes.",
+      "fil": "Malayo sa ibang rehiyon: basahin ang mga tala ng pinagmulan.",
+      "status": "translated"
+    },
+    "viz.dist.legendRegion": {
+      "en": "A region",
+      "fil": "Isang rehiyon",
+      "status": "translated"
+    },
+    "viz.dist.legendBox": {
+      "en": "Middle half and median",
+      "fil": "Gitnang kalahati at median",
+      "status": "translated"
+    },
+    "viz.dist.legendOutlier": {
+      "en": "Named: far from the rest",
+      "fil": "May pangalan: malayo sa karamihan",
+      "status": "translated"
+    },
+    "viz.bubble.title": {
+      "en": "Population, recorded incidents and rate by region, {year}",
+      "fil": "Populasyon, naitalang insidente at antas bawat rehiyon, {year}",
+      "status": "translated"
+    },
+    "viz.bubble.subtitle": {
+      "en": "Across: population (log scale). Up: rate per 100,000 people. Bubble area: {count}.",
+      "fil": "Pahalang: populasyon (log scale). Pataas: antas bawat 100,000 katao. Laki ng bula: {count}.",
+      "status": "translated"
+    },
+    "viz.bubble.keys": {
+      "en": "Use the arrow keys to step through the regions from the smallest population to the largest.",
+      "fil": "Gamitin ang mga arrow key para isa-isahin ang mga rehiyon mula sa pinakamaliit hanggang sa pinakamalaking populasyon.",
+      "status": "translated"
+    },
+    "viz.bubble.xAxis": {
+      "en": "Population",
+      "fil": "Populasyon",
+      "status": "translated"
+    },
+    "viz.bubble.population": {
+      "en": "Population",
+      "fil": "Populasyon",
+      "status": "translated"
+    },
+    "viz.bubble.national": {
+      "en": "Philippines: {value}",
+      "fil": "Pilipinas: {value}",
+      "status": "translated"
+    },
+    "viz.bubble.sizeLegend": {
+      "en": "Bubble area shows {measure}",
+      "fil": "Ipinapakita ng laki ng bula ang {measure}",
+      "status": "translated"
+    },
+    "viz.bubble.describe": {
+      "en": "{name}: rate {rate}, {count} recorded, population {population}",
+      "fil": "{name}: antas {rate}, {count} naitala, populasyon {population}",
+      "status": "translated"
+    },
+    "viz.bubble.caution": {
+      "en": "Population and the rate are shown together, not as cause and effect. A higher rate does not mean a place is unsafe for any one person.",
+      "fil": "Magkasamang ipinapakita ang populasyon at antas, hindi bilang sanhi at bunga. Hindi ibig sabihin ng mas mataas na antas na hindi ligtas ang isang lugar para sa sinumang tao.",
+      "status": "translated"
+    },
+    "viz.bubble.noDensity": {
+      "en": "Population density is not shown, because this site uses no official land-area figures.",
+      "fil": "Hindi ipinapakita ang densidad ng populasyon dahil walang opisyal na numero ng sukat ng lupa na ginagamit ang site na ito.",
+      "status": "translated"
+    },
+    "viz.bubble.unavailable": {
+      "en": "This chart needs a count and a rate computed from the same population, so it is available for these indicators:",
+      "fil": "Kailangan ng tsart na ito ang bilang at antas na kinuwenta mula sa parehong populasyon, kaya magagamit lamang ito sa mga indicator na ito:",
+      "status": "translated"
+    },
+    "viz.time.lede": {
+      "en": "The national figure with the regions you highlight, every region as a heatmap, or every region's trend as a ridge.",
+      "fil": "Ang pambansang numero kasama ang mga rehiyong pinili mo, lahat ng rehiyon bilang heatmap, o ang takbo ng bawat rehiyon bilang ridge.",
+      "status": "translated"
+    },
+    "viz.time.show": {
+      "en": "Show as",
+      "fil": "Ipakita bilang",
+      "status": "translated"
+    },
+    "viz.time.lines": {
+      "en": "Lines",
+      "fil": "Linya",
+      "status": "translated"
+    },
+    "viz.time.heatmap": {
+      "en": "Heatmap",
+      "fil": "Heatmap",
+      "status": "translated"
+    },
+    "viz.time.ridges": {
+      "en": "Ridgeline",
+      "fil": "Ridgeline",
+      "status": "translated"
+    },
+    "viz.trend.scale": {
+      "en": "Scale",
+      "fil": "Sukat",
+      "status": "translated"
+    },
+    "viz.trend.values": {
+      "en": "Published values",
+      "fil": "Inilathalang halaga",
+      "status": "translated"
+    },
+    "viz.trend.indexed": {
+      "en": "Indexed (first year = 100)",
+      "fil": "Index (unang taon = 100)",
+      "status": "translated"
+    },
+    "viz.trend.indexedNote": {
+      "en": "Each line is shown relative to its own value in {year} (= 100), so a line at 80 is 20% below its {year} level.",
+      "fil": "Ipinapakita ang bawat linya kaugnay ng sarili nitong halaga noong {year} (= 100), kaya ang linya sa 80 ay 20% na mas mababa sa antas nito noong {year}.",
+      "status": "translated"
+    },
+    "viz.trend.keys": {
+      "en": "Use the left and right arrow keys to read each year.",
+      "fil": "Gamitin ang kaliwa at kanang arrow key para basahin ang bawat taon.",
+      "status": "translated"
+    },
+    "viz.heatmap.title": {
+      "en": "{indicator} by region and year",
+      "fil": "{indicator} bawat rehiyon at taon",
+      "status": "translated"
+    },
+    "viz.heatmap.subtitle": {
+      "en": "Darker cells are higher values; hatched cells have no published figure. Select a cell to show that year in every view.",
+      "fil": "Mas madilim ang selda, mas mataas ang halaga; walang inilathalang numero ang mga seldang may guhit. Pumili ng selda para ipakita ang taong iyon sa lahat ng tsart.",
+      "status": "translated"
+    },
+    "viz.heatmap.keys": {
+      "en": "Use the arrow keys to move between cells and Enter to show that year.",
+      "fil": "Gamitin ang mga arrow key para lumipat sa mga selda at Enter para ipakita ang taong iyon.",
+      "status": "translated"
+    },
+    "viz.heatmap.pick": {
+      "en": "Select to show {year} in every view",
+      "fil": "Piliin para ipakita ang {year} sa lahat ng tsart",
+      "status": "translated"
+    },
+    "viz.heatmap.showValues": {
+      "en": "Show values in cells",
+      "fil": "Ipakita ang mga halaga sa mga selda",
+      "status": "translated"
+    },
+    "viz.ridge.title": {
+      "en": "{indicator}: each region's trend",
+      "fil": "{indicator}: takbo ng bawat rehiyon",
+      "status": "translated"
+    },
+    "viz.ridge.subtitle": {
+      "en": "One ridge per region on a shared scale, so heights can be compared. A break in a ridge is a year with no published figure.",
+      "fil": "Isang ridge bawat rehiyon sa iisang sukat, kaya maihahambing ang taas. Ang putol sa ridge ay taong walang inilathalang numero.",
+      "status": "translated"
+    },
+    "viz.ridge.keys": {
+      "en": "Use the up and down arrow keys to move between regions, left and right between years.",
+      "fil": "Gamitin ang pataas at pababang arrow key para lumipat sa mga rehiyon, at ang kaliwa at kanan para sa mga taon.",
+      "status": "translated"
+    },
+    "viz.ridge.scaleNote": {
+      "en": "The tallest ridge stands for {max}. The figure to the right of each ridge is its latest value.",
+      "fil": "Ang pinakamataas na ridge ay katumbas ng {max}. Ang numero sa kanan ng bawat ridge ay ang pinakahuling halaga nito.",
+      "status": "translated"
+    },
+    "viz.method.pctChange": {
+      "en": "Change = (later value − earlier value) ÷ earlier value × 100.",
+      "fil": "Pagbabago = (huling halaga − naunang halaga) ÷ naunang halaga × 100.",
+      "status": "translated"
+    },
+    "viz.method.pointChange": {
+      "en": "Change = later percentage − earlier percentage, in percentage points.",
+      "fil": "Pagbabago = huling porsiyento − naunang porsiyento, sa percentage points.",
+      "status": "translated"
+    },
+    "viz.method.breaks": {
+      "en": "Pairs of years separated by a documented change in method are marked “not comparable” and get no bar.",
+      "fil": "Ang mga pares ng taon na pinaghihiwalay ng dokumentadong pagbabago sa paraan ay minarkahang “hindi maihahambing” at walang bar.",
+      "status": "translated"
+    },
+    "viz.method.quartiles": {
+      "en": "Quartiles use linear interpolation between ranked values (the method of the spreadsheet function QUARTILE.INC). The box spans the first to the third quartile.",
+      "fil": "Gumagamit ang quartile ng linear interpolation sa pagitan ng mga nakaranggong halaga (ang paraan ng spreadsheet function na QUARTILE.INC). Ang kahon ay mula sa unang hanggang sa ikatlong quartile.",
+      "status": "translated"
+    },
+    "viz.method.outliers": {
+      "en": "Named regions lie more than 1.5 times the height of the box beyond it (Tukey's rule). Unusual does not mean wrong: read the source notes.",
+      "fil": "Ang mga rehiyong may pangalan ay higit sa 1.5 beses ng taas ng kahon ang layo mula rito (Tukey's rule). Hindi ibig sabihin ng hindi pangkaraniwan na mali ito: basahin ang mga tala ng pinagmulan.",
+      "status": "translated"
+    },
+    "viz.method.bubbleArea": {
+      "en": "Bubble area, not radius, is proportional to the recorded count.",
+      "fil": "Ang laki (area) ng bula, hindi ang radius, ang katumbas ng naitalang bilang.",
+      "status": "translated"
+    },
+    "viz.method.logScale": {
+      "en": "Population uses a logarithmic scale so that small and large regions both fit; equal distances are equal ratios.",
+      "fil": "Gumagamit ang populasyon ng logarithmic scale para magkasya ang maliliit at malalaking rehiyon; magkapareho ang ratio ng magkakaparehong layo.",
+      "status": "translated"
+    },
+    "viz.method.classes": {
+      "en": "Five classes, each holding about the same number of region-year values over all the years shown. The map uses the same classes.",
+      "fil": "Limang klase, bawat isa ay may halos parehong dami ng halaga ng rehiyon-taon sa lahat ng taong ipinapakita. Ganito rin ang mga klase sa mapa.",
+      "status": "translated"
+    },
+    "viz.method.ridge": {
+      "en": "Ridges share one vertical scale starting at zero; no smoothing is applied.",
+      "fil": "Iisang patayong sukat na nagsisimula sa zero ang gamit ng mga ridge; walang smoothing.",
+      "status": "translated"
+    },
+    "viz.method.index": {
+      "en": "Index = value ÷ value in the base year × 100. A series is not indexed across a documented change in method.",
+      "fil": "Index = halaga ÷ halaga sa batayang taon × 100. Hindi ini-index ang serye sa kabila ng dokumentadong pagbabago sa paraan.",
+      "status": "translated"
+    },
+    "viz.mix.title": {
+      "en": "What was recorded in {year}",
+      "fil": "Ano ang naitala noong {year}",
+      "status": "translated"
+    },
+    "viz.mix.titleZoom": {
+      "en": "{group} recorded in {year}, by type",
+      "fil": "{group} na naitala noong {year}, ayon sa uri",
+      "status": "translated"
+    },
+    "viz.mix.subtitle": {
+      "en": "Every peace-and-order incident the PNP recorded ({total}), split into index and non-index crime and then by type. Area is proportional to the number recorded.",
+      "fil": "Bawat insidente ng peace and order na naitala ng PNP ({total}), hinati sa index at non-index crime at saka ayon sa uri. Katumbas ng laki ang dami ng naitala.",
+      "status": "translated"
+    },
+    "viz.mix.aria": {
+      "en": "Treemap of peace-and-order crimes recorded in {year}. Use the arrow keys to read each type, Enter to zoom into its group and Escape to zoom out.",
+      "fil": "Treemap ng mga krimen sa peace and order na naitala noong {year}. Gamitin ang mga arrow key para basahin ang bawat uri, Enter para palakihin ang grupo nito at Escape para bumalik.",
+      "status": "translated"
+    },
+    "viz.mix.tileDescribe": {
+      "en": "{name}: {value}, {shareGroup} of {group}, {shareAll} of all peace-and-order crimes",
+      "fil": "{name}: {value}, {shareGroup} ng {group}, {shareAll} ng lahat ng krimen sa peace and order",
+      "status": "translated"
+    },
+    "viz.mix.zoomOut": {
+      "en": "Back to {group}",
+      "fil": "Bumalik sa {group}",
+      "status": "translated"
+    },
+    "viz.mix.zoomHint": {
+      "en": "select to zoom in",
+      "fil": "piliin para palakihin",
+      "status": "translated"
+    },
+    "viz.mix.notItemised": {
+      "en": "Not itemised in the source",
+      "fil": "Hindi hinimay sa pinagmulan",
+      "status": "translated"
+    },
+    "viz.mix.notItemisedTip": {
+      "en": "The published total is larger than the sum of the published types by this amount.",
+      "fil": "Mas malaki ng ganitong halaga ang inilathalang kabuuan kaysa sa kabuuan ng mga inilathalang uri.",
+      "status": "translated"
+    },
+    "viz.mix.ofGroup": {
+      "en": "Share of {group}",
+      "fil": "Bahagi ng {group}",
+      "status": "translated"
+    },
+    "viz.mix.ofAll": {
+      "en": "Share of all",
+      "fil": "Bahagi ng lahat",
+      "status": "translated"
+    },
+    "viz.mix.vsPrev": {
+      "en": "Change from {year}",
+      "fil": "Pagbabago mula {year}",
+      "status": "translated"
+    },
+    "viz.mix.breakTip": {
+      "en": "The way this type is counted changed this year, so it is not compared with the year before.",
+      "fil": "Nagbago ngayong taon ang paraan ng pagbilang sa uring ito, kaya hindi ito inihahambing sa nakaraang taon.",
+      "status": "translated"
+    },
+    "viz.mix.areaNote": {
+      "en": "Small tiles are labelled in the table. Non-index crime includes many offences recorded when police make an arrest, such as drug and firearms violations, so its size reflects enforcement as well as crime.",
+      "fil": "Nasa talahanayan ang label ng maliliit na tile. Kasama sa non-index crime ang maraming paglabag na naitatala kapag may inaresto ang pulisya, gaya ng paglabag sa batas sa droga at baril, kaya sinasalamin ng laki nito ang pagpapatupad ng batas, hindi lamang ang krimen.",
+      "status": "translated"
+    },
+    "viz.mix.tableTitle": {
+      "en": "Peace-and-order crimes by type, {year}",
+      "fil": "Mga krimen sa peace and order ayon sa uri, {year}",
+      "status": "translated"
+    },
+    "viz.mix.colGroup": {
+      "en": "Group",
+      "fil": "Grupo",
+      "status": "translated"
+    },
+    "viz.mix.colShareGroup": {
+      "en": "Share of group",
+      "fil": "Bahagi ng grupo",
+      "status": "translated"
+    },
+    "viz.mix.colShareAll": {
+      "en": "Share of all",
+      "fil": "Bahagi ng lahat",
+      "status": "translated"
+    },
+    "viz.stack.title": {
+      "en": "Index crimes by type, {from}–{to}",
+      "fil": "Index crimes ayon sa uri, {from}–{to}",
+      "status": "translated"
+    },
+    "viz.stack.titleShare": {
+      "en": "Index crimes by type as a share of all index crimes, {from}–{to}",
+      "fil": "Index crimes ayon sa uri bilang bahagi ng lahat ng index crimes, {from}–{to}",
+      "status": "translated"
+    },
+    "viz.stack.subtitle": {
+      "en": "Each band is one type; the top edge is the index-crime total. Select a year to show it in the treemap.",
+      "fil": "Isang uri ang bawat banda; ang itaas na gilid ang kabuuan ng index crimes. Pumili ng taon para ipakita ito sa treemap.",
+      "status": "translated"
+    },
+    "viz.stack.show": {
+      "en": "Show",
+      "fil": "Ipakita",
+      "status": "translated"
+    },
+    "viz.stack.counts": {
+      "en": "Counts",
+      "fil": "Bilang",
+      "status": "translated"
+    },
+    "viz.stack.shares": {
+      "en": "Shares (%)",
+      "fil": "Bahagi (%)",
+      "status": "translated"
+    },
+    "viz.stack.total": {
+      "en": "Index crimes, total",
+      "fil": "Kabuuang index crimes",
+      "status": "translated"
+    },
+    "viz.stack.tableTitle": {
+      "en": "Index crimes by type and year",
+      "fil": "Index crimes ayon sa uri at taon",
+      "status": "translated"
+    },
+    "viz.stack.aria": {
+      "en": "Stacked area chart of index crimes by type.",
+      "fil": "Stacked area chart ng index crimes ayon sa uri.",
+      "status": "translated"
+    },
+    "viz.stack.keys": {
+      "en": "Use the left and right arrow keys to read each year and Enter to show it in the treemap.",
+      "fil": "Gamitin ang kaliwa at kanang arrow key para basahin ang bawat taon at Enter para ipakita ito sa treemap.",
+      "status": "translated"
+    },
+    "viz.stack.pick": {
+      "en": "Select to show {year} in the treemap",
+      "fil": "Piliin para ipakita ang {year} sa treemap",
+      "status": "translated"
+    },
+    "viz.stack.combinedNote": {
+      "en": "* Carnapping adds up the published motor-vehicle and motorcycle lines from 2023, when the PNP began counting motorcycles separately; before 2023 the motor-vehicle line already included motorcycles.",
+      "fil": "* Pinagsasama ng carnapping ang inilathalang linya ng motor vehicle at motorsiklo mula 2023, nang simulang bilangin nang hiwalay ng PNP ang mga motorsiklo; bago ang 2023, kasama na ang mga motorsiklo sa linya ng motor vehicle.",
+      "status": "translated"
+    },
+    "viz.stack.carnapping": {
+      "en": "Carnapping (all motor vehicles) *",
+      "fil": "Carnapping (lahat ng sasakyang de-motor) *",
+      "status": "translated"
+    },
+    "viz.cal.measure": {
+      "en": "Provisional · as reported",
+      "fil": "Pansamantala · ayon sa ulat",
+      "status": "translated"
+    },
+    "viz.cal.title": {
+      "en": "Focus crimes per month, as announced by the PNP",
+      "fil": "Focus crimes bawat buwan, ayon sa anunsiyo ng PNP",
+      "status": "translated"
+    },
+    "viz.cal.subtitle": {
+      "en": "One cell per month. Only {count} months have a one-month total stated in a briefing; the rest are hatched rather than estimated. Totals for longer periods are listed under the months they cover.",
+      "fil": "Isang selda bawat buwan. {count} buwan lamang ang may kabuuang pang-isang buwan na binanggit sa isang briefing; may guhit ang iba sa halip na tantiyahin. Nakalista sa ilalim ng mga buwang saklaw nito ang mga kabuuan para sa mas mahahabang panahon.",
+      "status": "translated"
+    },
+    "viz.cal.none": {
+      "en": "No figure announced",
+      "fil": "Walang inanunsiyong numero",
+      "status": "translated"
+    },
+    "viz.cal.notYet": {
+      "en": "Not yet reported",
+      "fil": "Wala pang ulat",
+      "status": "translated"
+    },
+    "viz.cal.spansLabel": {
+      "en": "Totals announced for longer periods in {year}",
+      "fil": "Mga kabuuang inanunsiyo para sa mas mahahabang panahon noong {year}",
+      "status": "translated"
+    },
+    "viz.cal.note": {
+      "en": "The small numbers point to the news report each figure was read from. Figures are never added up or split: a total for several months is shown only for those months together. Daily figures are not published openly.",
+      "fil": "Tinutukoy ng maliliit na numero ang ulat ng balita kung saan binasa ang bawat numero. Hindi kailanman pinagsasama o hinahati ang mga numero: ipinapakita lamang nang magkakasama ang kabuuan para sa ilang buwan. Hindi hayagang inilalathala ang mga pang-araw-araw na numero.",
+      "status": "translated"
+    },
+    "viz.standing.h": {
+      "en": "Compared with other regions",
+      "fil": "Kumpara sa ibang rehiyon",
+      "status": "translated"
+    },
+    "viz.standing.meta": {
+      "en": "Latest year for each indicator",
+      "fil": "Pinakahuling taon ng bawat indicator",
+      "status": "translated"
+    },
+    "viz.standing.summary.above": {
+      "en": "{value} in {year}: above the median of the {count} regions ({median}).",
+      "fil": "{value} noong {year}: mas mataas sa median ng {count} rehiyon ({median}).",
+      "status": "translated"
+    },
+    "viz.standing.summary.below": {
+      "en": "{value} in {year}: below the median of the {count} regions ({median}).",
+      "fil": "{value} noong {year}: mas mababa sa median ng {count} rehiyon ({median}).",
+      "status": "translated"
+    },
+    "viz.standing.summary.equal": {
+      "en": "{value} in {year}: equal to the median of the {count} regions ({median}).",
+      "fil": "{value} noong {year}: kapareho ng median ng {count} rehiyon ({median}).",
+      "status": "translated"
+    },
+    "viz.standing.national.above": {
+      "en": "Above the national figure ({national}).",
+      "fil": "Mas mataas sa pambansang numero ({national}).",
+      "status": "translated"
+    },
+    "viz.standing.national.below": {
+      "en": "Below the national figure ({national}).",
+      "fil": "Mas mababa sa pambansang numero ({national}).",
+      "status": "translated"
+    },
+    "viz.standing.national.equal": {
+      "en": "Equal to the national figure ({national}).",
+      "fil": "Kapareho ng pambansang numero ({national}).",
+      "status": "translated"
+    },
+    "viz.standing.this": {
+      "en": "This region",
+      "fil": "Ang rehiyong ito",
+      "status": "translated"
+    },
+    "viz.standing.others": {
+      "en": "Other regions",
+      "fil": "Ibang rehiyon",
+      "status": "translated"
+    },
+    "viz.standing.band": {
+      "en": "Middle half of regions and median",
+      "fil": "Gitnang kalahati ng mga rehiyon at median",
+      "status": "translated"
+    },
+    "viz.standing.note": {
+      "en": "Rates and percentages only, so regions of different size can be compared. Being above or below the median describes recorded figures, not how safe a place is.",
+      "fil": "Mga antas at porsiyento lamang, kaya maihahambing ang mga rehiyong magkakaiba ang laki. Inilalarawan ng pagiging mas mataas o mas mababa sa median ang mga naitalang numero, hindi kung gaano kaligtas ang isang lugar.",
+      "status": "translated"
+    },
+    "viz.mix.colType": {
+      "en": "Type",
+      "fil": "Uri",
+      "status": "translated"
+    },
+    "viz.ridge.tooShort": {
+      "en": "Ridgelines need at least three years of regional figures to show a trend; this indicator has {count}. The heatmap and lines show every year that is published.",
+      "fil": "Kailangan ng ridgeline ng hindi bababa sa tatlong taon ng numero ng rehiyon para makita ang takbo; {count} lamang ang mayroon ang indicator na ito. Ipinapakita ng heatmap at mga linya ang bawat taong may inilathalang numero.",
+      "status": "translated"
+    },
+    "viz.ridge.tryLongest": {
+      "en": "Show the murder rate, the longest regional series",
+      "fil": "Ipakita ang antas ng murder, ang pinakamahabang serye ng rehiyon",
+      "status": "translated"
+    },
+    "method.charts.h": {
+      "en": "How the charts work",
+      "fil": "Paano gumagana ang mga tsart",
+      "status": "translated"
+    },
+    "method.charts.intro": {
+      "en": "Every chart draws only published figures, says what it counts (recorded incidents, a rate per 100,000 people, a percentage or a survey estimate), and lists its source, period, coverage, dates and method under “About this chart”. Every chart can also be read as a table, and every interactive chart works with a keyboard.",
+      "fil": "Mga inilathalang numero lamang ang iginuguhit ng bawat tsart, sinasabi nito kung ano ang binibilang (naitalang insidente, antas bawat 100,000 katao, porsiyento o tantiya mula sa survey), at inililista nito ang pinagmulan, panahon, saklaw, petsa at paraan sa ilalim ng “Tungkol sa tsart na ito”. Mababasa rin bilang talahanayan ang bawat tsart, at gumagana sa keyboard ang bawat interactive na tsart.",
+      "status": "translated"
+    },
+    "method.charts.1": {
+      "en": "<strong>Map and heatmap.</strong> Only rates and percentages are mapped, never counts. Colours come from five classes that each hold about the same number of region-year values; the map and the heatmap share the same classes across all years, so a colour always means the same range. Hatched areas have no published figure.",
+      "fil": "<strong>Mapa at heatmap.</strong> Mga antas at porsiyento lamang ang inilalagay sa mapa, hindi kailanman ang bilang. Nagmumula ang mga kulay sa limang klase na bawat isa ay may halos parehong dami ng halaga ng rehiyon-taon; iisang hanay ng klase ang gamit ng mapa at ng heatmap sa lahat ng taon, kaya iisang saklaw ang ibig sabihin ng bawat kulay. Walang inilathalang numero ang mga lugar na may guhit.",
+      "status": "translated"
+    },
+    "method.charts.2": {
+      "en": "<strong>Change between two years.</strong> Percent change for counts and rates, and the difference in percentage points for percentages. A pair of years separated by a documented change in method is shown as “not comparable”, never as a bar. A change in a recorded figure can come from reporting, recording or police activity, not only from crime.",
+      "fil": "<strong>Pagbabago sa pagitan ng dalawang taon.</strong> Porsiyento ng pagbabago para sa bilang at antas, at ang diperensiya sa percentage points para sa mga porsiyento. Ipinapakitang “hindi maihahambing”, hindi kailanman bilang bar, ang pares ng taon na pinaghihiwalay ng dokumentadong pagbabago sa paraan. Ang pagbabago sa naitalang numero ay maaaring dulot ng pag-uulat, pagtatala o gawain ng pulisya, hindi lamang ng krimen.",
+      "status": "translated"
+    },
+    "method.charts.3": {
+      "en": "<strong>Spread across regions.</strong> Each region is a dot. The box spans the first to the third quartile (linear interpolation, as in the spreadsheet function QUARTILE.INC) and the line inside it is the median. Regions more than 1.5 times the box height beyond the box are named (Tukey's rule): unusual among the regions compared, which is a reason to read the source notes, not a verdict on the place.",
+      "fil": "<strong>Agwat ng mga rehiyon.</strong> Isang tuldok ang bawat rehiyon. Mula sa unang hanggang sa ikatlong quartile ang kahon (linear interpolation, gaya ng spreadsheet function na QUARTILE.INC) at ang linya sa loob nito ay ang median. Pinapangalanan ang mga rehiyong higit sa 1.5 beses ng taas ng kahon ang layo mula rito (Tukey's rule): hindi pangkaraniwan sa mga rehiyong inihahambing, na dahilan para basahin ang mga tala ng pinagmulan, hindi hatol sa lugar.",
+      "status": "translated"
+    },
+    "method.charts.4": {
+      "en": "<strong>Population, count and rate.</strong> Population runs across on a logarithmic scale, the rate runs up, and the area of each bubble (not its radius) is the recorded count. It is offered only for rates that CrimeWatch computes from a count and the same population, so the three numbers agree. It shows why counts and rates rank regions differently; it does not show that population causes crime.",
+      "fil": "<strong>Populasyon, bilang at antas.</strong> Pahalang ang populasyon sa logarithmic scale, pataas ang antas, at ang area ng bawat bula (hindi ang radius nito) ang naitalang bilang. Inaalok lamang ito para sa mga antas na kinukuwenta ng CrimeWatch mula sa isang bilang at sa parehong populasyon, kaya nagtutugma ang tatlong numero. Ipinapakita nito kung bakit magkaiba ang ayos ng mga rehiyon ayon sa bilang at ayon sa antas; hindi nito ipinapakitang ang populasyon ang sanhi ng krimen.",
+      "status": "translated"
+    },
+    "method.charts.5": {
+      "en": "<strong>Lines, ridgeline and index.</strong> Lines connect published years only and break where a year is missing. The ridgeline draws each region's own series on one shared scale starting at zero, without smoothing. The indexed view divides each series by its value in the first year all series share (= 100) and is never computed across a change in method.",
+      "fil": "<strong>Linya, ridgeline at index.</strong> Pinagdudugtong lamang ng mga linya ang mga taong may inilathalang numero at pinuputol kung saan may nawawalang taon. Iginuguhit ng ridgeline ang sariling serye ng bawat rehiyon sa iisang sukat na nagsisimula sa zero, nang walang smoothing. Hinahati ng indexed view ang bawat serye sa halaga nito sa unang taong pareho ng lahat ng serye (= 100) at hindi kailanman kinukuwenta sa kabila ng pagbabago sa paraan.",
+      "status": "translated"
+    },
+    "method.charts.6": {
+      "en": "<strong>Treemap and stacked area.</strong> Tile and band sizes are proportional to the published counts by crime type. The types add up exactly to the published index and non-index totals in every year (a test checks this); if they ever did not, the difference would be shown as its own “not itemised” tile. The only combined series is carnapping, the sum of the motor-vehicle and motorcycle lines from 2023, when the PNP began publishing them separately.",
+      "fil": "<strong>Treemap at stacked area.</strong> Katumbas ng inilathalang bilang ayon sa uri ng krimen ang laki ng tile at banda. Eksaktong nagsusuma sa inilathalang kabuuan ng index at non-index ang mga uri sa bawat taon (sinusuri ito ng isang test); kung hindi man, ipapakita ang diperensiya bilang sariling tile na “hindi hinimay”. Ang carnapping lamang ang pinagsamang serye: ang kabuuan ng linya ng motor vehicle at motorsiklo mula 2023, nang simulang ilathala ng PNP nang hiwalay ang mga ito.",
+      "status": "translated"
+    },
+    "method.charts.7": {
+      "en": "<strong>Monthly calendar.</strong> Shows the one-month focus-crime totals the PNP has stated in briefings, as reported in the news. Months without a stated figure are hatched, totals for longer periods are kept whole, and conflicting figures for the same month are both shown.",
+      "fil": "<strong>Buwanang kalendaryo.</strong> Ipinapakita ang mga kabuuan ng focus crimes para sa isang buwan na binanggit ng PNP sa mga briefing, ayon sa ulat ng balita. May guhit ang mga buwang walang binanggit na numero, buo ang mga kabuuan para sa mas mahahabang panahon, at parehong ipinapakita ang magkasalungat na numero para sa iisang buwan.",
+      "status": "translated"
+    },
+    "method.charts.8": {
+      "en": "<strong>Colour, motion and access.</strong> Colours come from the BetterGov.PH palette and were checked for colour-vision deficiency; colour is never the only cue, because values, labels or tables always carry the same information. Movement only ever shows a change from one correct state to another, ends on the exact value, and is switched off when your device asks for reduced motion.",
+      "fil": "<strong>Kulay, galaw at akses.</strong> Nagmumula ang mga kulay sa palette ng BetterGov.PH at sinuri para sa color-vision deficiency; hindi kailanman ang kulay lamang ang palatandaan, dahil laging dala rin ng mga halaga, label o talahanayan ang parehong impormasyon. Ipinapakita lamang ng galaw ang pagbabago mula sa isang tamang kalagayan patungo sa isa pa, nagtatapos sa eksaktong halaga, at pinapatay kapag humiling ang iyong device ng reduced motion.",
+      "status": "translated"
+    },
+    "method.charts.notShown": {
+      "en": "Some charts are not offered because the data for them does not exist in open, official form:",
+      "fil": "May ilang tsart na hindi inaalok dahil walang bukas at opisyal na datos para sa mga ito:",
+      "status": "translated"
+    },
+    "method.charts.not.1": {
+      "en": "Daily or weekly patterns: no daily or weekly crime figures are published openly.",
+      "fil": "Pang-araw-araw o lingguhang padron: walang hayagang inilalathalang pang-araw-araw o lingguhang numero ng krimen.",
+      "status": "translated"
+    },
+    "method.charts.not.2": {
+      "en": "Maps or comparisons below the region: the official crime tables stop at the region; provinces and cities carry population figures only.",
+      "fil": "Mapa o paghahambing sa ibaba ng rehiyon: hanggang rehiyon lamang ang opisyal na talahanayan ng krimen; numero ng populasyon lamang ang mayroon ang mga lalawigan at lungsod.",
+      "status": "translated"
+    },
+    "method.charts.not.3": {
+      "en": "Population density: this site uses no official land-area figures.",
+      "fil": "Densidad ng populasyon: walang opisyal na numero ng sukat ng lupa na ginagamit ang site na ito.",
+      "status": "translated"
+    },
+    "method.charts.not.4": {
+      "en": "Forecasts, fitted trend lines or smoothed curves: the charts show published figures only.",
+      "fil": "Mga forecast, fitted trend line o smoothed curve: mga inilathalang numero lamang ang ipinapakita ng mga tsart.",
+      "status": "translated"
+    },
+    "gate.fullTerms": {
+      "en": "Read the full disclaimer",
+      "fil": "Basahin ang buong paunawa",
+      "status": "translated"
+    },
+    "gate.declineHint": {
+      "en": "Declining leaves CrimeWatch and opens a blank page. Nothing is saved, and you will be asked again next time.",
+      "fil": "Kapag tumanggi ka, aalis ka sa CrimeWatch at magbubukas ang isang blangkong pahina. Walang itinatabi, at tatanungin ka muli sa susunod.",
+      "status": "translated"
+    },
+    "gate.noscript.title": {
+      "en": "JavaScript is needed to continue",
+      "fil": "Kailangan ng JavaScript para magpatuloy",
+      "status": "translated"
+    },
+    "gate.noscript.body": {
+      "en": "CrimeWatch shows its pages only after you read and acknowledge its data disclaimer, and it needs JavaScript to show the disclaimer and record your acknowledgment in this browser. Turn on JavaScript, then reload this page.",
+      "fil": "Ipinapakita lamang ng CrimeWatch ang mga pahina nito kapag nabasa at kinilala mo na ang paunawa nito sa datos, at kailangan nito ng JavaScript para ipakita ang paunawa at itala ang iyong pagkilala sa browser na ito. Buksan ang JavaScript, saka i-reload ang pahinang ito.",
       "status": "translated"
     }
   }

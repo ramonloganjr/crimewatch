@@ -1,7 +1,7 @@
 /**
  * The dashboard map must work with a keyboard alone: a reader can Tab to a
- * region, press Enter to add it to the comparison, and see it in the trend
- * chart and the shareable URL.
+ * region, press Enter to add it to the comparison, and see it in the
+ * highlighted regions every chart uses and in the shareable URL.
  */
 import { test, expect } from '@playwright/test';
 
@@ -30,5 +30,6 @@ test('a map region can be selected with the keyboard', async ({ page }) => {
 
   await expect(page).toHaveURL(/[?&]c=[a-z0-9-]+/);
   await expect(focused).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.getByRole('list', { name: 'Legend' })).toContainText(name);
+  // The region joins the one selection every chart on the page uses.
+  await expect(page.getByRole('list', { name: 'Highlighted regions' })).toContainText(name);
 });

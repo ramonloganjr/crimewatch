@@ -2,17 +2,37 @@
  * Interactive public safety dashboard. Loads the static data API
  * (/data/v1/dashboard.json) and the regional geometry, keeps its state in
  * the URL so every view can be shared, and exports exactly what it shows.
+ *
+ * One row of filters (indicator, year, comparison year) scopes every view
+ * below it, and the views are linked: pointing at a region in any chart
+ * highlights it in all of them, and up to four selected regions keep their
+ * colour everywhere (a colour follows its region, never its position).
+ *
+ * Views: map and table · region details (drill-down) · change between two
+ * years · spread across regions · size and rate · over time (lines,
+ * heatmap or ridgeline). Views below the first screen are drawn when they
+ * come into view.
  */
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { Topology } from 'topojson-specification';
-import { ArrowDownIcon, ArrowUpIcon, CopyIcon, DownloadIcon, InfoIcon, TriangleAlertIcon, XIcon } from 'lucide-react';
+import { ArrowDownIcon, ArrowRightIcon, ArrowUpIcon, CopyIcon, DownloadIcon, InfoIcon, TriangleAlertIcon, XIcon } from 'lucide-react';
 import type { Indicator, Observation, QaIssue, Region } from '../../lib/types';
-import { flagLabel, formatChange, formatPointChange, formatValue, noData, statusLabel, statusShort, unitLabel } from '../../lib/format';
-import { getI18n, type Key, type Lang } from '../../i18n/client';
+import { flagLabel, formatChange, formatDate, formatPointChange, formatValue, noData, statusLabel, statusShort, unitLabel } from '../../lib/format';
+import { getI18n, hasKey, type Key, type Lang } from '../../i18n/client';
 import { qaMessage } from '../../lib/quality-rules';
+import { changeBetween, quantileBreaks, summarize, type Change } from '../../lib/stats';
+import { CATEGORICAL, NATIONAL, SEQUENTIAL } from '../../lib/viz';
 import ChoroplethMap, { type MapDatum } from './ChoroplethMap';
 import ErrorBoundary from './ErrorBoundary';
 import TrendChart, { type TrendSeries } from './TrendChart';
+import { ChartFrame, Legend, Segmented, type ChartMeta } from '../charts/Frame';
+import { useConsent, useInView } from '../charts/hooks';
+import Heatmap from '../charts/Heatmap';
+import Ridgeline from '../charts/Ridgeline';
+import DivergingBars, { type ChangeRow } from '../charts/DivergingBars';
+import Distribution from '../charts/Distribution';
+import Bubble, { type BubbleDatum } from '../charts/Bubble';
+import type { Cell, RegionPeriodData, RowDef } from '../charts/types';
 
 interface Bundle {
   generatedAt: string;
@@ -22,11 +42,11 @@ interface Bundle {
   completeness: Record<string, Record<string, number>>;
   seriesBreaks: { id: string; indicators: string[]; year: number; note: string; source: string }[];
   issues: QaIssue[];
-  datasets: { id: string; title: string; table: string; webUrl: string; sourceLine: string; sourceLastUpdated: string | null }[];
+  datasets: { id: string; title: string; table: string; webUrl: string; sourceLine: string; sourceLastUpdated: string | null; retrievedAt?: string }[];
+  places?: { s: string; n: string; t: string; r: string; pop: number | null }[];
 }
 
-const SERIES_COLORS = ['#0b4fd9', '#eb6834', '#1baf7a', '#eda100'];
-const NATIONAL_COLOR = '#0c1b33';
+type TimeView = 'lines' | 'heatmap' | 'ridges';
 const MAX_COMPARE = 4;
 const GROUP_KEY: Record<string, Key> = {
   'peace-and-order': 'group.peace-and-order',
@@ -38,6 +58,13 @@ const GROUP_KEY: Record<string, Key> = {
   'women-and-children': 'group.women-and-children',
   jails: 'group.jails',
   spending: 'group.spending',
+};
+/** Rates computed from a count and the same population base, so a bubble chart can show all three. */
+const COUNT_FOR: Record<string, string> = {
+  poi_rate: 'poi_total',
+  poi_index_rate: 'poi_index',
+  poi_nonindex_rate: 'poi_nonindex',
+  all_incidents_rate: 'all_incidents',
 };
 const DEFAULT_INDICATOR = 'poi_index_rate';
 const hasValue = (o?: Observation) => !!o && (o.s === 'ok' || o.s === 'zero');
@@ -57,9 +84,16 @@ function isBundle(b: unknown): b is Bundle {
 }
 
 function readUrl() {
-  if (typeof window === 'undefined') return { i: DEFAULT_INDICATOR, y: '', c: [] as string[] };
+  if (typeof window === 'undefined') return { i: DEFAULT_INDICATOR, y: '', b: '', c: [] as string[], v: 'lines' as TimeView };
   const q = new URLSearchParams(window.location.search);
-  return { i: q.get('i') ?? DEFAULT_INDICATOR, y: q.get('y') ?? '', c: (q.get('c') ?? '').split(',').filter(Boolean) };
+  const v = q.get('v');
+  return {
+    i: q.get('i') ?? DEFAULT_INDICATOR,
+    y: q.get('y') ?? '',
+    b: q.get('b') ?? '',
+    c: (q.get('c') ?? '').split(',').filter(Boolean).slice(0, MAX_COMPARE),
+    v: (v === 'heatmap' || v === 'ridges' ? v : 'lines') as TimeView,
+  };
 }
 
 function download(name: string, text: string, type: string) {
@@ -73,6 +107,34 @@ function download(name: string, text: string, type: string) {
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 
+/** Draws its children once they come near the viewport; until then, a placeholder of the same height. */
+function Reveal({ children, minHeight, id }: { children: ReactNode; minHeight: number; id?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const seen = useInView(ref, '300px');
+  return (
+    <div ref={ref} id={id} data-reveal={seen ? 'shown' : 'waiting'} style={seen ? undefined : { minHeight }}>
+      {seen ? children : <div aria-hidden="true" className="h-full bg-ed-paper-2" style={{ minHeight }} />}
+    </div>
+  );
+}
+
+function Section({ id, title, lede, children, aside }: { id: string; title: string; lede?: string; children: ReactNode; aside?: ReactNode }) {
+  return (
+    <section aria-labelledby={`${id}-h`} className="mt-12 border-t border-ed-rule pt-8">
+      <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h3 id={`${id}-h`} className="font-serif-ed text-[20px] font-semibold text-ed-ink">
+            {title}
+          </h3>
+          {lede && <p className="m-0 mt-1 max-w-measure text-[14px] leading-relaxed text-ed-ink-2">{lede}</p>}
+        </div>
+        {aside}
+      </div>
+      {children}
+    </section>
+  );
+}
+
 function DashboardView({ lang: langProp }: { lang?: Lang }) {
   const { lang, t, path, pick, note } = getI18n(langProp);
   const groupLabel = (g: string) => (GROUP_KEY[g] ? t(GROUP_KEY[g]) : g);
@@ -82,12 +144,23 @@ function DashboardView({ lang: langProp }: { lang?: Lang }) {
   const initial = useMemo(readUrl, []);
   const [ind, setInd] = useState(initial.i);
   const [year, setYear] = useState(initial.y);
+  const [baseYear, setBaseYear] = useState(initial.b);
   const [compare, setCompare] = useState<string[]>(initial.c);
+  // Colour slot per selected region: kept when other regions are removed.
+  const [slots, setSlots] = useState<Record<string, number>>(() => Object.fromEntries(initial.c.map((s, i) => [s, i])));
+  const [view, setView] = useState<TimeView>(initial.v);
+  const [indexed, setIndexed] = useState(false);
+  const [showValues, setShowValues] = useState(false);
+  const [hoverRow, setHoverRow] = useState<string | null>(null);
+  const [picked, setPicked] = useState<string | null>(null);
   const [sort, setSort] = useState<{ key: 'region' | 'value'; dir: 1 | -1 }>({ key: 'region', dir: 1 });
   const [announce, setAnnounce] = useState('');
   const [attempt, setAttempt] = useState(0);
+  // Nothing is fetched until the data disclaimer has been acknowledged.
+  const consented = useConsent();
 
   useEffect(() => {
+    if (!consented) return;
     const ctrl = new AbortController();
     let cancelled = false;
     let timedOut = false;
@@ -115,7 +188,7 @@ function DashboardView({ lang: langProp }: { lang?: Lang }) {
       ctrl.abort();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [attempt]);
+  }, [attempt, consented]);
 
   const regions = bundle?.regions ?? [];
   const slugToCode = useMemo(() => new Map(regions.map(r => [r.slug, r.psgc])), [regions]);
@@ -138,7 +211,13 @@ function DashboardView({ lang: langProp }: { lang?: Lang }) {
     return [...new Set(bundle.observations.filter(o => o.i === indicator.id && o.g !== 'PH' && hasValue(o)).map(o => o.p))].sort();
   }, [bundle, indicator]);
   const activeYear = years.includes(year) ? year : years.at(-1) ?? '';
+  const baseOptions = years.filter(y => y < activeYear);
+  const activeBase = baseOptions.includes(baseYear) ? baseYear : baseOptions.at(-1) ?? '';
   const compareCodes = compare.map(s => slugToCode.get(s)).filter((c): c is string => !!c);
+  const colorOf = (code: string) => {
+    const r = codeToRegion.get(code);
+    return r && r.slug in slots ? CATEGORICAL[slots[r.slug]!] : undefined;
+  };
 
   // Keep the URL in step with the view so it can be shared.
   useEffect(() => {
@@ -146,9 +225,12 @@ function DashboardView({ lang: langProp }: { lang?: Lang }) {
     const q = new URLSearchParams();
     q.set('i', indicator.id);
     q.set('y', activeYear);
+    if (activeBase && activeBase !== baseOptions.at(-1)) q.set('b', activeBase);
     if (compare.length) q.set('c', compare.join(','));
+    if (view !== 'lines') q.set('v', view);
     window.history.replaceState(null, '', `${window.location.pathname}?${q.toString()}`);
-  }, [indicator, activeYear, compare]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [indicator, activeYear, activeBase, compare, view]);
 
   // Pages that carry the same figures without this component.
   const fallback = (
@@ -183,7 +265,8 @@ function DashboardView({ lang: langProp }: { lang?: Lang }) {
         <span className="visually-hidden">{t('dash.loading')}</span>
         {/* Placeholder in the shape of the filters, map and table, so the page does not jump when the data arrives. */}
         <div aria-hidden="true" className="animate-pulse motion-reduce:animate-none">
-          <div className="grid gap-4 border-y border-ed-ink py-5 md:grid-cols-[2fr_1fr_auto]">
+          <div className="grid gap-4 border-y border-ed-ink py-5 md:grid-cols-[2fr_1fr_1fr_auto]">
+            <div className="h-11 bg-ed-paper-3" />
             <div className="h-11 bg-ed-paper-3" />
             <div className="h-11 bg-ed-paper-3" />
             <div className="h-11 w-64 bg-ed-paper-3 max-md:w-full" />
@@ -213,8 +296,16 @@ function DashboardView({ lang: langProp }: { lang?: Lang }) {
     );
   const requestedYearMissing = !!year && year !== activeYear;
 
+  /* ------------------------------------------------------------ data access */
   const unit = indicator.unit;
+  const fmt = (v: number) => formatValue(v, unit);
   const get = (g: string, p = activeYear) => index.get(`${indicator.id}|${g}|${p}`);
+  const cellOf = (g: string, p: string): Cell | undefined => {
+    const o = get(g, p);
+    return o ? { v: hasValue(o) ? o.v : null, s: o.s, ...(o.f ? { flags: o.f } : {}) } : undefined;
+  };
+  const breaks = bundle.seriesBreaks.filter(b => b.indicators.includes(indicator.id));
+  const breakYears = breaks.map(b => b.year);
   const prevYear = String(Number(activeYear) - 1);
   const changeOf = (g: string) => {
     const cur = get(g);
@@ -227,18 +318,26 @@ function DashboardView({ lang: langProp }: { lang?: Lang }) {
   const toggle = (code: string) => {
     const r = codeToRegion.get(code);
     if (!r) return;
-    setCompare(prev => {
-      if (prev.includes(r.slug)) {
-        setAnnounce(t('dash.removed', { name: r.name }));
-        return prev.filter(s => s !== r.slug);
-      }
-      if (prev.length >= MAX_COMPARE) {
-        setAnnounce(t('dash.max', { max: MAX_COMPARE }));
-        return prev;
-      }
-      setAnnounce(t('dash.added', { name: r.name }));
-      return [...prev, r.slug];
-    });
+    setPicked(code);
+    if (compare.includes(r.slug)) {
+      setAnnounce(t('dash.removed', { name: r.name }));
+      setCompare(prev => prev.filter(s => s !== r.slug));
+      setSlots(prev => {
+        const next = { ...prev };
+        delete next[r.slug];
+        return next;
+      });
+      return;
+    }
+    if (compare.length >= MAX_COMPARE) {
+      setAnnounce(t('dash.max', { max: MAX_COMPARE }));
+      return;
+    }
+    const used = new Set(Object.values(slots));
+    const slot = [0, 1, 2, 3].find(i => !used.has(i)) ?? 0;
+    setAnnounce(t('dash.added', { name: r.name }));
+    setCompare(prev => [...prev, r.slug]);
+    setSlots(prev => ({ ...prev, [r.slug]: slot }));
   };
 
   const tableRegions = regions.filter(r => get(r.psgc) || r.mapped);
@@ -249,6 +348,15 @@ function DashboardView({ lang: langProp }: { lang?: Lang }) {
     return (va - vb) * sort.dir;
   });
   if (sort.key === 'region' && sort.dir === -1) sorted.reverse();
+
+  // One set of colour classes for every year, shared by the map and the heatmap.
+  // Classes come from the regional values; the legend's range also covers the
+  // national row of the heatmap, so no value is ever outside its class label.
+  const pooled = bundle.observations.filter(o => o.i === indicator.id && o.g !== 'PH' && hasValue(o) && codeToRegion.get(o.g)?.mapped).map(o => o.v!);
+  const shown = [...pooled, ...bundle.observations.filter(o => o.i === indicator.id && o.g === 'PH' && hasValue(o)).map(o => o.v!)];
+  const sharedBreaks = quantileBreaks(pooled);
+  const domain: [number, number] | undefined = pooled.length ? [Math.min(...pooled), Math.max(...pooled)] : undefined;
+  const heatDomain: [number, number] | undefined = shown.length ? [Math.min(...shown), Math.max(...shown)] : undefined;
 
   const mapData: Record<string, MapDatum | undefined> = {};
   for (const r of regions) {
@@ -265,31 +373,94 @@ function DashboardView({ lang: langProp }: { lang?: Lang }) {
     {
       id: 'PH',
       label: t('geo.philippines'),
-      color: NATIONAL_COLOR,
+      color: NATIONAL,
       reference: true,
       points: allYears.map(p => {
         const o = get('PH', p);
         return { p, v: hasValue(o) ? o!.v : null, s: o?.s ?? 'not_available', ...(o?.f ? { flags: o.f } : {}) };
       }),
     },
-    ...compareCodes.map((code, i) => ({
+    ...compareCodes.map(code => ({
       id: code,
       label: codeToRegion.get(code)!.name,
-      color: SERIES_COLORS[i]!,
+      color: colorOf(code)!,
       points: allYears.map(p => {
         const o = get(code, p);
         return { p, v: hasValue(o) ? o!.v : null, s: o?.s ?? 'not_available', ...(o?.f ? { flags: o.f } : {}) };
       }),
     })),
   ];
-  const breaks = bundle.seriesBreaks.filter(b => b.indicators.includes(indicator.id));
   const datasets = bundle.datasets.filter(d => indicator.datasets.includes(d.id));
   const yearIssues = bundle.issues.filter(i => i.indicator === indicator.id && i.period === activeYear);
 
-  const exportRows = [
-    { psgc: 'PH', name: 'Philippines' },
-    ...tableRegions.map(r => ({ psgc: r.psgc, name: r.name })),
-  ].map(r => {
+  /* ---------------------------------------------- shared region × year model */
+  const chartRegions = regions.filter(r => allYears.some(p => get(r.psgc, p)) || r.mapped);
+  const rows: RowDef[] = chartRegions.map(r => ({ id: r.psgc, label: r.name, short: r.short, ...(colorOf(r.psgc) ? { color: colorOf(r.psgc)! } : {}) }));
+  const describe = (g: string, p: string) => {
+    const name = g === 'PH' ? t('geo.philippines') : names[g] ?? g;
+    const c = cellOf(g, p);
+    if (!c) return t('map.noDataYear', { name, year: p });
+    if (c.v === null) return t('map.statusYear', { name, status: statusLabel(c.s, lang).toLowerCase(), year: p });
+    return t('map.valueYear', { name, value: fmt(c.v), year: p });
+  };
+  const grid = (cols: string[]): RegionPeriodData => ({ rows, cols, get: cellOf, national: p => cellOf('PH', p), unit, describe, format: fmt });
+  const unitText = unitLabel(unit, lang);
+  const measureKey = `viz.measure.${indicator.measure}`;
+  const measure = hasKey(measureKey) ? t(measureKey) : unitText;
+  const meta = (extra: Partial<ChartMeta> = {}): ChartMeta => ({
+    sources: datasets.map(d => ({ label: d.sourceLine, table: d.table, href: d.webUrl })),
+    period: allYears.length ? `${allYears[0]}–${allYears.at(-1)}` : activeYear,
+    unit: unitText,
+    updated: datasets.map(d => d.sourceLastUpdated).filter(Boolean).sort().at(-1) ? formatDate(datasets.map(d => d.sourceLastUpdated).filter(Boolean).sort().at(-1)!, lang) : undefined,
+    retrieved: datasets.map(d => d.retrievedAt).filter(Boolean).sort().at(-1) ? formatDate(datasets.map(d => d.retrievedAt).filter(Boolean).sort().at(-1)!, lang) : undefined,
+    notes: [indicator.caveat ? pick(indicator, 'caveat')! : '', ...breaks.map(b => `${b.year}: ${note(b)}`)].filter(Boolean),
+    ...extra,
+  });
+  const coverage = (p: string) => t('viz.meta.coverageRegions', { count: rows.filter(r => hasValue(get(r.id, p))).length, total: rows.length, year: p });
+
+  /* ------------------------------------------------------- change by region */
+  const percent = unit === 'percent';
+  const toRow = (g: string, label: string, short: string): ChangeRow => {
+    const a = get(g, activeBase);
+    const b = get(g);
+    const change: Change = activeBase
+      ? changeBetween(hasValue(a) ? a!.v : null, hasValue(b) ? b!.v : null, { percent, breakYears, fromPeriod: activeBase, toPeriod: activeYear })
+      : { kind: 'missing' };
+    return { id: g, label, short, ...(colorOf(g) ? { color: colorOf(g)! } : {}), change, fromText: hasValue(a) ? fmt(a!.v!) : '—', toText: hasValue(b) ? fmt(b!.v!) : '—' };
+  };
+  const changeRows = rows
+    .map(r => toRow(r.id, r.label, r.short))
+    .sort((a, b) => {
+      const va = a.change.kind === 'pct' || a.change.kind === 'points' ? a.change.value : -Infinity;
+      const vb = b.change.kind === 'pct' || b.change.kind === 'points' ? b.change.value : -Infinity;
+      return vb - va;
+    });
+  const higherCount = changeRows.filter(r => (r.change.kind === 'pct' || r.change.kind === 'points') && r.change.value > 0).length;
+  const lowerCount = changeRows.filter(r => (r.change.kind === 'pct' || r.change.kind === 'points') && r.change.value < 0).length;
+
+  /* --------------------------------------------------------- size and rate */
+  const countId = COUNT_FOR[indicator.id];
+  const countInd = countId ? bundle.indicators.find(i => i.id === countId) : undefined;
+  const bubbleData: BubbleDatum[] = countId
+    ? rows.flatMap(r => {
+        const rate = get(r.id);
+        const count = index.get(`${countId}|${r.id}|${activeYear}`);
+        const pop = index.get(`population_base|${r.id}|${activeYear}`);
+        return hasValue(rate) && hasValue(count) && hasValue(pop) && pop!.v! > 0
+          ? [{ id: r.id, label: r.label, short: r.short, ...(r.color ? { color: r.color } : {}), rate: rate!.v!, count: count!.v!, population: pop!.v! }]
+          : [];
+      })
+    : [];
+  const natRate = get('PH');
+
+  /* -------------------------------------------------- region details panel */
+  const focus = hoverRow ?? picked ?? compareCodes.at(-1) ?? null;
+  const focusRegion = focus ? codeToRegion.get(focus) : undefined;
+  const focusPlaces = focusRegion ? (bundle.places ?? []).filter(p => p.r === focusRegion.psgc).sort((a, b) => (b.pop ?? 0) - (a.pop ?? 0)) : [];
+  const yearStats = summarize(rows.map(r => get(r.id)).map(o => (hasValue(o) ? o!.v : null)));
+
+  /* ----------------------------------------------------------------- export */
+  const exportRows = [{ psgc: 'PH', name: 'Philippines' }, ...tableRegions.map(r => ({ psgc: r.psgc, name: r.name }))].map(r => {
     const o = get(r.psgc);
     return {
       indicator: indicator.id,
@@ -316,6 +487,10 @@ function DashboardView({ lang: langProp }: { lang?: Lang }) {
 
   const groups = [...new Set(regionalIndicators.map(i => i.group))];
   const th = 'py-2.5 pr-3 text-left font-mono-ed text-[10px] font-medium uppercase tracking-[0.12em] text-ed-ink-2';
+  const label = 'mb-1.5 block font-mono-ed text-[11px] font-medium uppercase tracking-[0.12em] text-ed-ink-2';
+  const select = 'h-11 w-full border border-ed-rule-strong bg-white px-3 text-[15px] text-ed-ink';
+  const action = 'inline-flex h-11 items-center gap-2 border border-ed-navy px-4 text-sm font-medium text-ed-navy hover:bg-ed-navy hover:text-white';
+  const indLabel = pick(indicator, 'label');
 
   return (
     <div key="ready" className="font-sans-ed">
@@ -323,18 +498,13 @@ function DashboardView({ lang: langProp }: { lang?: Lang }) {
         {announce}
       </p>
 
-      {/* Filters: one row above the charts */}
-      <div className="grid gap-4 border-y border-ed-ink py-5 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_auto] md:items-end">
+      {/* Filters: one row above everything they scope */}
+      <div className="grid gap-4 border-y border-ed-ink py-5 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)_auto] md:items-end">
         <div>
-          <label htmlFor="dash-indicator" className="mb-1.5 block font-mono-ed text-[11px] font-medium uppercase tracking-[0.12em] text-ed-ink-2">
+          <label htmlFor="dash-indicator" className={label}>
             {t('dash.indicator')}
           </label>
-          <select
-            id="dash-indicator"
-            value={indicator.id}
-            onChange={e => setInd(e.target.value)}
-            className="h-11 w-full border border-ed-rule-strong bg-white px-3 text-[15px] text-ed-ink"
-          >
+          <select id="dash-indicator" value={indicator.id} onChange={e => setInd(e.target.value)} className={select}>
             {groups.map(g => (
               <optgroup key={g} label={groupLabel(g)}>
                 {regionalIndicators
@@ -349,20 +519,31 @@ function DashboardView({ lang: langProp }: { lang?: Lang }) {
           </select>
         </div>
         <div>
-          <label htmlFor="dash-year" className="mb-1.5 block font-mono-ed text-[11px] font-medium uppercase tracking-[0.12em] text-ed-ink-2">
+          <label htmlFor="dash-year" className={label}>
             {t('common.year')}
           </label>
-          <select
-            id="dash-year"
-            value={activeYear}
-            onChange={e => setYear(e.target.value)}
-            className="h-11 w-full border border-ed-rule-strong bg-white px-3 text-[15px] text-ed-ink"
-          >
+          <select id="dash-year" value={activeYear} onChange={e => setYear(e.target.value)} className={select}>
             {[...years].reverse().map(y => (
               <option key={y} value={y}>
                 {y}
               </option>
             ))}
+          </select>
+        </div>
+        <div>
+          <label htmlFor="dash-base" className={label}>
+            {t('viz.dash.compareWith')}
+          </label>
+          <select id="dash-base" value={activeBase} onChange={e => setBaseYear(e.target.value)} className={select} disabled={!baseOptions.length}>
+            {baseOptions.length ? (
+              [...baseOptions].reverse().map(y => (
+                <option key={y} value={y}>
+                  {y}
+                </option>
+              ))
+            ) : (
+              <option value="">{t('viz.dash.noEarlier')}</option>
+            )}
           </select>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -374,21 +555,17 @@ function DashboardView({ lang: langProp }: { lang?: Lang }) {
                 () => setAnnounce(t('dash.copyFailed'))
               );
             }}
-            className="inline-flex h-11 items-center gap-2 border border-ed-navy px-4 text-sm font-medium text-ed-navy hover:bg-ed-navy hover:text-white"
+            className={action}
           >
             <CopyIcon size={15} aria-hidden="true" /> {t('dash.copyLink')}
           </button>
-          <button
-            type="button"
-            onClick={() => download(`${fileBase}.csv`, toCsv(), 'text/csv')}
-            className="inline-flex h-11 items-center gap-2 border border-ed-navy px-4 text-sm font-medium text-ed-navy hover:bg-ed-navy hover:text-white"
-          >
+          <button type="button" onClick={() => download(`${fileBase}.csv`, toCsv(), 'text/csv')} className={action}>
             <DownloadIcon size={15} aria-hidden="true" /> CSV
           </button>
           <button
             type="button"
             onClick={() => download(`${fileBase}.json`, JSON.stringify({ indicator, year: activeYear, rows: exportRows, sources: datasets }, null, 2), 'application/json')}
-            className="inline-flex h-11 items-center gap-2 border border-ed-navy px-4 text-sm font-medium text-ed-navy hover:bg-ed-navy hover:text-white"
+            className={action}
           >
             <DownloadIcon size={15} aria-hidden="true" /> JSON
           </button>
@@ -406,11 +583,11 @@ function DashboardView({ lang: langProp }: { lang?: Lang }) {
       <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
         <div>
           <p className="m-0 font-mono-ed text-[11px] font-medium uppercase tracking-[0.14em] text-ed-navy">
-            {groupLabel(indicator.group)} · {unitLabel(unit, lang)}
+            {indicator.measure === 'rate' ? unitText : `${measure} · ${unitText}`}
             {indicator.derived ? ` · ${t('dash.computed')}` : ''}
           </p>
           <h2 className="mt-2 font-serif-ed text-[24px] font-semibold leading-tight text-ed-ink max-md:text-[19px]">
-            {pick(indicator, 'label')}, {activeYear}
+            {indLabel}, {activeYear}
           </h2>
           <p className="mt-2 max-w-measure text-[15px] leading-relaxed text-ed-ink-2">{pick(indicator, 'description')}</p>
           {indicator.formula && (
@@ -418,6 +595,7 @@ function DashboardView({ lang: langProp }: { lang?: Lang }) {
               {t('dash.formula')} <span className="font-mono-ed">{indicator.formula}</span>
             </p>
           )}
+          <p className="mt-2 max-w-measure text-[13px] leading-relaxed text-ed-ink-3">{t(`viz.measureNote.${indicator.measure === 'rate' ? 'rate' : ['recorded-incidents', 'reported-cases', 'cleared-incidents', 'solved-incidents'].includes(indicator.measure) ? 'count' : 'other'}` as Key)}</p>
         </div>
         <div className="space-y-3">
           {indicator.caveat && (
@@ -431,13 +609,38 @@ function DashboardView({ lang: langProp }: { lang?: Lang }) {
           <div className="border border-ed-rule p-4 text-[14px]">
             <p className="m-0 font-mono-ed text-[11px] uppercase tracking-[0.12em] text-ed-ink-2">{t('dash.availability', { year: activeYear })}</p>
             <div className="mt-2 h-2 w-full bg-ed-paper-3" aria-hidden="true">
-              <div className="h-2 bg-ed-navy" style={{ width: `${completeness ?? Math.round((published / mapped) * 100)}%` }} />
+              <div className="h-2 bg-ed-navy motion-safe:transition-[width] motion-safe:duration-500" style={{ width: `${completeness ?? Math.round((published / mapped) * 100)}%` }} />
             </div>
-            <p className="m-0 mt-2 text-ed-ink-2">
-              {t('dash.availabilityText', { published, mapped })}
-            </p>
+            <p className="m-0 mt-2 text-ed-ink-2">{t('dash.availabilityText', { published, mapped })}</p>
           </div>
         </div>
+      </div>
+
+      {/* Highlighted regions: one selection for every view */}
+      <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 border-y border-ed-rule bg-ed-paper-2 px-3 py-2.5 text-[13px]">
+        <span className="font-mono-ed text-[10px] font-medium uppercase tracking-[0.12em] text-ed-ink-2">{t('viz.dash.selection')}</span>
+        {compareCodes.length > 0 ? (
+          <ul className="m-0 flex list-none flex-wrap gap-2 p-0" aria-label={t('viz.dash.selection')}>
+            {compareCodes.map(code => (
+              <li key={code}>
+                <button
+                  type="button"
+                  onClick={() => toggle(code)}
+                  onPointerEnter={() => setHoverRow(code)}
+                  onPointerLeave={() => setHoverRow(null)}
+                  className="inline-flex min-h-[32px] items-center gap-1.5 border border-ed-rule-strong bg-white px-2.5 text-[13px] text-ed-ink hover:border-ed-ink"
+                >
+                  <span className="inline-block h-2.5 w-2.5 rounded-full" style={{ background: colorOf(code) }} aria-hidden="true" />
+                  {codeToRegion.get(code)?.name}
+                  <XIcon size={12} aria-hidden="true" />
+                  <span className="visually-hidden">{t('dash.removeRegion', { name: codeToRegion.get(code)?.name ?? code })}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <span className="text-ed-ink-3">{t('viz.dash.selectionHint')}</span>
+        )}
       </div>
 
       {/* Map + table */}
@@ -453,9 +656,14 @@ function DashboardView({ lang: langProp }: { lang?: Lang }) {
               names={names}
               unit={unit}
               year={activeYear}
-              label={pick(indicator, 'label')}
+              label={indLabel}
               selected={compareCodes}
               onToggle={toggle}
+              breaks={sharedBreaks}
+              {...(domain ? { domain } : {})}
+              highlight={hoverRow}
+              onHover={setHoverRow}
+              legendNote={allYears.length > 1 ? t('viz.map.legendShared', { from: years[0] ?? activeYear, to: years.at(-1) ?? activeYear }) : undefined}
               lang={lang}
             />
           ) : (
@@ -471,9 +679,59 @@ function DashboardView({ lang: langProp }: { lang?: Lang }) {
               )}
             </div>
           )}
-          <p className="mt-3 text-[12px] leading-relaxed text-ed-ink-3">
-            {t('dash.nirNote')}
-          </p>
+          <p className="mt-3 text-[12px] leading-relaxed text-ed-ink-3">{t('dash.nirNote')}</p>
+
+          {/* Drill-down: the region under the pointer, or the last one chosen */}
+          <div className="mt-6 border-t-2 border-ed-navy bg-ed-paper-2 p-4" data-region-panel>
+            {focusRegion ? (
+              <>
+                <p className="m-0 font-mono-ed text-[10px] uppercase tracking-[0.12em] text-ed-ink-3">{t('viz.panel.eyebrow')}</p>
+                <p className="m-0 mt-1 font-serif-ed text-[17px] font-semibold text-ed-ink">{focusRegion.name}</p>
+                <dl className="m-0 mt-2 grid grid-cols-2 gap-x-4 gap-y-1 text-[13px]">
+                  <dt className="text-ed-ink-3">{activeYear}</dt>
+                  <dd className="m-0 text-right font-semibold tabular-nums text-ed-ink">{hasValue(get(focusRegion.psgc)) ? fmt(get(focusRegion.psgc)!.v!) : get(focusRegion.psgc) ? statusShort(get(focusRegion.psgc)!.s, lang) : noData(lang)}</dd>
+                  <dt className="text-ed-ink-3">{t('geo.philippines')}</dt>
+                  <dd className="m-0 text-right tabular-nums text-ed-ink-2">{hasValue(get('PH')) ? fmt(get('PH')!.v!) : '—'}</dd>
+                  {yearStats && (
+                    <>
+                      <dt className="text-ed-ink-3">{t('viz.dist.median')}</dt>
+                      <dd className="m-0 text-right tabular-nums text-ed-ink-2">{fmt(yearStats.median)}</dd>
+                    </>
+                  )}
+                  {activeBase && (
+                    <>
+                      <dt className="text-ed-ink-3">{t('viz.panel.since', { year: activeBase })}</dt>
+                      <dd className="m-0 text-right tabular-nums text-ed-ink-2">
+                        {(c => (c.kind === 'pct' ? formatChange(c.value) : c.kind === 'points' ? formatPointChange(c.value, lang) : c.kind === 'not-comparable' ? t('dash.methodChanged') : '—'))(toRow(focusRegion.psgc, '', '').change)}
+                      </dd>
+                    </>
+                  )}
+                </dl>
+                <p className="m-0 mt-3">
+                  <a href={path(`/regions/${focusRegion.slug}/`)} className="inline-flex items-center gap-1 text-[14px] font-medium text-ed-navy underline underline-offset-2">
+                    {t('viz.panel.open', { name: focusRegion.short })} <ArrowRightIcon size={14} aria-hidden="true" />
+                  </a>
+                </p>
+                {focusPlaces.length > 0 && (
+                  <div className="mt-3 border-t border-ed-rule pt-3">
+                    <p className="m-0 text-[12px] leading-relaxed text-ed-ink-2">{t('viz.panel.below', { count: focusPlaces.length })}</p>
+                    <ul className="m-0 mt-1.5 flex list-none flex-wrap gap-x-3 gap-y-1 p-0 text-[13px]">
+                      {focusPlaces.slice(0, 12).map(p => (
+                        <li key={p.s}>
+                          <a href={path(`/places/${p.s}/`)} className="text-ed-ink underline-offset-2 hover:text-ed-navy hover:underline">
+                            {p.n}
+                          </a>
+                        </li>
+                      ))}
+                      {focusPlaces.length > 12 && <li className="text-ed-ink-3">{t('viz.panel.more', { count: focusPlaces.length - 12 })}</li>}
+                    </ul>
+                  </div>
+                )}
+              </>
+            ) : (
+              <p className="m-0 text-[13px] leading-relaxed text-ed-ink-2">{t('viz.panel.empty')}</p>
+            )}
+          </div>
         </section>
 
         <section aria-labelledby="table-h">
@@ -485,9 +743,7 @@ function DashboardView({ lang: langProp }: { lang?: Lang }) {
           </div>
           <div className="relative overflow-x-auto">
             <table className="w-full min-w-[520px] border-collapse text-[14px]">
-              <caption className="visually-hidden">
-                {t('dash.tableCaption', { indicator: pick(indicator, 'label'), year: activeYear })}
-              </caption>
+              <caption className="visually-hidden">{t('dash.tableCaption', { indicator: indLabel, year: activeYear })}</caption>
               <thead>
                 <tr className="border-b border-ed-ink">
                   <th scope="col" className={th}>
@@ -519,7 +775,12 @@ function DashboardView({ lang: langProp }: { lang?: Lang }) {
                   const checked = compareCodes.includes(r.psgc);
                   const rowIssues = yearIssues.filter(i => i.geo === r.psgc && i.rule !== 'large-change');
                   return (
-                    <tr key={r.psgc} className={`border-b border-ed-rule ${isNational ? 'bg-ed-paper-2 font-semibold' : ''} ${checked ? 'bg-ed-navy-tint' : ''}`}>
+                    <tr
+                      key={r.psgc}
+                      onPointerEnter={() => !isNational && setHoverRow(r.psgc)}
+                      onPointerLeave={() => setHoverRow(null)}
+                      className={`border-b border-ed-rule transition-colors duration-150 ${isNational ? 'bg-ed-paper-2 font-semibold' : ''} ${checked ? 'bg-ed-navy-tint' : ''} ${hoverRow === r.psgc ? 'bg-ed-paper-3' : ''}`}
+                    >
                       <td className="w-10 py-2 pr-2 align-top">
                         {!isNational && (
                           <input
@@ -537,9 +798,12 @@ function DashboardView({ lang: langProp }: { lang?: Lang }) {
                             {t('geo.philippines')}
                           </a>
                         ) : (
-                          <a href={path(`/regions/${r.slug}/`)} className="text-ed-ink underline-offset-2 hover:text-ed-navy">
-                            {r.name}
-                          </a>
+                          <span className="inline-flex items-center gap-1.5">
+                            {colorOf(r.psgc) && <span className="inline-block h-2 w-2 rounded-full" style={{ background: colorOf(r.psgc) }} aria-hidden="true" />}
+                            <a href={path(`/regions/${r.slug}/`)} className="text-ed-ink underline-offset-2 hover:text-ed-navy">
+                              {r.name}
+                            </a>
+                          </span>
                         )}
                       </th>
                       <td className="py-2 pr-3 text-right align-top tabular-nums text-ed-ink">
@@ -573,38 +837,254 @@ function DashboardView({ lang: langProp }: { lang?: Lang }) {
         </section>
       </div>
 
-      {/* Compare over time */}
-      <section aria-labelledby="trend-h" className="mt-12 border-t border-ed-rule pt-8">
-        <div className="mb-4 flex flex-wrap items-baseline justify-between gap-3">
-          <h3 id="trend-h" className="font-serif-ed text-[20px] font-semibold text-ed-ink">
-            {t('dash.overTime')}
-          </h3>
-          {compareCodes.length > 0 ? (
-            <div className="flex flex-wrap gap-2">
-              {compareCodes.map(code => (
-                <button
-                  key={code}
-                  type="button"
-                  onClick={() => toggle(code)}
-                  className="inline-flex items-center gap-1.5 border border-ed-rule-strong px-2.5 py-1 text-[13px] text-ed-ink hover:border-ed-ink"
-                >
-                  {codeToRegion.get(code)?.short} <XIcon size={12} aria-hidden="true" />
-                  <span className="visually-hidden">{t('dash.removeRegion', { name: codeToRegion.get(code)?.name ?? code })}</span>
-                </button>
-              ))}
-            </div>
+      {/* Change between two years */}
+      <Section
+        id="change"
+        title={activeBase ? t('viz.div.title', { from: activeBase, to: activeYear }) : t('viz.div.titleNone')}
+        lede={t(percent ? 'viz.div.ledePoints' : 'viz.div.ledePct')}
+      >
+        <Reveal minHeight={420}>
+          {activeBase ? (
+            <ChartFrame
+              id="chart-change"
+              lang={lang}
+              measure={percent ? t('viz.measure.pointChange') : t('viz.measure.pctChange')}
+              title={t('viz.div.chartTitle', { indicator: indLabel, from: activeBase, to: activeYear })}
+              subtitle={t('viz.div.summary', { higher: higherCount, lower: lowerCount, total: changeRows.length })}
+              meta={meta({
+                period: `${activeBase} → ${activeYear}`,
+                coverage: coverage(activeYear),
+                method: [t(percent ? 'viz.method.pointChange' : 'viz.method.pctChange'), t('viz.method.breaks')],
+              })}
+            >
+              <DivergingBars rows={changeRows} national={toRow('PH', t('geo.philippines'), t('geo.philippines'))} from={activeBase} to={activeYear} percent={percent} hoverRow={hoverRow} onHoverRow={setHoverRow} lang={lang} />
+              <p className="m-0 mt-3 max-w-measure text-[13px] leading-relaxed text-ed-ink-2">{t('viz.div.caution')}</p>
+            </ChartFrame>
           ) : (
-            <p className="m-0 text-[13px] text-ed-ink-3">{t('dash.selectHint')}</p>
+            <p className="m-0 border-l-4 border-ed-navy bg-ed-paper-2 p-4 text-[14px] text-ed-ink-2">{t('viz.div.onlyOne', { year: activeYear })}</p>
           )}
-        </div>
-        <TrendChart
-          title={`${pick(indicator, 'label')}${indicator.unit !== 'count' ? ` (${unitLabel(unit, lang)})` : ''}`}
-          description={allYears.length ? t('dash.trendDescription', { from: allYears[0]!, to: allYears.at(-1)! }) : undefined}
-          series={trend}
-          unit={unit}
-          breaks={breaks.map(b => ({ year: b.year, note: note(b) }))}
-          lang={lang}
-        />
+        </Reveal>
+      </Section>
+
+      {/* Spread, and size against rate */}
+      <Section id="compare" title={t('viz.dash.compareTitle')} lede={t('viz.dash.compareLede')}>
+        <Reveal minHeight={460}>
+          <div className="grid gap-12 xl:grid-cols-2">
+            <ChartFrame
+              id="chart-distribution"
+              lang={lang}
+              measure={measure}
+              title={t('viz.dist.title', { indicator: indLabel })}
+              subtitle={t('viz.dist.subtitle')}
+              meta={meta({ period: years.length ? `${years[0]}–${years.at(-1)}` : activeYear, coverage: coverage(activeYear), method: [t('viz.method.quartiles'), t('viz.method.outliers')] })}
+            >
+              {years.length ? (
+                <Distribution {...grid(years)} hoverRow={hoverRow} onHoverRow={setHoverRow} activeCol={activeYear} tick={v => formatValue(v, unit, { compact: true })} title={t('viz.dist.title', { indicator: indLabel })} lang={lang} />
+              ) : (
+                <p className="text-[14px] text-ed-ink-2">{t('chart.empty')}</p>
+              )}
+            </ChartFrame>
+            <ChartFrame
+              id="chart-bubble"
+              lang={lang}
+              measure={t('viz.measure.rateAndCount')}
+              title={t('viz.bubble.title', { year: activeYear })}
+              subtitle={countInd ? t('viz.bubble.subtitle', { count: pick(countInd, 'label') }) : undefined}
+              meta={
+                countInd
+                  ? meta({
+                      period: activeYear,
+                      coverage: t('viz.meta.coverageRegions', { count: bubbleData.length, total: rows.length, year: activeYear }),
+                      method: [t('viz.method.bubbleArea'), t('viz.method.logScale')],
+                      notes: [t('viz.bubble.caution'), t('viz.bubble.noDensity'), ...(meta().notes ?? [])],
+                    })
+                  : undefined
+              }
+              table={
+                bubbleData.length ? (
+                  <table className="w-full border-collapse text-left text-[13px]">
+                    <caption className="visually-hidden">{t('viz.bubble.title', { year: activeYear })}</caption>
+                    <thead>
+                      <tr className="border-b border-ed-ink">
+                        {[t('common.region'), t('viz.bubble.population'), countInd ? pick(countInd, 'short') : '', indicator.short ? pick(indicator, 'short') : indLabel].map((h, i) => (
+                          <th key={i} scope="col" className={`py-2 pr-4 font-mono-ed text-[10px] font-medium uppercase tracking-[0.12em] text-ed-ink-2 ${i ? 'text-right' : ''}`}>
+                            {h}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {[...bubbleData]
+                        .sort((a, b) => b.population - a.population)
+                        .map(d => (
+                          <tr key={d.id} className="border-b border-ed-rule">
+                            <th scope="row" className="py-1.5 pr-4 font-normal text-ed-ink">
+                              {d.label}
+                            </th>
+                            <td className="py-1.5 pr-4 text-right tabular-nums">{formatValue(d.population, 'persons')}</td>
+                            <td className="py-1.5 pr-4 text-right tabular-nums">{formatValue(d.count, 'count')}</td>
+                            <td className="py-1.5 pr-4 text-right tabular-nums">{fmt(d.rate)}</td>
+                          </tr>
+                        ))}
+                    </tbody>
+                  </table>
+                ) : undefined
+              }
+            >
+              {countInd && bubbleData.length >= 3 ? (
+                <Bubble
+                  data={bubbleData}
+                  nationalRate={hasValue(natRate) ? natRate!.v! : null}
+                  hoverRow={hoverRow}
+                  onHoverRow={setHoverRow}
+                  formatRate={v => formatValue(v, unit)}
+                  formatCount={v => formatValue(v, 'count')}
+                  formatPop={v => formatValue(v, 'persons', { compact: true })}
+                  rateLabel={pick(indicator, 'short')}
+                  countLabel={pick(countInd, 'short')}
+                  title={t('viz.bubble.title', { year: activeYear })}
+                  lang={lang}
+                />
+              ) : (
+                <div className="border-l-4 border-ed-navy bg-ed-paper-2 p-4 text-[14px] leading-relaxed text-ed-ink-2">
+                  <p className="m-0">{t('viz.bubble.unavailable')}</p>
+                  <ul className="m-0 mt-2 flex list-none flex-wrap gap-x-4 gap-y-1 p-0">
+                    {Object.keys(COUNT_FOR)
+                      .map(id => regionalIndicators.find(i => i.id === id))
+                      .filter((i): i is Indicator => !!i)
+                      .map(i => (
+                        <li key={i.id}>
+                          <button type="button" onClick={() => setInd(i.id)} className="text-[14px] font-medium text-ed-navy underline">
+                            {pick(i, 'label')}
+                          </button>
+                        </li>
+                      ))}
+                  </ul>
+                </div>
+              )}
+            </ChartFrame>
+          </div>
+        </Reveal>
+      </Section>
+
+      {/* Over time */}
+      <Section
+        id="time"
+        title={t('dash.overTime')}
+        lede={t('viz.time.lede')}
+        aside={
+          <Segmented
+            name="time-view"
+            label={t('viz.time.show')}
+            value={view}
+            onChange={setView}
+            options={[
+              { value: 'lines', label: t('viz.time.lines') },
+              { value: 'heatmap', label: t('viz.time.heatmap') },
+              { value: 'ridges', label: t('viz.time.ridges') },
+            ]}
+          />
+        }
+      >
+        <Reveal minHeight={380} id="time-view">
+          {view === 'lines' && (
+            <div>
+              <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+                <Segmented
+                  name="time-scale"
+                  label={t('viz.trend.scale')}
+                  value={indexed ? 'indexed' : 'values'}
+                  onChange={v => setIndexed(v === 'indexed')}
+                  options={[
+                    { value: 'values', label: t('viz.trend.values') },
+                    { value: 'indexed', label: t('viz.trend.indexed') },
+                  ]}
+                />
+                {compareCodes.length === 0 && <p className="m-0 text-[13px] text-ed-ink-3">{t('dash.selectHint')}</p>}
+              </div>
+              <TrendChart
+                title={`${indLabel}${indicator.unit !== 'count' ? ` (${unitText})` : ''}`}
+                description={allYears.length ? t('dash.trendDescription', { from: allYears[0]!, to: allYears.at(-1)! }) : undefined}
+                series={trend}
+                unit={unit}
+                breaks={breaks.map(b => ({ year: b.year, note: note(b) }))}
+                indexed={indexed}
+                animate
+                measure={indexed ? t('viz.measure.index') : measure}
+                meta={meta({ method: indexed ? [t('viz.method.index')] : undefined })}
+                lang={lang}
+              />
+            </div>
+          )}
+          {view === 'heatmap' && (
+            <ChartFrame
+              id="chart-heatmap"
+              lang={lang}
+              measure={measure}
+              title={t('viz.heatmap.title', { indicator: indLabel })}
+              subtitle={t('viz.heatmap.subtitle')}
+              controls={
+                <label className="inline-flex min-h-[36px] cursor-pointer items-center gap-2 text-[13px] text-ed-ink">
+                  <input type="checkbox" checked={showValues} onChange={e => setShowValues(e.target.checked)} className="h-4 w-4 accent-[#0b4fd9]" />
+                  {t('viz.heatmap.showValues')}
+                </label>
+              }
+              legend={
+                <Legend
+                  label={t('chart.legend')}
+                  items={[
+                    ...SEQUENTIAL.slice(0, sharedBreaks.length + 1).map((c, i, a) => ({
+                      id: c,
+                      color: c,
+                      shape: 'square' as const,
+                      label: heatDomain ? `${fmt(i === 0 ? heatDomain[0] : sharedBreaks[i - 1]!)}–${fmt(i === a.length - 1 ? heatDomain[1] : sharedBreaks[i]!)}` : '',
+                    })),
+                    { id: 'nodata', color: '', shape: 'hatch' as const, label: t('map.noDataPublished') },
+                  ]}
+                />
+              }
+              meta={meta({ coverage: coverage(activeYear), method: [t('viz.method.classes')] })}
+            >
+              <Heatmap
+                {...grid(allYears)}
+                breaks={sharedBreaks}
+                activeCol={activeYear}
+                hoverRow={hoverRow}
+                onHoverRow={setHoverRow}
+                onPick={(row, col) => {
+                  if (years.includes(col)) setYear(col);
+                  if (row !== 'PH') setPicked(row);
+                }}
+                showValues={showValues}
+                caption={t('viz.heatmap.title', { indicator: indLabel })}
+                lang={lang}
+              />
+            </ChartFrame>
+          )}
+          {view === 'ridges' && (
+            <ChartFrame
+              id="chart-ridges"
+              lang={lang}
+              measure={measure}
+              title={t('viz.ridge.title', { indicator: indLabel })}
+              subtitle={t('viz.ridge.subtitle')}
+              meta={meta({ coverage: coverage(activeYear), method: [t('viz.method.ridge')] })}
+            >
+              {years.length >= 3 ? (
+                <Ridgeline {...grid(years)} hoverRow={hoverRow} onHoverRow={setHoverRow} activeCol={activeYear} title={t('viz.ridge.title', { indicator: indLabel })} lang={lang} />
+              ) : (
+                <div className="border-l-4 border-ed-navy bg-ed-paper-2 p-4 text-[14px] leading-relaxed text-ed-ink-2">
+                  <p className="m-0">{t('viz.ridge.tooShort', { count: years.length })}</p>
+                  {indicator.id !== 'murder_rate' && regionalIndicators.some(i => i.id === 'murder_rate') && (
+                    <button type="button" onClick={() => setInd('murder_rate')} className="mt-2 text-[14px] font-medium text-ed-navy underline">
+                      {t('viz.ridge.tryLongest')}
+                    </button>
+                  )}
+                </div>
+              )}
+            </ChartFrame>
+          )}
+        </Reveal>
         {breaks.length > 0 && (
           <ul className="mt-3 list-none space-y-1 p-0 text-[13px] text-ed-ink-2">
             {breaks.map(b => (
@@ -614,7 +1094,7 @@ function DashboardView({ lang: langProp }: { lang?: Lang }) {
             ))}
           </ul>
         )}
-      </section>
+      </Section>
 
       {/* Sources and quality notes for this view */}
       <section aria-labelledby="src-h" className="mt-10 border-t border-ed-rule pt-6 text-[13px] leading-relaxed text-ed-ink-3">
@@ -624,9 +1104,10 @@ function DashboardView({ lang: langProp }: { lang?: Lang }) {
         <ul className="m-0 list-none space-y-1 p-0">
           {datasets.map(d => (
             <li key={d.id}>
-              {d.sourceLine} — {d.table}: “{d.title}”.{' '}
+              {d.sourceLine} — {d.table}: “{d.title}”. {d.sourceLastUpdated ? `${t('viz.meta.updatedBySource', { date: formatDate(d.sourceLastUpdated, lang) })}. ` : ''}
               <a href={d.webUrl} target="_blank" rel="noopener noreferrer" className="text-ed-ink-3 underline hover:text-ed-navy">
-                {t('common.originalTable')}<span className="visually-hidden"> {t('common.newTab')}</span>
+                {t('common.originalTable')}
+                <span className="visually-hidden"> {t('common.newTab')}</span>
               </a>{' '}
               ·{' '}
               <a href={path(`/data/#${d.id}`)} className="text-ed-ink-3 underline hover:text-ed-navy">
@@ -643,7 +1124,8 @@ function DashboardView({ lang: langProp }: { lang?: Lang }) {
             <ul className="mt-2 list-disc space-y-1 pl-5">
               {yearIssues.map((i, k) => (
                 <li key={k}>
-                  <span className="font-semibold text-ed-ink-2">{i.geo === 'PH' ? t('geo.philippines') : codeToRegion.get(i.geo ?? '')?.name}:</span> {(m => <span lang={m.lang === lang ? undefined : 'en'}>{m.text}</span>)(qaMessage(i, lang))}
+                  <span className="font-semibold text-ed-ink-2">{i.geo === 'PH' ? t('geo.philippines') : codeToRegion.get(i.geo ?? '')?.name}:</span>{' '}
+                  {(m => <span lang={m.lang === lang ? undefined : 'en'}>{m.text}</span>)(qaMessage(i, lang))}
                 </li>
               ))}
             </ul>

@@ -1,105 +1,286 @@
-# CrimeWatch
+<div align="center">
 
-Open, nonpartisan public safety statistics for the Philippines — every figure traced to an official source.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="src/assets/brand/crimewatch-logo-on-dark.svg">
+  <img src="src/assets/brand/crimewatch-logo.svg" alt="CrimeWatch" width="360">
+</picture>
 
-CrimeWatch collects recorded crime, police clearance and public safety figures published by the PNP, PSA, PDEA and CHR (and UNODC for international context), checks them, and presents them for the whole country, every region, and — with population and regional context — every province, city and municipality. It is static, fast on slow connections, works offline, and follows the open-source [BETTERGOV.PH design guidelines](https://bettergov.ph/design).
+### Open, nonpartisan public safety statistics for the Philippines — every figure traced to an official source.
 
-> **CrimeWatch by BetterGov.PH** is an independent, open-source civic project. It is not a government website and has no affiliation with the PNP, PSA, or any government agency.
+[![CI](https://github.com/ramonloganjr/crimewatch/actions/workflows/ci.yml/badge.svg)](https://github.com/ramonloganjr/crimewatch/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-0A44BD?style=flat-square)](LICENSE)
+[![Node.js](https://img.shields.io/badge/node-%E2%89%A5%2022.23-5FA04E?style=flat-square&logo=nodedotjs&logoColor=white)](package.json)
+[![WCAG 2.2 AA](https://img.shields.io/badge/WCAG-2.2%20AA-0A44BD?style=flat-square)](#accessibility-performance-and-security)
+[![Lighthouse](https://img.shields.io/badge/Lighthouse-100%20%C2%B7%20100%20%C2%B7%20100%20%C2%B7%20100-F44B21?style=flat-square&logo=lighthouse&logoColor=white)](#accessibility-performance-and-security)
+[![Languages](https://img.shields.io/badge/languages-English%20%C2%B7%20Filipino-0C1B33?style=flat-square)](#internationalisation)
 
-Every page is published in **English and Filipino** (`/fil/`).
+[![Astro](https://img.shields.io/badge/Astro-7-BC52EE?style=flat-square&logo=astro&logoColor=white)](https://astro.build)
+[![React](https://img.shields.io/badge/React-19-149ECA?style=flat-square&logo=react&logoColor=white)](https://react.dev)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
+[![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vite.dev)
+[![d3-geo](https://img.shields.io/badge/d3--geo-3-F9A03C?style=flat-square&logo=d3&logoColor=white)](https://d3js.org/d3-geo)
+[![PWA](https://img.shields.io/badge/PWA-Workbox-5A0FC8?style=flat-square&logo=pwa&logoColor=white)](https://vite-pwa-org.netlify.app)
+[![Vitest](https://img.shields.io/badge/Vitest-5-6E9F18?style=flat-square&logo=vitest&logoColor=white)](https://vitest.dev)
+[![Playwright](https://img.shields.io/badge/Playwright-1.65-2EAD33?style=flat-square)](https://playwright.dev)
+[![axe-core](https://img.shields.io/badge/axe--core-4.14-663399?style=flat-square)](https://github.com/dequelabs/axe-core)
+[![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-CI-2088FF?style=flat-square&logo=githubactions&logoColor=white)](.github/workflows)
+[![Vercel](https://img.shields.io/badge/Vercel-hosting-000000?style=flat-square&logo=vercel&logoColor=white)](vercel.json)
 
-- **Development blueprint:** [docs/BLUEPRINT.md](docs/BLUEPRINT.md) — concept, architecture, schema, methodology, design, privacy, roadmap, QA and operations.
-- **Methodology for readers:** `/methodology/` on the site.
+**CrimeWatch by BetterGov.PH** · [Blueprint](docs/BLUEPRINT.md) · [Contributing](CONTRIBUTING.md) · [Open data](#open-data)
 
-## What is in the MVP
+</div>
+
+> [!IMPORTANT]
+> CrimeWatch by BetterGov.PH is an independent, open-source civic project. It is not a government website and has no affiliation with the PNP, PSA, or any government agency. Figures are for information only: verify them against the agency that published them before you rely on them.
+
+---
+
+## Contents
+
+- [Overview](#overview)
+- [Features](#features)
+- [Technology stack](#technology-stack)
+- [Architecture](#architecture)
+- [Data sources and integrity](#data-sources-and-integrity)
+- [Data visualisation](#data-visualisation)
+- [Consent gate](#consent-gate)
+- [Internationalisation](#internationalisation)
+- [Accessibility, performance and security](#accessibility-performance-and-security)
+- [Getting started](#getting-started)
+- [Testing and quality assurance](#testing-and-quality-assurance)
+- [Project structure](#project-structure)
+- [Configuration and deployment](#configuration-and-deployment)
+- [Open data](#open-data)
+- [Contributing](#contributing)
+- [Licences and acknowledgements](#licences-and-acknowledgements)
+
+## Overview
+
+CrimeWatch collects recorded crime, police clearance and public safety figures released through the Philippine Statistics Authority by the PNP, PDEA, CHR, BJMP and DBM, with UNODC figures for international context. It checks every number against its source, keeps what was recorded apart from what was estimated or surveyed, and presents the result for the whole country and every region, with population context for every province, city and municipality.
+
+It is a static site: fast on slow connections, installable, readable offline, and built on the open-source [BETTERGOV.PH design guidelines](https://bettergov.ph/design).
 
 | | |
 |---|---|
-| Data | 15 official datasets, 5,520 published observations, 1,725 places, regional boundaries |
-| Pages | Home, dashboard, national, latest figures, 18 regions, 1,725 places, open data, sources, methodology, classification, about, privacy, accessibility — each in English and Filipino |
-| Dashboard | Choropleth (rates only), region table, up to 4-region trend comparison, CSV/JSON export, shareable URLs |
-| Open data | Static JSON/CSV API under `/data/v1/`, per-dataset provenance with SHA-256, full quality report |
-| Quality | Status-aware parsing (missing ≠ zero), cross-table reconciliation, rate consistency checks, series-break handling, 40 tests |
-| Platform | Astro 7 static build, React islands, Tailwind 4 with BetterGov tokens, PWA/offline, sitemap, JSON-LD |
+| **Data** | 19 registered source tables (PSA OpenSTAT, World Bank, OCHA), 3 curated tiers for 2025–2026, 40 indicators, 5,779 published observations |
+| **Coverage** | National, 18 regions, and 1,725 provinces, cities and municipalities (population only below the region) |
+| **Site** | 3,518 static pages in English and Filipino |
+| **Principles** | Official sources only · missing is never zero · rates, not counts, on maps · no rankings or labels for places |
 
-## Quick start
+## Features
 
-Requires Node.js 22.23.4 or newer (24 recommended).
+| Area | What it offers |
+|---|---|
+| **Dashboard** | One row of filters (indicator, year, comparison year) driving linked views: choropleth with region drill-down, change between two years, spread across regions, population–count–rate bubbles, and lines, heatmap or ridgeline over time. Shareable URLs; CSV and JSON export of exactly what is shown. |
+| **National** | Headline figures; crime by type as a zoomable treemap and a stacked area; violence; clearance and solution efficiency; public safety; drugs; justice and jails. |
+| **Latest figures** | Official 2025 releases, provisional PNP statements with a monthly calendar, SWS victimization surveys and independent monitoring, each in its own clearly labelled tier. |
+| **Regions and places** | 18 region pages with trends and a "compared with other regions" view; 1,725 place pages with census population, and place search. |
+| **Open data** | Static JSON/CSV API under `/data/v1/`, per-dataset provenance with SHA-256 hashes, and a full data quality report. |
+| **Trust** | Every chart names its measure, source, period, coverage, update dates and method; every figure links to the official table. |
+
+## Technology stack
+
+| Layer | Technology | Role |
+|---|---|---|
+| Framework | <img src="https://cdn.simpleicons.org/astro/BC52EE" width="16" height="16" alt=""> **Astro 7** | Static site generation, file-based and i18n routing, islands architecture |
+| UI | <img src="https://cdn.simpleicons.org/react/149ECA" width="16" height="16" alt=""> **React 19** | Interactive islands only: dashboard, charts, place search |
+| Language | <img src="https://cdn.simpleicons.org/typescript/3178C6" width="16" height="16" alt=""> **TypeScript 5.9** (strict) | Pages, islands, data pipeline and tests |
+| Styling | <img src="https://cdn.simpleicons.org/tailwindcss/06B6D4" width="16" height="16" alt=""> **Tailwind CSS 4** | BetterGov design tokens (`ed-*`) and a validated chart palette |
+| Build | <img src="https://cdn.simpleicons.org/vite/646CFF" width="16" height="16" alt=""> **Vite 8** | Bundling and code splitting per island |
+| Maps and charts | <img src="https://cdn.simpleicons.org/d3/F9A03C" width="16" height="16" alt=""> **d3-geo**, **topojson-client**, hand-built SVG | Map projection; every chart is dependency-free SVG/HTML on a tested statistics module |
+| Icons and type | <img src="https://cdn.simpleicons.org/lucide/F56565" width="16" height="16" alt=""> **Lucide**; Inter, Figtree and JetBrains Mono (Fontsource) | BetterGov icon set and typefaces, self-hosted |
+| Offline | <img src="https://cdn.simpleicons.org/pwa/5A0FC8" width="16" height="16" alt=""> **@vite-pwa/astro** (Workbox) | Service worker and web app manifests in both languages |
+| Data pipeline | <img src="https://cdn.simpleicons.org/nodedotjs/5FA04E" width="16" height="16" alt=""> **Node.js ≥ 22.23**, tsx | PC-Axis parser, transforms, validation, reconciliation, publishing |
+| Images | <img src="https://cdn.simpleicons.org/sharp/99CC00" width="16" height="16" alt=""> **sharp** | Favicons, app icons and sharing images from the brand artwork |
+| Unit tests | <img src="https://cdn.simpleicons.org/vitest/6E9F18" width="16" height="16" alt=""> **Vitest 5** | Parser, transforms, validation, published values, statistics, translations |
+| Browser tests | **Playwright 1.65**, **axe-core 4.14** | End-to-end, WCAG 2.2 AA, visual regression, cross-browser |
+| Performance | <img src="https://cdn.simpleicons.org/lighthouse/F44B21" width="16" height="16" alt=""> **Lighthouse CI** | Score budgets on every push |
+| CI and hosting | <img src="https://cdn.simpleicons.org/githubactions/2088FF" width="16" height="16" alt=""> **GitHub Actions**, <img src="https://cdn.simpleicons.org/vercel/000000" width="16" height="16" alt=""> **Vercel** | Build, test and weekly data refresh; static hosting with security headers |
+
+## Architecture
+
+```mermaid
+flowchart LR
+  R["data/registry/*.json<br/>sources · datasets · indicators<br/>taxonomy · regions · series breaks"] --> I["scripts/ingest.ts<br/>archive every source with<br/>URL, time and SHA-256"]
+  I --> RAW[("data/raw/<br/>committed archives")]
+  RAW --> B["scripts/build-data.ts<br/>parse PX → transform → validate<br/>→ reconcile → derive rates → flag"]
+  C["data/curated/*.json<br/>2025–2026 tiers, every figure cited"] --> B
+  B --> API[("public/data/v1/<br/>JSON · CSV · quality report")]
+  B --> GEN[("src/generated/<br/>build bundle")]
+  GEN --> A["Astro build<br/>3,518 static pages<br/>+ React islands"]
+  API --> A
+  A --> V["Vercel<br/>static hosting"]
+```
+
+- **Static first.** Every page is complete HTML. JavaScript loads only for islands (`client:load` for the dashboard, `client:visible` for charts), so pages stay light on slow connections.
+- **Reproducible data.** Nothing in `public/data`, `public/geo` or `src/generated` is committed: it is rebuilt from the archived sources in `data/raw` on every build, offline and deterministically.
+- **One source of truth per concern.** Indicators, crime classification, regions and changes in method live in `data/registry`; chart colours in `src/lib/viz.ts`; statistics in `src/lib/stats.ts`; brand constants in `src/lib/brand.ts`; the disclaimer version in `src/lib/disclaimer.ts`.
+
+## Data sources and integrity
+
+| Publisher | Origin | Content |
+|---|---|---|
+| Philippine Statistics Authority (OpenSTAT) | PNP CIRAS, PDEA, CHR, BJMP, DBM, PSA surveys and census | Recorded crime, crime by type, clearance and solution efficiency, kidnapping, human rights cases, violence against women and children, drug operations, jails, justice budget, SDG 16 indicators, population |
+| World Bank | UNODC | Intentional homicide rate, for international context |
+| OCHA (COD-AB) | NAMRIA and PSA | Regional boundaries |
+| Curated tiers | PNP statements, SWS, Dahas Project (UP TWSC) | Provisional 2025–2026 figures, victimization surveys, independent monitoring, never merged with official statistics |
+
+Rules enforced on every build:
+
+- **Status-aware parsing.** Every source symbol maps to a status (`ok`, `zero`, `not_applicable`, `not_available`, `not_yet_available`, `not_disaggregated`); missing is never shown as zero.
+- **Reconciliation.** Totals are checked across tables, parts against wholes, cleared against recorded, and published rates against recomputed ones.
+- **Series breaks.** Documented changes in method suppress comparisons across them, everywhere on the site.
+- **Hand-checked regression tests** against values read from the official tables.
+
+## Data visualisation
+
+Each chart form answers a question the data can answer honestly. See "How the charts work" on the Methodology page and [BLUEPRINT §20](docs/BLUEPRINT.md#20-data-visualisation-november-2026).
+
+| Chart | Where | What it shows |
+|---|---|---|
+| Choropleth with drill-down | Dashboard | Rates and percentages by region; region details with links to its provinces and cities |
+| Heatmap (ARIA grid) | Dashboard | Every region and year at once, including where figures are not published by region |
+| Ridgeline | Dashboard | Each region's own trend on one shared scale |
+| Lines (values or indexed) | Dashboard, national, regions | National and selected regions over time, with year-on-year change |
+| Diverging bars | Dashboard | Change between two chosen years; "not comparable" across a change in method |
+| Distribution plot | Dashboard | Quartiles, median and named outliers among the regions |
+| Bubble chart | Dashboard | Population, recorded count and rate together |
+| Treemap and stacked area | National | Crime by type for any year, and how the mix changed |
+| Calendar heatmap | Latest figures | Monthly provisional PNP figures, with the gaps left visible |
+| Strip plots | Region pages | Where the region sits among all regions, without ranks |
+
+Colours come from a palette checked for colour-vision deficiency, and colour is never the only cue. Every chart has a table view, works by keyboard, and turns its motion off under `prefers-reduced-motion`.
+
+## Consent gate
+
+Every page requires visitors to acknowledge the data disclaimer before anything else is shown.
+
+- **Fail closed.** A script in each page's `<head>` checks for a stored acknowledgment of the current disclaimer version before anything is painted. Without one — or without JavaScript, or after a script error — the header, content and footer stay hidden (by the stylesheet and the `hidden` attribute), and only the dialog is shown.
+- **Explicit consent.** A native modal dialog holds the terms in brief and in full; "Agree and continue" is enabled only once the acknowledgment box is ticked. Escape does not dismiss it, and it reopens if a browser closes it.
+- **Declining** stores nothing and replaces the page with `about:blank`.
+- **Tested against workarounds:** direct URLs to every page type in both languages, refresh, back and forward history, other tabs, outdated or malformed records, keyboard use and JavaScript turned off (`tests/e2e/gate.spec.ts`).
+- **Privacy.** The acknowledgment (`{ version, acceptedAt }`) stays in the visitor's own browser storage and is never sent anywhere. A material change to the terms bumps `DISCLAIMER_VERSION` and asks everyone again.
+
+> [!NOTE]
+> The gate is enforced in the browser. The HTML pages and the open-data files remain static files that a non-browser client can still fetch; closing that gap would need server-side enforcement, such as Vercel Routing Middleware checking a consent cookie.
+
+## Internationalisation
+
+English and Filipino are equals: every page exists under `/` and `/fil/`, from one versioned catalogue (`src/i18n/en.json` and `fil.json`, plus registry translations for indicators, classification and data labels). A translation is shown only while it matches its current English; `npm run i18n:sync` withdraws stale ones automatically and regenerates the review checklist (`src/i18n/REVIEW.md`). Official names, laws and source titles stay in English and are marked `lang="en"`.
+
+## Accessibility, performance and security
+
+| | |
+|---|---|
+| **Accessibility** | WCAG 2.2 AA, checked with axe-core at 1280, 768 and 360 px on every page type and every chart view; keyboard-operable maps and charts; a table for every chart; reduced-motion support |
+| **Performance** | Lighthouse 100 in performance, accessibility, best practices and SEO on mobile with simulated slow 4G (three runs each on the home page, dashboard and a region page); LCP about 1 s, CLS 0; fonts self-hosted and preloaded; islands load no data before consent |
+| **Offline** | Installable PWA; core pages, the dashboard data and the map are cached on the first visit |
+| **Security** | Static output only; Content-Security-Policy, HSTS, `X-Frame-Options: DENY`, `nosniff`, strict referrer and permissions policies (`vercel.json`); every outside link opens with `rel="noopener noreferrer"` |
+| **Privacy** | No accounts, cookies, analytics or third-party requests; nothing about visitors is collected |
+
+## Getting started
+
+**Requirements:** Node.js 22.23.4 or newer (24 recommended) and npm.
 
 ```bash
+git clone https://github.com/ramonloganjr/crimewatch.git
+cd crimewatch
 npm ci
-npm run dev          # builds data from data/raw, then starts http://localhost:4321
-npm test             # unit and regression tests (run `npm run data:build` first)
-npm run build        # data build + static site into dist/
-npm run preview      # serve dist/
-npm run audit:site   # every page in dist/: broken links, blank pages, unrendered values; data files vs manifest
-npm run audit:links  # the same, and also requests every outside link
-npm run test:e2e     # browser smoke tests: islands load; loading, empty and error states
-npm run test:a11y    # axe-core, layout and keyboard checks on dist/ (run `npx playwright install chromium` once)
-npm run test:lighthouse  # Lighthouse CI budgets on dist/ (needs Chrome)
-npm run i18n:sync    # after changing English text: updates the Filipino files, client catalogue and src/i18n/REVIEW.md
-npm run icons        # after changing the logo artwork in crime-watch-logo/: regenerates favicon, app icons, sharing images
+npm run dev        # builds the data from data/raw, then serves http://localhost:4321
 ```
 
-### Refreshing data from the official sources
+### Scripts
 
-```bash
-npm run data:ingest  # downloads every registered dataset; unchanged sources produce no diff
-npm run data:build   # parse, validate, reconcile, derive, publish
+| Command | What it does |
+|---|---|
+| `npm run dev` | Build the data, then start the development server |
+| `npm run build` | Build the data, then the static site into `dist/` |
+| `npm run preview` | Serve `dist/` |
+| `npm run data:build` | Parse, validate, reconcile, derive and publish the data |
+| `npm run data:ingest` | Download every registered dataset again (unchanged sources produce no diff) |
+| `npm run data:refresh` | Ingest, then build the data |
+| `npm run i18n:sync` | After changing English text: update the Filipino files, client catalogue and review checklist |
+| `npm run icons` | Regenerate favicons, app icons and sharing images from the brand artwork |
+| `npm run check` | Type-check pages, islands and scripts (`astro check`) |
+
+## Testing and quality assurance
+
+| Command | Suite |
+|---|---|
+| `npm test` | Unit and regression tests (Vitest): PX parser, transforms, validation rules, hand-checked published values, chart statistics and data, translations, disclaimer governance |
+| `npm run audit:site` | Every built page: broken links and anchors, blank pages, unrendered values, ARIA references, language markup, metadata, and data files against the manifest |
+| `npm run test:e2e` | Browser tests (Playwright): every page type, islands, loading and error states, linked charts, the consent gate |
+| `npm run test:a11y` | axe-core WCAG 2.2 AA and layout at three widths, with every chart view drawn |
+| `npm run test:visual` | Screenshots of every chart at three widths against saved reference images |
+| `npm run test:browsers` | The browser tests in Firefox, WebKit and iPhone-sized Safari |
+| `npm run test:lighthouse` | Lighthouse CI score budgets on the built site |
+
+Run `npm run build` before the browser suites, which test `dist/`. Install the browsers once with `npx playwright install chromium` (add `firefox webkit` for `test:browsers`). Visual reference images differ between operating systems, so they are kept per machine: create them on a known-good build with `npm run test:visual -- --update-snapshots`.
+
+Continuous integration (`.github/workflows/ci.yml`) builds the data and the site and runs the unit tests, type check, site audit, browser and accessibility suites and Lighthouse on every push and pull request. A weekly workflow (`data-refresh.yml`) downloads the sources again and opens a pull request when anything has changed.
+
+## Project structure
+
+```text
+data/
+  registry/            sources, datasets, indicators, taxonomy, regions, series breaks
+  raw/                 archived source files with provenance (committed)
+  curated/             2025–2026 tiers, every figure cited
+scripts/
+  ingest.ts            download and archive
+  build-data.ts        parse, validate, reconcile, derive, publish
+  lib/, transforms/    PX parser, validation, per-table transforms
+  audit-site.ts        built-site audit
+src/
+  pages/               routes in English, and pages/fil/ in Filipino
+  layouts/Base.astro   document shell, metadata, consent check
+  components/
+    layout/            masthead, footer, consent gate, long-form layout
+    ui/                BetterGov-style building blocks
+    data/              server-rendered data sections and charts
+    islands/           Dashboard, ChoroplethMap, TrendChart, CrimeMix, PlaceSearch
+    charts/            chart frame, heatmap, ridgeline, change bars, distribution, bubble
+  lib/                 data access, formatting, statistics, colours, brand, disclaimer
+  i18n/                catalogues, sync and review tooling
+  styles/global.css    design tokens and base styles
+tests/                 unit (Vitest), e2e/, a11y/ and visual/ (Playwright)
+docs/BLUEPRINT.md      development blueprint
 ```
 
-In production this runs weekly in GitHub Actions (`.github/workflows/data-refresh.yml`) and opens a pull request for review whenever a source changes.
-
-## How the data flows
-
-```
-data/registry/*.json      what to fetch, what each indicator means, crime taxonomy, regions, method changes
-        │
-scripts/ingest.ts         → data/raw/**            byte-for-byte archives + provenance (URL, time, SHA-256)
-        │
-scripts/build-data.ts     parse PX → transform → validate → reconcile → derive rates → flag
-        │
-public/data/v1/**         static API and downloads        src/generated/*   bundle for page generation
-public/geo/**             map geometry
-```
-
-Nothing in `public/data`, `public/geo` or `src/generated` is committed — it is rebuilt from `data/raw` on every build.
-
-## Project layout
-
-```
-data/registry/        sources, datasets, indicators, taxonomy, regions, series breaks
-data/raw/             archived source files and provenance (committed)
-scripts/              ingest, PX parser, transforms, validation, build, icon generation
-src/components/ui/    BetterGov-style components (Container, Eyebrow, Flag, Button, Card, Notice, StatTile…)
-src/components/layout Masthead, PageMasthead, Footer, Logo
-src/components/islands Dashboard, ChoroplethMap, TrendChart, PlaceSearch (React)
-src/pages/            routes
-tests/                Vitest suites
-docs/BLUEPRINT.md     development blueprint
-```
-
-## Adding a dataset
-
-1. Add it to `data/registry/datasets.json`.
-2. Write a transform with an explicit label map in `scripts/transforms/` and register it.
-3. Define its indicators (with caveats) in `data/registry/indicators.json`.
-4. Run `npm run data:ingest -- <dataset-id>` and `npm run data:build`; read the quality output.
-5. Add hand-checked values to `tests/published.test.ts`.
-
-See [CONTRIBUTING.md](CONTRIBUTING.md).
-
-## Configuration
+## Configuration and deployment
 
 | Variable | Purpose |
 |---|---|
-| `SITE_URL` | Canonical site URL for sitemap, canonical and Open Graph tags |
-| `PUBLIC_REPO_URL` | Public repository URL for the footer's GitHub link and the "report an error" issue link. Defaults to `https://github.com/ramonloganjr/crimewatch` (`src/lib/brand.ts`). |
+| `SITE_URL` | Canonical URL for the sitemap, canonical links and Open Graph tags (default `https://crimewatchph.vercel.app`) |
+| `PUBLIC_REPO_URL` | Repository URL for the footer's GitHub link and the "report an error" link (default in `src/lib/brand.ts`) |
 
-## Licences
+The output is plain static files and can be deployed to any static host. `vercel.json` sets the build command, output directory, trailing slashes, security headers and cache rules. A full build takes about a minute.
 
-- Code: [MIT](LICENSE).
-- Figures computed by this project (flag `derived`): CC BY 4.0.
-- Source figures remain subject to their publishers' terms; cite the agency named on each dataset.
-- Visual design follows the BETTERGOV.PH design guidelines (MIT).
-- Boundaries: NAMRIA and PSA via OCHA COD-AB (CC BY-IGO); TopoJSON build by faeldon/philippines-json-maps (MIT).
+## Open data
+
+All published figures are available without the site:
+
+- `/data/v1/observations.csv` and `.json`: every observation with its status, flags, dataset and source URL
+- `/data/v1/datasets/*.csv` and `*.json`: one file per source table
+- `/data/v1/curated/*.csv`: the 2025–2026 tiers
+- `/data/v1/manifest.json` and `quality.json`: what was published, and every data quality finding
+
+## Contributing
+
+Corrections and improvements are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first: it sets the data rules (official sources only, never impute, missing is not zero, keep measures apart) and the editorial rules (plain language, no rankings or labels for places). To report a wrong figure, open an issue with the page address, the figure shown and a link to the official source.
+
+## Licences and acknowledgements
+
+- **Code:** [MIT](LICENSE).
+- **Figures computed by this project** (flag `derived`): CC BY 4.0.
+- **Source figures** remain subject to their publishers' terms; cite the agency named on each dataset.
+- **Design:** the [BETTERGOV.PH design guidelines](https://bettergov.ph/design) (MIT).
+- **Boundaries:** NAMRIA and PSA via OCHA COD-AB (CC BY-IGO); TopoJSON build by faeldon/philippines-json-maps (MIT).
+
+<div align="center">
+<br>
+<a href="https://bettergov.ph/"><img src="src/assets/brand/bettergov-logo.svg" alt="BetterGov.PH" height="28"></a>
+<br>
+<sub>A civic technology project of BetterGov.PH. Not a government website.</sub>
+</div>

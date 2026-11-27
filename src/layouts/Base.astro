@@ -6,8 +6,8 @@ import Footer from '../components/layout/Footer.astro';
 import Container from '../components/ui/Container.astro';
 import Notice from '../components/ui/Notice.astro';
 import DisclaimerGate from '../components/layout/DisclaimerGate.astro';
-import DeclinedNotice from '../components/layout/DeclinedNotice.astro';
 import { AUTHOR, PUBLISHER_LD, SITE_NAME, authorLd } from '../lib/brand';
+import { DISCLAIMER_STORAGE_KEY, DISCLAIMER_VERSION } from '../lib/disclaimer';
 import { FIL_LAUNCHED, LANG_TAG, LOCALES, OG_LOCALE, SHOW_DRAFTS, filCoverage, getI18n, localizePath, splitLang } from '../i18n';
 import { HAS_FIL_ROUTES } from '../i18n/routes';
 // Preloaded so the text faces arrive before first paint: the Inter/Figtree
@@ -28,14 +28,11 @@ interface Props {
    * notice saying a reviewed translation is coming.
    */
   untranslated?: boolean;
-  /**
-   * Show this page only after the data disclaimer is acknowledged (default).
-   * false for the pages that explain the terms, which must be readable
-   * before anyone agrees to them.
-   */
-  gated?: boolean;
 }
-const { title, description, jsonLd = [], noindex = false, untranslated = false, gated = true } = Astro.props;
+// Every page is shown only after the data disclaimer is acknowledged
+// (DisclaimerGate.astro); there is deliberately no way to opt a page out.
+const { title, description, jsonLd = [], noindex = false, untranslated = false } = Astro.props;
+const consent = { key: DISCLAIMER_STORAGE_KEY, version: DISCLAIMER_VERSION };
 const { lang, t, path } = getI18n(Astro.currentLocale);
 const fullTitle = title === SITE_NAME ? `${SITE_NAME} — ${t('base.titleSuffix')}` : `${title} | ${SITE_NAME}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -70,6 +67,19 @@ const ld = [
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {/* Consent check before anything is painted: only a stored acknowledgment of
+        the current disclaimer version reveals the page (global.css hides it
+        otherwise, so the page fails closed). */}
+    <script is:inline define:vars={{ consent }}>
+      var ok = false;
+      ['localStorage', 'sessionStorage'].forEach(function (name) {
+        try {
+          var rec = JSON.parse(window[name].getItem(consent.key) || 'null');
+          if (rec && rec.version === consent.version && typeof rec.acceptedAt === 'string') ok = true;
+        } catch (e) {}
+      });
+      document.documentElement.setAttribute('data-gate', ok ? 'granted' : 'pending');
+    </script>
     <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={figtreeLatin} as="font" type="font/woff2" crossorigin />
     <title>{fullTitle}</title>
@@ -109,14 +119,13 @@ const ld = [
     </script>
   </head>
   <body class="min-h-screen bg-ed-paper">
-    <DisclaimerGate gated={gated} />
+    <DisclaimerGate />
     <a href="#main" class="visually-hidden focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:!h-auto focus:!w-auto focus:!overflow-visible focus:!whitespace-normal focus:bg-white focus:px-4 focus:py-3 focus:font-semibold focus:[clip:auto]">{t('base.skip')}</a>
     {SHOW_DRAFTS && (
       <div role="note" class="border-b-2 border-warning-500 bg-warning-50 px-4 py-2 text-center font-sans-ed text-[13px] font-semibold text-warning-800">{t('i18n.drafts')}</div>
     )}
     <Masthead />
     <main id="main" tabindex="-1" class="outline-none">
-      {gated && <DeclinedNotice />}
       {showFallbackNotice && (
         <Container class="mt-6">
           {untranslated ? (

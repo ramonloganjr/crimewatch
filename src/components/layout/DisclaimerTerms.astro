@@ -1,0 +1,78 @@
+---
+/**
+ * The full data disclaimer, from one source for both places it appears:
+ * - `page`: the /disclaimer/ page, with section ids for its table of contents;
+ * - `dialog`: inside the consent dialog (DisclaimerGate.astro), so every
+ *   term can be read before agreeing. Every page sits behind that dialog,
+ *   so here the references to other pages are kept as plain text rather
+ *   than links that would lead back to the same dialog.
+ */
+import { getI18n, type Key } from '../../i18n';
+
+interface Props {
+  variant: 'page' | 'dialog';
+}
+const { variant } = Astro.props;
+const { t, html, path } = getI18n(Astro.currentLocale);
+const keys = (prefix: string, n: number) => Array.from({ length: n }, (_, i) => `${prefix}.${i + 1}` as Key);
+const links = {
+  sources: path('/sources/'),
+  methodology: path('/methodology/'),
+  data: path('/data/'),
+  privacy: path('/privacy/'),
+  contact: path('/about/#corrections'),
+};
+const inDialog = variant === 'dialog';
+/** Terms with markup: links become plain text in the dialog. */
+const rich = (key: Key) => {
+  const out = html(key, links);
+  return inDialog ? out.replace(/<a\b[^>]*>(.*?)<\/a>/g, '$1') : out;
+};
+const H = inDialog ? 'h3' : 'h2';
+const id = (s: string) => (inDialog ? undefined : s);
+const hClass = inDialog ? 'mt-5 font-sans-ed text-[15px] font-semibold text-ed-ink first:mt-0' : undefined;
+const pClass = inDialog ? 'mt-2' : undefined;
+const ulClass = inDialog ? 'mt-2 list-disc space-y-1 pl-5' : undefined;
+---
+<H id={id('purpose')} class={hClass}>{t('disclaimer.purpose.h')}</H>
+<p class={pClass}>{t('disclaimer.purpose.p1')}</p>
+<p class={pClass} set:html={rich('disclaimer.purpose.p2')} />
+
+<H id={id('accuracy')} class={hClass}>{t('disclaimer.accuracy.h')}</H>
+<p class={pClass}>{t('disclaimer.accuracy.p1')}</p>
+<ul class={ulClass}>
+  {keys('disclaimer.accuracy.item', 3).map(k => <li>{t(k)}</li>)}
+</ul>
+<p class={pClass} set:html={rich('disclaimer.accuracy.verify')} />
+
+<H id={id('official-status')} class={hClass}>{t('disclaimer.official.h')}</H>
+<p class={pClass}>{t('disclaimer.official.p')}</p>
+
+<H id={id('advice')} class={hClass}>{t('disclaimer.advice.h')}</H>
+<p class={pClass}>{t('disclaimer.advice.p')}</p>
+
+<H id={id('liability')} class={hClass}>{t('disclaimer.liability.h')}</H>
+<p class={pClass}>{t('disclaimer.liability.p1')}</p>
+<p class={pClass}>{t('disclaimer.liability.p2')}</p>
+<ul class={ulClass}>
+  {keys('disclaimer.liability.item', 5).map(k => <li>{t(k)}</li>)}
+</ul>
+<p class={pClass}>{t('disclaimer.liability.p3')}</p>
+
+<H id={id('responsible-use')} class={hClass}>{t('disclaimer.use.h')}</H>
+<ul class={ulClass}>
+  {keys('disclaimer.use.item', 4).map(k => <li>{t(k)}</li>)}
+</ul>
+<p class={pClass} set:html={rich('disclaimer.use.p')} />
+
+<H id={id('links')} class={hClass}>{t('disclaimer.links.h')}</H>
+<p class={pClass}>{t('disclaimer.links.p')}</p>
+
+<H id={id('privacy')} class={hClass}>{t('disclaimer.privacy.h')}</H>
+<p class={pClass} set:html={rich('disclaimer.privacy.p')} />
+
+<H id={id('changes')} class={hClass}>{t('disclaimer.changes.h')}</H>
+<p class={pClass}>{t('disclaimer.changes.p')}</p>
+
+<H id={id('contact')} class={hClass}>{t('disclaimer.contact.h')}</H>
+<p class={pClass} set:html={rich('disclaimer.contact.p')} />
