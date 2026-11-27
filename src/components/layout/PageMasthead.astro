@@ -1,0 +1,24 @@
+---
+/**
+ * Every page opens with a masthead: one display title in plain language and
+ * an optional lede. 'light' for listing and detail pages, 'hero' (one flat
+ * navy band, never a gradient) for landing pages.
+ */
+import Container from '../ui/Container.astro';
+interface Props {
+  title: string;
+  lede?: string;
+  variant?: 'light' | 'hero';
+  class?: string;
+}
+const { title, lede, variant = 'light', class: className = '' } = Astro.props;
+const onDark = variant === 'hero';
+---
+<section class:list={['py-16 max-md:py-7', onDark ? 'on-dark bg-ed-navy-2 text-white' : 'border-b border-ed-ink bg-ed-paper-2 text-ed-ink', className]}>
+  <Container>
+    <slot name="before" />
+    <h1 class:list={['font-serif-ed text-[clamp(32px,5vw,56px)] font-bold leading-none tracking-[-0.02em] max-md:text-[28px]', onDark ? 'text-white' : 'text-ed-ink']}>{title}</h1>
+    {lede && <p class:list={['mt-4 max-w-measure font-sans-ed text-lg leading-relaxed max-md:mt-2.5 max-md:text-[15px] max-md:leading-snug', onDark ? 'text-white/85' : 'text-ed-ink-2']}>{lede}</p>}
+    {Astro.slots.has('default') && <div class="mt-6 max-md:mt-4"><slot /></div>}
+  </Container>
+</section>

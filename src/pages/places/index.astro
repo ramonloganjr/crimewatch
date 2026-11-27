@@ -1,0 +1,58 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageMasthead from '../../components/layout/PageMasthead.astro';
+import Container from '../../components/ui/Container.astro';
+import SectionHeader from '../../components/ui/SectionHeader.astro';
+import Notice from '../../components/ui/Notice.astro';
+import PlaceSearch from '../../components/islands/PlaceSearch.tsx';
+import { places, site } from '../../lib/site';
+import { placeTypeLabel } from '../../lib/format';
+import { getI18n } from '../../i18n';
+
+const { lang, t, path } = getI18n(Astro.currentLocale);
+const regionsLite = site.regions.map(r => ({ psgc: r.psgc, name: r.name, slug: r.slug }));
+const counts = {
+  provinces: places.filter(p => p.type === 'province').length,
+  huc: places.filter(p => p.type === 'huc').length,
+  cities: places.filter(p => p.type === 'city').length,
+  municipalities: places.filter(p => p.type === 'municipality').length,
+};
+---
+<Base title={t('footer.placesDirectory')} description={t('places.description')}>
+  <PageMasthead
+    title={t('footer.placesDirectory')}
+    lede={t('places.lede', { provinces: counts.provinces, cities: counts.huc + counts.cities, municipalities: counts.municipalities })}
+  >
+    <div class="max-w-3xl">
+      <PlaceSearch client:load regions={regionsLite} fromUrl big lang={lang} />
+    </div>
+  </PageMasthead>
+
+  <Container class="mt-10">
+    <Notice tag={t('places.find.tag')} title={t('places.find.title')}>
+      <p>{t('places.find.body')}</p>
+    </Notice>
+  </Container>
+
+  <Container class="mt-12">
+    <SectionHeader label={t('places.browse')} id="browse" />
+    <div class="columns-3 gap-10 max-lg:columns-2 max-[560px]:columns-1">
+      {site.regions.map(r => {
+        const top = places.filter(p => p.region === r.psgc && p.type !== 'city' && !(p.type === 'municipality' && p.parent));
+        return (
+          <section class="mb-8 break-inside-avoid">
+            <h3 class="mb-2 font-serif-ed text-[18px] font-semibold"><a href={path(`/regions/${r.slug}/`)} class="text-ed-ink hover:text-ed-navy">{r.name}</a></h3>
+            <ul class="m-0 list-none p-0">
+              {top.map(p => (
+                <li class="border-b border-ed-rule py-1.5 font-sans-ed text-[14px]">
+                  <a href={path(`/places/${p.slug}/`)} class="text-ed-ink-2 hover:text-ed-navy">{p.name}</a>
+                  <span class="ml-1.5 text-[12px] text-ed-ink-3">{placeTypeLabel(p.type, lang)}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        );
+      })}
+    </div>
+  </Container>
+</Base>

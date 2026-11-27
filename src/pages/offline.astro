@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import PageMasthead from '../components/layout/PageMasthead.astro';
+import Container from '../components/ui/Container.astro';
+import { getI18n } from '../i18n';
+const { t, path } = getI18n(Astro.currentLocale);
+---
+<Base gated={false} title={t('offline.title')} description={t('offline.description')} noindex>
+  <PageMasthead title={t('offline.title')} lede={t('offline.lede')} />
+  <Container class="mt-10">
+    <div class="prose-ed">
+      <p>{t('offline.body')}</p>
+      <ul>
+        <li><a href={path('/')}>{t('nav.home')}</a></li>
+        <li><a href={path('/dashboard/')}>{t('nav.dashboard')}</a></li>
+        <li><a href={path('/national/')}>{t('offline.national')}</a></li>
+        <li><a href={path('/regions/')}>{t('nav.regions')}</a></li>
+        <li><a href={path('/data/')}>{t('nav.openData')}</a></li>
+      </ul>
+      <p>{t('offline.reconnect')}</p>
+    </div>
+  </Container>
+</Base>

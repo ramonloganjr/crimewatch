@@ -1,0 +1,214 @@
+{
+  "$comment": "Directory of organisations that publish crime, justice and public-safety data about the Philippines. status: ingested = figures from this source appear on the site; planned = on the roadmap, not yet ingested; reference = used for definitions, methodology or context only; evaluated = reviewed and not ingested, with the reason recorded. Edit through a pull request; every change is reviewed.",
+  "sources": [
+    {
+      "id": "pnp",
+      "name": "Philippine National Police",
+      "acronym": "PNP",
+      "type": "national-government",
+      "url": "https://pnp.gov.ph/",
+      "offers": "Recorded crime incidents, crimes cleared and solved, and efficiency ratios from the Crime Information Reporting and Analysis System (CIRAS). Regional and provincial figures appear in press releases and regional office pages. Provisional monthly and annual figures on the eight focus crimes appear in PNP press briefings.",
+      "access": "Published through PSA OpenSTAT (Philippine Statistical Yearbook, Chapter 17) as machine-readable tables; LGU-level figures are generally available only by request. Press-briefing figures for 2025–2026 are entered by hand from news reports that attribute them to the PNP, labelled provisional, and checked for internal consistency.",
+      "status": "ingested",
+      "via": "psa-openstat"
+    },
+    {
+      "id": "psa",
+      "name": "Philippine Statistics Authority",
+      "acronym": "PSA",
+      "type": "national-government",
+      "url": "https://psa.gov.ph/",
+      "offers": "Census population counts (2010, 2015, 2020, 2024), the Philippine Statistical Yearbook, the Philippine SDG indicators, and the Philippine Standard Geographic Code (PSGC).",
+      "access": "OpenSTAT PxWeb API at https://openstat.psa.gov.ph/ (JSON, CSV, PX).",
+      "status": "ingested"
+    },
+    {
+      "id": "psa-openstat",
+      "name": "PSA OpenSTAT",
+      "acronym": "OpenSTAT",
+      "type": "national-government",
+      "url": "https://openstat.psa.gov.ph/",
+      "offers": "Machine-readable distribution of PSA and partner-agency statistical tables, including Chapter 17 (Public Order, Safety and Justice) of the Philippine Statistical Yearbook and SDG Goal 16 indicators.",
+      "access": "PxWeb REST API: GET a table path for its metadata, POST a query for its data.",
+      "status": "ingested"
+    },
+    {
+      "id": "pdea",
+      "name": "Philippine Drug Enforcement Agency",
+      "acronym": "PDEA",
+      "type": "national-government",
+      "url": "https://pdea.gov.ph/",
+      "offers": "Anti-drug operations conducted and persons arrested for violations of Republic Act No. 9165.",
+      "access": "Annual totals published through PSA OpenSTAT (Philippine Statistical Yearbook Table 17.16).",
+      "status": "ingested",
+      "via": "psa-openstat"
+    },
+    {
+      "id": "dbm",
+      "name": "Department of Budget and Management",
+      "acronym": "DBM",
+      "type": "national-government",
+      "url": "https://www.dbm.gov.ph/",
+      "offers": "Budget appropriations by agency (Budget of Expenditures and Sources of Financing), compiled by PSA into criminal justice system budgets by pillar.",
+      "access": "Published through PSA OpenSTAT (Philippine Statistical Yearbook Table 17.34).",
+      "status": "ingested",
+      "via": "psa-openstat"
+    },
+    {
+      "id": "chr",
+      "name": "Commission on Human Rights",
+      "acronym": "CHR",
+      "type": "constitutional-body",
+      "url": "https://chr.gov.ph/",
+      "offers": "Investigated cases of alleged human rights violations, by region.",
+      "access": "Annual figures published through PSA OpenSTAT (Philippine Statistical Yearbook Table 17.10).",
+      "status": "ingested",
+      "via": "psa-openstat"
+    },
+    {
+      "id": "dilg",
+      "name": "Department of the Interior and Local Government",
+      "acronym": "DILG",
+      "type": "national-government",
+      "url": "https://dilg.gov.ph/",
+      "offers": "Oversight of the PNP and LGU peace-and-order councils; periodic statements on national crime trends; Peace and Order Council and Barangay Anti-Drug Abuse Council performance audits.",
+      "access": "Press statements and reports (PDF). No machine-readable crime series identified.",
+      "status": "reference"
+    },
+    {
+      "id": "doj",
+      "name": "Department of Justice",
+      "acronym": "DOJ",
+      "type": "national-government",
+      "url": "https://doj.gov.ph/",
+      "offers": "Prosecution statistics (complaints received, cases resolved, cases filed in court) through the National Prosecution Service.",
+      "access": "Annual reports (PDF). Needs extraction and validation before ingestion.",
+      "status": "planned"
+    },
+    {
+      "id": "judiciary",
+      "name": "Supreme Court of the Philippines / Office of the Court Administrator",
+      "acronym": "SC-OCA",
+      "type": "judiciary",
+      "url": "https://sc.judiciary.gov.ph/",
+      "offers": "Court case inflow, outflow, disposition and pending cases by type of court.",
+      "access": "Published through PSA OpenSTAT (Philippine Statistical Yearbook Tables 17.18 to 17.24).",
+      "status": "planned",
+      "via": "psa-openstat"
+    },
+    {
+      "id": "bjmp",
+      "name": "Bureau of Jail Management and Penology",
+      "acronym": "BJMP",
+      "type": "national-government",
+      "url": "https://bjmp.gov.ph/",
+      "offers": "Jail population (detainees and sentenced) and congestion by region; the latest edition is as of 30 June 2025.",
+      "access": "Published through PSA OpenSTAT (Philippine Statistical Yearbook Tables 17.27 and 17.30).",
+      "status": "ingested",
+      "via": "psa-openstat"
+    },
+    {
+      "id": "ddb",
+      "name": "Dangerous Drugs Board",
+      "acronym": "DDB",
+      "type": "national-government",
+      "url": "https://ddb.gov.ph/",
+      "offers": "Facility-based drug abuse treatment statistics and national drug-use surveys.",
+      "access": "Reports (PDF) and PSA OpenSTAT Tables 17.14 and 17.15. Treatment statistics describe health services, not crime, and are kept out of crime totals.",
+      "status": "evaluated",
+      "reason": "Health-service data, not recorded crime. May be shown later as context, clearly separated."
+    },
+    {
+      "id": "pcw",
+      "name": "Philippine Commission on Women",
+      "acronym": "PCW",
+      "type": "national-government",
+      "url": "https://pcw.gov.ph/",
+      "offers": "Compilations of violence-against-women statistics from PNP Women and Children Protection Desks and other agencies.",
+      "access": "Statistics pages and reports. The underlying PNP series is ingested directly from PSA OpenSTAT Table 17.11.",
+      "status": "reference"
+    },
+    {
+      "id": "efoi",
+      "name": "Electronic Freedom of Information Portal",
+      "acronym": "eFOI",
+      "type": "national-government",
+      "url": "https://www.foi.gov.ph/",
+      "offers": "Responses to public requests for agency data, including PNP crime statistics for specific places and periods.",
+      "access": "Request-based. Released files are evaluated one by one; they are ingested only when the response names its source system, period and coverage.",
+      "status": "planned"
+    },
+    {
+      "id": "data-gov-ph",
+      "name": "Philippine Open Data Portal",
+      "acronym": "data.gov.ph",
+      "type": "national-government",
+      "url": "https://data.gov.ph/",
+      "offers": "Open datasets published by national agencies, including some historical police and justice datasets.",
+      "access": "CKAN catalogue. Datasets are evaluated individually for currency and provenance.",
+      "status": "evaluated",
+      "reason": "No current crime series found that is more complete than the PSA OpenSTAT tables."
+    },
+    {
+      "id": "lgu",
+      "name": "Local government units and their Peace and Order Councils",
+      "acronym": "LGU",
+      "type": "local-government",
+      "url": "https://dilg.gov.ph/",
+      "offers": "Some cities and provinces publish local crime statistics in Peace and Order and Public Safety plans or council reports.",
+      "access": "Varies by LGU, usually PDF. Each publication must be verified against PNP figures before ingestion.",
+      "status": "planned"
+    },
+    {
+      "id": "unodc",
+      "name": "United Nations Office on Drugs and Crime",
+      "acronym": "UNODC",
+      "type": "international",
+      "url": "https://dataunodc.un.org/",
+      "offers": "Internationally comparable intentional homicide estimates and criminal justice statistics (UN-CTS), classified with the International Classification of Crime for Statistical Purposes (ICCS).",
+      "access": "UNODC data portal; homicide series redistributed by the World Bank API.",
+      "status": "ingested",
+      "via": "world-bank"
+    },
+    {
+      "id": "world-bank",
+      "name": "World Bank — World Development Indicators",
+      "acronym": "WB",
+      "type": "international",
+      "url": "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5?locations=PH",
+      "offers": "Intentional homicides per 100,000 people (indicator VC.IHR.PSRC.P5), sourced from UNODC.",
+      "access": "World Bank Indicators API v2 (JSON), CC BY 4.0.",
+      "status": "ingested"
+    },
+    {
+      "id": "sws",
+      "name": "Social Weather Stations",
+      "acronym": "SWS",
+      "type": "civil-society",
+      "url": "https://www.sws.org.ph/",
+      "offers": "Household victimization surveys (households victimized by property crime or physical violence) — an independent view of crime that includes incidents never reported to police.",
+      "access": "Quarterly Social Weather Report media releases on sws.org.ph. Figures are entered by hand from the releases, with survey dates, sample size and margins of error, and shown only as survey results.",
+      "status": "ingested"
+    },
+    {
+      "id": "dahas",
+      "name": "Dahas Project, UP Third World Studies Center",
+      "acronym": "Dahas",
+      "type": "academic",
+      "url": "https://dahas.upd.edu.ph/",
+      "offers": "Running count of reported drug-related killings compiled from news reports and police social-media posts.",
+      "access": "Annual summaries published on the Dahas site and by VERA Files. The 2025 count is shown as separately labelled context next to drug-enforcement figures, never combined with police statistics.",
+      "status": "ingested"
+    },
+    {
+      "id": "ocha-cod-ab",
+      "name": "OCHA Common Operational Datasets — Philippines administrative boundaries (NAMRIA and PSA)",
+      "acronym": "COD-AB",
+      "type": "international",
+      "url": "https://data.humdata.org/dataset/cod-ab-phl",
+      "offers": "Administrative boundary polygons from country to barangay, coded with PSGC.",
+      "access": "Used through the simplified, PSGC-keyed TopoJSON build at https://github.com/faeldon/philippines-json-maps (MIT). Boundaries are CC BY-IGO; credit NAMRIA and PSA through OCHA COD-AB.",
+      "status": "ingested"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+---
+/**
+ * Call to action: one flat navy panel (no gradient, square corners, per the
+ * BETTERGOV.PH guidelines) with a heading, a sentence or two, and a single
+ * action. Use at most one per page. It is a labelled region, so it is listed
+ * among the page's landmarks; it works in running text (.prose-ed) too.
+ *
+ *   <CtaPanel id="…" title="…" action={{ label: '…', href: 'https://…' }}>
+ *     <img slot="media" … />   optional mark shown above the heading
+ *     <p>…</p>
+ *   </CtaPanel>
+ */
+import Button from './Button.astro';
+
+interface Props {
+  /** Id of the heading; names the region. */
+  id: string;
+  title: string;
+  action: { label: string; href: string; external?: boolean };
+  class?: string;
+}
+const { id, title, action, class: className = '' } = Astro.props;
+---
+<section aria-labelledby={id} class:list={['on-dark grid items-center gap-x-10 gap-y-6 bg-ed-navy-2 p-8 text-white md:grid-cols-[minmax(0,1fr)_auto] max-md:p-6', className]}>
+  <div class="min-w-0">
+    {Astro.slots.has('media') && <div class="mb-4"><slot name="media" /></div>}
+    <h3 id={id} class="m-0 font-serif-ed text-[22px] font-semibold leading-snug text-white max-md:text-[20px]">{title}</h3>
+    <div class="mt-2 max-w-measure font-sans-ed text-[16px] leading-relaxed text-white/85 [&_p]:m-0 [&_p+p]:mt-2">
+      <slot />
+    </div>
+  </div>
+  <div>
+    <Button variant="onDark" href={action.href} external={action.external} class="max-md:w-full">{action.label}</Button>
+  </div>
+</section>

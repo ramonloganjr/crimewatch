@@ -1,0 +1,10 @@
+{
+  "datasetId": "boundaries-regions-2023",
+  "url": "https://raw.githubusercontent.com/faeldon/philippines-json-maps/2023-4q/2023/topojson/country/lowres/country.topo.0.001.json",
+  "method": "GET",
+  "retrievedAt": "2026-11-26T12:11:21.459Z",
+  "sha256": "548be45c2a840e360886190dbb5947cc03646f2ad0d950846537c7568de35d01",
+  "bytes": 137524,
+  "cells": null,
+  "sourceLastUpdated": null
+}

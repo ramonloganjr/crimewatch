@@ -1,0 +1,53 @@
+CHARSET="ANSI";
+AXIS-VERSION="2010";
+CODEPAGE="iso-8859-15";
+LANGUAGE="en";
+CREATION-DATE="20260330 08:00";
+DECIMALS=0;
+SHOWDECIMALS=0;
+MATRIX="2H2BRCV0";
+COPYRIGHT=NO;
+SUBJECT-CODE="1H";
+SUBJECT-AREA="Justice and Crime";
+DESCRIPTION="TABLE 17.11 Reported Cases of Violence Against Women Handled by Women and Children Protection Center/ Women and Children Protection Desk : 2015 to 2021";
+TITLE="TABLE 17.11 Reported Cases of Violence Against Women Handled by Women and Children Protection Center/ Women and Children Protection Desk : 2015 to 2021 by Classification of Offense and Year";
+CONTENTS="TABLE 17.11 Reported Cases of Violence Against Women Handled by Women and Children Protection Center/ Women and Children Protection Desk : 2015 to 2021";
+STUB="Classification of Offense";
+HEADING="Year";
+VALUES("Classification of Offense")="Total","Anti-Rape Law of 1997 - RA 8353","..Incestuous rape","Acts of Lasciviousness - RPC Art. 336","Anti-Photo and Video Voyeurism Act of 2009 - RA 9995","Anti-violence against women and their children act of 2004-RA 9262",
+"Anti-trafficking in Person Act of 2003 - RA 9208 as amended by RA 10364","Bigamy - RPC Art. 349","Concubinage - RPC Art. 334","Domestic Workers Act - RA 10361","Abduction","Intentional Abortion - RPC Art. 256",
+"Migrant Workers and Overseas Filipinos Act of 1995 RA 8042 as amended RA 10022","Safe Spaces Act (Gender Based Sexual Harassment - RA 11313)","Seduction","Sexual Harassment Act of 1995 -  RA 7877",
+"Violation of Magna Carta for Disabled Person - RA 7277 as amended by RA 9442","Violation of Rights of Senior Citizens (Benefits and Privileges to Senior Citizens) - RA 9994 amending RA 7432, RA 9257";
+VALUES("Year")="2015","2016","2017","2018","2019","2020","2021";
+TIMEVAL("Year")=TLIST(A1),"2015","2016","2017","2018","2019","2020","2021";
+LAST-UPDATED="20260529 09:00";
+UNITS="Counts";
+CONTACT="Knowledge Management Division (KMD)#Philippine Statistics Authority#9/F PSA Headquarters, PSA Complex#East Avenue, Diliman, Quezon City#info@psa.gov.ph";
+SOURCE="Philippine National Police";
+NOTEX="<strong>Note/s:</strong>##1. Data as of 04 March 2024#2. [-] - Nil or zero#3. [...] - Data Not Available";
+NEXT-UPDATE="20270330 08:00";
+PX-SERVER="OpenSTAT";
+SURVEY="N/A";
+TABLEID="2H2BRCV0";
+UPDATE-FREQUENCY="Annualy";
+DESCRIPTIONDEFAULT=YES;
+DATA=
+26009 28098 27687 21578 22158 17041 14331 
+2678 2198 2715 2576 2744 2372 2362 
+198 260 283 207 298 214 250 
+1486 1602 2126 2023 2126 1672 1647 
+33 41 150 103 115 134 128 
+21419 23792 22188 16453 16669 12421 9561 
+96 145 106 114 125 120 194 
+15 9 8 "-" "-" "-" "-" 
+216 224 253 225 244 174 167 
+1 1 3 "..." "..." "..." "..." 
+4 15 18 7 12 12 10 
+1 5 11 "-" "-" "-" "-" 
+"-" "-" 3 1 1 2 "-" 
+"-" "-" 1 1 22 69 181 
+"-" "-" "-" "-" "-" "-" "-" 
+58 61 98 75 100 65 81 
+2 4 6 "-" "-" "-" "-" 
+"-" 1 1 "-" "-" "-" "-" 
+;

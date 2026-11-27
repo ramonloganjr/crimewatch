@@ -1,0 +1,99 @@
+---
+import Base from '../layouts/Base.astro';
+import PageMasthead from '../components/layout/PageMasthead.astro';
+import LongForm from '../components/layout/LongForm.astro';
+import DataTiers from '../components/data/DataTiers.astro';
+import { breakNote, site } from '../lib/site';
+import { statusLabel, STATUSES } from '../lib/format';
+import { getI18n, type Key } from '../i18n';
+
+const { lang, t, html, path } = getI18n(Astro.currentLocale);
+const keys = (prefix: string, n: number) => Array.from({ length: n }, (_, i) => `${prefix}.${i + 1}` as Key);
+const sections: [string, Key][] = [
+  ['principles', 'method.principles.h'],
+  ['counted', 'method.counted.h'],
+  ['reading', 'method.reading.h'],
+  ['rates', 'method.rates.h'],
+  ['missing', 'method.missing.h'],
+  ['changes', 'method.changes.h'],
+  ['clearance', 'method.clearance.h'],
+  ['validation', 'method.validation.h'],
+  ['geography', 'method.geography.h'],
+  ['updates', 'method.updates.h'],
+  ['limitations', 'method.limitations.h'],
+  ['tiers', 'method.tiers.short'],
+];
+const toc = sections.map(([id, key]) => ({ id, label: t(key) }));
+const links = { sources: path('/sources/'), classification: path('/classification/'), quality: path('/data/#quality') };
+---
+<Base gated={false} title={t('nav.methodology')} description={t('method.description')}>
+  <PageMasthead title={t('nav.methodology')} lede={t('method.lede')} />
+  <LongForm toc={toc}>
+      <h2 id="principles">{t('method.principles.h')}</h2>
+      <ul>
+        {keys('method.principles', 5).map(k => <li set:html={html(k, links)} />)}
+      </ul>
+
+      <h2 id="counted">{t('method.counted.h')}</h2>
+      <p>{t('method.counted.p1')}</p>
+      <p>{t('method.counted.p2')}</p>
+      <ul>
+        <li set:html={html('method.counted.poi')} />
+        <li set:html={html('method.counted.psi')} />
+      </ul>
+      <p set:html={html('method.counted.p3', links)} />
+
+      <h2 id="reading">{t('method.reading.h')}</h2>
+      {keys('method.reading', 6).map(k => <p set:html={html(k)} />)}
+
+      <h2 id="rates">{t('method.rates.h')}</h2>
+      <p set:html={html('method.rates.p1')} />
+      <blockquote><p>{t('method.rates.formula')}</p></blockquote>
+      <p set:html={html('method.rates.population')} />
+      <p set:html={html('method.rates.negros')} />
+      <p set:html={html('method.rates.published')} />
+      <p>{t('method.rates.rounding')}</p>
+
+      <h2 id="missing">{t('method.missing.h')}</h2>
+      <p>{t('method.missing.p1')}</p>
+      <table class="w-full border-collapse text-[15px]">
+        <caption class="visually-hidden">{t('method.missing.caption')}</caption>
+        <tbody>
+          {STATUSES.map(k => (
+            <tr class="border-b border-ed-rule"><th scope="row" class="w-56 py-2 pr-4 text-left align-top font-semibold text-ed-ink">{statusLabel(k, lang)}<br /><code class="text-[12px] font-normal">{k}</code></th><td class="py-2 align-top">{t(`method.status.${k}` as Key)}</td></tr>
+          ))}
+        </tbody>
+      </table>
+      <p>{t('method.missing.p2')}</p>
+
+      <h2 id="changes">{t('method.changes.h')}</h2>
+      <p>{t('method.changes.p1')}</p>
+      <ul>
+        {site.seriesBreaks.map(b => <li><strong>{b.year}</strong> — {breakNote(b, lang)} <span class="text-[14px] text-ed-ink-3" lang="en">({b.source})</span></li>)}
+      </ul>
+      <p>{t('method.changes.p2')}</p>
+
+      <h2 id="clearance">{t('method.clearance.h')}</h2>
+      <p set:html={html('method.clearance.p')} />
+
+      <h2 id="validation">{t('method.validation.h')}</h2>
+      <p set:html={html('method.validation.intro', links)} />
+      <ol>
+        {keys('method.validation', 8).map(k => <li set:html={html(k)} />)}
+      </ol>
+
+      <h2 id="geography">{t('method.geography.h')}</h2>
+      <p>{t('method.geography.p')}</p>
+
+      <h2 id="updates">{t('method.updates.h')}</h2>
+      <ol>
+        {keys('method.updates', 4).map(k => <li>{t(k)}</li>)}
+      </ol>
+
+      <h2 id="limitations">{t('method.limitations.h')}</h2>
+      <ul>
+        {keys('method.limitations', 5).map(k => <li>{t(k)}</li>)}
+      </ul>
+      <DataTiers />
+  </LongForm>
+</Base>

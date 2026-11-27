@@ -1,0 +1,17 @@
+---
+/** Short status or category marker. Uppercase, letter-spaced, never a sentence. */
+interface Props {
+  variant?: 'default' | 'navy' | 'outline' | 'red' | 'warning';
+  class?: string;
+  title?: string;
+}
+const { variant = 'default', class: className = '', title } = Astro.props;
+const variants = {
+  default: 'bg-ed-paper-2 text-ed-ink-2 border-ed-rule-strong',
+  navy: 'bg-ed-navy text-white border-ed-navy',
+  outline: 'bg-transparent text-ed-ink-2 border-ed-rule-strong',
+  red: 'bg-ed-red text-white border-ed-red',
+  warning: 'bg-warning-50 text-warning-800 border-warning-500',
+};
+---
+<span title={title} class:list={['inline-flex items-center gap-1.5 border px-2 py-[3px] font-mono-ed text-[10px] uppercase tracking-[0.14em] whitespace-nowrap', variants[variant], className]}><slot /></span>

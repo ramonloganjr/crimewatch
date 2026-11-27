@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+import PageMasthead from '../components/layout/PageMasthead.astro';
+import Container from '../components/ui/Container.astro';
+import SectionHeader from '../components/ui/SectionHeader.astro';
+import Flag from '../components/ui/Flag.astro';
+import Notice from '../components/ui/Notice.astro';
+import { site } from '../lib/site';
+import { getI18n, type Key } from '../i18n';
+import { taxonText } from '../i18n/taxonomy';
+
+// Labels and notes come from data/registry/taxonomy.json, translated in
+// src/i18n/taxonomy.fil.json. Legal citations stay as the laws title them.
+const { lang, t, pick, data } = getI18n(Astro.currentLocale);
+const { groups, categories, heinousNote } = site.taxonomy;
+const pnp: Record<string, Key> = { index: 'class.pnp.index', 'non-index': 'class.pnp.nonIndex', psi: 'class.pnp.psi', 'n/a': 'class.pnp.na' };
+const indLabel = (id: string) => {
+  const ind = site.indicators.find(i => i.id === id);
+  return ind ? pick(ind, 'short') : id;
+};
+---
+<Base title={t('nav.classification')} description={t('class.description')}>
+  <PageMasthead title={t('nav.classification')} lede={t('class.lede')} />
+  <Container class="mt-10">
+    <Notice tag={t('class.notice.tag')}>
+      <p>{t('class.notice.body')} {data('taxonomy', 'heinous', 'note', heinousNote)}</p>
+    </Notice>
+  </Container>
+  {groups.map(g => {
+    const cats = categories.filter(c => c.group === g.id);
+    return (
+      <Container class="mt-12">
+        <SectionHeader label={taxonText('groups', g, 'label', lang)}>{taxonText('groups', g, 'description', lang)}</SectionHeader>
+        <div class="border-t border-ed-ink">
+          {cats.map(c => (
+            <article class="grid grid-cols-[minmax(220px,320px)_1fr] gap-6 border-b border-ed-rule py-4 max-md:grid-cols-1 max-md:gap-2">
+              <div>
+                <h3 class="font-serif-ed text-[17px] font-semibold leading-snug text-ed-ink">{taxonText('categories', c, 'label', lang)}</h3>
+                <div class="mt-2 flex flex-wrap gap-1.5">
+                  <Flag variant="outline">{pnp[c.pnpGroup] ? t(pnp[c.pnpGroup]!) : c.pnpGroup}</Flag>
+                  {c.heinous && <Flag variant="outline">{t('class.heinous')}</Flag>}
+                </div>
+              </div>
+              <div class="font-sans-ed text-[14px] leading-relaxed text-ed-ink-2">
+                {c.legalBasis.length > 0 && <p class="m-0"><span class="font-semibold text-ed-ink">{t('class.legalBasis')}</span> <span lang="en">{c.legalBasis.join('; ')}</span></p>}
+                {c.note && <p class="m-0 mt-1.5">{taxonText('categories', c, 'note', lang)}</p>}
+                <p class="m-0 mt-1.5">
+                  <span class="font-semibold text-ed-ink">{t('class.officialData')}</span>{' '}
+                  {c.indicators.length ? c.indicators.map(indLabel).join(', ') : <span class="text-ed-ink-3">{t('class.noSeries')}</span>}
+                </p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </Container>
+    );
+  })}
+</Base>

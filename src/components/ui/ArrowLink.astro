@@ -1,0 +1,23 @@
+---
+/** Important standalone link: navy with a trailing arrow, red on hover.
+ * `external` links open in a new tab, safely, and say so (see src/lib/links.ts). */
+import { ArrowRightIcon } from 'lucide-react';
+import ExternalHint from './ExternalHint.astro';
+import { getI18n } from '../../i18n';
+import { EXTERNAL_LINK } from '../../lib/links';
+interface Props {
+  href: string;
+  external?: boolean;
+  class?: string;
+}
+const { href, external = false, class: className = '' } = Astro.props;
+const { path } = getI18n(Astro.currentLocale);
+---
+<a
+  href={external ? href : path(href)}
+  {...(external ? EXTERNAL_LINK : {})}
+  class:list={['inline-flex items-center gap-2 border-b border-ed-navy pb-0.5 font-sans-ed text-sm font-medium text-ed-navy no-underline transition-colors hover:border-ed-red hover:text-ed-red', className]}
+>
+  <slot />
+  {external ? <ExternalHint /> : <ArrowRightIcon size={14} aria-hidden="true" />}
+</a>

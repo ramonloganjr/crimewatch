@@ -1,0 +1,15 @@
+---
+/** Top-of-page disclosure: beta status and independence from government. */
+import Container from '../ui/Container.astro';
+import { getI18n } from '../../i18n';
+const { t, path } = getI18n(Astro.currentLocale);
+---
+<div class="on-dark bg-ed-navy-2 text-white">
+  <Container class="flex items-start gap-3 py-2 font-sans-ed text-[13px] leading-snug md:items-center max-md:text-[12px]">
+    <span class="inline-flex shrink-0 items-center border border-white bg-white px-2 py-[3px] font-mono-ed text-[10px] font-semibold uppercase tracking-[0.14em] text-ed-navy-2">{t('phase.beta')}</span>
+    <p class="m-0">
+      {t('phase.disclaimer')}
+      <a href={path('/about/')} class="ml-1 inline-block whitespace-nowrap bg-ed-navy-ink px-2 py-0.5 font-semibold text-white no-underline hover:text-white hover:underline">{t('phase.howWeWork')}</a>
+    </p>
+  </Container>
+</div>

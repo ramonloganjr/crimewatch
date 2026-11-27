@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import PageMasthead from '../components/layout/PageMasthead.astro';
+import LongForm from '../components/layout/LongForm.astro';
+import { getI18n, type Key } from '../i18n';
+const { t, html, path } = getI18n(Astro.currentLocale);
+const built = Array.from({ length: 9 }, (_, i) => `a11y.built.${i + 1}` as Key);
+const tests = Array.from({ length: 4 }, (_, i) => `a11y.test.${i + 1}` as Key);
+const limits: Key[] = ['a11y.limits.1', 'a11y.limits.2'];
+const toc = (
+  [
+    ['built-in', 'a11y.built.h'],
+    ['testing', 'a11y.test.h'],
+    ['limitations', 'a11y.limits.h'],
+    ['barriers', 'a11y.barrier.h'],
+  ] as [string, Key][]
+).map(([id, key]) => ({ id, label: t(key) }));
+---
+<Base gated={false} title={t('nav.accessibility')} description={t('a11y.description')}>
+  <PageMasthead title={t('nav.accessibility')} lede={t('a11y.lede')} />
+  <LongForm toc={toc}>
+    <h2 id="built-in">{t('a11y.built.h')}</h2>
+    <ul>
+      {built.map(k => <li>{t(k)}</li>)}
+    </ul>
+
+    <h2 id="testing">{t('a11y.test.h')}</h2>
+    <p>{t('a11y.test.intro')}</p>
+    <ul>
+      {tests.map(k => <li>{t(k)}</li>)}
+    </ul>
+    <p>{t('a11y.test.manual')}</p>
+
+    <h2 id="limitations">{t('a11y.limits.h')}</h2>
+    <ul>
+      {limits.map(k => <li>{t(k)}</li>)}
+    </ul>
+
+    <h2 id="barriers">{t('a11y.barrier.h')}</h2>
+    <p set:html={html('a11y.barrier.p', { contact: path('/about/#corrections') })} />
+  </LongForm>
+</Base>

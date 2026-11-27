@@ -1,0 +1,37 @@
+---
+/**
+ * Layout for long-form pages (methodology, about, privacy, accessibility).
+ * The article uses the full page container, so it lines up with the header
+ * and the page title; running text keeps a readable measure (.prose-ed) and
+ * tables use the whole column. On wide screens an "On this page" list sits
+ * in a sticky side column; on narrow screens it comes first, above the text.
+ * Works without JavaScript.
+ */
+import Container from '../ui/Container.astro';
+import { getI18n } from '../../i18n';
+
+interface Props {
+  /** Sections of the page, in order: the id of each h2 and its label. */
+  toc?: { id: string; label: string }[];
+}
+const { toc = [] } = Astro.props;
+const { t } = getI18n(Astro.currentLocale);
+const tocLabel = t('common.onThisPage');
+---
+<Container class="mt-10 max-md:mt-6">
+  <div class:list={['grid gap-x-16 gap-y-8', toc.length > 1 && 'lg:grid-cols-[minmax(0,1fr)_16rem] xl:grid-cols-[minmax(0,1fr)_18rem]']}>
+    {toc.length > 1 && (
+      <nav aria-label={tocLabel} class="font-sans-ed text-[14px] lg:order-2">
+        <div class="border-y border-ed-rule py-4 lg:sticky lg:top-6 lg:max-h-[calc(100vh-3rem)] lg:overflow-y-auto lg:border-b-0 lg:border-t-2 lg:border-t-ed-ink lg:pt-4">
+          <p class="m-0 mb-2 font-mono-ed text-[11px] uppercase tracking-[0.14em] text-ed-ink-2">{tocLabel}</p>
+          <ol class="m-0 grid list-decimal grid-cols-2 gap-x-8 gap-y-1.5 pl-7 leading-snug marker:text-ed-ink-3 max-md:grid-cols-1 lg:grid-cols-1">
+            {toc.map(s => <li><a href={`#${s.id}`} class="text-ed-navy underline-offset-2 hover:underline">{s.label}</a></li>)}
+          </ol>
+        </div>
+      </nav>
+    )}
+    <article class="prose-ed min-w-0 lg:order-1">
+      <slot />
+    </article>
+  </div>
+</Container>

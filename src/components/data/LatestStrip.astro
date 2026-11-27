@@ -1,0 +1,54 @@
+---
+/**
+ * Home-page strip pointing to the 2025–2026 figures. Each tile names its
+ * tier so provisional and survey figures are never read as official.
+ */
+import Container from '../ui/Container.astro';
+import SectionHeader from '../ui/SectionHeader.astro';
+import Flag from '../ui/Flag.astro';
+import { curated, obs } from '../../lib/site';
+import { formatChange, formatDate, formatMonth } from '../../lib/format';
+import { TIERS, tierLabel, type Tier } from '../../lib/tiers';
+import { getI18n } from '../../i18n';
+
+const { lang, t, path } = getI18n(Astro.currentLocale);
+const fy = curated.pnp.records.find(r => r.id === 'fy2025-total');
+const rounds = [...curated.sws.rounds].sort((a, b) => a.id.localeCompare(b.id));
+const last = rounds.at(-1)!;
+const anyCommon = curated.sws.values.find(v => v.measure === 'any_common' && v.round === last.id)?.national;
+const congestion = obs('jail_congestion_avg', 'PH', '2025');
+const tiles = [
+  congestion && {
+    tier: 'official' as Tier,
+    value: `${congestion.v}%`,
+    label: t('home.latest.congestion', { date: formatDate('2025-06-30', lang) }),
+    href: '/latest/#jails',
+  },
+  fy && {
+    tier: 'provisional' as Tier,
+    value: fy.value.toLocaleString('en-PH'),
+    label: t('home.latest.focus', { change: formatChange(fy.computedChangePct ?? null) }),
+    href: '/latest/#pnp',
+  },
+  typeof anyCommon === 'number' && {
+    tier: 'survey' as Tier,
+    value: `${anyCommon}%`,
+    label: t('home.latest.survey', { round: formatMonth(last.id, lang), moe: curated.sws.dataset.marginOfError.national }),
+    href: '/latest/#survey',
+  },
+].filter(Boolean) as { tier: Tier; value: string; label: string; href: string }[];
+---
+<Container class="mt-14 max-md:mt-8">
+  <SectionHeader label={t('latest.title')}>
+    <a href={path('/latest/')} class="text-ed-navy underline underline-offset-2 hover:text-ed-red">{t('home.latest.all')}</a>
+  </SectionHeader>
+  <div class="grid grid-cols-3 gap-4 max-lg:grid-cols-1">
+    {tiles.map(tile => (
+      <a href={path(tile.href)} class="block border border-ed-rule bg-white p-6 text-ed-ink no-underline transition-colors hover:border-ed-ink hover:text-ed-ink max-md:p-5">
+        <Flag variant={TIERS[tile.tier].variant}>{tierLabel(tile.tier, lang)}</Flag>
+        <span class="mt-3 block font-serif-ed text-[36px] font-bold leading-none tracking-[-0.02em] text-ed-ink">{tile.value}</span>
+        <span class="mt-2 block font-sans-ed text-[14px] leading-snug text-ed-ink-2">{tile.label}</span>
+      </a>
+    ))}
+  </div>
+</Container>

@@ -1,0 +1,127 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageMasthead from '../../components/layout/PageMasthead.astro';
+import Container from '../../components/ui/Container.astro';
+import SectionHeader from '../../components/ui/SectionHeader.astro';
+import StatTile from '../../components/ui/StatTile.astro';
+import Notice from '../../components/ui/Notice.astro';
+import Breadcrumb from '../../components/ui/Breadcrumb.astro';
+import ArrowLink from '../../components/ui/ArrowLink.astro';
+import SourceNote from '../../components/ui/SourceNote.astro';
+import { places, regionByPsgc } from '../../lib/site';
+import { formatValue, placeTypeLabel } from '../../lib/format';
+import { placePaths } from '../../lib/paths';
+import { getI18n, type Key } from '../../i18n';
+import type { Place } from '../../lib/types';
+
+export const getStaticPaths = placePaths;
+
+const { place } = Astro.props as { place: Place };
+const { lang, t, html, path } = getI18n(Astro.currentLocale);
+const NIR = '1800000000';
+// Police statistics through 2024 still use the pre-2024 regions for Negros.
+const TRANSFERS: Record<string, string> = {
+  'Negros Occidental': '0600000000',
+  'City of Bacolod': '0600000000',
+  'Negros Oriental': '0700000000',
+  Siquijor: '0700000000',
+};
+const parent = place.parent ? places.find(p => p.slug === place.parent) : undefined;
+const region = regionByPsgc(place.region)!;
+const crimeRegionCode = place.region === NIR ? TRANSFERS[parent?.name ?? place.name] ?? place.region : place.region;
+const crimeRegion = regionByPsgc(crimeRegionCode)!;
+const children = places.filter(p => p.parent === place.slug);
+const typeLabel = placeTypeLabel(place.type, lang);
+const census = ['2010', '2015', '2020', '2024'].map(y => ({ y, v: typeof place.pop[y] === 'number' ? (place.pop[y] as number) : null }));
+const pop24 = census.at(-1)!.v;
+const growth = typeof place.pop['growth20_24'] === 'number' ? (place.pop['growth20_24'] as number) : null;
+const within = parent ? `${parent.name}, ${region.name}` : region.name;
+const popText = pop24 ? formatValue(pop24, 'persons') : t('status.not_available').toLowerCase();
+const lede = [t('place.lede', { type: typeLabel, within }), pop24 ? t('common.population2024', { value: formatValue(pop24, 'persons') }) : ''].filter(Boolean).join(' ');
+const requestKey: Key = place.type === 'province' ? 'place.request.province' : place.type === 'municipality' ? 'place.request.municipality' : 'place.request.city';
+---
+<Base
+  title={`${place.name}, ${parent ? parent.name : region.short}`}
+  description={t('place.description', { name: place.name, type: typeLabel.toLowerCase(), within, population: popText, region: crimeRegion.name })}
+>
+  <PageMasthead title={place.name} lede={lede}>
+    <Breadcrumb
+      slot="before"
+      items={[
+        { label: t('nav.places'), href: '/places/' },
+        { label: region.name, href: `/regions/${region.slug}/` },
+        ...(parent ? [{ label: parent.name, href: `/places/${parent.slug}/` }] : []),
+        { label: place.name },
+      ]}
+    />
+  </PageMasthead>
+
+  <Container class="mt-10">
+    <Notice tag={t('region.dataAvailability')} title={t('place.none.title', { name: place.name })}>
+      <p>{t('place.none.body')}</p>
+      <p set:html={html(requestKey, { url: 'https://www.foi.gov.ph/', newTab: t('common.newTab') })} />
+    </Notice>
+  </Container>
+
+  <Container class="mt-12">
+    <div class="grid gap-12 lg:grid-cols-[1fr_1.3fr]">
+      <section aria-labelledby="pop-h">
+        <SectionHeader label={t('place.population')} id="pop-h">{t('place.censuses')}</SectionHeader>
+        <table class="w-full border-collapse font-sans-ed text-[15px]">
+          <caption class="visually-hidden">{t('place.censusCaption', { name: place.name })}</caption>
+          <thead>
+            <tr class="border-b border-ed-ink">
+              <th scope="col" class="py-2 text-left font-mono-ed text-[10px] font-medium uppercase tracking-[0.12em] text-ed-ink-2">{t('place.census')}</th>
+              <th scope="col" class="py-2 text-right font-mono-ed text-[10px] font-medium uppercase tracking-[0.12em] text-ed-ink-2">{t('place.population')}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {census.map(c => (
+              <tr class="border-b border-ed-rule">
+                <th scope="row" class="py-2 text-left font-normal text-ed-ink-2">{c.y}</th>
+                <td class="py-2 text-right tabular-nums text-ed-ink">{c.v === null ? t('status.not_available') : formatValue(c.v, 'persons')}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        {growth !== null && <p class="mt-3 font-sans-ed text-[14px] text-ed-ink-2">{t('place.growth', { value: growth.toFixed(2) })}</p>}
+        {place.notes && (
+          <ul class="mt-4 list-disc space-y-1 pl-5 font-sans-ed text-[13px] text-ed-ink-3" lang="en">
+            {place.notes.map(n => <li>{n}</li>)}
+          </ul>
+        )}
+        <SourceNote datasets={['census-population']} class="mt-4" />
+      </section>
+
+      <section aria-labelledby="ctx-h">
+        <SectionHeader label={t('place.context', { region: crimeRegion.name })} id="ctx-h">{t('place.contextMeta', { name: place.name })}</SectionHeader>
+        {crimeRegionCode !== place.region && (
+          <p class="mb-5 font-sans-ed text-[14px] text-ed-ink-2">{t('place.nirNote', { name: place.name, region: crimeRegion.name })}</p>
+        )}
+        <div class="grid grid-cols-2 gap-8 max-[520px]:grid-cols-1">
+          <StatTile indicatorId="poi_index_rate" geo={crimeRegionCode} compact />
+          <StatTile indicatorId="murder_rate" geo={crimeRegionCode} compact />
+          <StatTile indicatorId="poi_index_cce" geo={crimeRegionCode} compact />
+          <StatTile indicatorId="feel_safe" geo={crimeRegionCode} compact />
+        </div>
+        <div class="mt-6">
+          <ArrowLink href={`/regions/${crimeRegion.slug}/`}>{t('place.allFigures', { region: crimeRegion.name })}</ArrowLink>
+        </div>
+      </section>
+    </div>
+  </Container>
+
+  {children.length > 0 && (
+    <Container class="mt-14">
+      <SectionHeader label={t('place.children', { name: place.name })}>{t('common.pop2024Census')}</SectionHeader>
+      <ul class="m-0 grid list-none grid-cols-3 gap-x-8 p-0 max-lg:grid-cols-2 max-[520px]:grid-cols-1">
+        {children.map(p => (
+          <li class="flex items-baseline justify-between gap-3 border-b border-ed-rule py-2.5">
+            <a href={path(`/places/${p.slug}/`)} class="font-sans-ed text-[15px] text-ed-ink hover:text-ed-navy">{p.name}</a>
+            <span class="font-sans-ed text-[12px] text-ed-ink-3">{formatValue(typeof p.pop['2024'] === 'number' ? (p.pop['2024'] as number) : null, 'persons')}</span>
+          </li>
+        ))}
+      </ul>
+    </Container>
+  )}
+</Base>

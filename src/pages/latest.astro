@@ -1,0 +1,518 @@
+---
+/**
+ * 2025–2026: everything published since the last annual yearbook figures,
+ * in four clearly separated tiers — official tables, provisional police
+ * statements, surveys, and independent counts. Nothing here is merged
+ * across tiers, and every figure links to where it was read.
+ *
+ * Every sentence is a catalogue string with placeholders filled from the
+ * data, so English and Filipino always show the same numbers.
+ */
+import Base from '../layouts/Base.astro';
+import PageMasthead from '../components/layout/PageMasthead.astro';
+import Container from '../components/ui/Container.astro';
+import SectionHeader from '../components/ui/SectionHeader.astro';
+import StatTile from '../components/ui/StatTile.astro';
+import Notice from '../components/ui/Notice.astro';
+import Flag from '../components/ui/Flag.astro';
+import BarList from '../components/ui/BarList.astro';
+import SourceNote from '../components/ui/SourceNote.astro';
+import TableScroll from '../components/ui/TableScroll.astro';
+import ArrowLink from '../components/ui/ArrowLink.astro';
+import TrendChart from '../components/islands/TrendChart.tsx';
+import { breakdownLabel, curated, obs, PUBLISHER_LD, site, breakdownsFor } from '../lib/site';
+import { SERIES_COLORS, NATIONAL_COLOR } from '../lib/charts';
+import { formatChange, formatDate, formatMonth, listJoin, periodLabel } from '../lib/format';
+import { TIERS, tierLabel, type Tier } from '../lib/tiers';
+import { escapeHtml, getI18n, type Key } from '../i18n';
+import { TriangleAlertIcon } from 'lucide-react';
+
+const { lang, t, html, path, data } = getI18n(Astro.currentLocale);
+const { pnp, sws, dahas, crossChecks } = curated;
+const n = (v: number) => v.toLocaleString('en-PH');
+const signed = (x: number | null | undefined, digits = 1) =>
+  x === null || x === undefined ? '—' : `${x > 0 ? '+' : x < 0 ? '−' : '±'}${Math.abs(x).toFixed(digits)}%`;
+const src = (id: string) => pnp.sources[id] ?? sws.sources[id] ?? dahas.sources[id];
+const cur = (id: string, field: string, english: string) => data('curated', id, field, english);
+const period = (p: { start: string | null; end: string | null; label: string }) =>
+  periodLabel(p, lang, cur('pnp.periods', p.label, p.label));
+const newTab = t('common.newTab');
+/** A source line; the headline stays in the language it was published in. */
+const sourceLine = (key: Key, s: { outlet: string; headline: string; published: string; attributedTo?: string }) =>
+  html(key, { outlet: s.outlet, headline: '\u0000', date: formatDate(s.published, lang), who: s.attributedTo ?? '' }).replace(
+    '\u0000',
+    `<span lang="en">${escapeHtml(s.headline)}</span>`
+  );
+
+// ------------------------------------------------------------ official 2025
+const Y = '2025';
+const JAIL_DATE = formatDate(`${Y}-06-30`, lang);
+const jailsPH = obs('jail_population', 'PH', Y);
+const shareNcr = obs('jail_congestion_avg', '1300000000', Y);
+const congestionRows = site.regions
+  .filter(r => obs('jail_congestion_avg', r.psgc, Y))
+  .map(r => ({ label: r.name, value: obs('jail_congestion_avg', r.psgc, Y)?.v ?? null }));
+const pillars = breakdownsFor('cjs_budget').filter(b => !b.parent);
+const bn = (thousands: number | null | undefined) => (thousands == null ? '—' : t('lp.budget.billion', { value: (thousands / 1_000_000).toFixed(1) }));
+const budget = (y: string, b?: string) => obs('cjs_budget', 'PH', y, b)?.v ?? null;
+
+// --------------------------------------------------------- PNP provisional
+const FLAG_KEY: Record<string, Key> = {
+  'conflicting-reports': 'lp.flag.conflicting-reports',
+  'stated-change-mismatch': 'lp.flag.stated-change-mismatch',
+  'subperiods-do-not-add-up': 'lp.flag.subperiods-do-not-add-up',
+};
+const TYPE_KEY: Record<string, Key> = {
+  murder: 'lp.type.murder',
+  homicide: 'lp.type.homicide',
+  'physical-injury': 'lp.type.physical-injury',
+  rape: 'lp.type.rape',
+  robbery: 'lp.type.robbery',
+  theft: 'lp.type.theft',
+  'carnapping-mv': 'lp.type.carnapping-mv',
+};
+const typeLabel = (type: string) => (TYPE_KEY[type] ? t(TYPE_KEY[type]!) : type);
+const fy = pnp.records.filter(r => r.period.start === '2025-01-01' && r.period.end === '2025-12-31');
+const fyTotal = fy.find(r => r.type === null)!;
+const fyTypes = fy.filter(r => r.type !== null);
+const fySource = src(fyTotal.source)!;
+const periodRecords = pnp.records
+  .filter(r => !(r.period.start === '2025-01-01' && r.period.end === '2025-12-31'))
+  .sort((a, b) => (a.period.start ?? '').localeCompare(b.period.start ?? '') || (a.type ?? '').localeCompare(b.type ?? ''));
+const yoy2026 = pnp.records.filter(r => r.type === null && r.period.start?.startsWith('2026') && r.comparison.period.start?.startsWith('2025'));
+const allLower = yoy2026.length > 0 && yoy2026.every(r => r.comparison.value !== null && r.value < r.comparison.value);
+const q3 = pnp.records.find(r => r.id === '2026-q3-yoy');
+const cross = (measure: string) => crossChecks.find(c => c.measure === measure && c.period === '2024');
+const conflict = pnp.records.filter(r => r.flags?.includes('conflicting-reports'));
+
+// ------------------------------------------------------------- SWS survey
+const rounds = [...sws.rounds].sort((a, b) => a.id.localeCompare(b.id));
+const roundLabel = (id: string) => formatMonth(id, lang);
+const swsValue = (m: string, round: string, area = 'national') => {
+  const v = sws.values.find(x => x.measure === m && x.round === round)?.[area];
+  return typeof v === 'number' ? v : null;
+};
+const measure = (m: string, field: 'label' | 'unit') => cur(`sws.measure.${m}`, field, sws.measures[m]![field]);
+const swsSeries = (m: string, color: string) => ({
+  id: m,
+  label: measure(m, 'label'),
+  color,
+  points: rounds.map(r => {
+    const v = swsValue(m, r.id);
+    return { p: r.id, v, s: (v === null ? 'not_available' : 'ok') as 'ok' | 'not_available' };
+  }),
+});
+const latestRound = rounds.at(-1)!;
+const yearAgo = rounds.find(r => r.id === `${Number(latestRound.id.slice(0, 4)) - 1}${latestRound.id.slice(4)}`);
+const moe = sws.dataset.marginOfError;
+const areaMeasures = ['street_robbery', 'break_ins', 'carnapping', 'physical_violence', 'cybercrime', 'fear_burglary', 'fear_streets', 'fear_drugs'];
+const caveats = (id: string, list: string[]) => list.map((c, i) => cur(id, `caveat.${i}`, c));
+
+// ------------------------------------------------------------- independent
+const d2025 = dahas.years.find(y => y.year === '2025')!;
+const d2024 = dahas.years.find(y => y.year === '2024')!;
+
+// ---------------------------------------------------------------- insights
+const insights = [
+  jailsPH && {
+    tier: 'official',
+    text: t('lp.insight.jails', { date: JAIL_DATE, people: n(jailsPH.v!), jails: n(obs('jail_count', 'PH', Y)!.v!), share: obs('jail_detainee_share', 'PH', Y)!.v! }),
+    href: '#jails',
+  },
+  shareNcr && {
+    tier: 'official',
+    text: t('lp.insight.congestion', { count: n(obs('jail_congested', 'PH', Y)!.v!), avg: obs('jail_congestion_avg', 'PH', Y)!.v!, ncr: shareNcr.v! }),
+    href: '#jails',
+  },
+  {
+    tier: 'provisional',
+    text: t('lp.insight.fy', { count: n(fyTotal.value), pct: Math.abs(fyTotal.computedChangePct!).toFixed(1), prev: n(fyTotal.comparison.value!) }),
+    href: '#pnp',
+  },
+  allLower && q3 && {
+    tier: 'provisional',
+    text: t('lp.insight.allLower', { count: n(q3.value), period: period(q3.period), prev: n(q3.comparison.value!) }),
+    href: '#pnp-2026',
+  },
+  conflict.length > 0 && {
+    tier: 'caution',
+    text: t('lp.insight.conflict', { period: period(conflict[0]!.period), values: listJoin(conflict.map(r => n(r.value)), lang) }),
+    href: '#pnp-2026',
+  },
+  {
+    tier: 'survey',
+    text: yearAgo
+      ? t('lp.insight.survey', { round: roundLabel(latestRound.id), pct: swsValue('any_common', latestRound.id)!, prevPct: swsValue('any_common', yearAgo.id)!, prevRound: roundLabel(yearAgo.id), moe: moe.national })
+      : t('lp.insight.surveyNoPrev', { round: roundLabel(latestRound.id), pct: swsValue('any_common', latestRound.id)!, moe: moe.national }),
+    href: '#survey',
+  },
+  {
+    tier: 'survey',
+    text: t('lp.insight.cyber', { pct: swsValue('cybercrime', latestRound.id)!, round: roundLabel(latestRound.id), since: formatMonth('2023-06', lang) }),
+    href: '#survey',
+  },
+  {
+    tier: 'caution',
+    text: t('lp.insight.measureDifferent'),
+    href: path('/methodology/#reading'),
+  },
+  {
+    tier: 'independent',
+    text: t('lp.insight.dahas', { count: n(d2025.killings), prev: `${d2024.killings}–${d2024.revisedValue ?? d2024.killings}`, state: d2025.byStateAgents! }),
+    href: '#independent',
+  },
+].filter(Boolean) as { tier: Tier; text: string; href: string }[];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Dataset',
+    name: cur('pnp.dataset', 'title', pnp.dataset.title),
+    description: t('lp.ld.pnp', { definition: cur('pnp.dataset', 'definition', pnp.dataset.definition) }),
+    url: new URL(path('/latest/#pnp'), Astro.site).toString(),
+    inLanguage: lang === 'fil' ? 'fil-PH' : 'en-PH',
+    temporalCoverage: '2024/2026',
+    isAccessibleForFree: true,
+    publisher: PUBLISHER_LD,
+    isBasedOn: Object.values(pnp.sources).map(s => s.url),
+    distribution: [{ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: new URL('/data/v1/curated/pnp-statements.csv', Astro.site).toString() }],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Dataset',
+    name: cur('sws.dataset', 'title', sws.dataset.title),
+    description: t('lp.ld.sws', { method: cur('sws.dataset', 'method', sws.dataset.method) }),
+    url: new URL(path('/latest/#survey'), Astro.site).toString(),
+    inLanguage: lang === 'fil' ? 'fil-PH' : 'en-PH',
+    temporalCoverage: '2023/2026',
+    isAccessibleForFree: true,
+    publisher: PUBLISHER_LD,
+    isBasedOn: Object.values(sws.sources).map(s => s.url),
+    distribution: [{ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: new URL('/data/v1/curated/sws-victimization.csv', Astro.site).toString() }],
+  },
+];
+const th = 'py-2.5 pr-3 font-mono-ed text-[10px] font-medium uppercase tracking-[0.12em] text-ed-ink-2';
+const tierFlag = (tier: Tier) => ({ variant: TIERS[tier].variant, label: tierLabel(tier, lang) });
+---
+<Base title={t('latest.title')} description={t('lp.description')} jsonLd={jsonLd}>
+  <PageMasthead title={t('latest.title')} lede={t('lp.lede')} />
+
+  <Container class="mt-10">
+    <Notice tag={t('lp.tiers.tag')} title={t('lp.tiers.title')}>
+      <ul class="mt-2 list-none space-y-2 p-0">
+        {(['official', 'provisional', 'survey', 'independent'] as Tier[]).map(tier => (
+          <li><Flag variant={tierFlag(tier).variant}>{tierFlag(tier).label}</Flag> {t(`lp.tiers.${tier}` as Key)}</li>
+        ))}
+      </ul>
+      <p class="mt-3">{t('lp.tiers.pending')}</p>
+    </Notice>
+  </Container>
+
+  <Container class="mt-14">
+    <SectionHeader label={t('lp.keyPoints')} id="key-points">{t('lp.keyPointsMeta')}</SectionHeader>
+    <ol class="m-0 list-none space-y-0 border-t border-ed-ink p-0">
+      {insights.map(i => (
+        <li class="grid grid-cols-[190px_1fr] items-start gap-4 border-b border-ed-rule py-3.5 max-md:grid-cols-1 max-md:gap-1.5">
+          <span><Flag variant={tierFlag(i.tier).variant}>{tierFlag(i.tier).label}</Flag></span>
+          <span class="font-sans-ed text-[15px] leading-relaxed text-ed-ink-2">{i.text} <a href={i.href} class="whitespace-nowrap text-[13px]">{t('lp.details')}</a></span>
+        </li>
+      ))}
+    </ol>
+  </Container>
+
+  <!-- ===================================================== Official 2025 -->
+  <Container class="mt-16 max-md:mt-10">
+    <div class="mb-2"><Flag variant={tierFlag('official').variant}>{tierFlag('official').label}</Flag></div>
+    <SectionHeader label={t('lp.jails.h', { date: JAIL_DATE })} id="jails">{t('lp.jails.meta')}</SectionHeader>
+    <div class="grid grid-cols-4 gap-8 max-lg:grid-cols-2 max-md:grid-cols-1 max-md:gap-6">
+      <StatTile indicatorId="jail_population" period={Y} />
+      <StatTile indicatorId="jail_detainee_share" period={Y} label={t('jails.notSentenced')} />
+      <StatTile indicatorId="jail_congestion_avg" period={Y} label={t('jails.avgCongestion')} />
+      <StatTile indicatorId="jail_congested" period={Y} />
+    </div>
+    <div class="mt-10 grid gap-12 lg:grid-cols-[1.2fr_1fr]">
+      <BarList title={t('lp.jails.barTitle', { date: JAIL_DATE })} rows={congestionRows} unit="percent" />
+      <div class="space-y-6">
+        <Notice tag={t('lp.jails.howTag')}>
+          <p>{t('lp.jails.how1')}</p>
+          <p>{t('lp.jails.how2')}</p>
+        </Notice>
+        <ArrowLink href={path('/dashboard/?i=jail_congestion_avg&y=2025')}>{t('lp.jails.mapCongestion')}</ArrowLink>
+        <ArrowLink href={path('/dashboard/?i=jail_detainee_share&y=2025')}>{t('lp.jails.mapDetainees')}</ArrowLink>
+      </div>
+    </div>
+    <SourceNote datasets={['psy-17-27', 'psy-17-30']} class="mt-6" />
+  </Container>
+
+  <Container class="mt-16 max-md:mt-10">
+    <div class="mb-2"><Flag variant={tierFlag('official').variant}>{tierFlag('official').label}</Flag></div>
+    <SectionHeader label={t('lp.budget.h', { year: Y })} id="budget">{t('lp.budget.meta')}</SectionHeader>
+    <TableScroll label={t('lp.budget.tableLabel')}>
+      <table class="w-full min-w-[620px] border-collapse font-sans-ed text-[14px]">
+        <caption class="visually-hidden">{t('lp.budget.caption')}</caption>
+        <thead>
+          <tr class="border-b border-ed-ink">
+            <th scope="col" class:list={[th, 'text-left']}>{t('lp.budget.col.pillar')}</th>
+            <th scope="col" class:list={[th, 'text-right']}>2024</th>
+            <th scope="col" class:list={[th, 'text-right']}>2025</th>
+            <th scope="col" class:list={[th, 'text-right']}>{t('lp.col.change')}</th>
+            <th scope="col" class:list={[th, 'text-right']}>{t('lp.budget.col.share', { year: Y })}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {pillars.map(p => {
+            const a = budget('2024', p.id);
+            const b = budget('2025', p.id);
+            return (
+              <tr class="border-b border-ed-rule">
+                <th scope="row" class="py-2 pr-3 text-left font-normal text-ed-ink">{breakdownLabel(p, lang)}</th>
+                <td class="py-2 pr-3 text-right tabular-nums text-ed-ink-2">{bn(a)}</td>
+                <td class="py-2 pr-3 text-right tabular-nums text-ed-ink">{bn(b)}</td>
+                <td class="py-2 pr-3 text-right tabular-nums text-ed-ink-2">{a && b ? signed(((b - a) / a) * 100) : '—'}</td>
+                <td class="py-2 pr-3 text-right tabular-nums text-ed-ink-2">{b && budget('2025') ? `${((b / budget('2025')!) * 100).toFixed(1)}%` : '—'}</td>
+              </tr>
+            );
+          })}
+          <tr class="border-b border-ed-ink bg-ed-paper-2 font-semibold">
+            <th scope="row" class="py-2 pr-3 text-left text-ed-ink">{t('lp.budget.totalRow')}</th>
+            <td class="py-2 pr-3 text-right tabular-nums">{bn(budget('2024'))}</td>
+            <td class="py-2 pr-3 text-right tabular-nums">{bn(budget('2025'))}</td>
+            <td class="py-2 pr-3 text-right tabular-nums">{signed(((budget('2025')! - budget('2024')!) / budget('2024')!) * 100)}</td>
+            <td class="py-2 pr-3 text-right tabular-nums">100.0%</td>
+          </tr>
+        </tbody>
+      </table>
+    </TableScroll>
+    <p class="mt-3 max-w-measure font-sans-ed text-[13px] text-ed-ink-3">{t('lp.budget.footnote')}</p>
+    <SourceNote datasets={['psy-17-34']} class="mt-3" />
+  </Container>
+
+  <!-- ==================================================== PNP provisional -->
+  <Container class="mt-16 max-md:mt-10">
+    <div class="mb-2"><Flag variant={tierFlag('provisional').variant}>{tierFlag('provisional').label}</Flag></div>
+    <SectionHeader label={t('lp.pnp.h')} id="pnp">{t('lp.pnp.meta', { date: formatMonth(fySource.published.slice(0, 7), lang) })}</SectionHeader>
+    <p class="mb-5 max-w-measure font-sans-ed text-[15px] leading-relaxed text-ed-ink-2">{cur('pnp.dataset', 'definition', pnp.dataset.definition)}</p>
+    <TableScroll label={t('lp.pnp.tableLabel')}>
+      <table class="w-full min-w-[760px] border-collapse font-sans-ed text-[14px]">
+        <caption class="visually-hidden">{t('lp.pnp.caption')}</caption>
+        <thead>
+          <tr class="border-b border-ed-ink">
+            <th scope="col" class:list={[th, 'text-left']}>{t('lp.pnp.col.crime')}</th>
+            <th scope="col" class:list={[th, 'text-right']}>{t('lp.pnp.col.statement', { year: '2024' })}</th>
+            <th scope="col" class:list={[th, 'text-right']}>{t('lp.pnp.col.statement', { year: '2025' })}</th>
+            <th scope="col" class:list={[th, 'text-right']}>{t('lp.col.change')}</th>
+            <th scope="col" class:list={[th, 'text-right']}>{t('lp.pnp.col.yearbook', { year: '2024' })}</th>
+            <th scope="col" class:list={[th, 'text-right']}>{t('lp.pnp.col.diff')}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {[fyTotal, ...fyTypes].map(r => {
+            const c = cross(r.type ?? 'total');
+            return (
+              <tr class:list={['border-b border-ed-rule', r.type === null && 'bg-ed-paper-2 font-semibold']}>
+                <th scope="row" class="py-2 pr-3 text-left font-normal text-ed-ink">{r.type === null ? t('lp.pnp.allFocus') : typeLabel(r.type)}</th>
+                <td class="py-2 pr-3 text-right tabular-nums">{n(r.comparison.value!)}</td>
+                <td class="py-2 pr-3 text-right tabular-nums">{n(r.value)}</td>
+                <td class="py-2 pr-3 text-right tabular-nums">{signed(r.computedChangePct)}</td>
+                <td class="py-2 pr-3 text-right tabular-nums text-ed-ink-2">{c ? n(c.official) : '—'}</td>
+                <td class="py-2 pr-3 text-right tabular-nums text-ed-ink-2">{c ? signed(c.differencePct) : '—'}</td>
+              </tr>
+            );
+          })}
+          <tr class="border-b border-ed-rule">
+            <th scope="row" class="py-2 pr-3 text-left font-normal text-ed-ink">{t('lp.type.carnapping-mc')}</th>
+            <td colspan="5" class="py-2 pr-3 text-right text-ed-ink-3">{t('lp.pnp.notStated')}</td>
+          </tr>
+        </tbody>
+      </table>
+    </TableScroll>
+    <div class="mt-6 grid gap-6 lg:grid-cols-2">
+      <Notice tag={t('lp.pnp.whyTag')} tone="caution">
+        <p>{t('lp.pnp.whyBody', { statementDate: formatMonth(fySource.published.slice(0, 7), lang), stated: n(fyTotal.comparison.value!), asOf: formatDate('2025-01-27', lang), official: cross('total') ? n(cross('total')!.official) : '—', fy: n(fyTotal.value) })}</p>
+      </Notice>
+      <div class="font-sans-ed text-[13px] leading-relaxed text-ed-ink-3">
+        <p class="m-0"><span class="font-mono-ed text-[10px] uppercase tracking-[0.12em]">{t('common.source')}</span> <Fragment set:html={sourceLine('lp.source.attributed', fySource)} /> <a href={fySource.url} target="_blank" rel="noopener noreferrer" class="text-ed-ink-3 underline">{t('lp.source.readReport')}<span class="visually-hidden"> {newTab}</span></a></p>
+        <p class="m-0 mt-2">{t('lp.pnp.sumNote', { sum: n(fyTypes.reduce((a, r) => a + r.value, 0)), total: n(fyTotal.value) })}</p>
+      </div>
+    </div>
+  </Container>
+
+  <Container class="mt-14">
+    <div class="mb-2"><Flag variant={tierFlag('provisional').variant}>{tierFlag('provisional').label}</Flag></div>
+    <SectionHeader label={t('lp.pnp26.h')} id="pnp-2026">{t('lp.pnp26.meta')}</SectionHeader>
+    <TableScroll label={t('lp.pnp26.tableLabel')}>
+      <table class="w-full min-w-[980px] border-collapse font-sans-ed text-[14px]">
+        <caption class="visually-hidden">{t('lp.pnp26.caption')}</caption>
+        <thead>
+          <tr class="border-b border-ed-ink">
+            <th scope="col" class:list={[th, 'text-left']}>{t('lp.pnp26.col.period')}</th>
+            <th scope="col" class:list={[th, 'text-right']}>{t('lp.pnp26.col.focus')}</th>
+            <th scope="col" class:list={[th, 'text-left']}>{t('lp.pnp26.col.compared')}</th>
+            <th scope="col" class:list={[th, 'text-right']}>{t('lp.pnp26.col.recomputed')}</th>
+            <th scope="col" class:list={[th, 'text-right']}>{t('lp.pnp26.col.stated')}</th>
+            <th scope="col" class:list={[th, 'text-left']}>{t('dash.notes')}</th>
+            <th scope="col" class:list={[th, 'text-left']}>{t('lp.pnp26.col.reportedBy')}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {periodRecords.map(r => {
+            const s = src(r.source)!;
+            const comparedValue =
+              r.comparison.value !== null
+                ? n(r.comparison.value)
+                : r.comparison.statedDifference !== undefined
+                  ? t('lp.pnp26.moreNotStated', { count: n(Math.abs(r.comparison.statedDifference)) })
+                  : t('date.notStated');
+            return (
+              <tr class="border-b border-ed-rule align-top">
+                <th scope="row" class="py-2 pr-3 text-left font-normal text-ed-ink">{period(r.period)}{r.type && <span class="block text-[12px] text-ed-ink-3">{t('lp.pnp26.typeOnly', { type: typeLabel(r.type) })}</span>}</th>
+                <td class="py-2 pr-3 text-right font-semibold tabular-nums text-ed-ink">{n(r.value)}</td>
+                <td class="py-2 pr-3 text-ed-ink-2">{period(r.comparison.period)}: {comparedValue}</td>
+                <td class="py-2 pr-3 text-right tabular-nums">{signed(r.computedChangePct)}</td>
+                <td class="py-2 pr-3 text-right tabular-nums text-ed-ink-2">{r.statedChangePct === null ? '—' : signed(r.statedChangePct, 2)}</td>
+                <td class="py-2 pr-3 text-[12px] text-ed-ink-2">
+                  {(r.flags ?? []).map(f => (
+                    <span class="mb-1 flex items-start gap-1"><TriangleAlertIcon size={12} aria-hidden="true" className="mt-0.5 shrink-0 text-warning-800" />{FLAG_KEY[f] ? t(FLAG_KEY[f]!) : f}</span>
+                  ))}
+                  {r.efficiency && <span class="block">{t('lp.pnp26.efficiency', { clearance: r.efficiency.clearancePct ?? '—', solution: r.efficiency.solutionPct ?? '—', regions: r.efficiency.regionsWithDecrease ?? '—' })}</span>}
+                </td>
+                <td class="py-2 pr-3 text-[12px] text-ed-ink-2"><a href={s.url} target="_blank" rel="noopener noreferrer" class="text-ed-ink-2 underline">{s.outlet}<span class="visually-hidden"> {newTab}</span></a>, {formatDate(s.published, lang)}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </TableScroll>
+    <ul class="mt-4 max-w-measure list-disc space-y-1 pl-5 font-sans-ed text-[13px] text-ed-ink-2">
+      {caveats('pnp.dataset', pnp.dataset.caveats).map(c => <li>{c}</li>)}
+      <li>{t('lp.pnp26.verified')}</li>
+    </ul>
+  </Container>
+
+  <!-- ============================================================= Survey -->
+  <Container class="mt-16 max-md:mt-10">
+    <div class="mb-2"><Flag variant={tierFlag('survey').variant}>{tierFlag('survey').label}</Flag></div>
+    <SectionHeader label={t('lp.sws.h')} id="survey">{cur('sws.dataset', 'method', sws.dataset.method)}</SectionHeader>
+    <div class="grid gap-12 lg:grid-cols-2">
+      <TrendChart
+        client:visible
+        lang={lang}
+        title={t('lp.sws.chart1')}
+        description={t('lp.sws.chart1Desc', { moe: moe.national })}
+        unit="percent"
+        series={[
+          swsSeries('any_common', SERIES_COLORS[0]!),
+          swsSeries('property', SERIES_COLORS[1]!),
+          swsSeries('cybercrime', SERIES_COLORS[2]!),
+          swsSeries('physical_violence', SERIES_COLORS[3]!),
+        ]}
+      />
+      <TrendChart
+        client:visible
+        lang={lang}
+        title={t('lp.sws.chart2')}
+        description={t('lp.sws.chart2Desc', { moe: moe.national })}
+        unit="percent"
+        series={[
+          swsSeries('fear_burglary', SERIES_COLORS[0]!),
+          swsSeries('fear_streets', SERIES_COLORS[1]!),
+          swsSeries('fear_drugs', NATIONAL_COLOR),
+        ]}
+      />
+    </div>
+    <div class="mt-10">
+      <TableScroll label={t('lp.sws.byAreaLabel', { round: roundLabel(latestRound.id) })}>
+        <table class="w-full min-w-[720px] border-collapse font-sans-ed text-[14px]">
+          <caption class="mb-3 text-left font-serif-ed text-[18px] font-semibold text-ed-ink">{t('lp.sws.byAreaCaption', { round: roundLabel(latestRound.id), moe: moe.area })}</caption>
+          <thead>
+            <tr class="border-b border-ed-ink">
+              <th scope="col" class:list={[th, 'text-left']}>{t('lp.sws.col.measure')}</th>
+              {sws.areas.map(a => <th scope="col" class:list={[th, 'text-right']}>{cur(`sws.area.${a}`, 'label', sws.areaLabels[a]!)}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {areaMeasures.map(m => (
+              <tr class="border-b border-ed-rule">
+                <th scope="row" class="py-2 pr-3 text-left font-normal text-ed-ink">{measure(m, 'label')}<span class="block text-[12px] text-ed-ink-3">{measure(m, 'unit')}</span></th>
+                {sws.areas.map(a => {
+                  const v = swsValue(m, latestRound.id, a);
+                  return <td class:list={['py-2 pr-3 text-right tabular-nums', v === null ? 'text-ed-ink-3' : 'text-ed-ink']}>{v === null ? t('lp.sws.notStated') : `${v.toFixed(m.startsWith('fear') ? 0 : 1)}%`}</td>;
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </TableScroll>
+    </div>
+    <ul class="mt-4 max-w-measure list-disc space-y-1 pl-5 font-sans-ed text-[13px] text-ed-ink-2">
+      {caveats('sws.dataset', sws.dataset.caveats).map(c => <li>{c}</li>)}
+    </ul>
+    <div class="mt-3 font-sans-ed text-[12px] leading-relaxed text-ed-ink-3">
+      {Object.values(sws.sources).map(s => (
+        <p class="m-0"><span class="font-mono-ed text-[10px] uppercase tracking-[0.12em]">{t('common.source')}</span> <Fragment set:html={sourceLine('lp.source.published', s)} /> <a href={s.url} target="_blank" rel="noopener noreferrer" class="text-ed-ink-3 underline">{t('lp.source.readRelease')}<span class="visually-hidden"> {newTab}</span></a></p>
+      ))}
+    </div>
+  </Container>
+
+  <!-- ======================================================= Independent -->
+  <Container class="mt-16 max-md:mt-10">
+    <div class="mb-2"><Flag variant={tierFlag('independent').variant}>{tierFlag('independent').label}</Flag></div>
+    <SectionHeader label={t('lp.dahas.h')} id="independent">UP Third World Studies Center</SectionHeader>
+    <div class="grid gap-10 lg:grid-cols-[1fr_1.3fr]">
+      <div class="border-t-2 border-ed-ink pt-4">
+        <p class="m-0 font-mono-ed text-[11px] font-medium uppercase tracking-[0.14em] text-ed-ink-3">{t('lp.dahas.big', { year: d2025.year })}</p>
+        <p class="m-0 mt-2 font-serif-ed text-[44px] font-bold leading-none tracking-[-0.02em] text-ed-ink">{n(d2025.killings)}</p>
+        <TableScroll label={t('lp.dahas.tableLabel', { year: d2025.year })} class="mt-4">
+          <table class="w-full border-collapse font-sans-ed text-[14px]">
+            <caption class="visually-hidden">{t('lp.dahas.caption', { year: d2025.year })}</caption>
+            <tbody>
+              {([
+                ['lp.dahas.unidentified', d2025.byUnidentified],
+                ['lp.dahas.state', d2025.byStateAgents],
+                ['lp.dahas.nonState', d2025.byNonState],
+                ['lp.dahas.unknown', d2025.byUnknown],
+              ] as [Key, number | undefined][]).map(([k, v]) => (
+                <tr class="border-b border-ed-rule"><th scope="row" class="py-1.5 pr-3 text-left font-normal text-ed-ink-2">{t(k)}</th><td class="py-1.5 text-right tabular-nums text-ed-ink">{v ?? '—'}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </TableScroll>
+      </div>
+      <div class="space-y-4">
+        <Notice tag={t('lp.dahas.whatTag')}>
+          <p>{cur('dahas.dataset', 'method', dahas.dataset.method)} {t('lp.dahas.notPolice')}</p>
+          <p>{t('lp.dahas.earlier', {
+            list: dahas.years
+              .filter(y => y.year !== '2025')
+              .map(y => (y.revisedValue ? t('lp.dahas.yearRevised', { year: y.year, count: y.killings, revised: y.revisedValue }) : t('lp.dahas.yearCount', { year: y.year, count: y.killings })))
+              .join('; '),
+          })}</p>
+        </Notice>
+        <ul class="list-disc space-y-1 pl-5 font-sans-ed text-[13px] text-ed-ink-2">
+          {caveats('dahas.dataset', dahas.dataset.caveats).map(c => <li>{c}</li>)}
+        </ul>
+        <div class="font-sans-ed text-[12px] text-ed-ink-3">
+          {Object.values(dahas.sources).map(s => (
+            <p class="m-0"><span class="font-mono-ed text-[10px] uppercase tracking-[0.12em]">{t('common.source')}</span> <Fragment set:html={sourceLine('lp.source.published', s)} /> <a href={s.url} target="_blank" rel="noopener noreferrer" class="text-ed-ink-3 underline">{t('lp.source.readIt')}<span class="visually-hidden"> {newTab}</span></a></p>
+          ))}
+        </div>
+      </div>
+    </div>
+  </Container>
+
+  <Container class="mt-16 max-md:mt-10">
+    <SectionHeader label={t('lp.pending.h')} id="pending" />
+    <ul class="m-0 max-w-measure list-disc space-y-1.5 pl-5 font-sans-ed text-[15px] text-ed-ink-2 [&_a]:underline [&_a]:underline-offset-2">
+      <li>{t('lp.pending.1')}</li>
+      <li>{t('lp.pending.2')}</li>
+      <li set:html={html('lp.pending.3', { national: path('/national/#drugs') })} />
+    </ul>
+    <p class="mt-4 font-sans-ed text-[14px] text-ed-ink-2">{t('lp.pending.outro')}</p>
+    <div class="mt-6 flex flex-wrap gap-x-6 gap-y-2 font-sans-ed text-[14px]">
+      <a href="/data/v1/curated/pnp-statements.csv" download>{t('lp.dl.pnp')}</a>
+      <a href="/data/v1/curated/sws-victimization.csv" download>{t('lp.dl.sws')}</a>
+      <a href="/data/v1/curated/dahas.csv" download>{t('lp.dl.dahas')}</a>
+      <a href="/data/v1/curated.json" download>{t('lp.dl.all')}</a>
+    </div>
+  </Container>
+</Base>

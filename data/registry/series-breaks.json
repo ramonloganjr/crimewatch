@@ -1,0 +1,80 @@
+{
+  "$comment": "Known methodological changes that make a year-on-year comparison misleading. The build marks affected observations with a 'series-break' flag, suppresses the computed year-on-year change across the break, and shows the note wherever the comparison would appear. Large changes that are NOT explained here are flagged as 'unexplained-change' for review, never silently smoothed.",
+  "breaks": [
+    {
+      "id": "psi-added-2020",
+      "indicators": [
+        "all_incidents",
+        "all_incidents_rate"
+      ],
+      "year": 2020,
+      "note": "From 2020 the PNP's total crime incidents include Public Safety Indicators (reckless imprudence, mostly road crashes). The jump from 2019 to 2020 reflects this change in what is counted, not a rise in crime.",
+      "source": "PSA OpenSTAT Table 17.1, note 3"
+    },
+    {
+      "id": "other-nonindex-2020",
+      "indicators": [
+        "poi_by_type:other-nonindex"
+      ],
+      "year": 2020,
+      "note": "'Other non-index crimes' is published as a separate line from 2020. Before 2020 the source shows nil because these offenses were counted on other non-index lines (the non-index total equals its parts in 2018 and 2019), so earlier years are shown as not applicable, not as zero.",
+      "source": "PSA OpenSTAT Table 17.2",
+      "startsInYear": true
+    },
+    {
+      "id": "carnapping-split-2023",
+      "indicators": [
+        "poi_by_type:carnapping-mv",
+        "poi_by_type:carnapping-mc"
+      ],
+      "year": 2023,
+      "note": "From 2023 motorcycle carnapping is counted separately from other motor vehicles. Before 2023 the motor-vehicle line includes motorcycles.",
+      "source": "PSA OpenSTAT Table 17.2"
+    },
+    {
+      "id": "focus-split-2023",
+      "indicators": [
+        "poi_by_type:focus-attempted-frustrated",
+        "poi_by_type:focus-attempted",
+        "poi_by_type:focus-frustrated"
+      ],
+      "year": 2023,
+      "note": "From 2023 attempted and frustrated stages of focus crimes are counted on separate lines.",
+      "source": "PSA OpenSTAT Table 17.2"
+    },
+    {
+      "id": "focus-crimes-2019",
+      "indicators": [
+        "poi_index",
+        "poi_index_rate",
+        "poi_by_type"
+      ],
+      "year": 2019,
+      "note": "The PNP treats index crimes as 'focus crimes' from 2019 onward. Figures for 2018 and earlier may not be fully comparable.",
+      "source": "PSA OpenSTAT Table 17.1, note 1"
+    },
+    {
+      "id": "safe-spaces-act-2019",
+      "indicators": [
+        "vaw_cases:safe-spaces-act-gender-based-sexual-harassment-ra-11313",
+        "vac_cases:safe-spaces-act-gender-based-sexual-harassment-ra-11313"
+      ],
+      "year": 2019,
+      "note": "The Safe Spaces Act (Republic Act No. 11313) was approved on 17 April 2019. The offense did not exist in law before then, so nil for earlier years is shown as not applicable.",
+      "source": "PSA OpenSTAT Tables 17.11 and 17.12",
+      "reference": "https://lawphil.net/statutes/repacts/ra2019/ra_11313_2019.html",
+      "startsInYear": true
+    },
+    {
+      "id": "ra-11648-2022",
+      "indicators": [
+        "vac_cases:act-promoting-stronger-protection-against-rape-sexual-exploitation-abuse-amending-act-no-3815-ra-no-8353-ra-no-7610-ra-11648"
+      ],
+      "year": 2022,
+      "note": "Republic Act No. 11648, which raised the age for statutory rape to 16, was approved on 4 March 2022. Nil for earlier years is shown as not applicable, and the rise from 2022 partly reflects the new law.",
+      "source": "PSA OpenSTAT Table 17.12",
+      "reference": "https://lawphil.net/statutes/repacts/ra2022/ra_11648_2022.html",
+      "startsInYear": true
+    }
+  ]
+}

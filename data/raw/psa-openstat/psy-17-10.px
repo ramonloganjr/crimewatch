@@ -1,0 +1,51 @@
+CHARSET="ANSI";
+AXIS-VERSION="2010";
+CODEPAGE="iso-8859-15";
+LANGUAGE="en";
+CREATION-DATE="20260324 08:00";
+DECIMALS=0;
+SHOWDECIMALS=0;
+MATRIX="1H2BICA0";
+COPYRIGHT=NO;
+SUBJECT-CODE="1H";
+SUBJECT-AREA="Justice and Crime";
+DESCRIPTION="TABLE 17.10 Investigated Cases of Alleged Human Rights Violations by Region: 2019 to 2024";
+TITLE="TABLE 17.10 Investigated Cases of Alleged Human Rights Violations by Region: 2019 to 2024 by Region and Year";
+CONTENTS="TABLE 17.10 Investigated Cases of Alleged Human Rights Violations by Region: 2019 to 2024";
+STUB="Region";
+HEADING="Year";
+VALUES("Region")="Philippines","CHR Investigation Office","..NCR","..CAR","..I - Ilocos Region","..II - Cagayan Valley","..III - Central Luzon","..IV-A CALABARZON","..MIMAROPA","..V - Bicol Region","..VI - Western Visayas","..VII - Central Visayas",
+"..VIII - Eastern Visayas","..IX - Zamboanga Peninsula","..X - Northern Mindanao","..XI - Davao Region","..XII - SOCCSKSARGEN","..XIII - Caraga";
+VALUES("Year")="2019","2020","2021","2022","2023","2024";
+TIMEVAL("Year")=TLIST(A1),"2019","2020","2021","2022","2023","2024";
+LAST-UPDATED="20260324 08:00";
+UNITS="number";
+CONTACT="Knowledge Management Division (KMD)#Philippine Statistics Authority#9/F PSA Headquarters, PSA Complex#East Avenue, Diliman, Quezon City#info@psa.gov.ph";
+SOURCE="Commission on Human Rights";
+NOTEX="<strong>Note/s:</strong>##1. There maybe cases filed with the CHR in 2023, but occurred earlier.#2. a/ - Excluding requests for Legal Aid Services and Other Protection Services";
+VALUENOTE("Year","2024")="a/";
+NEXT-UPDATE="20270529 09:00";
+PX-SERVER="OpenSTAT";
+SURVEY="N/A";
+UPDATE-FREQUENCY="Annually";
+DESCRIPTIONDEFAULT=YES;
+DATA=
+5821 1952 2415 1684 1608 1463 
+222 55 162 85 36 33 
+1076 115 302 81 129 119 
+51 46 42 51 42 37 
+590 64 135 53 51 9 
+125 89 88 160 66 97 
+567 208 181 112 99 101 
+1002 648 616 393 403 383 
+160 64 120 108 82 44 
+398 87 69 56 39 42 
+230 120 166 156 174 75 
+492 61 39 34 56 54 
+82 63 111 73 56 52 
+166 88 156 132 139 174 
+422 56 44 54 64 60 
+53 49 40 55 71 56 
+99 79 118 58 70 95 
+86 60 26 23 31 32 
+;

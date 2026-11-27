@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import PageMasthead from '../components/layout/PageMasthead.astro';
+import Container from '../components/ui/Container.astro';
+import PlaceSearch from '../components/islands/PlaceSearch.tsx';
+import { site } from '../lib/site';
+import { getI18n } from '../i18n';
+const { lang, t, path } = getI18n(Astro.currentLocale);
+const regionsLite = site.regions.map(r => ({ psgc: r.psgc, name: r.name, slug: r.slug }));
+---
+<Base gated={false} title={t('notFound.title')} description={t('notFound.description')} noindex>
+  <PageMasthead title={t('notFound.title')} lede={t('notFound.lede')} />
+  <Container class="mt-10">
+    <div class="max-w-measure">
+      <PlaceSearch client:load regions={regionsLite} lang={lang} />
+    </div>
+    <p class="mt-6 font-sans-ed text-[15px]"><a href={path('/')}>{t('notFound.home')}</a> · <a href={path('/dashboard/')}>{t('home.openDashboard')}</a></p>
+  </Container>
+</Base>

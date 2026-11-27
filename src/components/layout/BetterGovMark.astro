@@ -1,0 +1,19 @@
+---
+/**
+ * The BetterGov.PH mark (white, for dark backgrounds), from the artwork in
+ * crime-watch-logo/ via `npm run icons`. Its intrinsic size is read from the
+ * artwork's own viewBox, so it keeps its proportions and reserves its space
+ * before it loads. Decorative (alt="") wherever the surrounding text already
+ * names BetterGov.PH.
+ */
+import src from '../../assets/brand/bettergov-logo.svg?url';
+import svg from '../../assets/brand/bettergov-logo.svg?raw';
+
+interface Props {
+  alt?: string;
+  class?: string;
+}
+const { alt = '', class: className = '' } = Astro.props;
+const [, , width, height] = /viewBox="([^"]+)"/.exec(svg)![1]!.split(/\s+/).map(Number) as [number, number, number, number];
+---
+<img src={src} width={width} height={height} alt={alt} loading="lazy" decoding="async" class:list={['block w-auto', className]} />

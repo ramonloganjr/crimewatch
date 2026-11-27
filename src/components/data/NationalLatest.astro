@@ -1,0 +1,63 @@
+---
+/**
+ * National-page additions for 2025–2026: criminal justice budget trend,
+ * jails, and the independent count of drug-related killings shown beside
+ * (never merged with) drug-enforcement figures.
+ */
+import Container from '../ui/Container.astro';
+import SectionHeader from '../ui/SectionHeader.astro';
+import Notice from '../ui/Notice.astro';
+import Flag from '../ui/Flag.astro';
+import StatTile from '../ui/StatTile.astro';
+import SourceNote from '../ui/SourceNote.astro';
+import ArrowLink from '../ui/ArrowLink.astro';
+import TrendChart from '../islands/TrendChart.tsx';
+import { curated, series } from '../../lib/site';
+import { SERIES_COLORS } from '../../lib/charts';
+import { getI18n } from '../../i18n';
+
+interface Props {
+  part: 'justice' | 'dahas';
+}
+const { part } = Astro.props;
+const { lang, t } = getI18n(Astro.currentLocale);
+const budgetBn = series('cjs_budget', 'PH').map(o => ({ p: o.p, v: o.v === null ? null : Math.round(o.v / 100_000) / 10, s: o.s }));
+const d = curated.dahas.years.find(y => y.year === '2025');
+---
+{part === 'justice' && (
+  <Container class="mt-16 max-md:mt-10">
+    <SectionHeader label={t('latest.justice')} id="justice">{t('latest.justiceMeta')}</SectionHeader>
+    <div class="grid grid-cols-4 gap-8 max-lg:grid-cols-2 max-md:grid-cols-1 max-md:gap-6">
+      <StatTile indicatorId="jail_population" />
+      <StatTile indicatorId="jail_detainee_share" label={t('jails.notSentenced')} />
+      <StatTile indicatorId="jail_congestion_avg" label={t('jails.avgCongestion')} />
+      <StatTile indicatorId="unsentenced_share" />
+    </div>
+    <div class="mt-10 grid gap-12 lg:grid-cols-[1.4fr_1fr]">
+      <TrendChart
+        client:visible
+        lang={lang}
+        title={t('latest.budget.chart')}
+        description={t('latest.budget.chartDesc')}
+        unit="per100k"
+        series={[{ id: 'cjs', label: t('latest.budget.total'), color: SERIES_COLORS[0]!, points: budgetBn }]}
+      />
+      <div class="space-y-4">
+        <Notice tag={t('dash.readWithCare')}>
+          <p>{t('latest.budget.note')}</p>
+        </Notice>
+        <ArrowLink href="/latest/#budget">{t('latest.budget.byPillar')}</ArrowLink>
+        <ArrowLink href="/latest/#jails">{t('latest.jailsByRegion')}</ArrowLink>
+      </div>
+    </div>
+    <SourceNote datasets={['psy-17-27', 'psy-17-30', 'sdg-16-3-2', 'psy-17-34']} class="mt-6" />
+  </Container>
+)}
+{part === 'dahas' && d && (
+  <div class="mt-8 border border-ed-rule p-6 max-md:p-5">
+    <Flag variant="outline">{t('latest.dahas.flag')}</Flag>
+    <p class="mt-3 font-serif-ed text-[18px] font-semibold leading-snug text-ed-ink">{t('latest.dahas.title', { count: d.killings.toLocaleString('en-PH') })}</p>
+    <p class="mt-2 max-w-measure font-sans-ed text-[14px] leading-relaxed text-ed-ink-2">{t('latest.dahas.body', { state: d.byStateAgents?.toLocaleString('en-PH') ?? '—' })}</p>
+    <div class="mt-3"><ArrowLink href="/latest/#independent">{t('latest.dahas.more')}</ArrowLink></div>
+  </div>
+)}

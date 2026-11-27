@@ -1,0 +1,345 @@
+{
+  "$comment": "Filipino text for data/registry/taxonomy.json: `groups` keyed by group id (fields label, description) and `categories` keyed by category id (fields label, note). Each field is { en, fil, status, note? } as in fil.json; only reviewed fields whose `en` still matches the registry are published. These are legal classifications: professional translation plus native-speaker review, never machine drafts.",
+  "groups": {
+    "crimes-against-persons": {
+      "label": {
+        "en": "Crimes against persons",
+        "fil": "Mga krimen laban sa tao",
+        "status": "translated"
+      },
+      "description": {
+        "en": "Offenses that harm a person's life, body or physical integrity.",
+        "fil": "Mga paglabag na pumipinsala sa buhay, katawan o pisikal na integridad ng isang tao.",
+        "status": "translated"
+      }
+    },
+    "crimes-against-property": {
+      "label": {
+        "en": "Crimes against property",
+        "fil": "Mga krimen laban sa ari-arian",
+        "status": "translated"
+      },
+      "description": {
+        "en": "Offenses that take or damage another person's property.",
+        "fil": "Mga paglabag na kumukuha o sumisira sa ari-arian ng ibang tao.",
+        "status": "translated"
+      }
+    },
+    "sexual-and-gender-based": {
+      "label": {
+        "en": "Sexual offenses, violence against women and children",
+        "fil": "Mga sekswal na paglabag, karahasan laban sa kababaihan at mga bata",
+        "status": "translated"
+      },
+      "description": {
+        "en": "Sexual offenses and abuse, and violence against women and their children, under the Revised Penal Code and special laws.",
+        "fil": "Mga sekswal na paglabag at pang-aabuso, at karahasan laban sa kababaihan at kanilang mga anak, sa ilalim ng Revised Penal Code at mga espesyal na batas.",
+        "status": "translated"
+      }
+    },
+    "special-laws": {
+      "label": {
+        "en": "Violations of special laws",
+        "fil": "Mga paglabag sa mga espesyal na batas",
+        "status": "translated"
+      },
+      "description": {
+        "en": "Offenses defined by special penal laws rather than the Revised Penal Code.",
+        "fil": "Mga paglabag na itinatakda ng mga espesyal na batas penal sa halip na ng Revised Penal Code.",
+        "status": "translated"
+      }
+    },
+    "public-order": {
+      "label": {
+        "en": "Crimes against public order",
+        "fil": "Mga krimen laban sa kaayusang pampubliko",
+        "status": "translated"
+      },
+      "description": {
+        "en": "Offenses under Title Three of Book Two of the Revised Penal Code.",
+        "fil": "Mga paglabag sa ilalim ng Ikatlong Titulo ng Ikalawang Aklat ng Revised Penal Code.",
+        "status": "translated"
+      }
+    },
+    "quasi-offenses": {
+      "label": {
+        "en": "Quasi-offenses (reckless imprudence)",
+        "fil": "Mga quasi-offense (reckless imprudence)",
+        "status": "translated"
+      },
+      "description": {
+        "en": "Harm caused by negligence rather than intent. The PNP counts these, mostly road crashes, as Public Safety Indicators, separate from peace-and-order crime.",
+        "fil": "Pinsalang dulot ng kapabayaan sa halip na ng intensiyon. Binibilang ng PNP ang mga ito, na karamihan ay aksidente sa kalsada, bilang Public Safety Indicators, hiwalay sa krimen sa kapayapaan at kaayusan.",
+        "status": "translated"
+      }
+    },
+    "non-criminal": {
+      "label": {
+        "en": "Non-criminal matters",
+        "fil": "Mga usaping hindi kriminal",
+        "status": "translated"
+      },
+      "description": {
+        "en": "Disputes and incidents that are not crimes. Shown separately and never added to crime totals.",
+        "fil": "Mga sigalot at insidenteng hindi krimen. Hiwalay na ipinapakita at hindi kailanman idinadagdag sa kabuuang bilang ng krimen.",
+        "status": "translated"
+      }
+    }
+  },
+  "categories": {
+    "murder": {
+      "label": {
+        "en": "Murder",
+        "fil": "Murder",
+        "status": "translated"
+      }
+    },
+    "homicide": {
+      "label": {
+        "en": "Homicide",
+        "fil": "Homicide",
+        "status": "translated"
+      }
+    },
+    "physical-injury": {
+      "label": {
+        "en": "Physical injuries",
+        "fil": "Pisikal na pinsala (physical injuries)",
+        "status": "translated"
+      },
+      "note": {
+        "en": "PNP index counts cover serious and less serious physical injuries.",
+        "fil": "Saklaw ng bilang ng index ng PNP ang serious at less serious physical injuries.",
+        "status": "translated"
+      }
+    },
+    "rape": {
+      "label": {
+        "en": "Rape",
+        "fil": "Panggagahasa (rape)",
+        "status": "translated"
+      }
+    },
+    "robbery": {
+      "label": {
+        "en": "Robbery",
+        "fil": "Robbery (pagnanakaw nang may dahas o pananakot)",
+        "status": "translated"
+      }
+    },
+    "theft": {
+      "label": {
+        "en": "Theft",
+        "fil": "Pagnanakaw (theft)",
+        "status": "translated"
+      }
+    },
+    "carnapping-mv": {
+      "label": {
+        "en": "Carnapping — motor vehicles",
+        "fil": "Carnapping — mga sasakyang de-motor",
+        "status": "translated"
+      },
+      "note": {
+        "en": "Until 2022 this series counted all carnapping. From 2023 motorcycles are counted separately.",
+        "fil": "Hanggang 2022, binilang ng seryeng ito ang lahat ng carnapping. Mula 2023, hiwalay nang binibilang ang mga motorsiklo.",
+        "status": "translated"
+      }
+    },
+    "carnapping-mc": {
+      "label": {
+        "en": "Carnapping — motorcycles",
+        "fil": "Carnapping — mga motorsiklo",
+        "status": "translated"
+      },
+      "note": {
+        "en": "Published separately from 2023.",
+        "fil": "Hiwalay na inilalathala mula 2023.",
+        "status": "translated"
+      }
+    },
+    "cattle-rustling": {
+      "label": {
+        "en": "Cattle rustling",
+        "fil": "Pagnanakaw ng baka (cattle rustling)",
+        "status": "translated"
+      },
+      "note": {
+        "en": "An index crime, but not shown as a separate line in the published national table.",
+        "fil": "Isang index crime, pero hindi ipinapakita bilang hiwalay na linya sa inilathalang pambansang talahanayan.",
+        "status": "translated"
+      }
+    },
+    "special-complex": {
+      "label": {
+        "en": "Special complex crimes",
+        "fil": "Special complex crimes",
+        "status": "translated"
+      }
+    },
+    "kidnapping": {
+      "label": {
+        "en": "Kidnapping and serious illegal detention",
+        "fil": "Kidnapping at serious illegal detention",
+        "status": "translated"
+      },
+      "note": {
+        "en": "Only kidnap-for-ransom incidents are published by region.",
+        "fil": "Mga insidente ng kidnap for ransom lang ang inilalathala ayon sa rehiyon.",
+        "status": "translated"
+      }
+    },
+    "vawc": {
+      "label": {
+        "en": "Violence against women and their children (domestic violence)",
+        "fil": "Karahasan laban sa kababaihan at kanilang mga anak (karahasan sa tahanan)",
+        "status": "translated"
+      }
+    },
+    "child-abuse": {
+      "label": {
+        "en": "Child abuse, exploitation and discrimination",
+        "fil": "Pang-aabuso, pagsasamantala at diskriminasyon sa mga bata",
+        "status": "translated"
+      }
+    },
+    "acts-of-lasciviousness": {
+      "label": {
+        "en": "Acts of lasciviousness",
+        "fil": "Acts of lasciviousness (kahalayan)",
+        "status": "translated"
+      }
+    },
+    "sexual-harassment": {
+      "label": {
+        "en": "Sexual harassment and gender-based harassment",
+        "fil": "Sexual harassment at gender-based harassment",
+        "status": "translated"
+      }
+    },
+    "human-trafficking": {
+      "label": {
+        "en": "Trafficking in persons",
+        "fil": "Trafficking in persons (pangangalakal ng tao)",
+        "status": "translated"
+      },
+      "note": {
+        "en": "Only cases handled by PNP women and children protection units are published (2015–2021).",
+        "fil": "Mga kasong hinawakan lang ng mga women and children protection unit ng PNP ang inilalathala (2015–2021).",
+        "status": "translated"
+      }
+    },
+    "drug-offenses": {
+      "label": {
+        "en": "Drug-related offenses",
+        "fil": "Mga paglabag na may kaugnayan sa droga",
+        "status": "translated"
+      },
+      "note": {
+        "en": "Published figures count enforcement activity — operations and arrests — not the extent of drug use or trade.",
+        "fil": "Binibilang ng mga inilathalang numero ang aktibidad ng pagpapatupad ng batas — mga operasyon at pag-aresto — hindi ang lawak ng paggamit o kalakalan ng droga.",
+        "status": "translated"
+      }
+    },
+    "cybercrime": {
+      "label": {
+        "en": "Cybercrime and online fraud",
+        "fil": "Cybercrime at online na panloloko",
+        "status": "translated"
+      },
+      "note": {
+        "en": "No official time series by region has been published in a machine-readable form yet.",
+        "fil": "Wala pang opisyal na serye ayon sa rehiyon na inilathala sa anyong mababasa ng makina.",
+        "status": "translated"
+      }
+    },
+    "firearms": {
+      "label": {
+        "en": "Illegal possession of firearms",
+        "fil": "Ilegal na pag-iingat ng baril",
+        "status": "translated"
+      }
+    },
+    "organized-crime": {
+      "label": {
+        "en": "Organized crime",
+        "fil": "Organized crime",
+        "status": "translated"
+      },
+      "note": {
+        "en": "Philippine law has no single offense called organized crime; related conduct is charged under specific laws (e.g. kidnapping, trafficking, drugs, carnapping). No official series exists.",
+        "fil": "Walang iisang paglabag na tinatawag na organized crime sa batas ng Pilipinas; kinakasuhan ang kaugnay na gawain sa ilalim ng mga tiyak na batas (hal. kidnapping, trafficking, droga, carnapping). Walang opisyal na serye.",
+        "status": "translated"
+      }
+    },
+    "special-laws-other": {
+      "label": {
+        "en": "Other violations of special laws",
+        "fil": "Iba pang paglabag sa mga espesyal na batas",
+        "status": "translated"
+      }
+    },
+    "focus-attempted-frustrated": {
+      "label": {
+        "en": "Attempted and frustrated index crimes",
+        "fil": "Mga index crime sa yugtong attempted at frustrated",
+        "status": "translated"
+      },
+      "note": {
+        "en": "Counted as one line until 2022, then split into attempted and frustrated from 2023.",
+        "fil": "Binilang bilang iisang linya hanggang 2022, at hinati sa attempted at frustrated mula 2023.",
+        "status": "translated"
+      }
+    },
+    "public-order-offenses": {
+      "label": {
+        "en": "Crimes against public order",
+        "fil": "Mga krimen laban sa kaayusang pampubliko",
+        "status": "translated"
+      }
+    },
+    "other-nonindex": {
+      "label": {
+        "en": "Other non-index crimes",
+        "fil": "Iba pang non-index crimes",
+        "status": "translated"
+      }
+    },
+    "reckless-imprudence": {
+      "label": {
+        "en": "Reckless imprudence (road crashes and other negligence)",
+        "fil": "Reckless imprudence (mga aksidente sa kalsada at iba pang kapabayaan)",
+        "status": "translated"
+      },
+      "note": {
+        "en": "Counted by the PNP as Public Safety Indicators from 2020. Shown separately from peace-and-order crime.",
+        "fil": "Binibilang ng PNP bilang Public Safety Indicators mula 2020. Hiwalay na ipinapakita sa krimen sa kapayapaan at kaayusan.",
+        "status": "translated"
+      }
+    },
+    "human-rights-violations": {
+      "label": {
+        "en": "Alleged human rights violations investigated by the CHR",
+        "fil": "Mga umano'y paglabag sa karapatang pantao na inimbestigahan ng CHR",
+        "status": "translated"
+      },
+      "note": {
+        "en": "These are complaints the CHR investigated — allegations, not findings or convictions. Not added to crime totals.",
+        "fil": "Mga reklamong inimbestigahan ng CHR ang mga ito — mga paratang, hindi mga napatunayan o paghatol. Hindi idinadagdag sa kabuuang bilang ng krimen.",
+        "status": "translated"
+      }
+    },
+    "civil-disputes": {
+      "label": {
+        "en": "Civil disputes and barangay conciliation",
+        "fil": "Mga sigalot na sibil at pagkakasundo sa barangay",
+        "status": "translated"
+      },
+      "note": {
+        "en": "Civil disputes are not crimes and are never counted as crime on this platform.",
+        "fil": "Hindi krimen ang mga sigalot na sibil at hindi kailanman binibilang bilang krimen sa platapormang ito.",
+        "status": "translated"
+      }
+    }
+  }
+}

@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import PageMasthead from '../components/layout/PageMasthead.astro';
+import LongForm from '../components/layout/LongForm.astro';
+import { getI18n, type Key } from '../i18n';
+const { t, html, path } = getI18n(Astro.currentLocale);
+const collect: Key[] = ['privacy.collect.1', 'privacy.collect.2', 'privacy.collect.3', 'privacy.collect.4'];
+const toc = (
+  [
+    ['collect', 'privacy.collect.h'],
+    ['offline', 'privacy.offline.h'],
+    ['publish', 'privacy.publish.h'],
+    ['questions', 'privacy.questions.h'],
+  ] as [string, Key][]
+).map(([id, key]) => ({ id, label: t(key) }));
+---
+<Base gated={false} title={t('nav.privacy')} description={t('privacy.description')}>
+  <PageMasthead title={t('nav.privacy')} lede={t('privacy.lede')} />
+  <LongForm toc={toc}>
+    <h2 id="collect">{t('privacy.collect.h')}</h2>
+    <ul>
+      {collect.map(k => <li set:html={html(k)} />)}
+    </ul>
+    <p>{t('privacy.collect.hosting')}</p>
+
+    <h2 id="offline">{t('privacy.offline.h')}</h2>
+    <p>{t('privacy.offline.p')}</p>
+    <p>{t('privacy.offline.consent')}</p>
+
+    <h2 id="publish">{t('privacy.publish.h')}</h2>
+    <p>{t('privacy.publish.p')}</p>
+
+    <h2 id="questions">{t('privacy.questions.h')}</h2>
+    <p set:html={html('privacy.questions.p', { contact: path('/about/#corrections') })} />
+  </LongForm>
+</Base>

@@ -1,0 +1,119 @@
+CHARSET="ANSI";
+AXIS-VERSION="2010";
+CODEPAGE="iso-8859-15";
+LANGUAGE="en";
+CREATION-DATE="20260330 08:00";
+DECIMALS=0;
+SHOWDECIMALS=0;
+MATRIX="1H2BRPI0";
+COPYRIGHT=NO;
+SUBJECT-CODE="1H";
+SUBJECT-AREA="Justice and Crime";
+DESCRIPTION="TABLE 17.2 Reported Crime Incidents by Year and Type of Crime: 2018 to 2024";
+TITLE="TABLE 17.2  Reported Crime Incidents by Type of Crime: 2018 to 2024 by Indicators, Type of Crime and Year";
+CONTENTS="TABLE 17.2  Reported Crime Incidents by Type of Crime: 2018 to 2024";
+STUB="Indicators","Type of Crime";
+HEADING="Year";
+VALUES("Indicators")="Total","Peace and Order Indicator","Public Safety Indicator (PSI)";
+VALUES("Type of Crime")="Crime Incidents Total","Total Peace and Order Indicator (POI)","Total Index Crimes","Index Crimes: Murder","Index Crimes: Homicide","Index Crimes: Physical Injury","Index Crimes: Rape","Index Crimes: Robbery","Index Crimes: Theft",
+"Index Crimes: Carnapping MV","Index Crimes: Carnapping MC","Index Crimes: Special Complex Crimes","Total Non-Index Crimes","Non-Index Crimes Violation of Special Laws","Non-Index Crimes: Frustrated and Attempted Stages Focus Crimes",
+"Non-Index Crimes: Attempted Stages Focus Crimes","Non-Index Crimes: Frustrated Stages Focus Crimes","Non-Index Crimes: Other Non-Index Crimes:","Total Public Safety Indicator (PSI)","Reckless Imprudence Resulting To: Total (Vehicular Accidents)",
+"Reckless Imprudence Resulting To: Homicide","Reckless Imprudence Resulting To: Physical Injury","Reckless Imprudence Resulting To: Damage to Property","Total Other Quasi Offenses","Other Quasi Offenses: Homicide","Other Quasi Offense: Physical Injury",
+"Other Quasi Offenses: Damage to Property";
+VALUES("Year")="2018","2019","2020","2021","2022","2023","2024";
+TIMEVAL("Year")=TLIST(A1),"2018","2019","2020","2021","2022","2023","2024";
+LAST-UPDATED="20260428 09:00";
+UNITS="Counts";
+CONTACT="Knowledge Management Division (KMD)#Philippine Statistics Authority#9/F PSA Headquarters, PSA Complex#East Avenue, Diliman, Quezon City#info@psa.gov.ph";
+SOURCE="Philippine National Police, Crime Information Reporting and Analysis System (CIRAS)";
+NOTEX="<strong>Note/s:</strong>##1. 2020-2021 data as of January 2022#2. 2022 data as of January 2023#3. 2023 data as of 09 January 2024#4. 2024 data as of 27 January 2025#5. [-] - Nil or zero#6. [..] - Not Applicable#7. [...] - Data Not Available#";
+DATASYMBOL1="..";
+NEXT-UPDATE="20270428 08:00";
+PX-SERVER="OpenSTAT";
+SURVEY="N/A";
+TABLEID="1H2BRPI0";
+UPDATE-FREQUENCY="Annually";
+DESCRIPTIONDEFAULT=YES;
+DATA=
+268185 261565 394468 375731 379499 391423 380801 
+0 0 0 0 0 0 0 
+0 0 0 0 0 0 0 
+0 0 0 0 0 0 0 
+0 0 0 0 0 0 0 
+0 0 0 0 0 0 0 
+0 0 0 0 0 0 0 
+0 0 0 0 0 0 0 
+0 0 0 0 0 0 0 
+0 0 0 0 0 0 0 
+0 0 0 0 0 0 0 
+0 0 0 0 0 0 0 
+0 0 0 0 0 0 0 
+0 0 0 0 0 0 0 
+0 0 0 0 0 0 0 
+0 0 0 0 0 0 0 
+0 0 0 0 0 0 0 
+0 0 0 0 0 0 0 
+0 0 0 0 0 0 0 
+0 0 0 0 0 0 0 
+0 0 0 0 0 0 0 
+0 0 0 0 0 0 0 
+0 0 0 0 0 0 0 
+0 0 0 0 0 0 0 
+0 0 0 0 0 0 0 
+0 0 0 0 0 0 0 
+0 0 0 0 0 0 0 
+0 0 0 0 0 0 0 
+268185 261565 244164 226392 207143 199414 200627 
+77725 68431 43912 37842 39244 38671 38844 
+7088 6319 5492 4845 4272 4209 4151 
+2093 1793 1362 1096 1015 1128 1223 
+15318 12663 7707 5148 5252 4925 5287 
+9681 9915 9325 7963 8360 8534 8595 
+11492 9967 5191 4937 4969 4768 4098 
+27011 23097 12130 11492 12968 12722 12931 
+5039 4460 2489 2145 2165 247 279 
+"..." "..." "..." "..." "..." 1928 2103 
+3 217 216 216 243 210 177 
+190460 193134 200252 188550 167899 160743 161783 
+179593 182491 136915 133856 132604 125143 124709 
+10867 10643 9755 9004 9492 "..." "..." 
+"..." "..." "..." "..." "..." 3351 3693 
+"..." "..." "..." "..." "..." 6252 6513 
+"-" "-" 53582 45690 25803 25997 26868 
+0 0 0 0 0 0 0 
+0 0 0 0 0 0 0 
+0 0 0 0 0 0 0 
+0 0 0 0 0 0 0 
+0 0 0 0 0 0 0 
+0 0 0 0 0 0 0 
+0 0 0 0 0 0 0 
+0 0 0 0 0 0 0 
+0 0 0 0 0 0 0 
+0 0 0 0 0 0 0 
+0 0 0 0 0 0 0 
+0 0 0 0 0 0 0 
+0 0 0 0 0 0 0 
+0 0 0 0 0 0 0 
+0 0 0 0 0 0 0 
+0 0 0 0 0 0 0 
+0 0 0 0 0 0 0 
+0 0 0 0 0 0 0 
+0 0 0 0 0 0 0 
+0 0 0 0 0 0 0 
+0 0 0 0 0 0 0 
+0 0 0 0 0 0 0 
+0 0 0 0 0 0 0 
+0 0 0 0 0 0 0 
+0 0 0 0 0 0 0 
+0 0 0 0 0 0 0 
+0 0 0 0 0 0 0 
+"..." "..." 150304 149339 172356 192009 180174 
+"..." "..." 147646 147719 170596 190412 179016 
+"..." "..." 4294 4993 5311 5423 5084 
+"..." "..." 45818 48534 54233 58269 49779 
+"..." "..." 97534 94192 111052 126720 124153 
+"..." "..." 2658 1620 1760 1597 1158 
+"..." "..." 146 138 154 135 104 
+"..." "..." 893 638 697 570 391 
+"..." "..." 1619 844 909 892 663 
+;

@@ -1,0 +1,55 @@
+CHARSET="ANSI";
+AXIS-VERSION="2010";
+CODEPAGE="iso-8859-15";
+LANGUAGE="en";
+CREATION-DATE="20191217 09:00";
+DECIMALS=2;
+SHOWDECIMALS=2;
+MATRIX="3I3C1611";
+COPYRIGHT=NO;
+SUBJECT-CODE="3I";
+SUBJECT-AREA="Sustainable development";
+DESCRIPTION="16.1.1 Number of victims of intentional homicide (murder) per 100,000 population";
+TITLE="Number of victims of intentional homicide (murder) per 100,000 population by Indicator, Geolocation and Year";
+CONTENTS="Number of victims of intentional homicide (murder) per 100,000 population";
+STUB="Indicator","Geolocation";
+HEADING="Year";
+VALUES("Indicator")="16.1.1 Number of victims of intentional homicide (murder) per 100,000 population 1/";
+VALUES("Geolocation")="PHILIPPINES","..National Capital Region (NCR)","..Cordillera Administrative Region (CAR)","..Region I","..Region II","..Region III","..Region IV-A","..MIMAROPA Region","..Region V","..Region VI","..Negros Island Region (NIR)","..Region VII",
+"..Region VIII","..Region IX","..Region X","..Region XI","..Region XII","..Region XIII","..Bangsamoro Autonomous Region in Muslim Mindanao (BARMM)";
+VALUES("Year")="2000","2001","2002","2003","2004","2005","2006","2007","2008","2009","2010","2011","2012","2013","2014","2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025","2026";
+CODES("Geolocation")="0000000000","1300000000","1400000000","0100000000","0200000000","0300000000","0400000000","1700000000","0500000000","0600000000","1800000000","0700000000","0800000000","0900000000","1000000000","1100000000","1200000000","1600000000","1900000000";
+LAST-UPDATED="20260820 09:00";
+UNITS="per 100,000 population";
+CONTACT="Social Development Statistics Division#Philippine Statistics Authority#20th floor PSA Headquarters, PSA Complex, East Ave, Diliman,#Quezon City, Metro Manila#sdsd.staff@psa.gov.ph/j.abrenica@psa.gov.ph";
+SOURCE="Philippine National Police (PNP)";
+NOTEX="<strong>Definition:</strong>#Murder (Intentional homicide) is the act of taking one's life with attendant circumstances as described in Article 248 of the Revised Penal Code of the Philippines (i.e., with evident premeditation, treachery, by means of fir"
+"e, poison, explosion or any other method involving great waste or ruin, with cruelty by deliberately and inhumanly augmenting the suffering of the victim, and in consideration of a price, reward, promise or other base motives).##<strong>Method of Computa"
+"tion:</strong>#The total number of victims of intentional homicide (murder) reported in a given period of time divided by the total resident population in the same period of time, multiplied by 100,000.##<strong>Note/s:</strong>##1/ - Special computation"
+" made by the PSA Technical Staff using data from CIRAS, PNP and 2015 based population projection from PSA.#[..] - Data not available#[...] - Data not yet available";
+NEXT-UPDATE="20270331 09:00";
+PX-SERVER="OpenSTAT";
+SURVEY="Administrative data";
+UPDATE-FREQUENCY="Annual";
+DESCRIPTIONDEFAULT=YES;
+DATA=
+".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." 12.11 8.65 6.50 5.66 4.75 4.40 3.83 3.60 3.60 "..." "..." 
+".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." 17.74 11.63 5.45 4.62 4.77 3.55 2.54 2.70 2.90 "..." "..." 
+".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." 10.35 3.41 4.00 4.80 3.60 2.69 2.78 2.50 2.90 "..." "..." 
+".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." 11.03 6.28 4.44 3.54 2.92 2.79 2.28 2.20 2.20 "..." "..." 
+".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." 9.19 7.41 5.84 4.61 3.20 2.76 2.52 2.70 1.90 "..." "..." 
+".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." 9.70 6.15 3.73 3.50 2.44 2.52 2.12 1.90 2.10 "..." "..." 
+".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." 11.04 9.09 6.34 5.27 3.99 4.13 3.24 2.70 3.10 "..." "..." 
+".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." 7.28 5.31 5.20 4.11 3.78 3.36 3.02 2.70 1.90 "..." "..." 
+".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." 8.06 6.97 6.79 4.94 4.50 3.67 3.49 2.80 3.10 "..." "..." 
+".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." 7.12 6.23 5.76 5.46 5.46 4.84 4.37 4.20 4.10 "..." "..." 
+".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." "..." "..." 
+".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." 10.49 8.15 9.17 7.83 5.87 5.05 4.16 4.20 3.50 "..." "..." 
+".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." 10.36 8.10 6.82 6.77 6.14 5.47 5.18 4.10 4.50 "..." "..." 
+".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." 15.90 9.77 9.10 7.67 5.90 6.19 5.79 5.60 6.10 "..." "..." 
+".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." 16.15 9.14 7.46 7.20 5.04 5.62 5.36 5.00 4.30 "..." "..." 
+".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." 16.19 14.66 10.59 8.87 6.86 6.63 4.59 4.00 3.90 "..." "..." 
+".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." 14.09 7.79 5.61 5.26 3.80 4.03 4.54 4.80 4.00 "..." "..." 
+".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." 16.14 12.59 10.62 8.37 8.03 7.80 7.05 5.60 5.20 "..." "..." 
+".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." 15.13 11.29 9.27 9.10 9.59 8.73 9.36 9.90 9.50 "..." "..." 
+;

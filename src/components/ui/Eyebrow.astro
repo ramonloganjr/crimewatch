@@ -1,0 +1,16 @@
+---
+/** Small mono label naming a category. Orients; never holds a sentence. */
+interface Props {
+  tone?: 'default' | 'onDark' | 'navy' | 'red';
+  class?: string;
+  as?: 'span' | 'p' | 'div';
+}
+const { tone = 'default', class: className = '', as: Tag = 'span' } = Astro.props;
+const tones = {
+  default: 'text-ed-ink-3',
+  onDark: 'text-white/75',
+  navy: 'text-ed-navy',
+  red: 'text-ed-red',
+};
+---
+<Tag class:list={['font-mono-ed text-[11px] font-medium uppercase tracking-[0.14em]', tones[tone], className]}><slot /></Tag>

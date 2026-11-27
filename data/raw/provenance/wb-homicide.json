@@ -1,0 +1,10 @@
+{
+  "datasetId": "wb-homicide",
+  "url": "https://api.worldbank.org/v2/country/PHL/indicator/VC.IHR.PSRC.P5?format=json&per_page=200",
+  "method": "GET",
+  "retrievedAt": "2026-11-26T12:11:20.663Z",
+  "sha256": "1da1be8c42bd241a8c6e21c240dc76f3de09ca1b441feb3084fa4e8329f5633f",
+  "bytes": 15126,
+  "cells": 66,
+  "sourceLastUpdated": "2026-11-11"
+}

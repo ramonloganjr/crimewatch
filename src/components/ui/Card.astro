@@ -1,0 +1,16 @@
+---
+/** Bordered, square-cornered link target. Exactly one destination; no nested links. */
+import { localizePath, toLang } from '../../i18n';
+interface Props {
+  href?: string;
+  class?: string;
+}
+const { href, class: className = '' } = Astro.props;
+const lang = toLang(Astro.currentLocale);
+const base = 'block border border-ed-rule bg-white p-6 text-ed-ink no-underline transition-colors max-md:p-5';
+---
+{href ? (
+  <a href={localizePath(href, lang)} class:list={[base, 'hover:border-ed-ink hover:text-ed-ink', className]}><slot /></a>
+) : (
+  <div class:list={[base, className]}><slot /></div>
+)}

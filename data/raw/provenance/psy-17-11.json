@@ -1,0 +1,16 @@
+{
+  "datasetId": "psy-17-11",
+  "url": "https://openstat.psa.gov.ph/PXWeb/api/v1/en/DB/3S/C17/0102H2BRCV0.px",
+  "method": "POST",
+  "requestBody": {
+    "query": [],
+    "response": {
+      "format": "px"
+    }
+  },
+  "retrievedAt": "2026-11-26T12:11:13.363Z",
+  "sha256": "6004227ea968c911b64335dc5cc421af49afd68cd336e0768a21f121ff8665e5",
+  "bytes": 2890,
+  "cells": 126,
+  "sourceLastUpdated": "20260529 09:00"
+}

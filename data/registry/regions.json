@@ -1,0 +1,180 @@
+{
+  "$comment": "Administrative regions keyed by 10-digit PSGC code. 'aliases' are the exact labels used across PSA OpenSTAT tables (after stripping leading dots and collapsing whitespace) so every source row maps to exactly one region. 'mapped' is false for regions not present in the 2023 boundary vintage used by the regional map.",
+  "vintage": "PSGC 4th quarter 2023 boundaries (17 regions) plus the Negros Island Region re-established by Republic Act No. 12000 (2024).",
+  "regions": [
+    {
+      "psgc": "1300000000",
+      "slug": "ncr",
+      "name": "National Capital Region",
+      "short": "NCR",
+      "islandGroup": "Luzon",
+      "mapped": true,
+      "aliases": ["NCR", "National Capital Region (NCR)", "National Capital Region", "National Captial Region (NCR)"]
+    },
+    {
+      "psgc": "1400000000",
+      "slug": "car",
+      "name": "Cordillera Administrative Region",
+      "short": "CAR",
+      "islandGroup": "Luzon",
+      "mapped": true,
+      "aliases": ["CAR", "Cordillera Administrative Region (CAR)", "Cordillera Administrative Region"]
+    },
+    {
+      "psgc": "0100000000",
+      "slug": "ilocos-region",
+      "name": "Ilocos Region",
+      "short": "Region I",
+      "islandGroup": "Luzon",
+      "mapped": true,
+      "aliases": ["I - Ilocos Region", "Region I", "Region I (Ilocos Region)", "Ilocos Region"]
+    },
+    {
+      "psgc": "0200000000",
+      "slug": "cagayan-valley",
+      "name": "Cagayan Valley",
+      "short": "Region II",
+      "islandGroup": "Luzon",
+      "mapped": true,
+      "aliases": ["II - Cagayan Valley", "Region II", "Region II (Cagayan Valley)", "Cagayan Valley"]
+    },
+    {
+      "psgc": "0300000000",
+      "slug": "central-luzon",
+      "name": "Central Luzon",
+      "short": "Region III",
+      "islandGroup": "Luzon",
+      "mapped": true,
+      "aliases": ["III - Central Luzon", "Region III", "Region III (Central Luzon)", "Central Luzon"]
+    },
+    {
+      "psgc": "0400000000",
+      "slug": "calabarzon",
+      "name": "CALABARZON",
+      "short": "Region IV-A",
+      "islandGroup": "Luzon",
+      "mapped": true,
+      "aliases": ["IV-A CALABARZON", "Region IV-A", "Region IV-A (CALABARZON)", "CALABARZON"]
+    },
+    {
+      "psgc": "1700000000",
+      "slug": "mimaropa",
+      "name": "MIMAROPA Region",
+      "short": "MIMAROPA",
+      "islandGroup": "Luzon",
+      "mapped": true,
+      "aliases": ["MIMAROPA", "MIMAROPA Region", "Region IV-B (MIMAROPA)", "MIMAROPA Region (MIMAROPA)"]
+    },
+    {
+      "psgc": "0500000000",
+      "slug": "bicol-region",
+      "name": "Bicol Region",
+      "short": "Region V",
+      "islandGroup": "Luzon",
+      "mapped": true,
+      "aliases": ["V - Bicol Region", "Region V", "Region V (Bicol Region)", "Bicol Region"]
+    },
+    {
+      "psgc": "0600000000",
+      "slug": "western-visayas",
+      "name": "Western Visayas",
+      "short": "Region VI",
+      "islandGroup": "Visayas",
+      "mapped": true,
+      "aliases": ["VI - Western Visayas", "Region VI", "Region VI (Western Visayas)", "Western Visayas"]
+    },
+    {
+      "psgc": "1800000000",
+      "slug": "negros-island-region",
+      "name": "Negros Island Region",
+      "short": "NIR",
+      "islandGroup": "Visayas",
+      "mapped": false,
+      "note": "Re-established by Republic Act No. 12000 (2024) from Negros Occidental (formerly Region VI), and Negros Oriental and Siquijor (formerly Region VII). Police statistics published so far still report these provinces under Regions VI and VII, so NIR is not drawn on the regional map.",
+      "aliases": ["Negros Island Region (NIR)", "Negros Island Region", "NIR"]
+    },
+    {
+      "psgc": "0700000000",
+      "slug": "central-visayas",
+      "name": "Central Visayas",
+      "short": "Region VII",
+      "islandGroup": "Visayas",
+      "mapped": true,
+      "aliases": ["VII - Central Visayas", "Region VII", "Region VII (Central Visayas)", "Central Visayas"]
+    },
+    {
+      "psgc": "0800000000",
+      "slug": "eastern-visayas",
+      "name": "Eastern Visayas",
+      "short": "Region VIII",
+      "islandGroup": "Visayas",
+      "mapped": true,
+      "aliases": ["VIII - Eastern Visayas", "Region VIII", "Region VIII (Eastern Visayas)", "Eastern Visayas"]
+    },
+    {
+      "psgc": "0900000000",
+      "slug": "zamboanga-peninsula",
+      "name": "Zamboanga Peninsula",
+      "short": "Region IX",
+      "islandGroup": "Mindanao",
+      "mapped": true,
+      "aliases": ["IX - Zamboanga Peninsula", "Region IX", "Region IX (Zamboanga Peninsula)", "Zamboanga Peninsula"]
+    },
+    {
+      "psgc": "1000000000",
+      "slug": "northern-mindanao",
+      "name": "Northern Mindanao",
+      "short": "Region X",
+      "islandGroup": "Mindanao",
+      "mapped": true,
+      "aliases": ["X - Northern Mindanao", "Region X", "Region X (Northern Mindanao)", "Northern Mindanao"]
+    },
+    {
+      "psgc": "1100000000",
+      "slug": "davao-region",
+      "name": "Davao Region",
+      "short": "Region XI",
+      "islandGroup": "Mindanao",
+      "mapped": true,
+      "aliases": ["XI - Davao Region", "Region XI", "Region XI (Davao Region)", "Davao Region"]
+    },
+    {
+      "psgc": "1200000000",
+      "slug": "soccsksargen",
+      "name": "SOCCSKSARGEN",
+      "short": "Region XII",
+      "islandGroup": "Mindanao",
+      "mapped": true,
+      "aliases": ["XII - SOCCSKSARGEN", "Region XII", "Region XII (SOCCSKSARGEN)", "SOCCSKSARGEN"]
+    },
+    {
+      "psgc": "1600000000",
+      "slug": "caraga",
+      "name": "Caraga",
+      "short": "Region XIII",
+      "islandGroup": "Mindanao",
+      "mapped": true,
+      "aliases": ["XIII - Caraga", "Region XIII", "Region XIII (Caraga)", "Caraga"]
+    },
+    {
+      "psgc": "1900000000",
+      "slug": "barmm",
+      "name": "Bangsamoro Autonomous Region in Muslim Mindanao",
+      "short": "BARMM",
+      "islandGroup": "Mindanao",
+      "mapped": true,
+      "aliases": [
+        "BARMM",
+        "Bangsamoro Autonomous Region in Muslim Mindanao (BARMM)",
+        "Bangsamoro Autonomous Region In Muslim Mindanao (BARMM)",
+        "Bangsamoro Autonomous Region in Muslim Mindanao"
+      ]
+    }
+  ],
+  "national": {
+    "code": "PH",
+    "slug": "philippines",
+    "name": "Philippines",
+    "aliases": ["Philippines", "PHILIPPINES", "Total"]
+  }
+}

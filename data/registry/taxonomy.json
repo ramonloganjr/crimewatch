@@ -1,0 +1,277 @@
+{
+  "$comment": "Standard crime classification used across the platform. It follows the Revised Penal Code (Act No. 3815, as amended) and special penal laws, and mirrors how the PNP groups incidents (index, non-index, public safety). 'pnpGroup' says where PNP statistics place an offense. 'indicators' lists published indicators carrying this category; an empty list means no official series has been ingested yet — the platform shows that as missing data, never as zero.",
+  "groups": [
+    {
+      "id": "crimes-against-persons",
+      "label": "Crimes against persons",
+      "description": "Offenses that harm a person's life, body or physical integrity."
+    },
+    {
+      "id": "crimes-against-property",
+      "label": "Crimes against property",
+      "description": "Offenses that take or damage another person's property."
+    },
+    {
+      "id": "sexual-and-gender-based",
+      "label": "Sexual offenses, violence against women and children",
+      "description": "Sexual offenses and abuse, and violence against women and their children, under the Revised Penal Code and special laws."
+    },
+    {
+      "id": "special-laws",
+      "label": "Violations of special laws",
+      "description": "Offenses defined by special penal laws rather than the Revised Penal Code."
+    },
+    {
+      "id": "public-order",
+      "label": "Crimes against public order",
+      "description": "Offenses under Title Three of Book Two of the Revised Penal Code."
+    },
+    {
+      "id": "quasi-offenses",
+      "label": "Quasi-offenses (reckless imprudence)",
+      "description": "Harm caused by negligence rather than intent. The PNP counts these, mostly road crashes, as Public Safety Indicators, separate from peace-and-order crime."
+    },
+    {
+      "id": "non-criminal",
+      "label": "Non-criminal matters",
+      "description": "Disputes and incidents that are not crimes. Shown separately and never added to crime totals."
+    }
+  ],
+  "categories": [
+    {
+      "id": "murder",
+      "label": "Murder",
+      "group": "crimes-against-persons",
+      "pnpGroup": "index",
+      "legalBasis": ["Revised Penal Code, Art. 248"],
+      "heinous": true,
+      "indicators": ["poi_by_type", "murder_rate"]
+    },
+    {
+      "id": "homicide",
+      "label": "Homicide",
+      "group": "crimes-against-persons",
+      "pnpGroup": "index",
+      "legalBasis": ["Revised Penal Code, Art. 249"],
+      "indicators": ["poi_by_type"]
+    },
+    {
+      "id": "physical-injury",
+      "label": "Physical injuries",
+      "group": "crimes-against-persons",
+      "pnpGroup": "index",
+      "legalBasis": ["Revised Penal Code, Arts. 262–266"],
+      "note": "PNP index counts cover serious and less serious physical injuries.",
+      "indicators": ["poi_by_type"]
+    },
+    {
+      "id": "rape",
+      "label": "Rape",
+      "group": "sexual-and-gender-based",
+      "pnpGroup": "index",
+      "legalBasis": ["Revised Penal Code, Art. 266-A, as amended by Republic Act No. 8353 (Anti-Rape Law of 1997)", "Republic Act No. 11648 (2022)"],
+      "heinous": true,
+      "indicators": ["poi_by_type", "vac_cases", "vaw_cases"]
+    },
+    {
+      "id": "robbery",
+      "label": "Robbery",
+      "group": "crimes-against-property",
+      "pnpGroup": "index",
+      "legalBasis": ["Revised Penal Code, Arts. 293–303"],
+      "indicators": ["poi_by_type"]
+    },
+    {
+      "id": "theft",
+      "label": "Theft",
+      "group": "crimes-against-property",
+      "pnpGroup": "index",
+      "legalBasis": ["Revised Penal Code, Arts. 308–311"],
+      "indicators": ["poi_by_type"]
+    },
+    {
+      "id": "carnapping-mv",
+      "label": "Carnapping — motor vehicles",
+      "group": "crimes-against-property",
+      "pnpGroup": "index",
+      "legalBasis": ["Republic Act No. 10883 (New Anti-Carnapping Act of 2016)"],
+      "note": "Until 2022 this series counted all carnapping. From 2023 motorcycles are counted separately.",
+      "indicators": ["poi_by_type"]
+    },
+    {
+      "id": "carnapping-mc",
+      "label": "Carnapping — motorcycles",
+      "group": "crimes-against-property",
+      "pnpGroup": "index",
+      "legalBasis": ["Republic Act No. 10883 (New Anti-Carnapping Act of 2016)"],
+      "note": "Published separately from 2023.",
+      "indicators": ["poi_by_type"]
+    },
+    {
+      "id": "cattle-rustling",
+      "label": "Cattle rustling",
+      "group": "crimes-against-property",
+      "pnpGroup": "index",
+      "legalBasis": ["Presidential Decree No. 533 (Anti-Cattle Rustling Law of 1974)"],
+      "note": "An index crime, but not shown as a separate line in the published national table.",
+      "indicators": []
+    },
+    {
+      "id": "special-complex",
+      "label": "Special complex crimes",
+      "group": "crimes-against-persons",
+      "pnpGroup": "index",
+      "legalBasis": ["Revised Penal Code (e.g. robbery with homicide, Art. 294; rape with homicide, Art. 266-B)"],
+      "heinous": true,
+      "indicators": ["poi_by_type"]
+    },
+    {
+      "id": "kidnapping",
+      "label": "Kidnapping and serious illegal detention",
+      "group": "crimes-against-persons",
+      "pnpGroup": "non-index",
+      "legalBasis": ["Revised Penal Code, Art. 267"],
+      "heinous": true,
+      "note": "Only kidnap-for-ransom incidents are published by region.",
+      "indicators": ["kfr_incidents"]
+    },
+    {
+      "id": "vawc",
+      "label": "Violence against women and their children (domestic violence)",
+      "group": "sexual-and-gender-based",
+      "pnpGroup": "non-index",
+      "legalBasis": ["Republic Act No. 9262 (Anti-Violence Against Women and Their Children Act of 2004)"],
+      "indicators": ["vaw_cases", "vac_cases"]
+    },
+    {
+      "id": "child-abuse",
+      "label": "Child abuse, exploitation and discrimination",
+      "group": "sexual-and-gender-based",
+      "pnpGroup": "non-index",
+      "legalBasis": ["Republic Act No. 7610", "Republic Act No. 9775 (Anti-Child Pornography Act of 2009)", "Republic Act No. 11930 (Anti-OSAEC and Anti-CSAEM Act, 2022)"],
+      "indicators": ["vac_cases"]
+    },
+    {
+      "id": "acts-of-lasciviousness",
+      "label": "Acts of lasciviousness",
+      "group": "sexual-and-gender-based",
+      "pnpGroup": "non-index",
+      "legalBasis": ["Revised Penal Code, Art. 336"],
+      "indicators": ["vaw_cases", "vac_cases"]
+    },
+    {
+      "id": "sexual-harassment",
+      "label": "Sexual harassment and gender-based harassment",
+      "group": "sexual-and-gender-based",
+      "pnpGroup": "non-index",
+      "legalBasis": ["Republic Act No. 7877 (Anti-Sexual Harassment Act of 1995)", "Republic Act No. 11313 (Safe Spaces Act, 2019)", "Republic Act No. 9995 (Anti-Photo and Video Voyeurism Act of 2009)"],
+      "indicators": ["vaw_cases", "vac_cases"]
+    },
+    {
+      "id": "human-trafficking",
+      "label": "Trafficking in persons",
+      "group": "special-laws",
+      "pnpGroup": "non-index",
+      "legalBasis": ["Republic Act No. 9208, as amended by Republic Acts No. 10364 and 11862"],
+      "heinous": true,
+      "note": "Only cases handled by PNP women and children protection units are published (2015–2021).",
+      "indicators": ["vaw_cases"]
+    },
+    {
+      "id": "drug-offenses",
+      "label": "Drug-related offenses",
+      "group": "special-laws",
+      "pnpGroup": "non-index",
+      "legalBasis": ["Republic Act No. 9165 (Comprehensive Dangerous Drugs Act of 2002)"],
+      "note": "Published figures count enforcement activity — operations and arrests — not the extent of drug use or trade.",
+      "indicators": ["drug_operations", "drug_arrests"]
+    },
+    {
+      "id": "cybercrime",
+      "label": "Cybercrime and online fraud",
+      "group": "special-laws",
+      "pnpGroup": "non-index",
+      "legalBasis": ["Republic Act No. 10175 (Cybercrime Prevention Act of 2012)", "Republic Act No. 12010 (Anti-Financial Account Scamming Act, 2024)"],
+      "note": "No official time series by region has been published in a machine-readable form yet.",
+      "indicators": []
+    },
+    {
+      "id": "firearms",
+      "label": "Illegal possession of firearms",
+      "group": "special-laws",
+      "pnpGroup": "non-index",
+      "legalBasis": ["Republic Act No. 10591 (Comprehensive Firearms and Ammunition Regulation Act)"],
+      "indicators": []
+    },
+    {
+      "id": "organized-crime",
+      "label": "Organized crime",
+      "group": "special-laws",
+      "pnpGroup": "non-index",
+      "legalBasis": [],
+      "note": "Philippine law has no single offense called organized crime; related conduct is charged under specific laws (e.g. kidnapping, trafficking, drugs, carnapping). No official series exists.",
+      "indicators": []
+    },
+    {
+      "id": "special-laws-other",
+      "label": "Other violations of special laws",
+      "group": "special-laws",
+      "pnpGroup": "non-index",
+      "legalBasis": ["Various special penal laws"],
+      "indicators": ["poi_by_type"]
+    },
+    {
+      "id": "focus-attempted-frustrated",
+      "label": "Attempted and frustrated index crimes",
+      "group": "crimes-against-persons",
+      "pnpGroup": "non-index",
+      "legalBasis": ["Revised Penal Code, Art. 6 (stages of execution)"],
+      "note": "Counted as one line until 2022, then split into attempted and frustrated from 2023.",
+      "indicators": ["poi_by_type"]
+    },
+    {
+      "id": "public-order-offenses",
+      "label": "Crimes against public order",
+      "group": "public-order",
+      "pnpGroup": "non-index",
+      "legalBasis": ["Revised Penal Code, Book Two, Title Three (Arts. 134–160)"],
+      "indicators": []
+    },
+    {
+      "id": "other-nonindex",
+      "label": "Other non-index crimes",
+      "group": "public-order",
+      "pnpGroup": "non-index",
+      "legalBasis": ["Revised Penal Code (offenses not elsewhere classified)"],
+      "indicators": ["poi_by_type"]
+    },
+    {
+      "id": "reckless-imprudence",
+      "label": "Reckless imprudence (road crashes and other negligence)",
+      "group": "quasi-offenses",
+      "pnpGroup": "psi",
+      "legalBasis": ["Revised Penal Code, Art. 365"],
+      "note": "Counted by the PNP as Public Safety Indicators from 2020. Shown separately from peace-and-order crime.",
+      "indicators": ["psi_by_type", "psi_total"]
+    },
+    {
+      "id": "human-rights-violations",
+      "label": "Alleged human rights violations investigated by the CHR",
+      "group": "non-criminal",
+      "pnpGroup": "n/a",
+      "legalBasis": ["1987 Constitution, Art. XIII, Sec. 18", "Republic Act No. 9745 (Anti-Torture Act of 2009)", "Republic Act No. 10353 (Anti-Enforced or Involuntary Disappearance Act of 2012)"],
+      "note": "These are complaints the CHR investigated — allegations, not findings or convictions. Not added to crime totals.",
+      "indicators": ["hr_cases"]
+    },
+    {
+      "id": "civil-disputes",
+      "label": "Civil disputes and barangay conciliation",
+      "group": "non-criminal",
+      "pnpGroup": "n/a",
+      "legalBasis": ["Republic Act No. 7160 (Local Government Code), Book III, Title I, Chapter 7 (Katarungang Pambarangay)"],
+      "note": "Civil disputes are not crimes and are never counted as crime on this platform.",
+      "indicators": []
+    }
+  ],
+  "heinousNote": "Republic Act No. 7659 defines heinous crimes. The 'heinous' flag marks categories that include offenses listed there; not every incident in such a category is a heinous crime."
+}

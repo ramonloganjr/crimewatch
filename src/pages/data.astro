@@ -1,0 +1,231 @@
+---
+import Base from '../layouts/Base.astro';
+import PageMasthead from '../components/layout/PageMasthead.astro';
+import Container from '../components/ui/Container.astro';
+import SectionHeader from '../components/ui/SectionHeader.astro';
+import Notice from '../components/ui/Notice.astro';
+import Eyebrow from '../components/ui/Eyebrow.astro';
+import Flag from '../components/ui/Flag.astro';
+import { DownloadIcon } from 'lucide-react';
+import { breakNote, site, source, geoName } from '../lib/site';
+import { formatDate, listJoin, STATUSES, FLAGS } from '../lib/format';
+import { qaMeasureLabel, qaMessage, qaRuleLabel } from '../lib/quality-rules';
+import type { QaIssue } from '../lib/types';
+import { PUBLISHER_LD, authorLd } from '../lib/brand';
+import { getI18n, type Key } from '../i18n';
+
+const { lang, t, html, path, pick } = getI18n(Astro.currentLocale);
+const q = site.quality;
+const datasets = site.datasets;
+const warnings = q.issues.filter(i => i.severity === 'warning');
+const byRule = (rule: string) => q.issues.filter(i => i.rule === rule);
+const ruleLabel = (rule: string) => qaRuleLabel(rule, lang);
+const noteById = (id: string) => {
+  const b = site.seriesBreaks.find(x => x.id === id);
+  return b ? breakNote(b, lang) : undefined;
+};
+/** Geographic coverage in the page language: each level is a catalogue word ("national, regional"). */
+const coverage = (g: string) =>
+  listJoin(g.split(/,\s*|\s+and\s+/).map(level => (hasCoverage(level) ? t(`data.cov.${level}` as Key) : level)), lang);
+const hasCoverage = (level: string) => ['national', 'regional', 'provincial', 'city', 'municipal'].includes(level);
+/** What a quality note is about: the indicator's short name, or the crime type of a PNP statement. */
+const subject = (id?: string) => {
+  if (!id) return '';
+  const ind = site.indicators.find(x => x.id === id);
+  if (ind) return pick(ind, 'short');
+  return qaMeasureLabel(id, lang);
+};
+/** A quality message in the page language; `en` marks one that could only be shown in English. */
+const message = (i: QaIssue) => qaMessage(i, lang, { breakNote: noteById });
+// Warnings first, then notes; each group in a stable order.
+const rules = [...new Set(q.issues.map(i => i.rule))].sort((a, b) => {
+  const w = (r: string) => (q.issues.some(i => i.rule === r && i.severity === 'warning') ? 0 : 1);
+  return w(a) - w(b) || ruleLabel(a).localeCompare(ruleLabel(b));
+});
+const count = (n: number) => n.toLocaleString('en-PH');
+const newTab = t('common.newTab');
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'DataCatalog',
+    name: t('data.ld.name'),
+    url: new URL(path('/data/'), Astro.site).toString(),
+    description: t('data.ld.description'),
+    inLanguage: lang === 'fil' ? 'fil-PH' : 'en-PH',
+    author: authorLd(Astro.site),
+    publisher: PUBLISHER_LD,
+    dataset: datasets
+      .filter(d => d.observations > 0)
+      .map(d => ({
+        '@type': 'Dataset',
+        name: d.title,
+        description: `${d.table}. Source: ${d.sourceLine}.`,
+        url: new URL(path(`/data/#${d.id}`), Astro.site).toString(),
+        isBasedOn: d.webUrl,
+        temporalCoverage: d.periods.length ? `${d.periods[0]}/${d.periods.at(-1)}` : undefined,
+        spatialCoverage: { '@type': 'Place', name: 'Philippines' },
+        isAccessibleForFree: true,
+        distribution: [
+          { '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: new URL(`/data/v1/datasets/${d.id}.csv`, Astro.site).toString() },
+          { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: new URL(`/data/v1/datasets/${d.id}.json`, Astro.site).toString() },
+        ],
+      })),
+  },
+];
+const schema: [string, string][] = [
+  ['i', t('data.schema.i')],
+  ['b', t('data.schema.b')],
+  ['g', t('data.schema.g')],
+  ['p', t('data.schema.p')],
+  ['v', html('data.schema.v')],
+  ['s', t('data.schema.s', { codes: STATUSES.join(', ') })],
+  ['d', t('data.schema.d')],
+  ['f', t('data.schema.f', { codes: FLAGS.join(', ') })],
+  ['r', t('data.schema.r')],
+];
+---
+<Base title={t('nav.openData')} description={t('data.description')} jsonLd={jsonLd}>
+  <PageMasthead title={t('nav.openData')} lede={t('data.lede')} />
+
+  <Container class="mt-10">
+    <SectionHeader label={t('data.downloadAll')} />
+    <div class="grid grid-cols-2 gap-4 xl:grid-cols-4 max-md:grid-cols-1">
+      {[
+        { href: '/data/v1/observations.csv', label: t('data.dl.csv'), note: t('data.dl.csvNote', { rows: count(site.observations.length) }) },
+        { href: '/data/v1/observations.json', label: t('data.dl.json'), note: t('data.dl.jsonNote') },
+        { href: '/data/v1/population.csv', label: t('data.dl.population'), note: t('data.dl.populationNote') },
+        { href: '/data/v1/curated.json', label: t('data.dl.curated'), note: t('data.dl.curatedNote') },
+      ].map(d => (
+        <a href={d.href} download class="block border border-ed-rule p-5 text-ed-ink no-underline hover:border-ed-ink hover:text-ed-ink">
+          <span class="inline-flex items-center gap-2 font-serif-ed text-[17px] font-semibold"><DownloadIcon size={16} aria-hidden="true" />{d.label}</span>
+          <span class="mt-1.5 block font-sans-ed text-[14px] text-ed-ink-2">{d.note}</span>
+        </a>
+      ))}
+    </div>
+    <p class="mt-4 font-sans-ed text-[14px] text-ed-ink-2" set:html={html('data.licence')} />
+  </Container>
+
+  <Container class="mt-14">
+    <SectionHeader label={t('data.datasets')} id="datasets">{t('data.datasetsMeta', { count: datasets.length })}</SectionHeader>
+    <div class="space-y-4">
+      {datasets.map(d => {
+        const org = source(d.originator);
+        return (
+          <article id={d.id} class="scroll-mt-6 border border-ed-rule p-6 max-md:p-5">
+            <div class="flex flex-wrap items-center gap-2">
+              <Eyebrow>{d.table}</Eyebrow>
+              {org && <Flag variant="outline">{org.acronym}</Flag>}
+            </div>
+            <h3 class="mt-1.5 font-serif-ed text-[18px] font-semibold leading-snug text-ed-ink" lang="en">{d.title}</h3>
+            <dl class="mt-3 grid grid-cols-[180px_1fr] gap-x-4 gap-y-1.5 font-sans-ed text-[14px] max-md:grid-cols-1">
+              <dt class="font-mono-ed text-[11px] uppercase tracking-[0.12em] text-ed-ink-3">{t('common.source')}</dt><dd class="m-0 text-ed-ink-2" lang="en">{d.sourceLine}</dd>
+              <dt class="font-mono-ed text-[11px] uppercase tracking-[0.12em] text-ed-ink-3">{t('data.ds.coverage')}</dt><dd class="m-0 text-ed-ink-2">{coverage(d.geography)}; {d.periods.length ? `${d.periods[0]}–${d.periods.at(-1)}` : t('data.ds.notTimeBased')}</dd>
+              <dt class="font-mono-ed text-[11px] uppercase tracking-[0.12em] text-ed-ink-3">{t('data.ds.updated')}</dt><dd class="m-0 text-ed-ink-2">{formatDate(d.sourceLastUpdated, lang)}</dd>
+              <dt class="font-mono-ed text-[11px] uppercase tracking-[0.12em] text-ed-ink-3">{t('data.ds.retrieved')}</dt><dd class="m-0 text-ed-ink-2">{formatDate(d.retrievedAt, lang)}</dd>
+              <dt class="font-mono-ed text-[11px] uppercase tracking-[0.12em] text-ed-ink-3">{t('data.ds.units')}</dt><dd class="m-0 text-ed-ink-2" lang="en">{d.units}</dd>
+              <dt class="font-mono-ed text-[11px] uppercase tracking-[0.12em] text-ed-ink-3">{t('data.ds.sha')}</dt><dd class="m-0 break-all font-mono-ed text-[12px] text-ed-ink-3">{d.sha256}</dd>
+              {Object.keys(d.symbols).length > 0 && (
+                <>
+                  <dt class="font-mono-ed text-[11px] uppercase tracking-[0.12em] text-ed-ink-3">{t('data.ds.symbols')}</dt>
+                  <dd class="m-0 text-ed-ink-2" lang="en">{Object.entries(d.symbols).map(([k, v]) => `“${k}” = ${v}`).join('; ')}</dd>
+                </>
+              )}
+              {d.license && (<><dt class="font-mono-ed text-[11px] uppercase tracking-[0.12em] text-ed-ink-3">{t('data.ds.licence')}</dt><dd class="m-0 text-ed-ink-2" lang="en">{d.license}</dd></>)}
+            </dl>
+            {d.notes && (
+              <details class="mt-3 font-sans-ed text-[14px]">
+                <summary class="cursor-pointer text-ed-navy underline underline-offset-2">{t('data.ds.notes')}</summary>
+                <p class="mt-2 whitespace-pre-line text-[13px] leading-relaxed text-ed-ink-2" lang="en">{d.notes}</p>
+              </details>
+            )}
+            <div class="mt-4 flex flex-wrap gap-x-5 gap-y-2 font-sans-ed text-[14px]">
+              {d.observations > 0 && <a href={`/data/v1/datasets/${d.id}.csv`} download>{t('data.ds.csvRows', { rows: count(d.observations) })}</a>}
+              {d.observations > 0 && <a href={`/data/v1/datasets/${d.id}.json`} download>JSON</a>}
+              <a href={d.webUrl} target="_blank" rel="noopener noreferrer">{t('common.originalTable')}<span class="visually-hidden"> {newTab}</span></a>
+              <a href={d.apiUrl} target="_blank" rel="noopener noreferrer">{t('data.ds.api')}<span class="visually-hidden"> {newTab}</span></a>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </Container>
+
+  <Container class="mt-14">
+    <SectionHeader label={t('footer.api')} id="api">{t('data.api.meta')}</SectionHeader>
+    <div class="grid gap-10 lg:grid-cols-2">
+      <div class="prose-ed">
+        <p set:html={html('data.api.intro')} />
+        <ul>
+          <li><code>/data/v1/manifest.json</code> — {t('data.api.manifest')}</li>
+          <li><code>/data/v1/observations.json</code> — {t('data.api.observations')}</li>
+          <li><code>/data/v1/datasets/&lt;id&gt;.json</code> — <Fragment set:html={html('data.api.dataset')} /></li>
+          <li><code>/data/v1/curated.json</code> — {t('data.api.curated')}</li>
+          <li><code>/data/v1/dashboard.json</code> — {t('data.api.dashboard')}</li>
+          <li><code>/data/v1/indicators.json</code>, <code>regions.json</code>, <code>taxonomy.json</code>, <code>breakdowns.json</code>, <code>series-breaks.json</code>, <code>sources.json</code></li>
+          <li><code>/data/v1/quality.json</code> — {t('data.api.quality')}</li>
+          <li><code>/data/v1/places-index.json</code> — {t('data.api.places')}</li>
+          <li><code>/geo/regions.topo.json</code> — {t('data.api.geo')}</li>
+        </ul>
+      </div>
+      <div>
+        <p class="mb-2 font-mono-ed text-[11px] uppercase tracking-[0.12em] text-ed-ink-2">{t('data.schema')}</p>
+        <table class="w-full border-collapse font-sans-ed text-[14px]">
+          <tbody>
+            {schema.map(([k, v]) => (
+              <tr class="border-b border-ed-rule"><th scope="row" class="w-12 py-1.5 pr-3 text-left font-mono-ed text-[13px] font-medium text-ed-ink">{k}</th><td class="py-1.5 text-ed-ink-2" set:html={v} /></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </Container>
+
+  <Container class="mt-14">
+    <SectionHeader label={t('footer.qualityReport')} id="quality">
+      {t('data.q.meta', { warnings: q.counts.warnings, notes: q.counts.notes, date: formatDate(site.generatedAt, lang) })}
+    </SectionHeader>
+    <div class="grid grid-cols-4 gap-6 max-lg:grid-cols-2">
+      {[
+        [t('data.q.published'), q.counts.observations],
+        [t('data.q.reconciled'), q.counts.reconciled],
+        [t('data.q.disagreements'), q.counts.sourceDisagreements],
+        [t('data.q.warnings'), q.counts.warnings],
+      ].map(([l, v]) => (
+        <div class="border-t-2 border-ed-ink pt-3">
+          <p class="m-0 font-mono-ed text-[11px] uppercase tracking-[0.14em] text-ed-ink-3">{l}</p>
+          <p class="m-0 mt-1.5 font-serif-ed text-[32px] font-bold leading-none text-ed-ink">{Number(v).toLocaleString('en-PH')}</p>
+        </div>
+      ))}
+    </div>
+    <Notice tag={t('data.q.howTag')} class="mt-8">
+      <p set:html={html('data.q.how', { url: path('/methodology/#validation') })} />
+    </Notice>
+    <div class="mt-8 space-y-3">
+      {rules.map(rule => {
+        const list = byRule(rule);
+        return (
+          <details class="border border-ed-rule p-4 font-sans-ed text-[14px]">
+            <summary class="cursor-pointer font-semibold text-ed-ink">
+              <span>{ruleLabel(rule)}</span> <span class="font-normal text-ed-ink-3">({list.length} · {list[0]?.severity === 'warning' ? t('data.q.warning') : t('data.q.note')})</span>
+            </summary>
+            <ul class="mt-3 list-disc space-y-1.5 pl-5 text-[13px] text-ed-ink-2">
+              {list.map(i => (
+                <li><span class="font-semibold">{[subject(i.indicator), i.geo ? geoName(i.geo, lang) : '', i.period].filter(Boolean).join(' · ')}</span> — {(m => <span lang={m.lang === lang ? undefined : 'en'}>{m.text}</span>)(message(i))}</li>
+              ))}
+            </ul>
+          </details>
+        );
+      })}
+      {q.skipped.length > 0 && (
+        <details class="border border-ed-rule p-4 font-sans-ed text-[14px]">
+          <summary class="cursor-pointer font-semibold text-ed-ink">{t('data.q.skipped')} <span class="font-normal text-ed-ink-3">({q.skipped.length})</span></summary>
+          <ul class="mt-3 list-disc space-y-1.5 pl-5 text-[13px] text-ed-ink-2" lang="en">
+            {q.skipped.map(s => <li><span class="font-semibold" lang="en">{s.label}</span> ({s.dataset}) — <span lang="en">{s.reason}</span></li>)}
+          </ul>
+        </details>
+      )}
+    </div>
+    <p class="mt-4 font-sans-ed text-[14px]"><a href="/data/v1/quality.json" download>{t('data.q.download')}</a></p>
+    {warnings.length === 0 && <p>{t('data.q.noWarnings')}</p>}
+  </Container>
+</Base>

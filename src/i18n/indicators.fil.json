@@ -1,0 +1,805 @@
+{
+  "$comment": "Filipino text for data/registry/indicators.json, keyed by indicator id, then field (label, short, description, caveat). Each field is { en, fil, status, note? } exactly as in fil.json: `en` is the English translated, status untranslated | draft | reviewed. Only reviewed fields whose `en` still matches the registry are published. Add an entry only when a translation exists; npm run i18n:sync checks every entry and lists untranslated fields in REVIEW.md. These are statistical definitions: professional translation plus native-speaker review, never machine drafts.",
+  "indicators": {
+    "poi_total": {
+      "label": {
+        "en": "Peace and order crimes recorded",
+        "fil": "Naitalang krimen sa kapayapaan at kaayusan",
+        "status": "translated"
+      },
+      "short": {
+        "en": "Peace & order crimes",
+        "fil": "Krimen sa kapayapaan at kaayusan",
+        "status": "translated"
+      },
+      "description": {
+        "en": "Index plus non-index crime incidents recorded by the PNP (the Peace and Order Indicator). Excludes road crashes and other reckless-imprudence cases.",
+        "fil": "Mga insidente ng index at non-index crime na naitala ng PNP (ang Peace and Order Indicator). Hindi kasama ang mga aksidente sa kalsada at iba pang kaso ng reckless imprudence.",
+        "status": "translated"
+      }
+    },
+    "poi_index": {
+      "label": {
+        "en": "Index crimes recorded",
+        "fil": "Naitalang index crimes",
+        "status": "translated"
+      },
+      "short": {
+        "en": "Index crimes",
+        "fil": "Index crimes",
+        "status": "translated"
+      },
+      "description": {
+        "en": "Murder, homicide, physical injuries, rape, robbery, theft, carnapping, cattle rustling and special complex crimes recorded by the PNP.",
+        "fil": "Murder, homicide, physical injuries, rape, robbery, theft, carnapping, cattle rustling at special complex crimes na naitala ng PNP.",
+        "status": "translated"
+      }
+    },
+    "poi_nonindex": {
+      "label": {
+        "en": "Non-index crimes recorded",
+        "fil": "Naitalang non-index crimes",
+        "status": "translated"
+      },
+      "short": {
+        "en": "Non-index crimes",
+        "fil": "Non-index crimes",
+        "status": "translated"
+      },
+      "description": {
+        "en": "Violations of special laws, attempted and frustrated index crimes, and other offenses recorded by the PNP.",
+        "fil": "Mga paglabag sa mga espesyal na batas, mga index crime sa yugtong attempted at frustrated, at iba pang paglabag na naitala ng PNP.",
+        "status": "translated"
+      },
+      "caveat": {
+        "en": "Many non-index cases, such as drug and firearms violations, are recorded when police make an arrest, so these counts rise and fall with enforcement activity as much as with crime.",
+        "fil": "Maraming non-index na kaso, tulad ng paglabag sa batas sa droga at baril, ang naitatala kapag may inaresto ang pulisya, kaya tumataas at bumababa ang mga bilang na ito ayon sa aktibidad ng pagpapatupad ng batas, gayundin ayon sa krimen.",
+        "status": "translated"
+      }
+    },
+    "poi_cleared": {
+      "label": {
+        "en": "Peace and order crimes cleared",
+        "fil": "Mga na-clear na krimen sa kapayapaan at kaayusan",
+        "status": "translated"
+      },
+      "short": {
+        "en": "Crimes cleared",
+        "fil": "Mga na-clear na krimen",
+        "status": "translated"
+      },
+      "description": {
+        "en": "Recorded peace-and-order incidents the PNP reports as cleared.",
+        "fil": "Mga naitalang insidente ng kapayapaan at kaayusan na iniulat ng PNP na na-clear.",
+        "status": "translated"
+      }
+    },
+    "poi_index_cleared": {
+      "label": {
+        "en": "Index crimes cleared",
+        "fil": "Mga na-clear na index crime",
+        "status": "translated"
+      },
+      "short": {
+        "en": "Index crimes cleared",
+        "fil": "Mga na-clear na index crime",
+        "status": "translated"
+      },
+      "description": {
+        "en": "Recorded index crime incidents the PNP reports as cleared.",
+        "fil": "Mga naitalang insidente ng index crime na iniulat ng PNP na na-clear.",
+        "status": "translated"
+      }
+    },
+    "poi_nonindex_cleared": {
+      "label": {
+        "en": "Non-index crimes cleared",
+        "fil": "Mga na-clear na non-index crime",
+        "status": "translated"
+      },
+      "short": {
+        "en": "Non-index crimes cleared",
+        "fil": "Mga na-clear na non-index crime",
+        "status": "translated"
+      },
+      "description": {
+        "en": "Recorded non-index crime incidents the PNP reports as cleared.",
+        "fil": "Mga naitalang insidente ng non-index crime na iniulat ng PNP na na-clear.",
+        "status": "translated"
+      }
+    },
+    "poi_cce": {
+      "label": {
+        "en": "Crime clearance efficiency, peace and order crimes",
+        "fil": "Crime clearance efficiency, krimen sa kapayapaan at kaayusan",
+        "status": "translated"
+      },
+      "short": {
+        "en": "Clearance efficiency",
+        "fil": "Clearance efficiency",
+        "status": "translated"
+      },
+      "description": {
+        "en": "Cleared incidents as a percentage of recorded incidents, as published by the PNP.",
+        "fil": "Mga na-clear na insidente bilang porsiyento ng mga naitalang insidente, ayon sa pagkakalathala ng PNP.",
+        "status": "translated"
+      },
+      "caveat": {
+        "en": "'Cleared' follows the PNP's own definition and is not a conviction rate. Clearance figures are not comparable with other countries' clearance or detection rates.",
+        "fil": "Sumusunod ang “na-clear” sa sariling kahulugan ng PNP at hindi ito antas ng paghatol. Hindi maihahambing ang mga numero ng clearance sa clearance o detection rate ng ibang bansa.",
+        "status": "translated"
+      }
+    },
+    "poi_index_cce": {
+      "label": {
+        "en": "Crime clearance efficiency, index crimes",
+        "fil": "Crime clearance efficiency, index crimes",
+        "status": "translated"
+      },
+      "short": {
+        "en": "Index clearance efficiency",
+        "fil": "Index clearance efficiency",
+        "status": "translated"
+      },
+      "description": {
+        "en": "Cleared index crime incidents as a percentage of recorded index crime incidents.",
+        "fil": "Mga na-clear na insidente ng index crime bilang porsiyento ng mga naitalang insidente ng index crime.",
+        "status": "translated"
+      },
+      "caveat": {
+        "en": "'Cleared' follows the PNP's own definition and is not a conviction rate.",
+        "fil": "Sumusunod ang “na-clear” sa sariling kahulugan ng PNP at hindi ito antas ng paghatol.",
+        "status": "translated"
+      }
+    },
+    "poi_nonindex_cce": {
+      "label": {
+        "en": "Crime clearance efficiency, non-index crimes",
+        "fil": "Crime clearance efficiency, non-index crimes",
+        "status": "translated"
+      },
+      "short": {
+        "en": "Non-index clearance efficiency",
+        "fil": "Non-index clearance efficiency",
+        "status": "translated"
+      },
+      "description": {
+        "en": "Cleared non-index crime incidents as a percentage of recorded non-index incidents.",
+        "fil": "Mga na-clear na insidente ng non-index crime bilang porsiyento ng mga naitalang insidente ng non-index crime.",
+        "status": "translated"
+      },
+      "caveat": {
+        "en": "Non-index cases are often recorded at the moment of arrest, which pushes clearance close to 100%.",
+        "fil": "Kadalasang naitatala ang mga non-index na kaso sa mismong sandali ng pag-aresto, kaya umaabot sa halos 100% ang clearance.",
+        "status": "translated"
+      }
+    },
+    "all_incidents": {
+      "label": {
+        "en": "All incidents recorded (crime and public safety)",
+        "fil": "Lahat ng naitalang insidente (krimen at kaligtasang pampubliko)",
+        "status": "translated"
+      },
+      "short": {
+        "en": "All recorded incidents",
+        "fil": "Lahat ng naitalang insidente",
+        "status": "translated"
+      },
+      "description": {
+        "en": "Every incident in the PNP's crime statistics: peace-and-order crime plus Public Safety Indicators (mostly reckless imprudence in road crashes).",
+        "fil": "Bawat insidente sa estadistika ng krimen ng PNP: krimen sa kapayapaan at kaayusan at Public Safety Indicators (karamihan ay reckless imprudence sa mga aksidente sa kalsada).",
+        "status": "translated"
+      },
+      "caveat": {
+        "en": "From 2020 this total includes road-crash cases. Do not compare it with totals for 2019 and earlier.",
+        "fil": "Mula 2020, kasama na sa kabuuang ito ang mga kaso ng aksidente sa kalsada. Huwag itong ihambing sa mga kabuuan ng 2019 at mga naunang taon.",
+        "status": "translated"
+      }
+    },
+    "all_solved": {
+      "label": {
+        "en": "Incidents solved (crime and public safety)",
+        "fil": "Mga nalutas na insidente (krimen at kaligtasang pampubliko)",
+        "status": "translated"
+      },
+      "short": {
+        "en": "Incidents solved",
+        "fil": "Mga nalutas na insidente",
+        "status": "translated"
+      },
+      "description": {
+        "en": "Recorded incidents the PNP reports as solved.",
+        "fil": "Mga naitalang insidente na iniulat ng PNP na nalutas.",
+        "status": "translated"
+      }
+    },
+    "all_cse": {
+      "label": {
+        "en": "Crime solution efficiency (crime and public safety)",
+        "fil": "Crime solution efficiency (krimen at kaligtasang pampubliko)",
+        "status": "translated"
+      },
+      "short": {
+        "en": "Solution efficiency",
+        "fil": "Solution efficiency",
+        "status": "translated"
+      },
+      "description": {
+        "en": "Solved incidents as a percentage of all recorded incidents, as published by the PNP.",
+        "fil": "Mga nalutas na insidente bilang porsiyento ng lahat ng naitalang insidente, ayon sa pagkakalathala ng PNP.",
+        "status": "translated"
+      },
+      "caveat": {
+        "en": "'Solved' follows the PNP's own definition and is stricter than 'cleared'. It is not a conviction rate.",
+        "fil": "Sumusunod ang “nalutas” sa sariling kahulugan ng PNP at mas mahigpit ito kaysa sa “na-clear”. Hindi ito antas ng paghatol.",
+        "status": "translated"
+      }
+    },
+    "amcr": {
+      "label": {
+        "en": "Average monthly crime rate",
+        "fil": "Average monthly crime rate",
+        "status": "translated"
+      },
+      "short": {
+        "en": "Avg. monthly crime rate",
+        "fil": "Average monthly crime rate",
+        "status": "translated"
+      },
+      "description": {
+        "en": "All recorded incidents per 100,000 population per month, as computed and published by the PNP.",
+        "fil": "Lahat ng naitalang insidente bawat 100,000 katao kada buwan, ayon sa pagkuwenta at paglalathala ng PNP.",
+        "status": "translated"
+      },
+      "caveat": {
+        "en": "Computed by the PNP with its own population base. Includes road-crash cases from 2020.",
+        "fil": "Kinuwenta ng PNP gamit ang sarili nitong batayang populasyon. Kasama ang mga kaso ng aksidente sa kalsada mula 2020.",
+        "status": "translated"
+      }
+    },
+    "murder_rate": {
+      "label": {
+        "en": "Murder victims per 100,000 population",
+        "fil": "Mga biktima ng murder bawat 100,000 katao",
+        "status": "translated"
+      },
+      "short": {
+        "en": "Murder rate",
+        "fil": "Antas ng murder",
+        "status": "translated"
+      },
+      "description": {
+        "en": "Victims of murder (Revised Penal Code Art. 248) per 100,000 population. This is the Philippine SDG indicator 16.1.1, computed by PSA from PNP CIRAS data.",
+        "fil": "Mga biktima ng murder (Revised Penal Code Art. 248) bawat 100,000 katao. Ito ang Philippine SDG indicator 16.1.1, na kinuwenta ng PSA mula sa datos ng PNP CIRAS.",
+        "status": "translated"
+      },
+      "caveat": {
+        "en": "Counts murder only (not homicide or parricide) and uses police records and PSA population projections based on the 2015 census, so it is not directly comparable with the international intentional homicide rate.",
+        "fil": "Murder lang ang binibilang (hindi homicide o parricide) at gumagamit ng mga rekord ng pulisya at ng projection ng populasyon ng PSA batay sa senso ng 2015, kaya hindi ito tuwirang maihahambing sa pandaigdigang antas ng intentional homicide.",
+        "status": "translated"
+      }
+    },
+    "index_rate_sdg": {
+      "label": {
+        "en": "Average index crime rate",
+        "fil": "Karaniwang antas ng index crime",
+        "status": "translated"
+      },
+      "short": {
+        "en": "Index crime rate (SDG)",
+        "fil": "Antas ng index crime (SDG)",
+        "status": "translated"
+      },
+      "description": {
+        "en": "Average number of index crime incidents per 100,000 inhabitants (Philippine SDG supplementary indicator 16.1.s1), as published by the PNP through PSA.",
+        "fil": "Karaniwang bilang ng insidente ng index crime bawat 100,000 naninirahan (Philippine SDG supplementary indicator 16.1.s1), ayon sa paglalathala ng PNP sa pamamagitan ng PSA.",
+        "status": "translated"
+      },
+      "caveat": {
+        "en": "The published values are consistent with a monthly average; PSA's metadata defines it as an average 'in a given period of time' without naming the period.",
+        "fil": "Tugma ang mga inilathalang halaga sa isang buwanang karaniwan; inilalarawan ito ng metadata ng PSA bilang karaniwan “sa isang takdang panahon” nang hindi tinutukoy ang panahon.",
+        "status": "translated"
+      }
+    },
+    "feel_safe": {
+      "label": {
+        "en": "Families who feel safe walking alone at night",
+        "fil": "Mga pamilyang pakiramdam ay ligtas maglakad nang mag-isa sa gabi",
+        "status": "translated"
+      },
+      "short": {
+        "en": "Feel safe at night",
+        "fil": "Ligtas sa gabi",
+        "status": "translated"
+      },
+      "description": {
+        "en": "Share of families whose respondent said they feel safe walking alone in their area at night (Philippine SDG indicator 16.1.4.p1, PSA household survey).",
+        "fil": "Bahagi ng mga pamilyang sinabi ng kanilang respondent na ligtas ang pakiramdam niya sa paglalakad nang mag-isa sa kanilang lugar sa gabi (Philippine SDG indicator 16.1.4.p1, sarbey ng sambahayan ng PSA).",
+        "status": "translated"
+      },
+      "caveat": {
+        "en": "A survey of perception, not a count of crime. Survey estimates carry sampling error. 2024 values are preliminary.",
+        "fil": "Sarbey ito ng pananaw, hindi bilang ng krimen. May sampling error ang mga tantiya ng sarbey. Paunang datos ang mga halaga para sa 2024.",
+        "status": "translated"
+      }
+    },
+    "kfr_incidents": {
+      "label": {
+        "en": "Kidnap-for-ransom incidents",
+        "fil": "Mga insidente ng kidnap for ransom",
+        "status": "translated"
+      },
+      "short": {
+        "en": "Kidnap for ransom",
+        "fil": "Kidnap for ransom",
+        "status": "translated"
+      },
+      "description": {
+        "en": "Kidnap-for-ransom incidents recorded by the PNP.",
+        "fil": "Mga insidente ng kidnap for ransom na naitala ng PNP.",
+        "status": "translated"
+      }
+    },
+    "hr_cases": {
+      "label": {
+        "en": "Alleged human rights violations investigated",
+        "fil": "Mga umano'y paglabag sa karapatang pantao na inimbestigahan",
+        "status": "translated"
+      },
+      "short": {
+        "en": "HR cases investigated",
+        "fil": "Mga kaso sa karapatang pantao",
+        "status": "translated"
+      },
+      "description": {
+        "en": "Cases of alleged human rights violations investigated by the Commission on Human Rights, by the region of the CHR office.",
+        "fil": "Mga kaso ng umano'y paglabag sa karapatang pantao na inimbestigahan ng Commission on Human Rights, ayon sa rehiyon ng tanggapan ng CHR.",
+        "status": "translated"
+      },
+      "caveat": {
+        "en": "These are allegations investigated, not findings. Cases filed in a year may concern earlier events.",
+        "fil": "Mga paratang na inimbestigahan ang mga ito, hindi mga napatunayan. Maaaring tungkol sa mga naunang pangyayari ang mga kasong inihain sa isang taon.",
+        "status": "translated"
+      }
+    },
+    "vac_cases": {
+      "label": {
+        "en": "Reported cases of violence against children",
+        "fil": "Mga iniulat na kaso ng karahasan laban sa mga bata",
+        "status": "translated"
+      },
+      "short": {
+        "en": "Violence against children",
+        "fil": "Karahasan laban sa mga bata",
+        "status": "translated"
+      },
+      "description": {
+        "en": "Cases involving child victims reported to the PNP, by offense.",
+        "fil": "Mga kasong may batang biktima na iniulat sa PNP, ayon sa paglabag.",
+        "status": "translated"
+      },
+      "caveat": {
+        "en": "Reporting of abuse against children depends heavily on access to protection desks and willingness to report; higher counts can reflect better reporting.",
+        "fil": "Malaki ang nakasalalay sa abot ng mga protection desk at sa kahandaang mag-ulat ang pag-uulat ng pang-aabuso sa mga bata; maaaring dulot ng mas mahusay na pag-uulat ang mas mataas na bilang.",
+        "status": "translated"
+      }
+    },
+    "vaw_cases": {
+      "label": {
+        "en": "Reported cases of violence against women",
+        "fil": "Mga iniulat na kaso ng karahasan laban sa kababaihan",
+        "status": "translated"
+      },
+      "short": {
+        "en": "Violence against women",
+        "fil": "Karahasan laban sa kababaihan",
+        "status": "translated"
+      },
+      "description": {
+        "en": "Cases of violence against women handled by PNP Women and Children Protection Center and Desks, by offense.",
+        "fil": "Mga kaso ng karahasan laban sa kababaihan na hinawakan ng Women and Children Protection Center at mga Desk ng PNP, ayon sa paglabag.",
+        "status": "translated"
+      },
+      "caveat": {
+        "en": "Survey data (PSA National Demographic and Health Survey) consistently show that most violence against women is never reported to police.",
+        "fil": "Patuloy na ipinapakita ng datos ng sarbey (National Demographic and Health Survey ng PSA) na karamihan sa karahasan laban sa kababaihan ay hindi kailanman naiuulat sa pulisya.",
+        "status": "translated"
+      }
+    },
+    "poi_by_type": {
+      "label": {
+        "en": "Peace and order crimes recorded, by type",
+        "fil": "Naitalang krimen sa kapayapaan at kaayusan, ayon sa uri",
+        "status": "translated"
+      },
+      "short": {
+        "en": "Crimes by type",
+        "fil": "Krimen ayon sa uri",
+        "status": "translated"
+      },
+      "description": {
+        "en": "Recorded peace-and-order incidents broken down by type of crime.",
+        "fil": "Mga naitalang insidente ng kapayapaan at kaayusan, hinati ayon sa uri ng krimen.",
+        "status": "translated"
+      }
+    },
+    "psi_total": {
+      "label": {
+        "en": "Public safety incidents recorded",
+        "fil": "Naitalang insidente sa kaligtasang pampubliko",
+        "status": "translated"
+      },
+      "short": {
+        "en": "Public safety incidents",
+        "fil": "Mga insidente sa kaligtasang pampubliko",
+        "status": "translated"
+      },
+      "description": {
+        "en": "Reckless-imprudence incidents (Revised Penal Code Art. 365) recorded by the PNP as Public Safety Indicators — mostly road crashes.",
+        "fil": "Mga insidente ng reckless imprudence (Revised Penal Code Art. 365) na naitala ng PNP bilang Public Safety Indicators — karamihan ay aksidente sa kalsada.",
+        "status": "translated"
+      }
+    },
+    "psi_by_type": {
+      "label": {
+        "en": "Public safety incidents recorded, by type",
+        "fil": "Naitalang insidente sa kaligtasang pampubliko, ayon sa uri",
+        "status": "translated"
+      },
+      "short": {
+        "en": "Public safety by type",
+        "fil": "Kaligtasang pampubliko ayon sa uri",
+        "status": "translated"
+      },
+      "description": {
+        "en": "Reckless imprudence resulting in homicide, physical injury or damage to property, from vehicular and other causes.",
+        "fil": "Reckless imprudence na nagresulta sa homicide, pisikal na pinsala o pinsala sa ari-arian, mula sa mga sasakyan at iba pang sanhi.",
+        "status": "translated"
+      }
+    },
+    "drug_operations": {
+      "label": {
+        "en": "Anti-drug operations conducted",
+        "fil": "Mga isinagawang operasyon laban sa droga",
+        "status": "translated"
+      },
+      "short": {
+        "en": "Drug operations",
+        "fil": "Mga operasyon sa droga",
+        "status": "translated"
+      },
+      "description": {
+        "en": "Operations conducted against violations of Republic Act No. 9165, as reported by PDEA.",
+        "fil": "Mga operasyong isinagawa laban sa mga paglabag sa Republic Act No. 9165, ayon sa ulat ng PDEA.",
+        "status": "translated"
+      },
+      "caveat": {
+        "en": "Measures enforcement effort, not the prevalence of drug offenses.",
+        "fil": "Sinusukat nito ang pagsisikap sa pagpapatupad ng batas, hindi ang paglaganap ng mga paglabag sa batas sa droga.",
+        "status": "translated"
+      }
+    },
+    "drug_arrests": {
+      "label": {
+        "en": "Persons arrested for drug offenses",
+        "fil": "Mga inaresto dahil sa paglabag sa batas sa droga",
+        "status": "translated"
+      },
+      "short": {
+        "en": "Drug arrests",
+        "fil": "Mga pag-aresto sa droga",
+        "status": "translated"
+      },
+      "description": {
+        "en": "Persons arrested for violations of Republic Act No. 9165, as reported by PDEA.",
+        "fil": "Mga taong inaresto dahil sa paglabag sa Republic Act No. 9165, ayon sa ulat ng PDEA.",
+        "status": "translated"
+      },
+      "caveat": {
+        "en": "An arrest is not a conviction.",
+        "fil": "Ang pag-aresto ay hindi paghatol.",
+        "status": "translated"
+      }
+    },
+    "homicide_rate_unodc": {
+      "label": {
+        "en": "Intentional homicides per 100,000 people (UNODC)",
+        "fil": "Intentional homicide bawat 100,000 katao (UNODC)",
+        "status": "translated"
+      },
+      "short": {
+        "en": "Intentional homicide rate (UNODC)",
+        "fil": "Antas ng intentional homicide (UNODC)",
+        "status": "translated"
+      },
+      "description": {
+        "en": "UNODC estimate of intentional homicide victims per 100,000 people, using the international (ICCS) definition, as redistributed by the World Bank.",
+        "fil": "Tantiya ng UNODC sa mga biktima ng intentional homicide bawat 100,000 katao, gamit ang pandaigdigang kahulugan (ICCS), ayon sa muling paglalathala ng World Bank.",
+        "status": "translated"
+      },
+      "caveat": {
+        "en": "Uses the international definition of intentional homicide and UNODC’s own estimation, so it differs from the Philippine SDG murder rate. Use it to compare countries, not regions.",
+        "fil": "Gumagamit ng pandaigdigang kahulugan ng intentional homicide at ng sariling pagtantiya ng UNODC, kaya iba ito sa antas ng murder sa Philippine SDG. Gamitin ito para ihambing ang mga bansa, hindi ang mga rehiyon.",
+        "status": "translated"
+      }
+    },
+    "jail_population": {
+      "label": {
+        "en": "People held in BJMP jails",
+        "fil": "Mga taong nakakulong sa mga piitan ng BJMP",
+        "status": "translated"
+      },
+      "short": {
+        "en": "Jail population",
+        "fil": "Populasyon ng piitan",
+        "status": "translated"
+      },
+      "description": {
+        "en": "Persons deprived of liberty (detainees and sentenced prisoners) in jails run by the Bureau of Jail Management and Penology, counted on one day: 30 June of the year.",
+        "fil": "Mga taong pinagkaitan ng kalayaan (mga detenido at mga nahatulang bilanggo) sa mga piitang pinapatakbo ng Bureau of Jail Management and Penology, binilang sa isang araw: Hunyo 30 ng taon.",
+        "status": "translated"
+      },
+      "caveat": {
+        "en": "A count of people in jail on one day, not of crimes. Excludes national prisons (Bureau of Corrections) and provincial jails run by provincial governments.",
+        "fil": "Bilang ito ng mga taong nasa piitan sa isang araw, hindi ng mga krimen. Hindi kasama ang mga pambansang bilangguan (Bureau of Corrections) at ang mga panlalawigang piitan na pinapatakbo ng mga pamahalaang panlalawigan.",
+        "status": "translated"
+      }
+    },
+    "jail_detainees": {
+      "label": {
+        "en": "Detainees awaiting or undergoing trial in BJMP jails",
+        "fil": "Mga detenidong naghihintay o nasa gitna ng paglilitis sa mga piitan ng BJMP",
+        "status": "translated"
+      },
+      "short": {
+        "en": "Detainees",
+        "fil": "Mga detenido",
+        "status": "translated"
+      },
+      "description": {
+        "en": "People in BJMP jails who are accused and confined while awaiting or undergoing investigation, trial or final judgment (not yet sentenced), on 30 June of the year.",
+        "fil": "Mga tao sa mga piitan ng BJMP na akusado at nakakulong habang naghihintay o sumasailalim sa imbestigasyon, paglilitis o pinal na hatol (hindi pa nahahatulan), noong Hunyo 30 ng taon.",
+        "status": "translated"
+      }
+    },
+    "jail_detainee_share": {
+      "label": {
+        "en": "Share of BJMP jail population not yet sentenced",
+        "fil": "Bahagi ng populasyon ng piitan ng BJMP na hindi pa nahahatulan",
+        "status": "translated"
+      },
+      "short": {
+        "en": "Not yet sentenced",
+        "fil": "Hindi pa nahahatulan",
+        "status": "translated"
+      },
+      "description": {
+        "en": "Of everyone held in BJMP jails on 30 June, the percentage who had not been sentenced. A measure of how long cases take to reach judgment, related to SDG indicator 16.3.2.",
+        "fil": "Sa lahat ng nakakulong sa mga piitan ng BJMP noong Hunyo 30, ang porsiyento ng mga hindi pa nahahatulan. Sukatan ito ng tagal bago umabot sa hatol ang mga kaso, kaugnay ng SDG indicator 16.3.2.",
+        "status": "translated"
+      },
+      "caveat": {
+        "en": "Covers BJMP jails only, so it differs from the national SDG 16.3.2 figure, which also counts national prisons.",
+        "fil": "Sakop lang ang mga piitan ng BJMP, kaya iba ito sa pambansang numero ng SDG 16.3.2, na binibilang din ang mga pambansang bilangguan.",
+        "status": "translated"
+      }
+    },
+    "jail_count": {
+      "label": {
+        "en": "BJMP jails",
+        "fil": "Mga piitan ng BJMP",
+        "status": "translated"
+      },
+      "short": {
+        "en": "Jails",
+        "fil": "Mga piitan",
+        "status": "translated"
+      },
+      "description": {
+        "en": "Number of jails run by the Bureau of Jail Management and Penology, on 30 June of the year.",
+        "fil": "Bilang ng mga piitang pinapatakbo ng Bureau of Jail Management and Penology, noong Hunyo 30 ng taon.",
+        "status": "translated"
+      }
+    },
+    "jail_congested": {
+      "label": {
+        "en": "Congested BJMP jails",
+        "fil": "Mga siksikang piitan ng BJMP",
+        "status": "translated"
+      },
+      "short": {
+        "en": "Congested jails",
+        "fil": "Mga siksikang piitan",
+        "status": "translated"
+      },
+      "description": {
+        "en": "Number of BJMP jails holding more people than their ideal capacity (4.7 square metres of cell space per person), on 30 June of the year.",
+        "fil": "Bilang ng mga piitan ng BJMP na may laman na lampas sa kanilang ideal na kapasidad (4.7 metro kuwadrado ng espasyo sa selda bawat tao), noong Hunyo 30 ng taon.",
+        "status": "translated"
+      }
+    },
+    "jail_congestion_avg": {
+      "label": {
+        "en": "Average congestion rate of congested BJMP jails",
+        "fil": "Karaniwang antas ng pagsisikip ng mga siksikang piitan ng BJMP",
+        "status": "translated"
+      },
+      "short": {
+        "en": "Jail congestion",
+        "fil": "Pagsisikip ng piitan",
+        "status": "translated"
+      },
+      "description": {
+        "en": "How far congested BJMP jails exceed their ideal capacity, averaged across those jails, as published by BJMP. A rate of 290% means a cell space meant for one person holds about four people.",
+        "fil": "Gaano kalaki ang paglampas ng mga siksikang piitan ng BJMP sa kanilang ideal na kapasidad, karaniwan sa mga piitang iyon, ayon sa paglalathala ng BJMP. Ang antas na 290% ay nangangahulugang humigit-kumulang apat na tao ang nasa espasyo ng seldang para sa isa.",
+        "status": "translated"
+      },
+      "caveat": {
+        "en": "Averages over congested jails only; jails within capacity are not included. Values above 100% are expected.",
+        "fil": "Karaniwan lang ito ng mga siksikang piitan; hindi kasama ang mga piitang pasok sa kapasidad. Inaasahan ang mga halagang lampas sa 100%.",
+        "status": "translated"
+      }
+    },
+    "unsentenced_share": {
+      "label": {
+        "en": "Unsentenced detainees as a share of all inmates",
+        "fil": "Mga detenidong hindi pa nahahatulan bilang bahagi ng lahat ng bilanggo",
+        "status": "translated"
+      },
+      "short": {
+        "en": "Unsentenced share (SDG)",
+        "fil": "Hindi pa nahahatulan (SDG)",
+        "status": "translated"
+      },
+      "description": {
+        "en": "Philippine SDG indicator 16.3.2: unsentenced detainees as a percentage of the overall inmate population in BJMP jails and Bureau of Corrections prisons.",
+        "fil": "Philippine SDG indicator 16.3.2: mga detenidong hindi pa nahahatulan bilang porsiyento ng kabuuang populasyon ng bilanggo sa mga piitan ng BJMP at mga bilangguan ng Bureau of Corrections.",
+        "status": "translated"
+      }
+    },
+    "cjs_budget": {
+      "label": {
+        "en": "Budget appropriation for the criminal justice system (thousand pesos)",
+        "fil": "Laang-gugulin para sa sistema ng hustisyang kriminal (libong piso)",
+        "status": "translated"
+      },
+      "short": {
+        "en": "Criminal justice budget",
+        "fil": "Badyet ng hustisyang kriminal",
+        "status": "translated"
+      },
+      "description": {
+        "en": "Annual budget allocated to the agencies of the five pillars of the criminal justice system — law enforcement, prosecution, courts, correction, and community and public safety — in thousands of pesos, by pillar and agency.",
+        "fil": "Taunang badyet na inilaan sa mga ahensiya ng limang haligi ng sistema ng hustisyang kriminal — pagpapatupad ng batas, pag-uusig, mga hukuman, koreksiyon, at komunidad at kaligtasang pampubliko — sa libong piso, ayon sa haligi at ahensiya.",
+        "status": "translated"
+      },
+      "caveat": {
+        "en": "Appropriations (what the budget allocates), not actual spending. Values are nominal pesos, not adjusted for inflation.",
+        "fil": "Mga laang-gugulin (ang inilalaan ng badyet), hindi aktuwal na nagastos. Nominal na piso ang mga halaga, hindi inayon sa implasyon.",
+        "status": "translated"
+      }
+    },
+    "poi_rate": {
+      "label": {
+        "en": "Peace and order crimes per 100,000 population",
+        "fil": "Krimen sa kapayapaan at kaayusan bawat 100,000 katao",
+        "status": "translated"
+      },
+      "short": {
+        "en": "Crime rate (peace & order)",
+        "fil": "Antas ng krimen (kapayapaan at kaayusan)",
+        "status": "translated"
+      },
+      "description": {
+        "en": "Recorded peace-and-order crime incidents per 100,000 residents in a year. Computed by this platform from PNP counts and PSA census population.",
+        "fil": "Mga naitalang insidente ng krimen sa kapayapaan at kaayusan bawat 100,000 naninirahan sa isang taon. Kinuwenta ng platapormang ito mula sa bilang ng PNP at populasyon ayon sa senso ng PSA.",
+        "status": "translated"
+      },
+      "caveat": {
+        "en": "Recorded crime depends on reporting and police activity. A higher rate does not mean an area is more dangerous.",
+        "fil": "Nakadepende ang naitalang krimen sa pag-uulat at sa aktibidad ng pulisya. Hindi nangangahulugang mas mapanganib ang isang lugar ang mas mataas na antas.",
+        "status": "translated"
+      }
+    },
+    "poi_index_rate": {
+      "label": {
+        "en": "Index crimes per 100,000 population",
+        "fil": "Index crimes bawat 100,000 katao",
+        "status": "translated"
+      },
+      "short": {
+        "en": "Index crime rate",
+        "fil": "Antas ng index crime",
+        "status": "translated"
+      },
+      "description": {
+        "en": "Recorded index crime incidents per 100,000 residents in a year. Computed by this platform from PNP counts and PSA census population.",
+        "fil": "Mga naitalang insidente ng index crime bawat 100,000 naninirahan sa isang taon. Kinuwenta ng platapormang ito mula sa bilang ng PNP at populasyon ayon sa senso ng PSA.",
+        "status": "translated"
+      },
+      "caveat": {
+        "en": "Recorded crime depends on reporting and police activity. A higher rate does not mean an area is more dangerous.",
+        "fil": "Nakadepende ang naitalang krimen sa pag-uulat at sa aktibidad ng pulisya. Hindi nangangahulugang mas mapanganib ang isang lugar ang mas mataas na antas.",
+        "status": "translated"
+      }
+    },
+    "poi_nonindex_rate": {
+      "label": {
+        "en": "Non-index crimes per 100,000 population",
+        "fil": "Non-index crimes bawat 100,000 katao",
+        "status": "translated"
+      },
+      "short": {
+        "en": "Non-index crime rate",
+        "fil": "Antas ng non-index crime",
+        "status": "translated"
+      },
+      "description": {
+        "en": "Recorded non-index crime incidents per 100,000 residents in a year. Computed by this platform.",
+        "fil": "Mga naitalang insidente ng non-index crime bawat 100,000 naninirahan sa isang taon. Kinuwenta ng platapormang ito.",
+        "status": "translated"
+      },
+      "caveat": {
+        "en": "Non-index counts move with enforcement activity, such as drug and firearms operations.",
+        "fil": "Gumagalaw ang bilang ng non-index ayon sa aktibidad ng pagpapatupad ng batas, tulad ng mga operasyon laban sa droga at baril.",
+        "status": "translated"
+      }
+    },
+    "all_incidents_rate": {
+      "label": {
+        "en": "All recorded incidents per 100,000 population",
+        "fil": "Lahat ng naitalang insidente bawat 100,000 katao",
+        "status": "translated"
+      },
+      "short": {
+        "en": "All incidents rate",
+        "fil": "Antas ng lahat ng insidente",
+        "status": "translated"
+      },
+      "description": {
+        "en": "All PNP-recorded incidents, including road-crash cases, per 100,000 residents in a year. Computed by this platform.",
+        "fil": "Lahat ng insidenteng naitala ng PNP, kasama ang mga kaso ng aksidente sa kalsada, bawat 100,000 naninirahan sa isang taon. Kinuwenta ng platapormang ito.",
+        "status": "translated"
+      },
+      "caveat": {
+        "en": "Includes road-crash (reckless imprudence) cases, which are not intentional crimes.",
+        "fil": "Kasama ang mga kaso ng aksidente sa kalsada (reckless imprudence), na hindi sinadyang krimen.",
+        "status": "translated"
+      }
+    },
+    "population_base": {
+      "label": {
+        "en": "Mid-year population used for rates",
+        "fil": "Populasyon sa kalagitnaan ng taon na ginamit sa mga antas",
+        "status": "translated"
+      },
+      "short": {
+        "en": "Population base",
+        "fil": "Batayang populasyon",
+        "status": "translated"
+      },
+      "description": {
+        "en": "The denominator this platform uses for every rate per 100,000 it computes.",
+        "fil": "Ang denominator na ginagamit ng platapormang ito sa bawat antas bawat 100,000 katao na kinukuwenta nito.",
+        "status": "translated"
+      }
+    },
+    "population": {
+      "label": {
+        "en": "Population",
+        "fil": "Populasyon",
+        "status": "translated"
+      },
+      "short": {
+        "en": "Population",
+        "fil": "Populasyon",
+        "status": "translated"
+      },
+      "description": {
+        "en": "Census population (2010, 2015, 2020, 2024) from PSA, and mid-year estimates between censuses computed by this platform.",
+        "fil": "Populasyon ayon sa senso (2010, 2015, 2020, 2024) mula sa PSA, at mga tantiya sa kalagitnaan ng taon sa pagitan ng mga senso na kinuwenta ng platapormang ito.",
+        "status": "translated"
+      }
+    }
+  }
+}

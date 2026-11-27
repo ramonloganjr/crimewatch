@@ -1,0 +1,53 @@
+CHARSET="ANSI";
+AXIS-VERSION="2010";
+CODEPAGE="iso-8859-15";
+LANGUAGE="en";
+CREATION-DATE="20191217 09:00";
+DECIMALS=1;
+SHOWDECIMALS=1;
+MATRIX="3I3C16S1";
+COPYRIGHT=NO;
+SUBJECT-CODE="3I";
+SUBJECT-AREA="Sustainable development";
+DESCRIPTION="16.1.s1 Average index crime rate";
+TITLE="Average index crime rate by Geolocation and Year";
+CONTENTS="Average index crime rate";
+STUB="Geolocation";
+HEADING="Year";
+VALUES("Geolocation")="PHILIPPINES","..National Capital Region (NCR)","..Cordillera Administrative Region (CAR)","..Region I","..Region II","..Region III","..Region IV-A","..MIMAROPA Region","..Region V","..Region VI","..Negros Island Region (NIR)","..Region VII",
+"..Region VIII","..Region IX","..Region X","..Region XI","..Region XII","..Region XIII","..Bangsamoro Autonomous Region in Muslim Mindanao (BARMM)";
+VALUES("Year")="2000","2001","2002","2003","2004","2005","2006","2007","2008","2009","2010","2011","2012","2013","2014","2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025","2026";
+CODES("Geolocation")="0000000000","1300000000","1400000000","0100000000","0200000000","0300000000","0400000000","1700000000","0500000000","0600000000","1800000000","0700000000","0800000000","0900000000","1000000000","1100000000","1200000000","1600000000","1900000000";
+LAST-UPDATED="20260820 09:00";
+UNITS="per 100,000 inhabitants";
+CONTACT="Social Development Statistics Division#Philippine Statistics Authority#20th floor PSA Headquarters, PSA Complex, East Ave, Diliman,#Quezon City, Metro Manila#sdsd.staff@psa.gov.ph/j.abrenica@psa.gov.ph";
+SOURCE="Philippine National Police (PNP)";
+NOTEX="<strong>Definition:</strong>#Index Crimes are crimes which are serious in nature and which occur with sufficient frequency and regularly such that they can serve as an index to the crime situation. We consider only the crimes of murder, homicide, physica"
+"l injury (serious and less serious), carnapping, cattle rustling, robbery, theft and rape as index crimes##<strong>Method of Computation:</strong>#Average of the number of index crime incidents in a given period of time for every 100,000 inhabitants of a"
+"n area.##<strong>Note/s:</strong>##[..] - Data not available#[...] - Data not yet available";
+NEXT-UPDATE="20270331 09:00";
+PX-SERVER="OpenSTAT";
+SURVEY="Administrative data";
+UPDATE-FREQUENCY="Annual";
+DESCRIPTIONDEFAULT=YES;
+DATA=
+".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." 21.8 16.5 11.3 8.6 6.2 ".." 3.3 2.8 3.1 3.1 2.7 "..." "..." 
+".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." 5.1 4.2 4.3 4.1 3.6 "..." "..." 
+".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." 2.8 1.0 1.5 1.5 1.4 "..." "..." 
+".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." 2.3 1.9 1.9 1.9 1.8 "..." "..." 
+".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." 2.4 1.7 2.2 2.4 1.8 "..." "..." 
+".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." 2.5 2.5 2.6 2.5 2.2 "..." "..." 
+".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." 2.6 2.6 2.9 2.7 2.6 "..." "..." 
+".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." 2.4 2.0 2.4 3.2 2.4 "..." "..." 
+".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." 4.0 3.0 3.7 3.9 3.1 "..." "..." 
+".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." 2.9 2.7 3.1 2.9 2.5 "..." "..." 
+".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." "..." "..." 
+".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." 6.0 4.1 4.1 4.2 3.6 "..." "..." 
+".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." 2.7 2.3 2.7 2.9 2.9 "..." "..." 
+".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." 3.6 2.6 2.8 3.9 3.0 "..." "..." 
+".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." 3.4 2.9 3.6 3.8 3.1 "..." "..." 
+".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." 3.0 2.4 2.4 2.3 2.9 "..." "..." 
+".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." 2.9 2.3 2.8 2.7 2.0 "..." "..." 
+".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." 3.8 3.3 4.0 4.3 3.6 "..." "..." 
+".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." 1.4 3.0 3.4 4.0 3.4 "..." "..." 
+;

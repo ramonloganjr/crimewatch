@@ -1,0 +1,43 @@
+---
+/**
+ * Horizontal bars for one series (no JavaScript). Bars are capped at 16px,
+ * rounded at the data end and square at the baseline; the value sits at the
+ * tip. Missing values are labelled, never drawn as zero-length bars.
+ */
+import type { Unit } from '../../lib/types';
+import { formatValue, noData } from '../../lib/format';
+import { toLang } from '../../i18n';
+
+interface Props {
+  title: string;
+  rows: { label: string; value: number | null; note?: string; status?: string }[];
+  unit: Unit;
+  class?: string;
+}
+const { title, rows, unit, class: className = '' } = Astro.props;
+const max = Math.max(1, ...rows.map(r => r.value ?? 0));
+const lang = toLang(Astro.currentLocale);
+---
+<figure class:list={['m-0', className]}>
+  <figcaption class="mb-3 font-serif-ed text-[18px] font-semibold leading-snug text-ed-ink">{title}</figcaption>
+  <ul class="m-0 list-none border-y border-ed-ink p-0">
+    {rows.map(r => (
+      <li class="grid grid-cols-[minmax(120px,220px)_1fr] items-center gap-4 border-b border-ed-rule py-2.5 last:border-b-0 max-md:grid-cols-1 max-md:gap-1">
+        <span class="font-sans-ed text-[14px] text-ed-ink">
+          {r.label}
+          {r.note && <span class="block text-[12px] text-ed-ink-3">{r.note}</span>}
+        </span>
+        <span class="flex items-center gap-3">
+          {r.value !== null ? (
+            <>
+              <span class="block h-4 rounded-r-[4px] bg-series-1" style={`width: ${Math.max(0.5, (r.value / max) * 82)}%`} aria-hidden="true"></span>
+              <span class="whitespace-nowrap font-sans-ed text-[13px] font-semibold tabular-nums text-ed-ink">{formatValue(r.value, unit)}</span>
+            </>
+          ) : (
+            <span class="font-sans-ed text-[13px] text-ed-ink-3">{r.status ?? noData(lang)}</span>
+          )}
+        </span>
+      </li>
+    ))}
+  </ul>
+</figure>

@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import PageMasthead from '../components/layout/PageMasthead.astro';
+import Container from '../components/ui/Container.astro';
+import Dashboard from '../components/islands/Dashboard.tsx';
+import { site } from '../lib/site';
+import { formatValue, noData } from '../lib/format';
+import { getI18n } from '../i18n';
+
+const { lang, t, path } = getI18n(Astro.currentLocale);
+// Static fallback for readers without JavaScript and for search engines.
+const year = '2024';
+const rows = site.regions.map(r => ({
+  r,
+  rate: site.observations.find(o => o.i === 'poi_index_rate' && o.g === r.psgc && o.p === year),
+  murder: site.observations.find(o => o.i === 'murder_rate' && o.g === r.psgc && o.p === year),
+}));
+---
+<Base title={t('dashboard.title')} description={t('dashboard.description')}>
+  <PageMasthead title={t('dashboard.heading')} lede={t('dashboard.lede')} />
+  <Container class="mt-8">
+    <Dashboard client:load lang={lang} />
+    <noscript>
+      <div class="mt-6 border-l-4 border-ed-navy bg-ed-paper-2 p-5 font-sans-ed text-[15px]">
+        {t('dashboard.noscript', { year })}
+      </div>
+      <table class="mt-4 w-full border-collapse font-sans-ed text-[14px]">
+        <caption class="mb-2 text-left font-serif-ed text-[18px] font-semibold text-ed-ink">{t('dashboard.noscriptCaption', { year })}</caption>
+        <thead><tr class="border-b border-ed-ink text-left"><th scope="col">{t('common.region')}</th><th scope="col">{t('home.tile.indexRate')}</th><th scope="col">{t('dashboard.murderRate')}</th></tr></thead>
+        <tbody>
+          {rows.map(({ r, rate, murder }) => (
+            <tr class="border-b border-ed-rule"><th scope="row" class="py-1.5 text-left font-normal"><a href={path(`/regions/${r.slug}/`)}>{r.name}</a></th><td>{rate?.v != null ? formatValue(rate.v, 'per100k') : noData(lang)}</td><td>{murder?.v != null ? formatValue(murder.v, 'per100k') : noData(lang)}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </noscript>
+  </Container>
+</Base>

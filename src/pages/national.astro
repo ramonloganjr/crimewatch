@@ -1,0 +1,282 @@
+---
+import Base from '../layouts/Base.astro';
+import PageMasthead from '../components/layout/PageMasthead.astro';
+import Container from '../components/ui/Container.astro';
+import TableScroll from '../components/ui/TableScroll.astro';
+import SectionHeader from '../components/ui/SectionHeader.astro';
+import StatTile from '../components/ui/StatTile.astro';
+import Notice from '../components/ui/Notice.astro';
+import SourceNote from '../components/ui/SourceNote.astro';
+import BarList from '../components/ui/BarList.astro';
+import TrendChart from '../components/islands/TrendChart.tsx';
+import NationalLatest from '../components/data/NationalLatest.astro';
+import { breakdownLabel, breakdownsFor, breakNote, latest, obs, series, seriesBreaksFor } from '../lib/site';
+import { trend, SERIES_COLORS } from '../lib/charts';
+import { formatObs, noData, statusShort } from '../lib/format';
+import { getI18n } from '../i18n';
+
+const { lang, t, html, path } = getI18n(Astro.currentLocale);
+const typeYear = latest('poi_by_type', 'PH', 'murder')?.p ?? '2024';
+const indexTypes = breakdownsFor('poi_by_type').filter(b => b.order <= 9);
+const nonIndexTypes = breakdownsFor('poi_by_type').filter(b => b.order > 9);
+const typeYears = [...new Set(series('poi_by_type', 'PH', 'murder').map(o => o.p))];
+const psiTypes = breakdownsFor('psi_by_type');
+const psiYear = latest('psi_total', 'PH')?.p ?? '2024';
+const vawYears = [...new Set(series('vaw_cases', 'PH').map(o => o.p))];
+const vawTypes = breakdownsFor('vaw_cases').filter(b => !b.parent);
+
+const barRows = (bs: typeof indexTypes, indicatorId: string, year: string) =>
+  bs.map(b => {
+    const o = obs(indicatorId, 'PH', year, b.id);
+    return {
+      label: breakdownLabel(b, lang),
+      value: o && (o.s === 'ok' || o.s === 'zero') ? o.v : null,
+      status: o ? statusShort(o.s, lang) || undefined : noData(lang),
+    };
+  });
+const breaksFor = (i: string) => seriesBreaksFor(i).map(b => ({ year: b.year, note: breakNote(b, lang) }));
+const typeRange = `${typeYears[0]}–${typeYears.at(-1)}`;
+---
+<Base title={t('national.title')} description={t('national.description')}>
+  <PageMasthead title={t('national.heading')} lede={t('national.lede')} />
+
+  <Container class="mt-12 max-md:mt-8">
+    <SectionHeader label={t('common.latestFigures')} />
+    <div class="grid grid-cols-4 gap-8 max-lg:grid-cols-2 max-md:grid-cols-1 max-md:gap-6">
+      <StatTile indicatorId="poi_index" />
+      <StatTile indicatorId="poi_nonindex" />
+      <StatTile indicatorId="psi_total" />
+      <StatTile indicatorId="poi_index_rate" />
+      <StatTile indicatorId="murder_rate" />
+      <StatTile indicatorId="homicide_rate_unodc" label={t('national.series.unodc')} />
+      <StatTile indicatorId="poi_index_cce" />
+      <StatTile indicatorId="all_cse" />
+    </div>
+  </Container>
+
+  <Container class="mt-16 max-md:mt-10">
+    <SectionHeader label={t('group.peace-and-order')} id="peace-and-order">
+      {t('national.poi.meta')}
+    </SectionHeader>
+    <div class="grid gap-12 lg:grid-cols-2">
+      <div>
+        <TrendChart
+          client:visible
+          lang={lang}
+          title={t('national.poi.chart')}
+          description={t('national.poi.chartDesc')}
+          unit="count"
+          series={[
+            trend('poi_index', 'PH', { label: t('national.series.index'), color: SERIES_COLORS[0] }),
+            trend('poi_nonindex', 'PH', { label: t('national.series.nonIndex'), color: SERIES_COLORS[1] }),
+          ]}
+          breaks={breaksFor('poi_index')}
+        />
+        <p class="mt-3 font-sans-ed text-[14px] leading-relaxed text-ed-ink-2">{t('national.poi.nonIndexNote')}</p>
+      </div>
+      <div>
+        <TrendChart
+          client:visible
+          lang={lang}
+          title={t('national.poi.rateChart')}
+          description={t('national.poi.rateDesc')}
+          unit="per100k"
+          series={[trend('poi_index_rate', 'PH', { label: t('national.series.indexRate'), color: SERIES_COLORS[0] })]}
+          breaks={breaksFor('poi_index_rate')}
+        />
+      </div>
+    </div>
+    <SourceNote datasets={['psy-17-1', 'psy-17-3', 'census-population']} class="mt-6" />
+  </Container>
+
+  <Container class="mt-16 max-md:mt-10">
+    <SectionHeader label={t('national.byType')} id="by-type">
+      {typeRange}
+    </SectionHeader>
+    <div class="grid gap-12 lg:grid-cols-2">
+      <BarList title={t('national.byType.index', { year: typeYear })} rows={barRows(indexTypes, 'poi_by_type', typeYear)} unit="count" />
+      <BarList title={t('national.byType.nonIndex', { year: typeYear })} rows={barRows(nonIndexTypes, 'poi_by_type', typeYear)} unit="count" />
+    </div>
+    <TableScroll class="mt-10" label={t('national.byType.caption', { range: typeRange })}>
+      <table class="w-full min-w-[720px] border-collapse font-sans-ed text-[14px]">
+        <caption class="mb-3 text-left font-serif-ed text-[18px] font-semibold text-ed-ink">{t('national.byType.caption', { range: typeRange })}</caption>
+        <thead>
+          <tr class="border-b border-ed-ink">
+            <th scope="col" class="py-2.5 pr-3 text-left font-mono-ed text-[10px] font-medium uppercase tracking-[0.12em] text-ed-ink-2">{t('national.byType.type')}</th>
+            {typeYears.map(y => <th scope="col" class="py-2.5 pr-3 text-right font-mono-ed text-[10px] font-medium uppercase tracking-[0.12em] text-ed-ink-2">{y}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {breakdownsFor('poi_by_type').map(b => (
+            <tr class="border-b border-ed-rule">
+              <th scope="row" class="py-2 pr-3 text-left font-normal text-ed-ink">{breakdownLabel(b, lang)}</th>
+              {typeYears.map(y => {
+                const o = obs('poi_by_type', 'PH', y, b.id);
+                return <td class:list={['py-2 pr-3 text-right tabular-nums', o && o.v === null ? 'text-ed-ink-3' : 'text-ed-ink']}>{formatObs(o, 'count', {}, lang)}</td>;
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </TableScroll>
+    <ul class="mt-4 list-none space-y-1 p-0 font-sans-ed text-[13px] text-ed-ink-2">
+      {seriesBreaksFor('poi_by_type').concat(seriesBreaksFor('poi_by_type', 'carnapping-mv'), seriesBreaksFor('poi_by_type', 'focus-attempted')).filter((b, i, a) => a.findIndex(x => x.id === b.id) === i).map(b => <li><span class="font-semibold">{b.year}:</span> {breakNote(b, lang)}</li>)}
+    </ul>
+    <SourceNote datasets={['psy-17-2']} class="mt-4" />
+  </Container>
+
+  <Container class="mt-16 max-md:mt-10">
+    <SectionHeader label={t('national.violence')} id="violence" />
+    <div class="grid gap-12 lg:grid-cols-[1.4fr_1fr]">
+      <TrendChart
+        client:visible
+        lang={lang}
+        title={t('national.violence.chart')}
+        description={t('national.violence.chartDesc')}
+        unit="per100k"
+        series={[
+          trend('murder_rate', 'PH', { label: t('national.series.murderSdg'), color: SERIES_COLORS[0] }),
+          trend('homicide_rate_unodc', 'PH', { label: t('national.series.unodc'), color: SERIES_COLORS[1] }),
+        ]}
+      />
+      <Notice tag={t('national.violence.tag')} title={t('national.violence.title')}>
+        <p>{t('national.violence.p1')}</p>
+        <p>{t('national.violence.p2')}</p>
+      </Notice>
+    </div>
+    <SourceNote datasets={['sdg-16-1-1', 'wb-homicide']} class="mt-6" />
+  </Container>
+
+  <Container class="mt-16 max-md:mt-10">
+    <SectionHeader label={t('national.clearance')} id="clearance" />
+    <div class="grid gap-12 lg:grid-cols-[1.4fr_1fr]">
+      <TrendChart
+        client:visible
+        lang={lang}
+        title={t('national.clearance.chart')}
+        description={t('national.clearance.chartDesc')}
+        unit="percent"
+        zero={false}
+        series={[
+          trend('poi_index_cce', 'PH', { label: t('national.series.index'), color: SERIES_COLORS[0] }),
+          trend('poi_nonindex_cce', 'PH', { label: t('national.series.nonIndex'), color: SERIES_COLORS[1] }),
+          trend('all_cse', 'PH', { label: t('national.series.solution'), color: SERIES_COLORS[2] }),
+        ]}
+      />
+      <Notice tag={t('dash.readWithCare')} tone="caution" title={t('national.clearance.title')}>
+        <p>{t('national.clearance.p1')}</p>
+        <p>{t('national.clearance.p2')}</p>
+      </Notice>
+    </div>
+    <SourceNote datasets={['psy-17-3', 'psy-17-4']} class="mt-6" />
+  </Container>
+
+  <NationalLatest part="justice" />
+
+  <Container class="mt-16 max-md:mt-10">
+    <SectionHeader label={t('national.psi')} id="public-safety">
+      {t('national.psi.meta')}
+    </SectionHeader>
+    <div class="grid gap-12 lg:grid-cols-2">
+      <TrendChart
+        client:visible
+        lang={lang}
+        title={t('national.psi.chart')}
+        description={t('national.psi.chartDesc')}
+        unit="count"
+        series={[
+          trend('poi_total', 'PH', { label: t('national.series.poi'), color: SERIES_COLORS[0] }),
+          trend('psi_total', 'PH', { label: t('national.series.psi'), color: SERIES_COLORS[1] }),
+        ]}
+      />
+      <BarList title={t('national.psi.byType', { year: psiYear })} rows={barRows(psiTypes, 'psi_by_type', psiYear)} unit="count" />
+    </div>
+    <p class="mt-4 max-w-measure font-sans-ed text-[14px] leading-relaxed text-ed-ink-2">{t('national.psi.note')}</p>
+    <SourceNote datasets={['psy-17-1', 'psy-17-2']} class="mt-4" />
+  </Container>
+
+  <Container class="mt-16 max-md:mt-10">
+    <SectionHeader label={t('national.drugs')} id="drugs">
+      {t('national.drugs.meta')}
+    </SectionHeader>
+    <div class="grid gap-12 lg:grid-cols-[1.4fr_1fr]">
+      <TrendChart
+        client:visible
+        lang={lang}
+        title={t('national.drugs.chart')}
+        description={t('national.drugs.chartDesc')}
+        unit="count"
+        series={[
+          trend('drug_operations', 'PH', { label: t('national.series.operations'), color: SERIES_COLORS[0] }),
+          trend('drug_arrests', 'PH', { label: t('national.series.arrests'), color: SERIES_COLORS[1] }),
+        ]}
+      />
+      <Notice tag={t('national.whatThisMeasures')} title={t('national.drugs.title')}>
+        <p>{t('national.drugs.p1')}</p>
+        <p set:html={html('national.drugs.p2', { sources: path('/sources/') })} />
+      </Notice>
+    </div>
+    <SourceNote datasets={['psy-17-16']} class="mt-6" />
+    <NationalLatest part="dahas" />
+  </Container>
+
+  <Container class="mt-16 max-md:mt-10">
+    <SectionHeader label={t('national.vaw')} id="women-children">
+      {t('national.vaw.meta')}
+    </SectionHeader>
+    <div class="grid gap-12 lg:grid-cols-2">
+      <TrendChart
+        client:visible
+        lang={lang}
+        title={t('national.vaw.chart')}
+        description={t('national.vaw.chartDesc')}
+        unit="count"
+        series={[
+          trend('vaw_cases', 'PH', { label: t('national.series.vaw'), color: SERIES_COLORS[0] }),
+          trend('vac_cases', 'PH', { label: t('national.series.vac'), color: SERIES_COLORS[1] }),
+        ]}
+      />
+      <TableScroll label={t('national.vaw.caption', { range: `${vawYears[0]}–${vawYears.at(-1)}` })}>
+        <table class="w-full min-w-[520px] border-collapse font-sans-ed text-[13px]">
+          <caption class="mb-3 text-left font-serif-ed text-[18px] font-semibold text-ed-ink">{t('national.vaw.caption', { range: `${vawYears[0]}–${vawYears.at(-1)}` })}</caption>
+          <thead>
+            <tr class="border-b border-ed-ink">
+              <th scope="col" class="py-2 pr-3 text-left font-mono-ed text-[10px] font-medium uppercase tracking-[0.12em] text-ed-ink-2">{t('national.vaw.offense')}</th>
+              {vawYears.map(y => <th scope="col" class="py-2 pr-2 text-right font-mono-ed text-[10px] font-medium uppercase tracking-[0.12em] text-ed-ink-2">{y}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {vawTypes.map(b => (
+              <tr class="border-b border-ed-rule">
+                <th scope="row" class="py-1.5 pr-3 text-left font-normal text-ed-ink">{breakdownLabel(b, lang)}</th>
+                {vawYears.map(y => <td class="py-1.5 pr-2 text-right tabular-nums text-ed-ink">{formatObs(obs('vaw_cases', 'PH', y, b.id), 'count', {}, lang)}</td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </TableScroll>
+    </div>
+    <Notice tag={t('dash.readWithCare')} tone="caution" class="mt-8">
+      <p>{t('national.vaw.note')}</p>
+    </Notice>
+    <SourceNote datasets={['psy-17-11', 'psy-17-12']} class="mt-4" />
+  </Container>
+
+  <Container class="mt-16 max-md:mt-10">
+    <SectionHeader label={t('national.hr')} id="human-rights" />
+    <div class="grid gap-12 lg:grid-cols-[1.4fr_1fr]">
+      <TrendChart
+        client:visible
+        lang={lang}
+        title={t('national.hr.chart')}
+        description={t('national.hr.chartDesc')}
+        unit="count"
+        series={[trend('hr_cases', 'PH', { label: t('national.series.hrCases'), color: SERIES_COLORS[0] })]}
+      />
+      <Notice tag={t('national.whatThisMeasures')} title={t('national.hr.title')}>
+        <p>{t('national.hr.p1')}</p>
+      </Notice>
+    </div>
+    <SourceNote datasets={['psy-17-10']} class="mt-6" />
+  </Container>
+</Base>

@@ -1,0 +1,67 @@
+name: Data refresh
+
+# Checks every registered official source for new or revised figures.
+# If anything changed, it opens a pull request with the raw difference and
+# the quality report, for a maintainer to review before anything is published.
+on:
+  schedule:
+    - cron: '0 1 * * 1' # Mondays, 09:00 Philippine time
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Download sources
+        id: ingest
+        run: npm run data:ingest
+
+      - name: Validate
+        if: steps.ingest.outputs.changed != ''
+        run: |
+          npm run data:build | tee build-report.txt
+          npm test
+
+      - name: Summarise
+        if: steps.ingest.outputs.changed != ''
+        run: |
+          {
+            echo "Automated check of official sources found new or revised data in: \`${{ steps.ingest.outputs.changed }}\`."
+            echo
+            echo "## Validation output"
+            echo '```'
+            head -c 60000 build-report.txt
+            echo '```'
+            echo
+            echo "### Review checklist"
+            echo "- [ ] Diffs in data/raw match a real revision by the source (check the source's LAST-UPDATED date)."
+            echo "- [ ] No new undefined symbols, notes or methodology changes; update series-breaks.json if needed."
+            echo "- [ ] New warnings in the quality report are understood."
+            echo "- [ ] tests/published.test.ts updated if a checked figure was legitimately revised."
+          } > pr-body.md
+
+      - name: Open pull request
+        if: steps.ingest.outputs.changed != ''
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: data/refresh
+          delete-branch: true
+          commit-message: 'data: refresh official sources (${{ steps.ingest.outputs.changed }})'
+          title: 'Data refresh: ${{ steps.ingest.outputs.changed }}'
+          body-path: pr-body.md
+          add-paths: data/raw/**
+          labels: data

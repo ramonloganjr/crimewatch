@@ -1,0 +1,16 @@
+---
+/**
+ * Standard page container (BetterGov v2 Container). Every page section uses
+ * the same width (--container-page) and gutters, so content lines up with
+ * the header on every page. Running text is kept readable by the measure
+ * token (max-w-measure, .prose-ed), not by narrowing the container.
+ */
+interface Props {
+  class?: string;
+  as?: 'div' | 'section' | 'nav';
+}
+const { class: className = '', as: Tag = 'div' } = Astro.props;
+---
+<Tag class:list={['mx-auto w-full max-w-page px-[18px] md:px-6 xl:px-8', className]}>
+  <slot />
+</Tag>

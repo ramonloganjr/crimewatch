@@ -1,0 +1,21 @@
+---
+/** Calm notice: a navy rule on tinted paper. 'caution' uses the warning token
+ * with an icon and label — colour is never the only signal. */
+import { InfoIcon, TriangleAlertIcon } from 'lucide-react';
+interface Props {
+  tag: string;
+  title?: string;
+  tone?: 'info' | 'caution';
+  role?: 'note' | 'status';
+  class?: string;
+}
+const { tag, title, tone = 'info', role = 'note', class: className = '' } = Astro.props;
+---
+<div role={role} class:list={['border-l-4 p-6 max-md:p-5', tone === 'caution' ? 'border-warning-500 bg-warning-50' : 'border-ed-navy bg-ed-paper-2', className]}>
+  <p class:list={['m-0 inline-flex items-center gap-2 font-mono-ed text-[11px] font-medium uppercase tracking-[0.14em]', tone === 'caution' ? 'text-warning-800' : 'text-ed-navy']}>
+    {tone === 'caution' ? <TriangleAlertIcon size={14} aria-hidden="true" /> : <InfoIcon size={14} aria-hidden="true" />}
+    {tag}
+  </p>
+  {title && <p class="mt-2 font-serif-ed text-[20px] font-semibold leading-snug text-ed-ink max-md:text-lg">{title}</p>}
+  <div class="mt-2 font-sans-ed text-[15px] leading-relaxed text-ed-ink-2 [&_a]:underline [&_p+p]:mt-2"><slot /></div>
+</div>

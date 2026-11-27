@@ -1,0 +1,53 @@
+CHARSET="ANSI";
+AXIS-VERSION="2010";
+CODEPAGE="iso-8859-15";
+LANGUAGE="en";
+CREATION-DATE="20250218 09:00";
+DECIMALS=1;
+SHOWDECIMALS=1;
+MATRIX="3I3E1614";
+COPYRIGHT=NO;
+SUBJECT-CODE="3I";
+SUBJECT-AREA="Sustainable development";
+DESCRIPTION="16.1.4.p1 Proportion of families that feel safe walking alone around the area they live at night";
+TITLE="Proportion of families that feel safe walking alone around the area they live at night by Geolocation and Year";
+CONTENTS="Proportion of families that feel safe walking alone around the area they live at night";
+STUB="Geolocation";
+HEADING="Year";
+VALUES("Geolocation")="PHILIPPINES","..National Capital Region (NCR)","..Cordillera Administrative Region (CAR)","..Region I","..Region II","..Region III","..Region IV-A","..MIMAROPA Region","..Region V","..Region VI","..Negros Island Region (NIR)","..Region VII",
+"..Region VIII","..Region IX","..Region X","..Region XI","..Region XII","..Region XIII","..Bangsamoro Autonomous Region in Muslim Mindanao (BARMM)";
+VALUES("Year")="2000","2001","2002","2003","2004","2005","2006","2007","2008","2009","2010","2011","2012","2013","2014","2015","2016","2017","2018","2019","2020","2021","2022","2023","2024 p","2025","2026";
+CODES("Geolocation")="0000000000","1300000000","1400000000","0100000000","0200000000","0300000000","0400000000","1700000000","0500000000","0600000000","1800000000","0700000000","0800000000","0900000000","1000000000","1100000000","1200000000","1600000000","1900000000";
+LAST-UPDATED="20260820 09:00";
+UNITS="percentage";
+CONTACT="Labor Demand, Relations and Standards Statistics Division#Philippine Statistics Authority#20th floor PSA Headquarters, PSA Complex, East Ave, Diliman,#Quezon City, Metro Manila#ldrssd.staff@psa.gov.ph/c.ariola@psa.gov.ph";
+SOURCE="Philippine Statistics Authority (PSA)";
+NOTEX="<strong>Definition:</strong>#Proportion of families that feel safe walking alone around the area they live after dark is the number of families based on the respondent’s perception who said that they felt safe walking alone in their area/community at nig"
+"ht to the total number of families##<strong>Method of Computation:</strong>#Number of families based on the respondent’s perception who said that they felt safe walking alone in their area/community at night divided by the total number of families multip"
+"lied by 100##<strong>Note/s:</strong>##[..] - Data not available#[...] - Data not yet available#p - Preliminary data";
+NEXT-UPDATE="20270331 09:00";
+PX-SERVER="OpenSTAT";
+SURVEY="Annual Poverty Indicators Survey (APIS)";
+UPDATE-FREQUENCY="Annual";
+DESCRIPTIONDEFAULT=YES;
+DATA=
+".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." 82.9 89.8 ".." 95.3 ".." 96.7 ".." "..." 
+".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." 71.6 81.4 ".." 94.3 ".." 95.8 ".." "..." 
+".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." 86.4 94.5 ".." 95.8 ".." 95.0 ".." "..." 
+".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." 96.2 98.1 ".." 98.8 ".." 99.8 ".." "..." 
+".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." 95.5 95.5 ".." 98.8 ".." 97.9 ".." "..." 
+".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." 84.0 89.8 ".." 96.1 ".." 98.4 ".." "..." 
+".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." 81.9 86.5 ".." 93.3 ".." 96.0 ".." "..." 
+".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." 91.3 96.5 ".." 96.5 ".." 95.1 ".." "..." 
+".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." 82.0 92.7 ".." 93.3 ".." 94.0 ".." "..." 
+".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." 88.9 93.4 ".." 96.3 ".." 98.6 ".." "..." 
+".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." 97.8 ".." "..." 
+".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." 82.3 91.5 ".." 96.6 ".." 97.0 ".." "..." 
+".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." 87.6 93.4 ".." 96.8 ".." 95.9 ".." "..." 
+".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." 78.3 84.8 ".." 95.4 ".." 98.2 ".." "..." 
+".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." 81.2 83.5 ".." 93.9 ".." 95.6 ".." "..." 
+".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." 87.6 95.7 ".." 96.9 ".." 98.3 ".." "..." 
+".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." 72.0 92.2 ".." 92.9 ".." 96.0 ".." "..." 
+".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." 91.3 95.1 ".." 94.7 ".." 94.4 ".." "..." 
+".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." ".." 79.0 89.3 ".." 96.2 ".." 95.4 ".." "..." 
+;

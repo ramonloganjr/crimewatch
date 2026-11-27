@@ -1,0 +1,61 @@
+CHARSET="ANSI";
+AXIS-VERSION="2010";
+CODEPAGE="iso-8859-15";
+LANGUAGE="en";
+CREATION-DATE="20260331 08:00";
+DECIMALS=0;
+SHOWDECIMALS=0;
+MATRIX="1H2BCRS0";
+COPYRIGHT=NO;
+SUBJECT-CODE="1H";
+SUBJECT-AREA="Justice and Crime";
+DESCRIPTION="TABLE 17.30 Congestion Rate Summary Statistics of BJMP Congested Jails by Region: As of 30 June 2025";
+TITLE="TABLE 17.30 Congestion Rate Summary Statistics of BJMP Congested Jails by Region: As of 30 June 2025 by Region and Statistics";
+CONTENTS="TABLE 17.30 Congestion Rate Summary Statistics of BJMP Congested Jails by Region: As of 30 June 2025";
+STUB="Region";
+HEADING="Statistics";
+VALUES("Region")="Total","NCR","CAR","I - Ilocos Region","II - Cagayan Valley","III - Central Luzon","IV-A  CALABARZON","MIMAROPA","V - Bicol Region","VI - Western Visayas","VII - Central Visayas","VIII - Eastern Visayas","IX - Zamboanga Peninsula","X - Northern Mindanao",
+"XI - Davao Region","XII - SOCCSKSARGEN","XIII - Caraga","BARMM";
+VALUES("Statistics")="Number of Congested Jails","Number  of Cells","Lot Area","Floor Area","Cell Area","Ideal number of PDL/Ideal Capacity","Variance","Jail Population/Actual Number of PDL","Minimum Congestion Rate","Median Congestion Rate","Maximum Congestion Rate",
+"Average Congestion Rate";
+LAST-UPDATED="20260331 08:00";
+UNITS="Rates";
+CONTACT="Knowledge Management Division (KMD)#Philippine Statistics Authority#9/F PSA Headquarters, PSA Complex#East Avenue, Diliman, Quezon City#info@psa.gov.ph";
+SOURCE="Bureau of Jail Management and Penology";
+NOTEX="<strong>Note/s:</strong>##1. The table represents only the jail population, lot area, floor, and cell area of the *337 congested jails, out of 485 BJMP jails nationwide.#2. 290% is the average congestion of the 337 congested BJMP jails nationwide. This m"
+"eans that 4-5 PDLs are sharing a 4.7sq.m. ideal space intended for only one PDL.#3. Example in NCR, the average congestion rate (among congested jails only) is 410%, which means that there are six (6) PDL occupying the 4.7sq.m. cell area#4. The median co"
+"ngestion rate (118%) is the middle value when congestion rate of BJMP jails are sorted either in increasing or decreasing order.#5. The maximum rate of congestion is 2,024% or 24 PDL occupying the 4.7 sq.m cell area. (Muntinlupa City Jail- Male Dormitory"
+", NCR)#6. Formula: Congestion rate of each jail = Actual number of PDL - Ideal capacity x 100/ Ideal capacity#7. The average congestion rate is calculated by taking the congestion from all congested jails and finding the average.#8. Congestion Rate - Ref"
+"ers to the situation where the number of PDL exceeds the ideal jail capacity.#9. When the ratio obtained exceeds 100%, the situation is overcrowded, if the figure is lower then 100%, the jails is not congested#10. Details may not add up to totals due to "
+"rounding.";
+VALUENOTE("Statistics","Lot Area")="(congested jails only)";
+VALUENOTE("Statistics","Floor Area")="(congested jails only)";
+VALUENOTE("Statistics","Cell Area")="(congested jails only)";
+VALUENOTE("Statistics","Ideal number of PDL/Ideal Capacity")="(of the *337 congested jails only)";
+VALUENOTE("Statistics","Jail Population/Actual Number of PDL")="#(congested jails only)";
+DIRECTORY-PATH="1H8DCRS0";
+NEXT-UPDATE="20270529 09:00";
+PX-SERVER="OpenSTAT";
+SURVEY="N/A";
+UPDATE-FREQUENCY="Annually";
+DESCRIPTIONDEFAULT=YES;
+DATA=
+337 3944 999527 304686 153054 32571 71189 103728 1 118 2024 290 
+33 509 50115 47549 21887 4658 14350 19008 6 286 2024 410 
+8 67 15293 4650 2083 444 236 680 2 62 288 100 
+12 106 22898 5390 3937 838 875 1713 8 86 351 111 
+8 59 12098 3642 2536 540 464 1004 41 131 450 167 
+35 328 80543 52230 14043 2988 5383 8371 5 168 1350 285 
+61 526 135442 53006 22257 4737 14371 19076 10 292 1571 461 
+14 110 18408 5291 4226 899 866 1765 13 117 450 175 
+17 221 50540 11674 7524 1601 1713 3314 9 103 1170 214 
+34 462 131390 24761 14452 3077 7142 10219 13 184 1146 322 
+40 590 149775 41488 24429 5198 12480 17678 10 188 1642 297 
+13 119 23941 5047 3712 790 730 1520 1 89 393 132 
+9 108 43168 6772 3040 646 2245 2891 9 250 980 387 
+15 268 90672 12863 9755 2075 4121 6196 24 97 460 156 
+7 191 31847 12244 8425 1793 3409 5202 25 118 496 142 
+12 123 99922 6658 4100 872 1415 2287 21 170 611 225 
+10 112 31709 9111 5184 1104 1006 2110 3 59 335 111 
+9 45 11766 2310 1465 311 383 694 6 110 555 158 
+;

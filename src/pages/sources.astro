@@ -1,0 +1,73 @@
+---
+import Base from '../layouts/Base.astro';
+import PageMasthead from '../components/layout/PageMasthead.astro';
+import Container from '../components/ui/Container.astro';
+import SectionHeader from '../components/ui/SectionHeader.astro';
+import Flag from '../components/ui/Flag.astro';
+import Notice from '../components/ui/Notice.astro';
+import { site, sourceText } from '../lib/site';
+import { getI18n, type Key } from '../i18n';
+
+const { lang, t, html, path } = getI18n(Astro.currentLocale);
+const sources = site.sources.sources;
+const order = ['ingested', 'planned', 'reference', 'evaluated'] as const;
+const heading: Record<(typeof order)[number], Key> = {
+  ingested: 'sources.heading.ingested',
+  planned: 'sources.heading.planned',
+  reference: 'sources.heading.reference',
+  evaluated: 'sources.heading.evaluated',
+};
+const flag: Record<(typeof order)[number], Key> = {
+  ingested: 'sources.flag.ingested',
+  planned: 'sources.flag.planned',
+  reference: 'sources.flag.reference',
+  evaluated: 'sources.flag.evaluated',
+};
+const typeKey: Record<string, Key> = {
+  'national-government': 'sources.type.national-government',
+  'constitutional-body': 'sources.type.constitutional-body',
+  judiciary: 'sources.type.judiciary',
+  'local-government': 'sources.type.local-government',
+  international: 'sources.type.international',
+  'civil-society': 'sources.type.civil-society',
+  academic: 'sources.type.academic',
+};
+const newTab = t('common.newTab');
+---
+<Base gated={false} title={t('nav.sources')} description={t('sources.description')}>
+  <PageMasthead title={t('nav.sources')} lede={t('sources.lede')} />
+  <Container class="mt-10">
+    <Notice tag={t('sources.rule.tag')}>
+      <p>{t('sources.rule.body')}</p>
+    </Notice>
+  </Container>
+  {order.map(status => {
+    const list = sources.filter(s => s.status === status);
+    if (!list.length) return null;
+    return (
+      <Container class="mt-12">
+        <SectionHeader label={t(heading[status])}>{t(list.length === 1 ? 'sources.count.one' : 'sources.count.other', { count: list.length })}</SectionHeader>
+        <div class="border-t border-ed-ink">
+          {list.map(s => (
+            <article class="grid grid-cols-[minmax(200px,280px)_1fr] gap-6 border-b border-ed-rule py-5 max-md:grid-cols-1 max-md:gap-2">
+              <div>
+                <p class="m-0 font-mono-ed text-[11px] uppercase tracking-[0.14em] text-ed-ink-3">{typeKey[s.type] ? t(typeKey[s.type]!) : s.type}</p>
+                <h3 class="mt-1 font-serif-ed text-[18px] font-semibold leading-snug text-ed-ink" lang="en">{s.name}</h3>
+                <div class="mt-2 flex flex-wrap gap-2"><Flag variant={status === 'ingested' ? 'navy' : 'outline'}>{t(flag[status])}</Flag>{s.acronym && <Flag>{s.acronym}</Flag>}</div>
+              </div>
+              <div class="font-sans-ed text-[15px] leading-relaxed text-ed-ink-2">
+                <p class="m-0">{sourceText(s, 'offers', lang)}</p>
+                <p class="m-0 mt-2 text-[14px]"><span class="font-semibold text-ed-ink">{t('sources.access')}</span> <span>{sourceText(s, 'access', lang)}</span></p>
+                {s.reason && <p class="m-0 mt-2 text-[14px]"><span class="font-semibold text-ed-ink">{t('sources.whyNot')}</span> <span>{sourceText(s, 'reason', lang)}</span></p>}
+                <p class="m-0 mt-2 text-[14px]"><a href={s.url} target="_blank" rel="noopener noreferrer">{s.url.replace(/^https?:\/\//, '').replace(/\/$/, '')}<span class="visually-hidden"> {newTab}</span></a></p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </Container>
+    );
+  })}
+  <Container class="mt-12">
+    <p class="font-sans-ed text-[15px] text-ed-ink-2" set:html={html('sources.missing', { url: path('/about/#corrections') })} />
+  </Container>
+</Base>

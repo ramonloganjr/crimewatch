@@ -1,0 +1,139 @@
+---
+import '../styles/global.css';
+import { pwaInfo } from 'virtual:pwa-info';
+import Masthead from '../components/layout/Masthead.astro';
+import Footer from '../components/layout/Footer.astro';
+import Container from '../components/ui/Container.astro';
+import Notice from '../components/ui/Notice.astro';
+import DisclaimerGate from '../components/layout/DisclaimerGate.astro';
+import DeclinedNotice from '../components/layout/DeclinedNotice.astro';
+import { AUTHOR, PUBLISHER_LD, SITE_NAME, authorLd } from '../lib/brand';
+import { FIL_LAUNCHED, LANG_TAG, LOCALES, OG_LOCALE, SHOW_DRAFTS, filCoverage, getI18n, localizePath, splitLang } from '../i18n';
+import { HAS_FIL_ROUTES } from '../i18n/routes';
+// Preloaded so the text faces arrive before first paint: the Inter/Figtree
+// swap otherwise re-wraps the phase banner and shifts the page (CLS 0.12).
+// Vite emits the same hashed files the fontsource CSS uses.
+import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import figtreeLatin from '@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2?url';
+
+interface Props {
+  title: string;
+  description: string;
+  /** schema.org JSON-LD objects for this page (e.g. Dataset). */
+  jsonLd?: Record<string, unknown>[];
+  noindex?: boolean;
+  /**
+   * The page body has no reviewed Filipino translation yet (long-form
+   * pages). On /fil/ it is shown in English, marked lang="en", under a
+   * notice saying a reviewed translation is coming.
+   */
+  untranslated?: boolean;
+  /**
+   * Show this page only after the data disclaimer is acknowledged (default).
+   * false for the pages that explain the terms, which must be readable
+   * before anyone agrees to them.
+   */
+  gated?: boolean;
+}
+const { title, description, jsonLd = [], noindex = false, untranslated = false, gated = true } = Astro.props;
+const { lang, t, path } = getI18n(Astro.currentLocale);
+const fullTitle = title === SITE_NAME ? `${SITE_NAME} — ${t('base.titleSuffix')}` : `${title} | ${SITE_NAME}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const neutral = splitLang(Astro.url.pathname).path;
+const alternates = LOCALES.map(l => ({ lang: l, href: new URL(localizePath(neutral, l), Astro.site).toString() }));
+
+// Until any Filipino string is published, a /fil/ page is English in
+// substance, so it is declared English for screen readers and translators.
+const coverage = filCoverage();
+const htmlLang = lang === 'fil' && coverage === 0 ? LANG_TAG.en : LANG_TAG[lang];
+const bodyLang = lang === 'fil' && untranslated && htmlLang !== LANG_TAG.en ? LANG_TAG.en : undefined;
+const showFallbackNotice = lang === 'fil' && (untranslated || coverage < 1);
+const robotsNoindex = noindex || (lang === 'fil' && !FIL_LAUNCHED);
+
+const ld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${new URL(path('/'), Astro.site).toString()}#website`,
+    name: SITE_NAME,
+    url: new URL(path('/'), Astro.site).toString(),
+    inLanguage: htmlLang,
+    description: t('base.siteDescription'),
+    author: authorLd(Astro.site),
+    publisher: PUBLISHER_LD,
+  },
+  ...jsonLd,
+];
+---
+<!doctype html>
+<html lang={htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={figtreeLatin} as="font" type="font/woff2" crossorigin />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={AUTHOR.name} />
+    <link rel="canonical" href={canonical} />
+    {!noindex && HAS_FIL_ROUTES && alternates.map(a => <link rel="alternate" hreflang={LANG_TAG[a.lang]} href={a.href} />)}
+    {!noindex && HAS_FIL_ROUTES && <link rel="alternate" hreflang="x-default" href={alternates[0]!.href} />}
+    {robotsNoindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#0A44BD" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="application-name" content={SITE_NAME} />
+    <meta name="apple-mobile-web-app-title" content={SITE_NAME} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(lang === 'fil' ? '/og-fil.png' : '/og.png', Astro.site)} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t('base.ogImageAlt')} />
+    <meta property="og:locale" content={OG_LOCALE[lang]} />
+    {HAS_FIL_ROUTES && LOCALES.filter(l => l !== lang).map(l => <meta property="og:locale:alternate" content={OG_LOCALE[l]} />)}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image:alt" content={t('base.ogImageAlt')} />
+    {lang === 'fil' ? <link rel="manifest" href="/fil/manifest.webmanifest" /> : pwaInfo && <Fragment set:html={pwaInfo.webManifest.linkTag} />}
+    <script type="application/ld+json" set:html={JSON.stringify(ld.length === 1 ? ld[0] : ld)} />
+    <script>
+      import { registerSW } from 'virtual:pwa-register';
+      registerSW({ immediate: true });
+    </script>
+  </head>
+  <body class="min-h-screen bg-ed-paper">
+    <DisclaimerGate gated={gated} />
+    <a href="#main" class="visually-hidden focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:!h-auto focus:!w-auto focus:!overflow-visible focus:!whitespace-normal focus:bg-white focus:px-4 focus:py-3 focus:font-semibold focus:[clip:auto]">{t('base.skip')}</a>
+    {SHOW_DRAFTS && (
+      <div role="note" class="border-b-2 border-warning-500 bg-warning-50 px-4 py-2 text-center font-sans-ed text-[13px] font-semibold text-warning-800">{t('i18n.drafts')}</div>
+    )}
+    <Masthead />
+    <main id="main" tabindex="-1" class="outline-none">
+      {gated && <DeclinedNotice />}
+      {showFallbackNotice && (
+        <Container class="mt-6">
+          {untranslated ? (
+            <Notice tag={t('i18n.untranslated.tag')} title={t('i18n.untranslated.title')}>
+              <p>{t('i18n.untranslated.body')}</p>
+            </Notice>
+          ) : (
+            <Notice tag={t('i18n.partial.tag')} class="!py-4">
+              <p>{t('i18n.partial.body')}</p>
+            </Notice>
+          )}
+        </Container>
+      )}
+      <div lang={bodyLang}>
+        <slot />
+      </div>
+    </main>
+    <Footer />
+  </body>
+</html>

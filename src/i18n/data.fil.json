@@ -1,0 +1,1130 @@
+{
+  "$comment": "Filipino text for registry and curated-data fields, keyed by namespace, then entry id, then field. Each field: { en, fil, status }. Kept in sync with the English by `npm run i18n:sync`; see REVIEW.md.",
+  "breakdowns": {
+    "poi_by_type.murder": {
+      "label": {
+        "en": "Murder",
+        "fil": "Murder",
+        "status": "translated"
+      }
+    },
+    "poi_by_type.homicide": {
+      "label": {
+        "en": "Homicide",
+        "fil": "Homicide",
+        "status": "translated"
+      }
+    },
+    "poi_by_type.physical-injury": {
+      "label": {
+        "en": "Physical injuries",
+        "fil": "Pisikal na pinsala (physical injuries)",
+        "status": "translated"
+      }
+    },
+    "poi_by_type.rape": {
+      "label": {
+        "en": "Rape",
+        "fil": "Panggagahasa (rape)",
+        "status": "translated"
+      }
+    },
+    "poi_by_type.robbery": {
+      "label": {
+        "en": "Robbery",
+        "fil": "Robbery (pagnanakaw nang may dahas o pananakot)",
+        "status": "translated"
+      }
+    },
+    "poi_by_type.theft": {
+      "label": {
+        "en": "Theft",
+        "fil": "Pagnanakaw (theft)",
+        "status": "translated"
+      }
+    },
+    "poi_by_type.carnapping-mv": {
+      "label": {
+        "en": "Carnapping — motor vehicles",
+        "fil": "Carnapping — mga sasakyang de-motor",
+        "status": "translated"
+      }
+    },
+    "poi_by_type.carnapping-mc": {
+      "label": {
+        "en": "Carnapping — motorcycles",
+        "fil": "Carnapping — mga motorsiklo",
+        "status": "translated"
+      }
+    },
+    "poi_by_type.special-complex": {
+      "label": {
+        "en": "Special complex crimes",
+        "fil": "Special complex crimes",
+        "status": "translated"
+      }
+    },
+    "poi_by_type.special-laws": {
+      "label": {
+        "en": "Violations of special laws",
+        "fil": "Mga paglabag sa mga espesyal na batas",
+        "status": "translated"
+      }
+    },
+    "poi_by_type.focus-attempted-frustrated": {
+      "label": {
+        "en": "Attempted and frustrated focus crimes (to 2022)",
+        "fil": "Mga focus crime sa yugtong attempted at frustrated (hanggang 2022)",
+        "status": "translated"
+      }
+    },
+    "poi_by_type.focus-attempted": {
+      "label": {
+        "en": "Attempted focus crimes (from 2023)",
+        "fil": "Mga focus crime sa yugtong attempted (mula 2023)",
+        "status": "translated"
+      }
+    },
+    "poi_by_type.focus-frustrated": {
+      "label": {
+        "en": "Frustrated focus crimes (from 2023)",
+        "fil": "Mga focus crime sa yugtong frustrated (mula 2023)",
+        "status": "translated"
+      }
+    },
+    "poi_by_type.other-nonindex": {
+      "label": {
+        "en": "Other non-index crimes",
+        "fil": "Iba pang non-index crimes",
+        "status": "translated"
+      }
+    },
+    "psi_by_type.rir-vehicular": {
+      "label": {
+        "en": "Reckless imprudence — vehicular (total)",
+        "fil": "Reckless imprudence — kinasasangkutan ng sasakyan (kabuuan)",
+        "status": "translated"
+      }
+    },
+    "psi_by_type.rir-vehicular-homicide": {
+      "label": {
+        "en": "Vehicular — resulting in homicide",
+        "fil": "Sasakyan — nagresulta sa homicide",
+        "status": "translated"
+      }
+    },
+    "psi_by_type.rir-vehicular-physical-injury": {
+      "label": {
+        "en": "Vehicular — resulting in physical injury",
+        "fil": "Sasakyan — nagresulta sa pisikal na pinsala",
+        "status": "translated"
+      }
+    },
+    "psi_by_type.rir-vehicular-damage-property": {
+      "label": {
+        "en": "Vehicular — resulting in damage to property",
+        "fil": "Sasakyan — nagresulta sa pinsala sa ari-arian",
+        "status": "translated"
+      }
+    },
+    "psi_by_type.quasi-other": {
+      "label": {
+        "en": "Other quasi-offenses (total)",
+        "fil": "Iba pang quasi-offense (kabuuan)",
+        "status": "translated"
+      }
+    },
+    "psi_by_type.quasi-other-homicide": {
+      "label": {
+        "en": "Other — resulting in homicide",
+        "fil": "Iba pa — nagresulta sa homicide",
+        "status": "translated"
+      }
+    },
+    "psi_by_type.quasi-other-physical-injury": {
+      "label": {
+        "en": "Other — resulting in physical injury",
+        "fil": "Iba pa — nagresulta sa pisikal na pinsala",
+        "status": "translated"
+      }
+    },
+    "psi_by_type.quasi-other-damage-property": {
+      "label": {
+        "en": "Other — resulting in damage to property",
+        "fil": "Iba pa — nagresulta sa pinsala sa ari-arian",
+        "status": "translated"
+      }
+    },
+    "vaw_cases.anti-rape-law-of-1997-ra-8353": {
+      "label": {
+        "en": "Anti-Rape Law of 1997 - RA 8353",
+        "fil": "Anti-Rape Law of 1997 - RA 8353",
+        "status": "translated"
+      }
+    },
+    "vaw_cases.incestuous-rape": {
+      "label": {
+        "en": "Incestuous rape",
+        "fil": "Incestuous rape (panggagahasa ng kamag-anak)",
+        "status": "translated"
+      }
+    },
+    "vaw_cases.acts-of-lasciviousness-rpc-art-336": {
+      "label": {
+        "en": "Acts of Lasciviousness - RPC Art. 336",
+        "fil": "Acts of Lasciviousness - RPC Art. 336",
+        "status": "translated"
+      }
+    },
+    "vaw_cases.anti-photo-and-video-voyeurism-act-of-2009-ra-9995": {
+      "label": {
+        "en": "Anti-Photo and Video Voyeurism Act of 2009 - RA 9995",
+        "fil": "Anti-Photo and Video Voyeurism Act of 2009 - RA 9995",
+        "status": "translated"
+      }
+    },
+    "vaw_cases.anti-violence-against-women-and-their-children-act-of-2004-ra-9262": {
+      "label": {
+        "en": "Anti-violence against women and their children act of 2004-RA 9262",
+        "fil": "Anti-violence against women and their children act of 2004-RA 9262",
+        "status": "translated"
+      }
+    },
+    "vaw_cases.anti-trafficking-in-person-act-of-2003-ra-9208-as-amended-by-ra-10364": {
+      "label": {
+        "en": "Anti-trafficking in Person Act of 2003 - RA 9208 as amended by RA 10364",
+        "fil": "Anti-trafficking in Person Act of 2003 - RA 9208 as amended by RA 10364",
+        "status": "translated"
+      }
+    },
+    "vaw_cases.bigamy-rpc-art-349": {
+      "label": {
+        "en": "Bigamy - RPC Art. 349",
+        "fil": "Bigamy - RPC Art. 349",
+        "status": "translated"
+      }
+    },
+    "vaw_cases.concubinage-rpc-art-334": {
+      "label": {
+        "en": "Concubinage - RPC Art. 334",
+        "fil": "Concubinage - RPC Art. 334",
+        "status": "translated"
+      }
+    },
+    "vaw_cases.domestic-workers-act-ra-10361": {
+      "label": {
+        "en": "Domestic Workers Act - RA 10361",
+        "fil": "Domestic Workers Act - RA 10361",
+        "status": "translated"
+      }
+    },
+    "vaw_cases.abduction": {
+      "label": {
+        "en": "Abduction",
+        "fil": "Abduction (pagdukot)",
+        "status": "translated"
+      }
+    },
+    "vaw_cases.intentional-abortion-rpc-art-256": {
+      "label": {
+        "en": "Intentional Abortion - RPC Art. 256",
+        "fil": "Intentional Abortion - RPC Art. 256",
+        "status": "translated"
+      }
+    },
+    "vaw_cases.migrant-workers-and-overseas-filipinos-act-of-1995-ra-8042-as-amended-ra-10022": {
+      "label": {
+        "en": "Migrant Workers and Overseas Filipinos Act of 1995 RA 8042 as amended RA 10022",
+        "fil": "Migrant Workers and Overseas Filipinos Act of 1995 RA 8042 as amended RA 10022",
+        "status": "translated"
+      }
+    },
+    "vaw_cases.safe-spaces-act-gender-based-sexual-harassment-ra-11313": {
+      "label": {
+        "en": "Safe Spaces Act (Gender Based Sexual Harassment - RA 11313)",
+        "fil": "Safe Spaces Act (Gender Based Sexual Harassment - RA 11313)",
+        "status": "translated"
+      }
+    },
+    "vaw_cases.seduction": {
+      "label": {
+        "en": "Seduction",
+        "fil": "Seduction",
+        "status": "translated"
+      }
+    },
+    "vaw_cases.sexual-harassment-act-of-1995-ra-7877": {
+      "label": {
+        "en": "Sexual Harassment Act of 1995 - RA 7877",
+        "fil": "Sexual Harassment Act of 1995 - RA 7877",
+        "status": "translated"
+      }
+    },
+    "vaw_cases.violation-of-magna-carta-for-disabled-person-ra-7277-as-amended-by-ra-9442": {
+      "label": {
+        "en": "Violation of Magna Carta for Disabled Person - RA 7277 as amended by RA 9442",
+        "fil": "Violation of Magna Carta for Disabled Person - RA 7277 as amended by RA 9442",
+        "status": "translated"
+      }
+    },
+    "vaw_cases.violation-of-rights-of-senior-citizens-benefits-and-privileges-to-senior-citizens-ra-9994-amending-ra-7432-ra-9257": {
+      "label": {
+        "en": "Violation of Rights of Senior Citizens (Benefits and Privileges to Senior Citizens) - RA 9994 amending RA 7432, RA 9257",
+        "fil": "Violation of Rights of Senior Citizens (Benefits and Privileges to Senior Citizens) - RA 9994 amending RA 7432, RA 9257",
+        "status": "translated"
+      }
+    },
+    "vac_cases.abandoning-a-minor-rpc-art-276": {
+      "label": {
+        "en": "Abandoning a Minor - RPC Art . 276",
+        "fil": "Abandoning a Minor - RPC Art . 276",
+        "status": "translated"
+      }
+    },
+    "vac_cases.act-promoting-stronger-protection-against-rape-sexual-exploitation-abuse-amending-act-no-3815-ra-no-8353-ra-no-7610-ra-11648": {
+      "label": {
+        "en": "Act Promoting Stronger Protection Against Rape, Sexual Exploitation, Abuse, Amending Act No. 3815, RA No. 8353, RA No. 7610-RA 11648",
+        "fil": "Act Promoting Stronger Protection Against Rape, Sexual Exploitation, Abuse, Amending Act No. 3815, RA No. 8353, RA No. 7610-RA 11648",
+        "status": "translated"
+      }
+    },
+    "vac_cases.acts-of-lasciviousness-rpc-art-336": {
+      "label": {
+        "en": "Acts of Lasciviousness - RPC Art. 336",
+        "fil": "Acts of Lasciviousness - RPC Art. 336",
+        "status": "translated"
+      }
+    },
+    "vac_cases.anti-child-pornography-act-of-2009-ra-9775": {
+      "label": {
+        "en": "Anti-Child Pornography Act of 2009 - RA 9775",
+        "fil": "Anti-Child Pornography Act of 2009 - RA 9775",
+        "status": "translated"
+      }
+    },
+    "vac_cases.anti-photo-and-video-voyeurism-act-of-2009-ra-9995": {
+      "label": {
+        "en": "Anti-Photo and Video Voyeurism Act of 2009 - RA 9995",
+        "fil": "Anti-Photo and Video Voyeurism Act of 2009 - RA 9995",
+        "status": "translated"
+      }
+    },
+    "vac_cases.anti-rape-law-of-1997-ra-8353": {
+      "label": {
+        "en": "Anti-Rape Law of 1997 - RA 8353",
+        "fil": "Anti-Rape Law of 1997 - RA 8353",
+        "status": "translated"
+      }
+    },
+    "vac_cases.anti-violence-against-women-and-their-children-act-of-2004-ra-9262": {
+      "label": {
+        "en": "Anti-Violence Against Women and their Children Act of 2004 - RA 9262",
+        "fil": "Anti-Violence Against Women and their Children Act of 2004 - RA 9262",
+        "status": "translated"
+      }
+    },
+    "vac_cases.consented-abduction-rpc-art-343": {
+      "label": {
+        "en": "Consented Abduction - RPC Art . 343",
+        "fil": "Consented Abduction - RPC Art . 343",
+        "status": "translated"
+      }
+    },
+    "vac_cases.inducing-a-minor-to-abandon-his-home-rpc-art-271": {
+      "label": {
+        "en": "Inducing a Minor to Abandon his Home - RPC Art 271",
+        "fil": "Inducing a Minor to Abandon his Home - RPC Art 271",
+        "status": "translated"
+      }
+    },
+    "vac_cases.infanticide-rpc-art-255": {
+      "label": {
+        "en": "Infanticide - RPC Art 255",
+        "fil": "Infanticide - RPC Art 255",
+        "status": "translated"
+      }
+    },
+    "vac_cases.intentional-abortion-rpc-art-256": {
+      "label": {
+        "en": "Intentional Abortion - RPC Art. 256",
+        "fil": "Intentional Abortion - RPC Art. 256",
+        "status": "translated"
+      }
+    },
+    "vac_cases.kidnapping-and-failure-to-return-a-minor-rpc-art-270": {
+      "label": {
+        "en": "Kidnapping and Failure to Return a Minor - RPC Art. 270",
+        "fil": "Kidnapping and Failure to Return a Minor - RPC Art. 270",
+        "status": "translated"
+      }
+    },
+    "vac_cases.safe-spaces-act-gender-based-sexual-harassment-ra-11313": {
+      "label": {
+        "en": "Safe Spaces Act (Gender Based Sexual Harassment) - RA 11313",
+        "fil": "Safe Spaces Act (Gender Based Sexual Harassment) - RA 11313",
+        "status": "translated"
+      }
+    },
+    "vac_cases.sexual-harassment-act-of-1995-ra-7877": {
+      "label": {
+        "en": "Sexual Harassment Act of 1995 - RA 7877",
+        "fil": "Sexual Harassment Act of 1995 - RA 7877",
+        "status": "translated"
+      }
+    },
+    "vac_cases.simple-seduction-rpc-art-338": {
+      "label": {
+        "en": "Simple Seduction - RPC Art. 338",
+        "fil": "Simple Seduction - RPC Art. 338",
+        "status": "translated"
+      }
+    },
+    "vac_cases.seduction-rpc-art-338": {
+      "label": {
+        "en": "Seduction - RPC Art. 338",
+        "fil": "Seduction - RPC Art. 338",
+        "status": "translated"
+      }
+    },
+    "vac_cases.special-protection-of-children-against-child-abuse-exploitation-and-discrimination-act-anti-child-abuse-law-ra-7610": {
+      "label": {
+        "en": "Special Protection of Children Against Child Abuse, Exploitation and Discrimination Act (Anti-Child Abuse Law) - RA 7610",
+        "fil": "Special Protection of Children Against Child Abuse, Exploitation and Discrimination Act (Anti-Child Abuse Law) - RA 7610",
+        "status": "translated"
+      }
+    },
+    "vac_cases.swindling-a-minor-rpc-art-317": {
+      "label": {
+        "en": "Swindling a Minor - RPC Art. 317",
+        "fil": "Swindling a Minor - RPC Art. 317",
+        "status": "translated"
+      }
+    },
+    "cjs_budget.law-enforcement": {
+      "label": {
+        "en": "Law Enforcement",
+        "fil": "Pagpapatupad ng batas",
+        "status": "translated"
+      }
+    },
+    "cjs_budget.national-police-commission-napolcom": {
+      "label": {
+        "en": "National Police Commission (NAPOLCOM)",
+        "fil": "National Police Commission (NAPOLCOM)",
+        "status": "translated"
+      }
+    },
+    "cjs_budget.philippine-national-police-pnp": {
+      "label": {
+        "en": "Philippine National Police (PNP)",
+        "fil": "Philippine National Police (PNP)",
+        "status": "translated"
+      }
+    },
+    "cjs_budget.national-bureau-of-investigation-nbi": {
+      "label": {
+        "en": "National Bureau of Investigation (NBI)",
+        "fil": "National Bureau of Investigation (NBI)",
+        "status": "translated"
+      }
+    },
+    "cjs_budget.commission-on-human-rights-chr": {
+      "label": {
+        "en": "Commission on Human Rights (CHR)",
+        "fil": "Commission on Human Rights (CHR)",
+        "status": "translated"
+      }
+    },
+    "cjs_budget.dangerous-drugs-board-ddb": {
+      "label": {
+        "en": "Dangerous Drugs Board (DDB)",
+        "fil": "Dangerous Drugs Board (DDB)",
+        "status": "translated"
+      }
+    },
+    "cjs_budget.prosecution": {
+      "label": {
+        "en": "Prosecution",
+        "fil": "Pag-uusig",
+        "status": "translated"
+      }
+    },
+    "cjs_budget.national-prosecution-service-napros": {
+      "label": {
+        "en": "National Prosecution Service (NAPROS)",
+        "fil": "National Prosecution Service (NAPROS)",
+        "status": "translated"
+      }
+    },
+    "cjs_budget.office-of-the-ombudsman-omb": {
+      "label": {
+        "en": "Office of the Ombudsman (OMB)",
+        "fil": "Office of the Ombudsman (OMB)",
+        "status": "translated"
+      }
+    },
+    "cjs_budget.adjudication-courts": {
+      "label": {
+        "en": "Adjudication/Courts",
+        "fil": "Paghuhukom/Mga hukuman",
+        "status": "translated"
+      }
+    },
+    "cjs_budget.supreme-court-of-the-philippines-and-the-lower-courts": {
+      "label": {
+        "en": "Supreme Court of the Philippines and the Lower Courts",
+        "fil": "Supreme Court of the Philippines and the Lower Courts",
+        "status": "translated"
+      }
+    },
+    "cjs_budget.correction": {
+      "label": {
+        "en": "Correction",
+        "fil": "Koreksiyon",
+        "status": "translated"
+      }
+    },
+    "cjs_budget.bureau-of-jail-management-and-penology-bjmp": {
+      "label": {
+        "en": "Bureau of Jail Management and Penology (BJMP)",
+        "fil": "Bureau of Jail Management and Penology (BJMP)",
+        "status": "translated"
+      }
+    },
+    "cjs_budget.bureau-of-corrections-bucor": {
+      "label": {
+        "en": "Bureau of Corrections (BUCOR)",
+        "fil": "Bureau of Corrections (BUCOR)",
+        "status": "translated"
+      }
+    },
+    "cjs_budget.parole-and-probation-administration-ppa": {
+      "label": {
+        "en": "Parole and Probation Administration (PPA)",
+        "fil": "Parole and Probation Administration (PPA)",
+        "status": "translated"
+      }
+    },
+    "cjs_budget.community-public-safety": {
+      "label": {
+        "en": "Community/Public Safety",
+        "fil": "Komunidad/Kaligtasang pampubliko",
+        "status": "translated"
+      }
+    },
+    "cjs_budget.bureau-of-fire-protection-bfp": {
+      "label": {
+        "en": "Bureau of Fire Protection (BFP)",
+        "fil": "Bureau of Fire Protection (BFP)",
+        "status": "translated"
+      }
+    },
+    "cjs_budget.bureau-of-local-government-supervision-blgs": {
+      "label": {
+        "en": "Bureau of Local Government Supervision (BLGS)",
+        "fil": "Bureau of Local Government Supervision (BLGS)",
+        "status": "translated"
+      }
+    },
+    "cjs_budget.office-of-civil-defense-ocd": {
+      "label": {
+        "en": "Office of Civil Defense (OCD)",
+        "fil": "Office of Civil Defense (OCD)",
+        "status": "translated"
+      }
+    },
+    "cjs_budget.public-attorney-s-office-pao": {
+      "label": {
+        "en": "Public Attorney's Office (PAO)",
+        "fil": "Public Attorney's Office (PAO)",
+        "status": "translated"
+      }
+    }
+  },
+  "sources": {
+    "pnp": {
+      "offers": {
+        "en": "Recorded crime incidents, crimes cleared and solved, and efficiency ratios from the Crime Information Reporting and Analysis System (CIRAS). Regional and provincial figures appear in press releases and regional office pages. Provisional monthly and annual figures on the eight focus crimes appear in PNP press briefings.",
+        "fil": "Mga naitalang insidente ng krimen, mga krimeng na-clear at nalutas, at mga efficiency ratio mula sa Crime Information Reporting and Analysis System (CIRAS). Lumalabas ang mga numero ng rehiyon at lalawigan sa mga press release at sa mga pahina ng panrehiyong tanggapan. Lumalabas sa mga press briefing ng PNP ang pansamantalang buwanan at taunang numero ng walong focus crime.",
+        "status": "translated"
+      },
+      "access": {
+        "en": "Published through PSA OpenSTAT (Philippine Statistical Yearbook, Chapter 17) as machine-readable tables; LGU-level figures are generally available only by request. Press-briefing figures for 2025–2026 are entered by hand from news reports that attribute them to the PNP, labelled provisional, and checked for internal consistency.",
+        "fil": "Inilalathala sa pamamagitan ng PSA OpenSTAT (Philippine Statistical Yearbook, Kabanata 17) bilang mga talahanayang mababasa ng makina; karaniwang makukuha lang sa pamamagitan ng kahilingan ang mga numero sa antas ng LGU. Mano-manong ipinapasok ang mga numero mula sa press briefing para sa 2025–2026 mula sa mga ulat ng balita na nag-uugnay sa mga ito sa PNP, may label na pansamantala, at sinusuri kung tugma sa sarili.",
+        "status": "translated"
+      }
+    },
+    "psa": {
+      "offers": {
+        "en": "Census population counts (2010, 2015, 2020, 2024), the Philippine Statistical Yearbook, the Philippine SDG indicators, and the Philippine Standard Geographic Code (PSGC).",
+        "fil": "Bilang ng populasyon ayon sa senso (2010, 2015, 2020, 2024), ang Philippine Statistical Yearbook, ang Philippine SDG indicators, at ang Philippine Standard Geographic Code (PSGC).",
+        "status": "translated"
+      },
+      "access": {
+        "en": "OpenSTAT PxWeb API at https://openstat.psa.gov.ph/ (JSON, CSV, PX).",
+        "fil": "OpenSTAT PxWeb API sa https://openstat.psa.gov.ph/ (JSON, CSV, PX).",
+        "status": "translated"
+      }
+    },
+    "psa-openstat": {
+      "offers": {
+        "en": "Machine-readable distribution of PSA and partner-agency statistical tables, including Chapter 17 (Public Order, Safety and Justice) of the Philippine Statistical Yearbook and SDG Goal 16 indicators.",
+        "fil": "Pamamahagi sa anyong mababasa ng makina ng mga talahanayang pang-estadistika ng PSA at ng mga katuwang na ahensiya, kasama ang Kabanata 17 (Public Order, Safety and Justice) ng Philippine Statistical Yearbook at ang mga indikador ng SDG Goal 16.",
+        "status": "translated"
+      },
+      "access": {
+        "en": "PxWeb REST API: GET a table path for its metadata, POST a query for its data.",
+        "fil": "PxWeb REST API: GET sa path ng talahanayan para sa metadata nito, POST ng query para sa datos nito.",
+        "status": "translated"
+      }
+    },
+    "pdea": {
+      "offers": {
+        "en": "Anti-drug operations conducted and persons arrested for violations of Republic Act No. 9165.",
+        "fil": "Mga isinagawang operasyon laban sa droga at mga inaresto dahil sa paglabag sa Republic Act No. 9165.",
+        "status": "translated"
+      },
+      "access": {
+        "en": "Annual totals published through PSA OpenSTAT (Philippine Statistical Yearbook Table 17.16).",
+        "fil": "Inilalathala ang taunang kabuuan sa pamamagitan ng PSA OpenSTAT (Philippine Statistical Yearbook Table 17.16).",
+        "status": "translated"
+      }
+    },
+    "dbm": {
+      "offers": {
+        "en": "Budget appropriations by agency (Budget of Expenditures and Sources of Financing), compiled by PSA into criminal justice system budgets by pillar.",
+        "fil": "Mga laang-gugulin ayon sa ahensiya (Budget of Expenditures and Sources of Financing), na tinipon ng PSA bilang badyet ng sistema ng hustisyang kriminal ayon sa haligi.",
+        "status": "translated"
+      },
+      "access": {
+        "en": "Published through PSA OpenSTAT (Philippine Statistical Yearbook Table 17.34).",
+        "fil": "Inilalathala sa pamamagitan ng PSA OpenSTAT (Philippine Statistical Yearbook Table 17.34).",
+        "status": "translated"
+      }
+    },
+    "chr": {
+      "offers": {
+        "en": "Investigated cases of alleged human rights violations, by region.",
+        "fil": "Mga inimbestigahang kaso ng umano'y paglabag sa karapatang pantao, ayon sa rehiyon.",
+        "status": "translated"
+      },
+      "access": {
+        "en": "Annual figures published through PSA OpenSTAT (Philippine Statistical Yearbook Table 17.10).",
+        "fil": "Inilalathala ang taunang numero sa pamamagitan ng PSA OpenSTAT (Philippine Statistical Yearbook Table 17.10).",
+        "status": "translated"
+      }
+    },
+    "dilg": {
+      "offers": {
+        "en": "Oversight of the PNP and LGU peace-and-order councils; periodic statements on national crime trends; Peace and Order Council and Barangay Anti-Drug Abuse Council performance audits.",
+        "fil": "Pangangasiwa sa PNP at sa mga peace and order council ng mga LGU; mga pana-panahong pahayag tungkol sa pambansang trend ng krimen; mga audit sa performance ng Peace and Order Council at Barangay Anti-Drug Abuse Council.",
+        "status": "translated"
+      },
+      "access": {
+        "en": "Press statements and reports (PDF). No machine-readable crime series identified.",
+        "fil": "Mga pahayag sa press at ulat (PDF). Walang natukoy na serye ng krimen na mababasa ng makina.",
+        "status": "translated"
+      }
+    },
+    "doj": {
+      "offers": {
+        "en": "Prosecution statistics (complaints received, cases resolved, cases filed in court) through the National Prosecution Service.",
+        "fil": "Estadistika ng pag-uusig (mga reklamong natanggap, mga kasong naresolba, mga kasong isinampa sa hukuman) sa pamamagitan ng National Prosecution Service.",
+        "status": "translated"
+      },
+      "access": {
+        "en": "Annual reports (PDF). Needs extraction and validation before ingestion.",
+        "fil": "Mga taunang ulat (PDF). Kailangang kunin at suriin muna bago isama.",
+        "status": "translated"
+      }
+    },
+    "judiciary": {
+      "offers": {
+        "en": "Court case inflow, outflow, disposition and pending cases by type of court.",
+        "fil": "Pagpasok, paglabas, pagpapasya at mga nakabinbing kaso sa hukuman ayon sa uri ng hukuman.",
+        "status": "translated"
+      },
+      "access": {
+        "en": "Published through PSA OpenSTAT (Philippine Statistical Yearbook Tables 17.18 to 17.24).",
+        "fil": "Inilalathala sa pamamagitan ng PSA OpenSTAT (Philippine Statistical Yearbook Tables 17.18 hanggang 17.24).",
+        "status": "translated"
+      }
+    },
+    "bjmp": {
+      "offers": {
+        "en": "Jail population (detainees and sentenced) and congestion by region; the latest edition is as of 30 June 2025.",
+        "fil": "Populasyon ng piitan (mga detenido at nahatulan) at pagsisikip ayon sa rehiyon; ang pinakabagong edisyon ay hanggang Hunyo 30, 2025.",
+        "status": "translated"
+      },
+      "access": {
+        "en": "Published through PSA OpenSTAT (Philippine Statistical Yearbook Tables 17.27 and 17.30).",
+        "fil": "Inilalathala sa pamamagitan ng PSA OpenSTAT (Philippine Statistical Yearbook Tables 17.27 at 17.30).",
+        "status": "translated"
+      }
+    },
+    "ddb": {
+      "offers": {
+        "en": "Facility-based drug abuse treatment statistics and national drug-use surveys.",
+        "fil": "Estadistika ng paggamot sa pag-abuso sa droga sa mga pasilidad, at mga pambansang sarbey tungkol sa paggamit ng droga.",
+        "status": "translated"
+      },
+      "access": {
+        "en": "Reports (PDF) and PSA OpenSTAT Tables 17.14 and 17.15. Treatment statistics describe health services, not crime, and are kept out of crime totals.",
+        "fil": "Mga ulat (PDF) at PSA OpenSTAT Tables 17.14 at 17.15. Inilalarawan ng estadistika ng paggamot ang mga serbisyong pangkalusugan, hindi krimen, at hindi isinasama sa kabuuang bilang ng krimen.",
+        "status": "translated"
+      },
+      "reason": {
+        "en": "Health-service data, not recorded crime. May be shown later as context, clearly separated.",
+        "fil": "Datos ng serbisyong pangkalusugan, hindi naitalang krimen. Maaaring ipakita sa hinaharap bilang konteksto, nang malinaw na nakahiwalay.",
+        "status": "translated"
+      }
+    },
+    "pcw": {
+      "offers": {
+        "en": "Compilations of violence-against-women statistics from PNP Women and Children Protection Desks and other agencies.",
+        "fil": "Mga tinipong estadistika tungkol sa karahasan laban sa kababaihan mula sa mga Women and Children Protection Desk ng PNP at iba pang ahensiya.",
+        "status": "translated"
+      },
+      "access": {
+        "en": "Statistics pages and reports. The underlying PNP series is ingested directly from PSA OpenSTAT Table 17.11.",
+        "fil": "Mga pahina ng estadistika at ulat. Direktang isinasama mula sa PSA OpenSTAT Table 17.11 ang pinagbabatayang serye ng PNP.",
+        "status": "translated"
+      }
+    },
+    "efoi": {
+      "offers": {
+        "en": "Responses to public requests for agency data, including PNP crime statistics for specific places and periods.",
+        "fil": "Mga tugon sa pampublikong kahilingan para sa datos ng ahensiya, kasama ang estadistika ng krimen ng PNP para sa mga tiyak na lugar at panahon.",
+        "status": "translated"
+      },
+      "access": {
+        "en": "Request-based. Released files are evaluated one by one; they are ingested only when the response names its source system, period and coverage.",
+        "fil": "Batay sa kahilingan. Isa-isang sinusuri ang mga inilabas na file; isinasama lang ang mga ito kapag binabanggit ng tugon ang sistemang pinagmulan, panahon at saklaw nito.",
+        "status": "translated"
+      }
+    },
+    "data-gov-ph": {
+      "offers": {
+        "en": "Open datasets published by national agencies, including some historical police and justice datasets.",
+        "fil": "Mga bukas na dataset na inilathala ng mga pambansang ahensiya, kasama ang ilang makasaysayang dataset tungkol sa pulisya at hustisya.",
+        "status": "translated"
+      },
+      "access": {
+        "en": "CKAN catalogue. Datasets are evaluated individually for currency and provenance.",
+        "fil": "Katalogo ng CKAN. Isa-isang sinusuri ang mga dataset kung bago pa at kung malinaw ang pinagmulan.",
+        "status": "translated"
+      },
+      "reason": {
+        "en": "No current crime series found that is more complete than the PSA OpenSTAT tables.",
+        "fil": "Walang nakitang kasalukuyang serye ng krimen na mas kumpleto kaysa sa mga talahanayan ng PSA OpenSTAT.",
+        "status": "translated"
+      }
+    },
+    "lgu": {
+      "offers": {
+        "en": "Some cities and provinces publish local crime statistics in Peace and Order and Public Safety plans or council reports.",
+        "fil": "May ilang lungsod at lalawigan na naglalathala ng lokal na estadistika ng krimen sa mga Peace and Order and Public Safety plan o sa mga ulat ng konseho.",
+        "status": "translated"
+      },
+      "access": {
+        "en": "Varies by LGU, usually PDF. Each publication must be verified against PNP figures before ingestion.",
+        "fil": "Iba-iba bawat LGU, kadalasang PDF. Kailangang patunayan ang bawat publikasyon laban sa mga numero ng PNP bago isama.",
+        "status": "translated"
+      }
+    },
+    "unodc": {
+      "offers": {
+        "en": "Internationally comparable intentional homicide estimates and criminal justice statistics (UN-CTS), classified with the International Classification of Crime for Statistical Purposes (ICCS).",
+        "fil": "Mga tantiya ng intentional homicide at estadistika ng hustisyang kriminal (UN-CTS) na maihahambing sa ibang bansa, inuri ayon sa International Classification of Crime for Statistical Purposes (ICCS).",
+        "status": "translated"
+      },
+      "access": {
+        "en": "UNODC data portal; homicide series redistributed by the World Bank API.",
+        "fil": "Data portal ng UNODC; ang serye ng homicide ay muling ipinapamahagi ng World Bank API.",
+        "status": "translated"
+      }
+    },
+    "world-bank": {
+      "offers": {
+        "en": "Intentional homicides per 100,000 people (indicator VC.IHR.PSRC.P5), sourced from UNODC.",
+        "fil": "Intentional homicide bawat 100,000 katao (indikador VC.IHR.PSRC.P5), mula sa UNODC.",
+        "status": "translated"
+      },
+      "access": {
+        "en": "World Bank Indicators API v2 (JSON), CC BY 4.0.",
+        "fil": "World Bank Indicators API v2 (JSON), CC BY 4.0.",
+        "status": "translated"
+      }
+    },
+    "sws": {
+      "offers": {
+        "en": "Household victimization surveys (households victimized by property crime or physical violence) — an independent view of crime that includes incidents never reported to police.",
+        "fil": "Mga sarbey ng sambahayan tungkol sa pagiging biktima (mga sambahayang nabiktima ng krimen sa ari-arian o pisikal na karahasan) — isang independiyenteng pagtingin sa krimen na kasama ang mga insidenteng hindi kailanman iniulat sa pulisya.",
+        "status": "translated"
+      },
+      "access": {
+        "en": "Quarterly Social Weather Report media releases on sws.org.ph. Figures are entered by hand from the releases, with survey dates, sample size and margins of error, and shown only as survey results.",
+        "fil": "Mga media release ng Social Weather Report kada kuwarter sa sws.org.ph. Mano-manong ipinapasok ang mga numero mula sa mga release, kasama ang mga petsa ng sarbey, laki ng sample at margin of error, at ipinapakita lang bilang resulta ng sarbey.",
+        "status": "translated"
+      }
+    },
+    "dahas": {
+      "offers": {
+        "en": "Running count of reported drug-related killings compiled from news reports and police social-media posts.",
+        "fil": "Tuloy-tuloy na bilang ng mga iniulat na pagpatay na may kaugnayan sa droga, tinipon mula sa mga ulat ng balita at mga post ng pulisya sa social media.",
+        "status": "translated"
+      },
+      "access": {
+        "en": "Annual summaries published on the Dahas site and by VERA Files. The 2025 count is shown as separately labelled context next to drug-enforcement figures, never combined with police statistics.",
+        "fil": "Mga taunang buod na inilalathala sa site ng Dahas at ng VERA Files. Ipinapakita ang bilang para sa 2025 bilang kontekstong may hiwalay na label sa tabi ng mga numero ng pagpapatupad ng batas sa droga, at hindi kailanman pinagsasama sa estadistika ng pulisya.",
+        "status": "translated"
+      }
+    },
+    "ocha-cod-ab": {
+      "offers": {
+        "en": "Administrative boundary polygons from country to barangay, coded with PSGC.",
+        "fil": "Mga polygon ng hangganang administratibo mula bansa hanggang barangay, may code ng PSGC.",
+        "status": "translated"
+      },
+      "access": {
+        "en": "Used through the simplified, PSGC-keyed TopoJSON build at https://github.com/faeldon/philippines-json-maps (MIT). Boundaries are CC BY-IGO; credit NAMRIA and PSA through OCHA COD-AB.",
+        "fil": "Ginagamit sa pamamagitan ng pinasimpleng TopoJSON na nakaayos ayon sa PSGC sa https://github.com/faeldon/philippines-json-maps (MIT). CC BY-IGO ang mga hangganan; kilalanin ang NAMRIA at PSA sa pamamagitan ng OCHA COD-AB.",
+        "status": "translated"
+      }
+    }
+  },
+  "seriesBreaks": {
+    "psi-added-2020": {
+      "note": {
+        "en": "From 2020 the PNP's total crime incidents include Public Safety Indicators (reckless imprudence, mostly road crashes). The jump from 2019 to 2020 reflects this change in what is counted, not a rise in crime.",
+        "fil": "Mula 2020, kasama na sa kabuuang bilang ng insidente ng krimen ng PNP ang Public Safety Indicators (reckless imprudence, na karamihan ay aksidente sa kalsada). Ang pagtalon mula 2019 hanggang 2020 ay dahil sa pagbabagong ito sa binibilang, hindi sa pagtaas ng krimen.",
+        "status": "translated"
+      }
+    },
+    "other-nonindex-2020": {
+      "note": {
+        "en": "'Other non-index crimes' is published as a separate line from 2020. Before 2020 the source shows nil because these offenses were counted on other non-index lines (the non-index total equals its parts in 2018 and 2019), so earlier years are shown as not applicable, not as zero.",
+        "fil": "Inilalathala bilang hiwalay na linya ang “iba pang non-index crimes” mula 2020. Bago ang 2020, “wala” (nil) ang ipinapakita ng pinagmulan dahil binilang ang mga paglabag na ito sa ibang linya ng non-index (tugma sa kabuuan ng mga bahagi nito ang kabuuang non-index noong 2018 at 2019), kaya ipinapakitang hindi angkop ang mga naunang taon, hindi sero.",
+        "status": "translated"
+      }
+    },
+    "carnapping-split-2023": {
+      "note": {
+        "en": "From 2023 motorcycle carnapping is counted separately from other motor vehicles. Before 2023 the motor-vehicle line includes motorcycles.",
+        "fil": "Mula 2023, hiwalay nang binibilang ang carnapping ng motorsiklo sa iba pang sasakyang de-motor. Bago ang 2023, kasama ang mga motorsiklo sa linya ng sasakyang de-motor.",
+        "status": "translated"
+      }
+    },
+    "focus-split-2023": {
+      "note": {
+        "en": "From 2023 attempted and frustrated stages of focus crimes are counted on separate lines.",
+        "fil": "Mula 2023, sa magkahiwalay na linya na binibilang ang mga yugtong attempted at frustrated ng focus crimes.",
+        "status": "translated"
+      }
+    },
+    "focus-crimes-2019": {
+      "note": {
+        "en": "The PNP treats index crimes as 'focus crimes' from 2019 onward. Figures for 2018 and earlier may not be fully comparable.",
+        "fil": "Itinuturing ng PNP ang index crimes bilang “focus crimes” mula 2019. Maaaring hindi lubos na maihahambing ang mga numero para sa 2018 at mga naunang taon.",
+        "status": "translated"
+      }
+    },
+    "safe-spaces-act-2019": {
+      "note": {
+        "en": "The Safe Spaces Act (Republic Act No. 11313) was approved on 17 April 2019. The offense did not exist in law before then, so nil for earlier years is shown as not applicable.",
+        "fil": "Inaprubahan ang Safe Spaces Act (Republic Act No. 11313) noong Abril 17, 2019. Hindi pa umiiral sa batas ang paglabag bago noon, kaya ipinapakitang hindi angkop ang “wala” (nil) para sa mga naunang taon.",
+        "status": "translated"
+      }
+    },
+    "ra-11648-2022": {
+      "note": {
+        "en": "Republic Act No. 11648, which raised the age for statutory rape to 16, was approved on 4 March 2022. Nil for earlier years is shown as not applicable, and the rise from 2022 partly reflects the new law.",
+        "fil": "Inaprubahan noong Marso 4, 2022 ang Republic Act No. 11648, na nagtaas sa 16 ng edad para sa statutory rape. Ipinapakitang hindi angkop ang “wala” (nil) para sa mga naunang taon, at bahagyang dulot ng bagong batas ang pagtaas mula 2022.",
+        "status": "translated"
+      }
+    }
+  },
+  "regions": {
+    "negros-island-region": {
+      "note": {
+        "en": "Re-established by Republic Act No. 12000 (2024) from Negros Occidental (formerly Region VI), and Negros Oriental and Siquijor (formerly Region VII). Police statistics published so far still report these provinces under Regions VI and VII, so NIR is not drawn on the regional map.",
+        "fil": "Muling itinatag ng Republic Act No. 12000 (2024) mula sa Negros Occidental (dating Rehiyon VI), at sa Negros Oriental at Siquijor (dating Rehiyon VII). Iniuulat pa rin ng estadistika ng pulisya na nailathala na ang mga lalawigang ito sa ilalim ng Rehiyon VI at VII, kaya hindi iginuguhit ang NIR sa mapa ng mga rehiyon.",
+        "status": "translated"
+      }
+    }
+  },
+  "taxonomy": {
+    "heinous": {
+      "note": {
+        "en": "Republic Act No. 7659 defines heinous crimes. The 'heinous' flag marks categories that include offenses listed there; not every incident in such a category is a heinous crime.",
+        "fil": "Itinatakda ng Republic Act No. 7659 ang mga karumal-dumal na krimen (heinous crimes). Minamarkahan ng label na “karumal-dumal” ang mga kategoryang may kasamang mga paglabag na nakalista roon; hindi lahat ng insidente sa ganitong kategorya ay karumal-dumal na krimen.",
+        "status": "translated"
+      }
+    }
+  },
+  "curated": {
+    "pnp.dataset": {
+      "title": {
+        "en": "PNP statements on focus crimes, 2025–2026 (provisional, as reported)",
+        "fil": "Mga pahayag ng PNP tungkol sa focus crimes, 2025–2026 (pansamantala, ayon sa ulat)",
+        "status": "translated"
+      },
+      "definition": {
+        "en": "The PNP's eight focus crimes: murder, homicide, physical injury, rape, robbery, theft, carnapping of motor vehicles and carnapping of motorcycles (list as given by the PNP chief, GMA News, 3 August 2026).",
+        "fil": "Ang walong focus crime ng PNP: murder, homicide, physical injury, rape, robbery, theft, carnapping ng mga sasakyang de-motor at carnapping ng mga motorsiklo (listahan ayon sa hepe ng PNP, GMA News, Agosto 3, 2026).",
+        "status": "translated"
+      },
+      "caveat.0": {
+        "en": "Press-briefing figures are provisional. Counts are revised as late reports are recorded, so they differ from the final yearbook figures for the same year.",
+        "fil": "Pansamantala ang mga numero mula sa press briefing. Binabago ang mga bilang habang naitatala ang mga nahuling ulat, kaya iba ang mga ito sa pinal na numero ng yearbook para sa parehong taon.",
+        "status": "translated"
+      },
+      "caveat.1": {
+        "en": "These figures were read from news reports that attribute them to the PNP. The PNP's own releases were not available for verification.",
+        "fil": "Binasa ang mga numerong ito mula sa mga ulat ng balita na nag-uugnay sa mga ito sa PNP. Hindi makuha ang sariling mga release ng PNP para mapatunayan ang mga ito.",
+        "status": "translated"
+      },
+      "caveat.2": {
+        "en": "Different briefings compare different periods (month on month, year on year, quarter on quarter). Only like-for-like comparisons are meaningful.",
+        "fil": "Magkakaibang panahon ang inihahambing ng iba't ibang briefing (buwan sa buwan, taon sa taon, kuwarter sa kuwarter). Ang paghahambing lang ng magkatulad na panahon ang may kabuluhan.",
+        "status": "translated"
+      }
+    },
+    "pnp.periods": {
+      "previous three-month period (dates not stated)": {
+        "en": "previous three-month period (dates not stated)",
+        "fil": "naunang tatlong buwan (hindi nakasaad ang mga petsa)",
+        "status": "translated"
+      }
+    },
+    "sws.dataset": {
+      "title": {
+        "en": "SWS crime victimization and public safety surveys, 2024–2026",
+        "fil": "Mga sarbey ng SWS tungkol sa pagiging biktima ng krimen at kaligtasang pampubliko, 2024–2026",
+        "status": "translated"
+      },
+      "method": {
+        "en": "Face-to-face national surveys of 1,200 adults aged 18 and over: 300 each in Metro Manila, Balance Luzon, the Visayas and Mindanao, weighted to PSA population projections.",
+        "fil": "Harapang pambansang sarbey sa 1,200 nasa hustong gulang na edad 18 pataas: 300 bawat isa sa Metro Manila, Balance Luzon, Visayas at Mindanao, na tinimbang ayon sa projection ng populasyon ng PSA.",
+        "status": "translated"
+      },
+      "caveat.0": {
+        "en": "Sampling error is ±3 percentage points nationally and ±6 points for each area, so small changes between rounds may not be real changes.",
+        "fil": "±3 percentage point ang sampling error sa buong bansa at ±6 puntos sa bawat lugar, kaya maaaring hindi tunay na pagbabago ang maliliit na pagbabago sa pagitan ng mga round.",
+        "status": "translated"
+      },
+      "caveat.1": {
+        "en": "Victimization asks whether anyone in the respondent's family was a victim in the past six months; it counts families, not incidents.",
+        "fil": "Tinatanong ng sukatan ng pagiging biktima kung may sinuman sa pamilya ng respondent na nabiktima sa nakaraang anim na buwan; binibilang nito ang mga pamilya, hindi ang mga insidente.",
+        "status": "translated"
+      },
+      "caveat.2": {
+        "en": "SWS notes that victimization reported in its surveys is much higher than crime reported to the police.",
+        "fil": "Ayon sa SWS, mas mataas nang malaki ang pagiging biktima na iniuulat sa mga sarbey nito kaysa sa krimeng iniuulat sa pulisya.",
+        "status": "translated"
+      },
+      "caveat.3": {
+        "en": "Fear items are the share of adults agreeing with a statement about their neighbourhood; they measure perception, not crime.",
+        "fil": "Ang mga tanong tungkol sa takot ay ang bahagi ng mga nasa hustong gulang na sumasang-ayon sa isang pahayag tungkol sa kanilang lugar; pananaw ang sinusukat ng mga ito, hindi krimen.",
+        "status": "translated"
+      }
+    },
+    "sws.measure.any_common": {
+      "label": {
+        "en": "Families victimized by any common crime",
+        "fil": "Mga pamilyang nabiktima ng anumang karaniwang krimen",
+        "status": "translated"
+      },
+      "unit": {
+        "en": "percent of families",
+        "fil": "porsiyento ng mga pamilya",
+        "status": "translated"
+      },
+      "definition": {
+        "en": "Pickpocketing or robbery of personal property, break-ins, carnapping, or physical violence, in the past six months.",
+        "fil": "Pandurukot o pagnanakaw ng personal na ari-arian, panloloob sa bahay, carnapping, o pisikal na karahasan, sa nakaraang anim na buwan.",
+        "status": "translated"
+      }
+    },
+    "sws.measure.property": {
+      "label": {
+        "en": "Families victimized by property crime",
+        "fil": "Mga pamilyang nabiktima ng krimen sa ari-arian",
+        "status": "translated"
+      },
+      "unit": {
+        "en": "percent of families",
+        "fil": "porsiyento ng mga pamilya",
+        "status": "translated"
+      },
+      "definition": {
+        "en": "Pickpocketing or street robbery, burglary or break-ins, or carnapping, in the past six months.",
+        "fil": "Pandurukot o pagnanakaw sa kalye, panloloob sa bahay, o carnapping, sa nakaraang anim na buwan.",
+        "status": "translated"
+      }
+    },
+    "sws.measure.street_robbery": {
+      "label": {
+        "en": "Street robbery or pickpocketing",
+        "fil": "Pagnanakaw sa kalye o pandurukot",
+        "status": "translated"
+      },
+      "unit": {
+        "en": "percent of families",
+        "fil": "porsiyento ng mga pamilya",
+        "status": "translated"
+      }
+    },
+    "sws.measure.break_ins": {
+      "label": {
+        "en": "Break-ins at the home",
+        "fil": "Panloloob sa bahay",
+        "status": "translated"
+      },
+      "unit": {
+        "en": "percent of families",
+        "fil": "porsiyento ng mga pamilya",
+        "status": "translated"
+      }
+    },
+    "sws.measure.carnapping": {
+      "label": {
+        "en": "Carnapping",
+        "fil": "Carnapping",
+        "status": "translated"
+      },
+      "unit": {
+        "en": "percent of vehicle-owning families",
+        "fil": "porsiyento ng mga pamilyang may sasakyan",
+        "status": "translated"
+      }
+    },
+    "sws.measure.physical_violence": {
+      "label": {
+        "en": "Physical violence",
+        "fil": "Pisikal na karahasan",
+        "status": "translated"
+      },
+      "unit": {
+        "en": "percent of families",
+        "fil": "porsiyento ng mga pamilya",
+        "status": "translated"
+      }
+    },
+    "sws.measure.cybercrime": {
+      "label": {
+        "en": "Cybercrime (online scams, hacking, cyberbullying)",
+        "fil": "Cybercrime (online na panloloko, hacking, cyberbullying)",
+        "status": "translated"
+      },
+      "unit": {
+        "en": "percent of families",
+        "fil": "porsiyento ng mga pamilya",
+        "status": "translated"
+      },
+      "definition": {
+        "en": "Asked since June 2023.",
+        "fil": "Itinatanong mula Hunyo 2023.",
+        "status": "translated"
+      }
+    },
+    "sws.measure.fear_burglary": {
+      "label": {
+        "en": "Say people in the neighbourhood fear burglary",
+        "fil": "Nagsasabing takot sa akyat-bahay ang mga tao sa kanilang lugar",
+        "status": "translated"
+      },
+      "unit": {
+        "en": "percent of adults",
+        "fil": "porsiyento ng mga nasa hustong gulang",
+        "status": "translated"
+      }
+    },
+    "sws.measure.fear_streets": {
+      "label": {
+        "en": "Say people fear walking the streets at night",
+        "fil": "Nagsasabing takot ang mga tao na maglakad sa kalye sa gabi",
+        "status": "translated"
+      },
+      "unit": {
+        "en": "percent of adults",
+        "fil": "porsiyento ng mga nasa hustong gulang",
+        "status": "translated"
+      }
+    },
+    "sws.measure.fear_drugs": {
+      "label": {
+        "en": "Say many people in the neighbourhood are addicted to drugs",
+        "fil": "Nagsasabing marami sa kanilang lugar ang lulong sa droga",
+        "status": "translated"
+      },
+      "unit": {
+        "en": "percent of adults",
+        "fil": "porsiyento ng mga nasa hustong gulang",
+        "status": "translated"
+      }
+    },
+    "sws.area.national": {
+      "label": {
+        "en": "Philippines",
+        "fil": "Pilipinas",
+        "status": "translated"
+      }
+    },
+    "sws.area.ncr": {
+      "label": {
+        "en": "Metro Manila",
+        "fil": "Metro Manila",
+        "status": "translated"
+      }
+    },
+    "sws.area.balanceLuzon": {
+      "label": {
+        "en": "Balance Luzon",
+        "fil": "Balance Luzon",
+        "status": "translated"
+      }
+    },
+    "sws.area.visayas": {
+      "label": {
+        "en": "Visayas",
+        "fil": "Visayas",
+        "status": "translated"
+      }
+    },
+    "sws.area.mindanao": {
+      "label": {
+        "en": "Mindanao",
+        "fil": "Mindanao",
+        "status": "translated"
+      }
+    },
+    "dahas.dataset": {
+      "title": {
+        "en": "Dahas Project: reported drug-related killings",
+        "fil": "Dahas Project: mga iniulat na pagpatay na may kaugnayan sa droga",
+        "status": "translated"
+      },
+      "method": {
+        "en": "Weekly monitoring of news reports, particularly local and provincial media, since 2021. Counts killings reported as drug-related, whoever the perpetrator.",
+        "fil": "Lingguhang pagmamanman sa mga ulat ng balita, lalo na sa lokal at panlalawigang media, mula 2021. Binibilang ang mga pagpatay na iniulat bilang may kaugnayan sa droga, sinuman ang gumawa.",
+        "status": "translated"
+      },
+      "caveat.0": {
+        "en": "Counts only killings that are reported in the media, so the true number may be higher.",
+        "fil": "Ang mga pagpatay na iniulat lang sa media ang binibilang, kaya maaaring mas mataas ang tunay na bilang.",
+        "status": "translated"
+      },
+      "caveat.1": {
+        "en": "Not an official statistic, and not comparable with police-recorded murder or homicide counts.",
+        "fil": "Hindi opisyal na estadistika, at hindi maihahambing sa bilang ng murder o homicide na itinala ng pulisya.",
+        "status": "translated"
+      },
+      "caveat.2": {
+        "en": "The project's own figure for 2024 differs between its January 2025 report (364) and its February 2026 report (367).",
+        "fil": "Magkaiba ang sariling numero ng proyekto para sa 2024 sa ulat nito noong Enero 2025 (364) at sa ulat nito noong Pebrero 2026 (367).",
+        "status": "translated"
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+---
+/**
+ * Horizontal scroll container for a wide table on narrow screens. It can take
+ * keyboard focus so the table can be scrolled without a pointer (WCAG 2.1.1),
+ * and it is named so screen-reader users know what the region holds.
+ */
+interface Props {
+  /** Short name for the region, usually the table caption. */
+  label: string;
+  class?: string;
+}
+const { label, class: className = '' } = Astro.props;
+---
+{/* relative: absolutely positioned descendants (e.g. visually-hidden "opens in a new tab" text) stay inside the scroll area instead of widening the page. */}
+<div class:list={['relative overflow-x-auto', className]} role="region" aria-label={label} tabindex="0">
+  <slot />
+</div>

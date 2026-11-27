@@ -1,0 +1,16 @@
+---
+/** Methodology section: the four tiers of figures and how each is checked. */
+import { getI18n, type Key } from '../../i18n';
+const { t, html } = getI18n(Astro.currentLocale);
+const keys = (prefix: string, n: number) => Array.from({ length: n }, (_, i) => `${prefix}.${i + 1}` as Key);
+---
+<h2 id="tiers">{t('method.tiers.h')}</h2>
+<p>{t('method.tiers.intro')}</p>
+<ol>
+  {keys('method.tiers', 4).map(k => <li set:html={html(k)} />)}
+</ol>
+<p>{t('method.tiers.checksIntro')}</p>
+<ul>
+  {keys('method.tiers.check', 5).map(k => <li set:html={html(k)} />)}
+</ul>
+<p>{t('method.tiers.outro')}</p>

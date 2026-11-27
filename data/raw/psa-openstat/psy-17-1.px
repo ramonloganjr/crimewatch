@@ -1,0 +1,55 @@
+CHARSET="ANSI";
+AXIS-VERSION="2010";
+CODEPAGE="iso-8859-15";
+LANGUAGE="en";
+CREATION-DATE="20260324 08:00";
+DECIMALS=0;
+SHOWDECIMALS=0;
+MATRIX="1H2BRCI0";
+COPYRIGHT=NO;
+SUBJECT-CODE="1H";
+SUBJECT-AREA="Justice and Crime";
+DESCRIPTION="TABLE 17.1 Reported Crime Incidents: 2017 to 2024";
+TITLE="TABLE 17.1 Reported Crime Incidents: 2017 to 2024 by Item, Indicators and Year";
+CONTENTS="TABLE 17.1 Reported Crime Incidents: 2017 to 2024";
+STUB="Item","Indicators";
+HEADING="Year";
+VALUES("Item")="Total Crime Incidents","Peace and Order Indicator","Public Safety Indicator";
+VALUES("Indicators")="Total","Index","Non-Index","Total Peace and Order  Indicator (POI)","RIRs (Vehicular Accidents)","Other Quasi Offenses","Total Public Safety Indicator (PSI)";
+VALUES("Year")="2017","2018","2019","2020","2021","2022","2023","2024";
+TIMEVAL("Year")=TLIST(A1),"2017","2018","2019","2020","2021","2022","2023","2024";
+LAST-UPDATED="20260324 08:00";
+UNITS="Counts";
+CONTACT="Knowledge Management Division (KMD)#Philippine Statistics Authority#9/F PSA Headquarters, PSA Complex#East Avenue, Diliman, Quezon City#info@psa.gov.ph";
+SOURCE="Philippine National Police, Crime Information Reporting and Analysis System (CIRAS)";
+NOTEX="<strong>Note/s:</strong>##1. Index crimes are classified as crime against person and property. These are also considered focus crimes by PNP in 2019 and onwards.#2. Non-index crimes include all reckless imprudence resulting (RIR) resulting to homicide, p"
+"hysical injury and damage to property incidents, as reported to police. Further, violation of special laws and other non-index crimes are also included.#3. New indicator in Public satety indicator added#4. 2020-2021 data as of January 2022#5. 2022 data a"
+"s of January 2023#6. 2023 data as of 09 January 2024#7. 2024 data as of 27 January 2025#8. [..] - Not Applicable#9. [...] - Data Not Available";
+NEXT-UPDATE="20270324 09:00";
+PX-SERVER="OpenSTAT";
+SURVEY="N/A";
+UPDATE-FREQUENCY="Annually";
+DESCRIPTIONDEFAULT=YES;
+DATA=
+295296 268185 261565 394468 375731 379499 391423 380801 
+".." ".." ".." ".." ".." ".." ".." ".." 
+".." ".." ".." ".." ".." ".." ".." ".." 
+".." ".." ".." ".." ".." ".." ".." ".." 
+".." ".." ".." ".." ".." ".." ".." ".." 
+".." ".." ".." ".." ".." ".." ".." ".." 
+".." ".." ".." ".." ".." ".." ".." ".." 
+".." ".." ".." ".." ".." ".." ".." ".." 
+107653 77725 68431 43912 37842 39244 38671 38844 
+187643 190460 193134 200252 188550 167899 160743 161783 
+295296 268185 261565 244164 226392 207143 199414 200627 
+".." ".." ".." ".." ".." ".." ".." ".." 
+".." ".." ".." ".." ".." ".." ".." ".." 
+".." ".." ".." ".." ".." ".." ".." ".." 
+".." ".." ".." ".." ".." ".." ".." ".." 
+".." ".." ".." ".." ".." ".." ".." ".." 
+".." ".." ".." ".." ".." ".." ".." ".." 
+".." ".." ".." ".." ".." ".." ".." ".." 
+"..." "..." "..." 147646 147719 170596 190412 179016 
+"..." "..." "..." 2658 1620 1760 1597 1158 
+"..." "..." "..." 150304 149339 172356 192009 180174 
+;

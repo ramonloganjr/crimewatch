@@ -1,0 +1,23 @@
+---
+import { getI18n } from '../../i18n';
+interface Props {
+  items: { label: string; href?: string }[];
+  onDark?: boolean;
+}
+const { items, onDark = false } = Astro.props;
+const { t, path } = getI18n(Astro.currentLocale);
+---
+<nav aria-label={t('common.breadcrumb')} class:list={['mb-4 font-sans-ed text-[13px]', onDark ? 'text-white/80' : 'text-ed-ink-3']}>
+  <ol class="flex flex-wrap items-center gap-x-2 gap-y-1">
+    {items.map((item, i) => (
+      <li class="inline-flex items-center gap-2">
+        {i > 0 && <span aria-hidden="true" class:list={[onDark ? 'text-white/50' : 'text-ed-rule-strong']}>/</span>}
+        {item.href ? (
+          <a href={path(item.href)} class:list={['no-underline hover:underline', onDark ? 'text-white/85 hover:text-white' : 'text-ed-ink-3 hover:text-ed-navy']}>{item.label}</a>
+        ) : (
+          <span aria-current="page">{item.label}</span>
+        )}
+      </li>
+    ))}
+  </ol>
+</nav>

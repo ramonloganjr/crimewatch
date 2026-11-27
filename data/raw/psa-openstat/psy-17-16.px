@@ -1,0 +1,33 @@
+CHARSET="ANSI";
+AXIS-VERSION="2010";
+CODEPAGE="iso-8859-15";
+LANGUAGE="en";
+CREATION-DATE="20260330 08:00";
+DECIMALS=0;
+SHOWDECIMALS=0;
+MATRIX="3E2BPAV0";
+COPYRIGHT=NO;
+SUBJECT-CODE="3E";
+SUBJECT-AREA="Gender and Special Population Groups";
+DESCRIPTION="TABLE 17.16 Number of Operations Conducted and Persons Arrested for Violation of RA 9165: 2013 to 2024";
+TITLE="TABLE 17.16 Number of Operations Conducted and Persons Arrested for Violation of RA 9165: 2013 to 2024 by Operations and Arrested and Year";
+CONTENTS="TABLE 17.16 Number of Operations Conducted and Persons Arrested for Violation of RA 9165: 2013 to 2024";
+STUB="Operations and Arrested";
+HEADING="Year";
+VALUES("Operations and Arrested")="Operations Conducted","Persons Arrested";
+VALUES("Year")="2013","2014","2015","2016","2017","2018","2019","2020","2021","2022","2023","2024";
+TIMEVAL("Year")=TLIST(A1),"2013","2014","2015","2016","2017","2018","2019","2020","2021","2022","2023","2024";
+LAST-UPDATED="20260529 09:00";
+UNITS="Counts";
+CONTACT="Knowledge Management Division (KMD)#Philippine Statistics Authority#9/F PSA Headquarters, PSA Complex#East Avenue, Diliman, Quezon City#info@psa.gov.ph";
+SOURCE="Philippine Drug Enforcement Agency";
+NEXT-UPDATE="20270330 08:00";
+PX-SERVER="OpenSTAT";
+SURVEY="N/A";
+TABLEID="3E2BPAV0";
+UPDATE-FREQUENCY="Annually";
+DESCRIPTIONDEFAULT=YES;
+DATA=
+11474 16939 25041 54340 38830 36643 41727 34752 35612 37427 36803 38555 
+9162 13792 19432 53674 75008 48077 62082 49234 50565 53002 49700 51275 
+;

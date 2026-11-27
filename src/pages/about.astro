@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import PageMasthead from '../components/layout/PageMasthead.astro';
+import LongForm from '../components/layout/LongForm.astro';
+import CtaPanel from '../components/ui/CtaPanel.astro';
+import BetterGovMark from '../components/layout/BetterGovMark.astro';
+import { PUBLISHER, REPO_URL } from '../lib/site';
+import { getI18n, type Key } from '../i18n';
+const { t, html, path } = getI18n(Astro.currentLocale);
+const list = (keys: Key[]) => keys.map(k => html(k));
+const toc = (
+  [
+    ['mission', 'about.mission.h'],
+    ['independence', 'about.independence.h'],
+    ['editorial', 'about.editorial.h'],
+    ['privacy', 'about.privacy.h'],
+    ['languages', 'about.languages.h'],
+    ['corrections', 'about.corrections.h'],
+    ['open-source', 'about.openSource.h'],
+  ] as [string, Key][]
+).map(([id, key]) => ({ id, label: t(key) }));
+---
+<Base gated={false} title={t('about.title')} description={t('about.description')}>
+  <PageMasthead title={t('about.heading')} lede={t('about.lede')} />
+  <LongForm toc={toc}>
+    <h2 id="mission">{t('about.mission.h')}</h2>
+    <p>{t('about.mission.p1')}</p>
+    <p>{t('about.mission.p2')}</p>
+
+    <h2 id="independence">{t('about.independence.h')}</h2>
+    <ul>
+      {list(['about.independence.gov', 'about.independence.nonpartisan', 'about.independence.design', 'about.independence.noAds']).map(s => <li set:html={s} />)}
+    </ul>
+    <CtaPanel id="about-bettergov" title={t('about.bettergov.title')} action={{ label: t('about.bettergov.cta'), href: PUBLISHER.aboutUrl }}>
+      <BetterGovMark slot="media" class="h-7" />
+      <p>{t('about.bettergov.body')}</p>
+    </CtaPanel>
+
+    <h2 id="editorial">{t('about.editorial.h')}</h2>
+    <ul>
+      {list(['about.editorial.1', 'about.editorial.2', 'about.editorial.3', 'about.editorial.4', 'about.editorial.5']).map(s => <li set:html={s} />)}
+    </ul>
+
+    <h2 id="privacy">{t('about.privacy.h')}</h2>
+    <p set:html={html('about.privacy.p', { privacy: path('/privacy/') })} />
+
+    <h2 id="languages">{t('about.languages.h')}</h2>
+    <p>{t('about.languages.p1')}</p>
+    <p>{t('about.languages.p2')}</p>
+
+    <h2 id="corrections">{t('about.corrections.h')}</h2>
+    <p>
+      {t('about.corrections.p1')}{' '}
+      <Fragment set:html={html('about.corrections.repo', { url: `${REPO_URL}/issues` })} />{' '}
+      {t('about.corrections.p2')}
+    </p>
+
+    <h2 id="open-source">{t('about.openSource.h')}</h2>
+    <p>{t('about.openSource.p')}</p>
+  </LongForm>
+</Base>

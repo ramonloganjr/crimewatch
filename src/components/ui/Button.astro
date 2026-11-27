@@ -1,0 +1,36 @@
+---
+/** Solid (primary, one per view) or ghost. Fixed heights: md 44px, sm 36px.
+ * Renders a link when given href — navigation is a link, not a button.
+ * `external` links open in a new tab, safely, and say so (see src/lib/links.ts). */
+import ExternalHint from './ExternalHint.astro';
+import { localizePath, toLang } from '../../i18n';
+import { EXTERNAL_LINK, isExternal } from '../../lib/links';
+interface Props {
+  variant?: 'solid' | 'ghost' | 'onDark';
+  size?: 'md' | 'sm';
+  href?: string;
+  /** Leaves the site. Defaults to true for absolute http(s) URLs. */
+  external?: boolean;
+  class?: string;
+  download?: boolean | string;
+  [key: string]: unknown;
+}
+const { variant = 'solid', size = 'md', href, external = href ? isExternal(href) : false, class: className = '', ...rest } = Astro.props;
+const base = 'inline-flex items-center justify-center gap-2.5 font-sans-ed font-medium no-underline transition-colors cursor-pointer';
+const sizes = { md: 'h-11 px-5 text-sm', sm: 'h-9 px-3.5 text-xs' };
+const variants = {
+  solid: 'border border-ed-navy bg-ed-navy text-white hover:bg-ed-navy-2 hover:border-ed-navy-2 hover:text-white',
+  ghost: 'border border-ed-navy bg-transparent text-ed-navy hover:bg-ed-navy hover:text-white',
+  onDark: 'border border-white bg-white text-ed-navy-2 hover:bg-ed-navy-tint hover:text-ed-navy-ink',
+};
+const cls = [base, sizes[size], variants[variant], className];
+const lang = toLang(Astro.currentLocale);
+---
+{href ? (
+  <a href={external ? href : localizePath(href, lang)} class:list={cls} {...(external ? EXTERNAL_LINK : {})} {...rest}>
+    <slot />
+    {external && <ExternalHint size={size === 'md' ? 15 : 13} />}
+  </a>
+) : (
+  <button type="button" class:list={cls} {...rest}><slot /></button>
+)}

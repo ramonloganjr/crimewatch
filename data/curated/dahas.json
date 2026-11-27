@@ -1,0 +1,46 @@
+{
+  "$comment": "Independent count of reported drug-related killings by the Dahas Project of the UP Third World Studies Center, compiled from news reports. Shown as separately labelled context next to drug-enforcement figures; never combined with police statistics. Entered by hand; every number was read on the cited page.",
+  "dataset": {
+    "id": "dahas",
+    "title": "Dahas Project: reported drug-related killings",
+    "tier": "independent-monitoring",
+    "publisher": "dahas",
+    "method": "Weekly monitoring of news reports, particularly local and provincial media, since 2021. Counts killings reported as drug-related, whoever the perpetrator.",
+    "caveats": [
+      "Counts only killings that are reported in the media, so the true number may be higher.",
+      "Not an official statistic, and not comparable with police-recorded murder or homicide counts.",
+      "The project's own figure for 2024 differs between its January 2025 report (364) and its February 2026 report (367)."
+    ]
+  },
+  "years": [
+    { "year": "2023", "killings": 331, "source": "dahas-analysis" },
+    { "year": "2024", "killings": 364, "byStateAgents": 112, "byUnidentified": 142, "source": "dahas-analysis", "revisedValue": 367, "revisedSource": "verafiles-2026-02-19" },
+    {
+      "year": "2025",
+      "killings": 269,
+      "byUnidentified": 90,
+      "byStateAgents": 81,
+      "byNonState": 71,
+      "byUnknown": 27,
+      "source": "verafiles-2026-02-19"
+    }
+  ],
+  "sources": {
+    "dahas-analysis": {
+      "outlet": "Dahas Project, UP Third World Studies Center",
+      "headline": "Analysis (report of 14 January 2025)",
+      "url": "https://dahas.upd.edu.ph/analysis/",
+      "published": "2025-01-14",
+      "attributedTo": "Dahas Project",
+      "retrieved": "2026-11-26"
+    },
+    "verafiles-2026-02-19": {
+      "outlet": "VERA Files (written by Dahas Project researchers)",
+      "headline": "269 dead in 2025 in Marcos' 'bloodless' drug war",
+      "url": "https://verafiles.org/articles/269-dead-in-2025-in-marcos-bloodless-drug-war",
+      "published": "2026-02-19",
+      "attributedTo": "Dahas Project, UP Third World Studies Center",
+      "retrieved": "2026-11-26"
+    }
+  }
+}

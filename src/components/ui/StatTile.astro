@@ -1,0 +1,66 @@
+---
+/**
+ * One headline figure with its year, change from the previous year, flags
+ * and source. Changes are shown in neutral ink: the platform reports
+ * direction, it does not grade it.
+ */
+import { ArrowDownRightIcon, ArrowUpRightIcon, MinusIcon } from 'lucide-react';
+import { change, dataset, indicator, issuesFor, latest, obs } from '../../lib/site';
+import { qaMessage } from '../../lib/quality-rules';
+import { flagLabel, formatChange, formatObs, formatPointChange, statusLabel, unitLabel } from '../../lib/format';
+import { getI18n } from '../../i18n';
+import Flag from './Flag.astro';
+
+interface Props {
+  indicatorId: string;
+  geo?: string;
+  period?: string;
+  label?: string;
+  class?: string;
+  compact?: boolean;
+}
+const { indicatorId, geo = 'PH', period, label, class: className = '', compact = false } = Astro.props;
+const ind = indicator(indicatorId);
+const { lang, t, path, pick } = getI18n(Astro.currentLocale);
+const o = period ? obs(indicatorId, geo, period) : latest(indicatorId, geo);
+const ch = change(o);
+const ds = o ? dataset(o.d) : undefined;
+const warnings = o ? issuesFor(o.i, o.g, o.p) : [];
+const shownFlags = (o?.f ?? []).filter(f => ['preliminary', 'series-break', 'large-change', 'derived', 'population-estimated'].includes(f));
+const isPct = ind.unit === 'percent';
+const changeText = isPct ? formatPointChange(ch.diff, lang) : formatChange(ch.pct);
+---
+<div class:list={['border-t-2 border-ed-ink pt-4', className]}>
+  <p class="m-0 font-mono-ed text-[11px] font-medium uppercase tracking-[0.14em] text-ed-ink-3">{label ?? pick(ind, 'short')}</p>
+  <p class:list={['m-0 mt-2 font-serif-ed font-bold leading-none tracking-[-0.02em] text-ed-ink', compact ? 'text-[32px]' : 'text-[clamp(34px,4vw,44px)]']}>
+    {formatObs(o, ind.unit, {}, lang)}
+  </p>
+  <p class="m-0 mt-2 font-sans-ed text-[13px] text-ed-ink-3">
+    {ind.unit !== 'count' && ind.unit !== 'persons' && ind.unit !== 'percent' && <span>{unitLabel(ind.unit, lang)} · </span>}
+    {o ? <span>{o.p}</span> : <span>{t('stat.noFigure')}</span>}
+    {o && o.s !== 'ok' && o.s !== 'zero' && <span> · {statusLabel(o.s, lang)}</span>}
+  </p>
+  {o && (changeText || ch.suppressed) && (
+    <p class="m-0 mt-1.5 inline-flex items-center gap-1.5 font-sans-ed text-[13px] text-ed-ink-2">
+      {ch.suppressed ? (
+        <span>{t('stat.noComparisonBreak')}</span>
+      ) : (
+        <>
+          {(ch.diff ?? 0) > 0 ? <ArrowUpRightIcon size={14} aria-hidden="true" /> : (ch.diff ?? 0) < 0 ? <ArrowDownRightIcon size={14} aria-hidden="true" /> : <MinusIcon size={14} aria-hidden="true" />}
+          <span>{t('stat.changeFrom', { change: changeText, year: Number(o.p) - 1 })}</span>
+        </>
+      )}
+    </p>
+  )}
+  {(shownFlags.length > 0 || warnings.length > 0) && (
+    <div class="mt-2 flex flex-wrap gap-1.5">
+      {shownFlags.map(f => <Flag variant={f === 'large-change' ? 'warning' : 'outline'}>{flagLabel(f, lang)}</Flag>)}
+      {warnings.filter(w => w.rule !== 'large-change').map(w => <Flag variant="warning" title={qaMessage(w, lang).text}>{t('stat.checkSource')}</Flag>)}
+    </div>
+  )}
+  {ds && (
+    <p class="m-0 mt-3 font-sans-ed text-[12px] leading-snug text-ed-ink-3">
+      {t('stat.source')} <a href={path(`/data/#${ds.id}`)} class="text-ed-ink-3 underline hover:text-ed-navy">{ds.sourceLine.split(',')[0]}</a>
+    </p>
+  )}
+</div>

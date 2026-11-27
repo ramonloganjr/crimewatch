@@ -1,0 +1,133 @@
+---
+import Base from '../layouts/Base.astro';
+import PageMasthead from '../components/layout/PageMasthead.astro';
+import Container from '../components/ui/Container.astro';
+import SectionHeader from '../components/ui/SectionHeader.astro';
+import StatTile from '../components/ui/StatTile.astro';
+import Notice from '../components/ui/Notice.astro';
+import Card from '../components/ui/Card.astro';
+import Eyebrow from '../components/ui/Eyebrow.astro';
+import ArrowLink from '../components/ui/ArrowLink.astro';
+import Flag from '../components/ui/Flag.astro';
+import PlaceSearch from '../components/islands/PlaceSearch.tsx';
+import LatestStrip from '../components/data/LatestStrip.astro';
+import { latest, site } from '../lib/site';
+import { formatObs, formatDate } from '../lib/format';
+import { getI18n } from '../i18n';
+import { CheckIcon, MinusIcon } from 'lucide-react';
+
+const { lang, t, path } = getI18n(Astro.currentLocale);
+const regionsLite = site.regions.map(r => ({ psgc: r.psgc, name: r.name, slug: r.slug }));
+const updated = site.datasets.map(d => d.sourceLastUpdated ?? '').sort().at(-1);
+
+const coverage = [
+  { level: t('home.cov.national'), status: 'yes', detail: t('home.cov.nationalDetail') },
+  { level: t('home.cov.region'), status: 'yes', detail: t('home.cov.regionDetail') },
+  { level: t('placeType.province'), status: 'no', detail: t('home.cov.populationOnly') },
+  { level: t('home.cov.cityMunicipality'), status: 'no', detail: t('home.cov.populationOnly') },
+  { level: t('home.cov.barangay'), status: 'no', detail: t('home.cov.barangayDetail') },
+];
+---
+<Base title="CrimeWatch" description={t('home.description')}>
+  <PageMasthead variant="hero" title={t('home.title')} lede={t('home.lede')}>
+    <div class="max-w-3xl">
+      <PlaceSearch client:idle regions={regionsLite} big onDark label={t('home.searchLabel')} lang={lang} />
+      <p class="mt-3 font-sans-ed text-[13px] text-white/80">{t('home.searchHint')}</p>
+    </div>
+  </PageMasthead>
+
+  <Container class="mt-14 max-md:mt-8">
+    <SectionHeader label={t('home.national')}>
+      {t('home.latestYear')} · <a href={path('/national/')} class="text-ed-navy underline underline-offset-2 hover:text-ed-red">{t('home.allNational')}</a>
+    </SectionHeader>
+    <div class="grid grid-cols-5 gap-8 max-xl:grid-cols-3 max-md:grid-cols-1 max-md:gap-6">
+      <StatTile indicatorId="poi_total" />
+      <StatTile indicatorId="poi_index_rate" label={t('home.tile.indexRate')} />
+      <StatTile indicatorId="murder_rate" />
+      <StatTile indicatorId="poi_index_cce" label={t('home.tile.indexCleared')} />
+      <StatTile indicatorId="feel_safe" />
+    </div>
+  </Container>
+
+  <Container class="mt-14 max-md:mt-8">
+    <Notice tag={t('home.before.tag')} title={t('home.before.title')}>
+      <p>{t('home.before.body')}</p>
+      <p><a href={path('/methodology/#reading')}>{t('common.howToRead')}</a></p>
+    </Notice>
+  </Container>
+
+  {lang === 'en' && <LatestStrip />}
+
+  <section class="mt-16 border-y border-ed-navy bg-ed-paper-2 py-[60px] max-md:mt-10 max-md:py-8">
+    <Container>
+      <SectionHeader label={t('home.explore')}>
+        {t('home.exploreMeta')} · <a href={path('/dashboard/')} class="text-ed-navy underline underline-offset-2 hover:text-ed-red">{t('home.openDashboard')}</a>
+      </SectionHeader>
+      <div class="grid grid-cols-4 gap-4 max-xl:grid-cols-3 max-lg:grid-cols-2 max-[520px]:grid-cols-1">
+        {site.regions.map(r => {
+          const o = latest('poi_index_rate', r.psgc);
+          return (
+            <Card href={`/regions/${r.slug}/`} class="hover:bg-white">
+              <Eyebrow>{r.short} · {r.islandGroup}</Eyebrow>
+              <p class="mt-1.5 font-serif-ed text-[18px] font-semibold leading-snug text-ed-ink">{r.name}</p>
+              <p class="mt-2 font-sans-ed text-[14px] text-ed-ink-2">
+                {o ? <><span class="font-semibold tabular-nums text-ed-ink">{formatObs(o, 'per100k', {}, lang)}</span> {t('home.per100kIn', { year: o.p })}</> : <span class="text-ed-ink-3">{t('home.noRegional')}</span>}
+              </p>
+            </Card>
+          );
+        })}
+      </div>
+    </Container>
+  </section>
+
+  <Container class="mt-16 max-md:mt-10">
+    <SectionHeader label={t('home.reach')}>
+      {t('home.reachMeta')}
+    </SectionHeader>
+    <div class="grid gap-10 lg:grid-cols-[1.3fr_1fr]">
+      <div class="border-y border-ed-ink">
+        {coverage.map(c => (
+          <div class="grid grid-cols-[160px_auto_1fr] items-start gap-4 border-b border-ed-rule py-3.5 last:border-b-0 max-md:grid-cols-[1fr_auto] max-md:gap-2">
+            <span class="font-mono-ed text-[11px] uppercase tracking-[0.12em] text-ed-ink-2">{c.level}</span>
+            {c.status === 'yes' ? <Flag variant="navy"><CheckIcon size={11} aria-hidden="true" />{t('home.available')}</Flag> : <Flag variant="outline"><MinusIcon size={11} aria-hidden="true" />{t('home.notPublished')}</Flag>}
+            <span class="font-sans-ed text-[14px] text-ed-ink-2 max-md:col-span-full">{c.detail}</span>
+          </div>
+        ))}
+      </div>
+      <div class="font-sans-ed text-[15px] leading-relaxed text-ed-ink-2">
+        <p>{t('home.reachBody')}</p>
+        <p class="mt-3">{t('home.reachUpdated', { date: formatDate(updated, lang) })}</p>
+        <div class="mt-5 flex flex-col items-start gap-3">
+          <ArrowLink href="/sources/">{t('home.seeSources')}</ArrowLink>
+          <ArrowLink href="/data/#quality">{t('home.readQuality')}</ArrowLink>
+        </div>
+      </div>
+    </div>
+  </Container>
+
+  <Container class="mt-16 max-md:mt-10">
+    <SectionHeader label={t('home.mostUsed')} />
+    <div class="grid grid-cols-4 gap-4 max-lg:grid-cols-2 max-[520px]:grid-cols-1">
+      <Card href="/dashboard/">
+        <Eyebrow>{t('nav.dashboard')}</Eyebrow>
+        <p class="mt-1.5 font-serif-ed text-[18px] font-semibold text-ed-ink">{t('home.card.dashboard.title')}</p>
+        <p class="mt-2 text-[14px] text-ed-ink-2">{t('home.card.dashboard.body')}</p>
+      </Card>
+      <Card href="/national/">
+        <Eyebrow>{t('home.card.trends')}</Eyebrow>
+        <p class="mt-1.5 font-serif-ed text-[18px] font-semibold text-ed-ink">{t('home.card.national.title')}</p>
+        <p class="mt-2 text-[14px] text-ed-ink-2">{t('home.card.national.body')}</p>
+      </Card>
+      <Card href="/data/">
+        <Eyebrow>{t('nav.openData')}</Eyebrow>
+        <p class="mt-1.5 font-serif-ed text-[18px] font-semibold text-ed-ink">{t('home.card.data.title')}</p>
+        <p class="mt-2 text-[14px] text-ed-ink-2">{t('home.card.data.body')}</p>
+      </Card>
+      <Card href="/methodology/">
+        <Eyebrow>{t('nav.methodology')}</Eyebrow>
+        <p class="mt-1.5 font-serif-ed text-[18px] font-semibold text-ed-ink">{t('home.card.methodology.title')}</p>
+        <p class="mt-2 text-[14px] text-ed-ink-2">{t('home.card.methodology.body')}</p>
+      </Card>
+    </div>
+  </Container>
+</Base>

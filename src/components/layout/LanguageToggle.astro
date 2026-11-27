@@ -1,0 +1,61 @@
+---
+/**
+ * Language toggle (BETTERGOV.PH masthead utility row). Each language is
+ * named in itself and tagged with `lang`, so screen readers pronounce it
+ * correctly. The current language is plain text marked aria-current; the
+ * other is an ordinary link to the same page, so it works with the keyboard
+ * and without JavaScript. A small script carries the query string and hash
+ * across (e.g. the dashboard's shared view).
+ */
+import { getI18n, LANG_NAME, LANG_TAG, LOCALES, localizePath, splitLang } from '../../i18n';
+import { HAS_FIL_ROUTES } from '../../i18n/routes';
+
+interface Props {
+  /** Show only the link to the other language (narrow screens). */
+  compact?: boolean;
+  class?: string;
+}
+const { compact = false, class: className = '' } = Astro.props;
+const { lang, t } = getI18n(Astro.currentLocale);
+// The not-found page is served at any missing address, so its "same page"
+// in the other language is that language's home page.
+const here = /^\/404\/?$/.test(splitLang(Astro.url.pathname).path) ? '/' : Astro.url.pathname;
+const others = LOCALES.filter(l => l !== lang);
+---
+{!HAS_FIL_ROUTES ? null : compact ? (
+  <nav aria-label={t('lang.toggleLabel')} class:list={['font-sans-ed', className]}>
+    {others.map(l => (
+      <a
+        href={localizePath(here, l)}
+        hreflang={LANG_TAG[l]}
+        lang={LANG_TAG[l]}
+        data-lang-switch
+        class="inline-flex h-9 items-center border border-ed-rule-strong px-3 text-xs font-medium text-ed-navy no-underline hover:border-ed-navy hover:bg-ed-navy-tint"
+      >{LANG_NAME[l]}</a>
+    ))}
+  </nav>
+) : (
+  <nav aria-label={t('lang.toggleLabel')} class:list={['shrink-0', className]}>
+    <ul class="m-0 flex list-none items-center gap-2 p-0">
+      {LOCALES.map((l, i) => (
+        <li class="inline-flex items-center gap-2">
+          {i > 0 && <span aria-hidden="true" class="text-ed-rule-strong">/</span>}
+          {l === lang ? (
+            <span aria-current="true" lang={LANG_TAG[l]} class="font-semibold text-ed-ink">{LANG_NAME[l]}</span>
+          ) : (
+            <a href={localizePath(here, l)} hreflang={LANG_TAG[l]} lang={LANG_TAG[l]} data-lang-switch class="text-ed-navy underline underline-offset-2 hover:text-ed-navy-2">{LANG_NAME[l]}</a>
+          )}
+        </li>
+      ))}
+    </ul>
+  </nav>
+)}
+<script>
+  // Keep ?query and #hash when switching language, so a shared dashboard
+  // view or an anchor survives the switch. Runs on click, which keyboard
+  // activation (Enter) also fires.
+  document.addEventListener('click', e => {
+    const a = (e.target as Element | null)?.closest?.('a[data-lang-switch]') as HTMLAnchorElement | null;
+    if (a && (location.search || location.hash)) a.href = a.pathname + location.search + location.hash;
+  });
+</script>

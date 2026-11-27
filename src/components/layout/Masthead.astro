@@ -1,0 +1,118 @@
+---
+/**
+ * Site header, following the BETTERGOV.PH masthead pattern: phase banner,
+ * utility row (with the language toggle), logo row with search and one
+ * primary action, primary nav. The mobile menu is a native <details>
+ * element, so it works without JavaScript.
+ */
+import { DownloadIcon, MenuIcon, SearchIcon } from 'lucide-react';
+import Container from '../ui/Container.astro';
+import PhaseBanner from './PhaseBanner.astro';
+import Logo from './Logo.astro';
+import LanguageToggle from './LanguageToggle.astro';
+import { site } from '../../lib/site';
+import { formatDate } from '../../lib/format';
+import { getI18n, splitLang } from '../../i18n';
+
+const { lang, t, path: localize } = getI18n(Astro.currentLocale);
+const path = splitLang(Astro.url.pathname).path.replace(/\/$/, '') || '/';
+const primary = [
+  { label: t('nav.home'), href: '/' },
+  { label: t('nav.dashboard'), href: '/dashboard/' },
+  { label: t('nav.national'), href: '/national/' },
+  { label: t('nav.latest'), href: '/latest/' },
+  { label: t('nav.regions'), href: '/regions/' },
+  { label: t('nav.places'), href: '/places/' },
+  { label: t('nav.openData'), href: '/data/' },
+  { label: t('nav.methodology'), href: '/methodology/' },
+];
+const utility = [
+  { label: t('nav.sources'), href: '/sources/' },
+  { label: t('nav.classification'), href: '/classification/' },
+  { label: t('nav.accessibility'), href: '/accessibility/' },
+  { label: t('nav.privacy'), href: '/privacy/' },
+  { label: t('nav.about'), href: '/about/' },
+];
+const isActive = (href: string) => {
+  const h = href.replace(/\/$/, '') || '/';
+  return h === '/' ? path === '/' : path === h || path.startsWith(h + '/');
+};
+const navItem =
+  'inline-flex items-center whitespace-nowrap px-3 py-3 xl:px-5 font-serif-ed text-base font-semibold text-ed-ink-2 no-underline transition-colors hover:bg-ed-navy-tint hover:text-ed-navy';
+const updated = site.datasets.map(d => d.sourceLastUpdated ?? '').filter(Boolean).sort().at(-1);
+const placesAction = localize('/places/');
+---
+<header role="banner" class="border-b-2 border-ed-navy-ink bg-white font-sans-ed text-ed-ink">
+  <PhaseBanner />
+  <Container>
+    {/* Wraps instead of overflowing: labels are longer in Filipino, and the row is shown from tablet width up. */}
+    <div class="flex flex-wrap items-center gap-x-6 gap-y-1.5 border-b border-ed-rule py-2.5 font-sans-ed text-[12px] text-ed-ink-3 max-md:hidden">
+      <span class="whitespace-nowrap">{t('masthead.updated', { date: formatDate(updated, lang) })}</span>
+      <nav aria-label={t('masthead.utilityNav')} class="ml-auto flex flex-wrap items-center justify-end gap-x-4 gap-y-1">
+        {utility.map((u, i) => (
+          <>
+            {i > 0 && <span aria-hidden="true" class="text-ed-rule-strong">|</span>}
+            <a href={localize(u.href)} class="text-ed-ink-3 no-underline hover:text-ed-navy">{u.label}</a>
+          </>
+        ))}
+      </nav>
+      <LanguageToggle class="border-l border-ed-rule pl-6" />
+    </div>
+
+    <div class="grid grid-cols-[auto_1fr_auto] items-center gap-8 py-6 max-lg:grid-cols-[auto_auto] max-lg:justify-between max-md:gap-3 max-md:py-3">
+      <a href={localize('/')} class="inline-flex items-center no-underline">
+        <Logo alt={t('masthead.homeLabel')} class="h-11 max-md:h-9" />
+      </a>
+      <div class="max-w-[300px] border-l border-ed-rule pl-6 font-mono-ed text-[10px] uppercase leading-tight tracking-[0.16em] text-ed-ink-3 max-xl:hidden">
+        {t('masthead.tagline')}
+      </div>
+      <div class="flex items-center gap-3.5 max-md:gap-2">
+        <form role="search" action={placesAction} method="get" class="relative max-lg:hidden">
+          <label for="site-search" class="visually-hidden">{t('search.label')}</label>
+          <SearchIcon size={15} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-ed-ink-3" aria-hidden="true" />
+          <input
+            id="site-search"
+            type="search"
+            name="q"
+            autocomplete="off"
+            placeholder={t('search.placeholder')}
+            class="h-11 w-[260px] border border-ed-rule-strong bg-white pl-9 pr-3 font-sans-ed text-sm text-ed-ink placeholder:text-ed-ink-4 focus:border-ed-navy xl:w-[320px]"
+          />
+        </form>
+        <a href={localize('/data/')} class="inline-flex h-11 items-center justify-center gap-2.5 border border-ed-navy bg-ed-navy px-5 font-sans-ed text-sm font-medium text-white no-underline transition-colors hover:border-ed-navy-2 hover:bg-ed-navy-2 hover:text-white max-lg:hidden">
+          <DownloadIcon size={15} aria-hidden="true" />
+          <span>{t('masthead.download')}</span>
+        </a>
+        <LanguageToggle compact class="md:hidden" />
+        <details class="group relative lg:hidden">
+          <summary class="inline-flex h-9 cursor-pointer list-none items-center gap-2.5 border border-ed-navy px-3.5 font-sans-ed text-xs font-medium text-ed-navy marker:hidden hover:bg-ed-navy hover:text-white [&::-webkit-details-marker]:hidden">
+            <MenuIcon size={16} aria-hidden="true" />
+            <span>{t('masthead.menu')}</span>
+          </summary>
+          <div class="absolute right-0 top-full z-50 mt-2 w-[min(88vw,360px)] border border-ed-navy border-t-2 bg-white py-2 shadow-[0_12px_32px_rgba(8,40,110,0.14)]">
+            <form role="search" action={placesAction} method="get" class="px-4 pb-3 pt-2">
+              <label for="mobile-search" class="mb-1 block font-mono-ed text-[11px] uppercase tracking-[0.12em] text-ed-ink-2">{t('masthead.findPlace')}</label>
+              <input id="mobile-search" type="search" name="q" placeholder={t('masthead.mobilePlaceholder')} class="h-11 w-full border border-ed-rule-strong px-3 font-sans-ed text-base text-ed-ink" />
+            </form>
+            <nav aria-label={t('masthead.mobileNav')}>
+              {[...primary, ...utility].map(item => (
+                <a
+                  href={localize(item.href)}
+                  aria-current={isActive(item.href) ? 'page' : undefined}
+                  class:list={['block px-5 py-3 font-serif-ed text-base font-semibold text-ed-ink no-underline hover:bg-ed-navy-tint', isActive(item.href) && 'bg-ed-navy-tint text-ed-navy']}
+                >{item.label}</a>
+              ))}
+            </nav>
+          </div>
+        </details>
+      </div>
+    </div>
+  </Container>
+  <nav aria-label={t('masthead.primaryNav')} class="bg-white max-lg:hidden">
+    <Container class="flex flex-wrap items-stretch">
+      {primary.map(item => (
+        <a href={localize(item.href)} aria-current={isActive(item.href) ? 'page' : undefined} class:list={[navItem, isActive(item.href) && 'bg-ed-navy-tint text-ed-navy']}>{item.label}</a>
+      ))}
+    </Container>
+  </nav>
+</header>

@@ -1,0 +1,146 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      # Offline and deterministic: rebuilds published data from the archived
+      # raw files and fails on any validation error.
+      - name: Build and validate data
+        run: npm run data:build
+
+      - name: Unit and regression tests
+        run: npm test
+
+      - name: Type check
+        run: npx astro check
+
+      - name: Build site
+        run: npx astro build
+
+      # Every built page: no broken internal links or anchors, no missing
+      # assets, no blank pages or unrendered values, no duplicate ids; the
+      # published CSV/JSON files parse and match the manifest and sitemap.
+      - name: Site audit
+        run: npm run audit:site
+
+      - name: Upload site audit report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-audit
+          path: test-results/site-audit.json
+
+      - name: Upload data quality report
+        uses: actions/upload-artifact@v4
+        with:
+          name: quality-report
+          path: public/data/v1/quality.json
+
+      # The accessibility and Lighthouse jobs test exactly this build.
+      - name: Upload built site
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+          retention-days: 3
+
+  accessibility:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Download built site
+        uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      # axe-core (WCAG 2.2 A/AA) on key pages at desktop and mobile sizes,
+      # no horizontal scrolling, one h1 per page, and keyboard use of the map.
+      - name: Accessibility checks
+        run: npm run test:a11y
+
+      # Pages load without script errors; the dashboard, charts and search
+      # hydrate, and show clear messages when their data fails to load.
+      - name: Browser smoke tests
+        run: npm run test:e2e
+
+      - name: Upload Playwright report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            playwright-report-e2e/
+          retention-days: 14
+
+  lighthouse:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Download built site
+        uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+      # Mobile, simulated slow 4G. Budgets are in lighthouserc.json.
+      - name: Lighthouse CI
+        run: npm run test:lighthouse
+
+      - name: Upload Lighthouse reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-reports
+          path: .lighthouseci/
+          retention-days: 14

@@ -1,0 +1,35 @@
+CHARSET="ANSI";
+AXIS-VERSION="2010";
+CODEPAGE="iso-8859-15";
+LANGUAGE="en";
+CREATION-DATE="20250218 09:00";
+DECIMALS=1;
+SHOWDECIMALS=1;
+MATRIX="3I3C1632";
+COPYRIGHT=NO;
+SUBJECT-CODE="3I";
+SUBJECT-AREA="Sustainable development";
+DESCRIPTION="16.3.2 Unsentenced detainees as a proportion of overall inmate population";
+TITLE="Unsentenced detainees as a proportion of overall inmate population by Geolocation and Year";
+CONTENTS="Unsentenced detainees as a proportion of overall inmate population";
+STUB="Geolocation";
+HEADING="Year";
+VALUES("Geolocation")="PHILIPPINES 1/";
+VALUES("Year")="2000","2001","2002","2003","2004","2005","2006","2007","2008","2009","2010","2011","2012","2013","2014","2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025","2026";
+LAST-UPDATED="20260820 09:00";
+UNITS="percentage";
+CONTACT="Social Development Statistics Division#Philippine Statistics Authority#20th floor PSA Headquarters, PSA Complex, East Ave, Diliman,#Quezon City, Metro Manila#sdsd.staff@psa.gov.ph/j.abrenica@psa.gov.ph";
+SOURCE="Bureau of Jail and Management Penology - Department of Interior and Local Government (BJMP-DILG) and Bureau of Corrections - Department of Justice (BuCor-DOJ)";
+NOTEX="<strong>Definition:</strong>#Detainee - is a person accused before a court or competent authority who is temporarily confined in jail while under investigation or undergoing trial awaiting final judgment by the court.##Prisoner - is a person who is convi"
+"cted by final judgment by the court.##Both “detainee” and “prisoner” are called “inmates”.#By analogy, “detainee” is to BJMP while “prisoner” is to BuCor.##BJMP inmate population - refers to unsentenced detainees (those who are under investigation, or un"
+"dergoing trial awaiting final judgment by the court) + sentenced detainees (those who are serving sentence of three (3) years or less).##BuCor inmate population - refers to sentenced prisoners (those who are serving sentence of more than three (3) years)"
+".##<strong>Method of Computation:</strong>#The overall Philippine Inmate Population is the sum of the BJMP inmate population and BuCor inmate population##<strong>Note/s:</strong>##1/ - This indicator refers to unsentenced detainees as a proportion of ove"
+"rall prison population. The data cover provincial/sub-provincial jails (provincial governments and DILG Proper), municipality/city/district jails (DILG-BJMP) and national prisons (DOJ-BUCOR).#[...] - Data not yet available";
+NEXT-UPDATE="20270331 09:00";
+PX-SERVER="OpenSTAT";
+SURVEY="Administrative data";
+UPDATE-FREQUENCY="Every non-Family Income and Expenditure Survey year";
+DESCRIPTIONDEFAULT=YES;
+DATA=
+54.5 55.4 56.4 60.4 62.8 64.0 63.3 62.7 60.8 58.0 60.6 62.1 62.9 63.3 65.2 68.0 73.9 76.2 71.8 65.9 63.4 65.1 64.2 61.4 59.5 "..." "..." 
+;

@@ -1,0 +1,68 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageMasthead from '../../components/layout/PageMasthead.astro';
+import Container from '../../components/ui/Container.astro';
+import TableScroll from '../../components/ui/TableScroll.astro';
+import Notice from '../../components/ui/Notice.astro';
+import { latest, obs, site } from '../../lib/site';
+import { formatObs, formatValue } from '../../lib/format';
+import { getI18n, type Key } from '../../i18n';
+
+const { lang, t, path } = getI18n(Astro.currentLocale);
+const cols: { id: string; label: Key }[] = [
+  { id: 'poi_index_rate', label: 'home.tile.indexRate' },
+  { id: 'murder_rate', label: 'dashboard.murderRate' },
+  { id: 'poi_index_cce', label: 'regions.col.clearance' },
+  { id: 'feel_safe', label: 'regions.col.feelSafe' },
+];
+const groups = ['Luzon', 'Visayas', 'Mindanao'] as const;
+const year = (i: string) => latest(i, 'PH')?.p ?? '';
+const pop = (code: string) => obs('population', code, '2024')?.v ?? null;
+const unitOf = (id: string) => site.indicators.find(i => i.id === id)!.unit;
+---
+<Base title={t('nav.regions')} description={t('regions.description')}>
+  <PageMasthead title={t('nav.regions')} lede={t('regions.lede')} />
+  <Container class="mt-10">
+    <TableScroll label={t('regions.caption')}>
+      <table class="w-full min-w-[760px] border-collapse font-sans-ed text-[14px]">
+        <caption class="visually-hidden">{t('regions.caption')}</caption>
+        <thead>
+          <tr class="border-b border-ed-ink">
+            <th scope="col" class="py-2.5 pr-3 text-left font-mono-ed text-[10px] font-medium uppercase tracking-[0.12em] text-ed-ink-2">{t('common.region')}</th>
+            <th scope="col" class="py-2.5 pr-3 text-right font-mono-ed text-[10px] font-medium uppercase tracking-[0.12em] text-ed-ink-2">{t('regions.col.population')}</th>
+            {cols.map(c => <th scope="col" class="py-2.5 pr-3 text-right font-mono-ed text-[10px] font-medium uppercase tracking-[0.12em] text-ed-ink-2">{t(c.label)}, {year(c.id)}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="border-b border-ed-rule bg-ed-paper-2 font-semibold">
+            <th scope="row" class="py-2.5 pr-3 text-left"><a href={path('/national/')} class="text-ed-ink">{t('geo.philippines')}</a></th>
+            <td class="py-2.5 pr-3 text-right tabular-nums">{formatValue(pop('PH'), 'persons')}</td>
+            {cols.map(c => <td class="py-2.5 pr-3 text-right tabular-nums">{formatObs(obs(c.id, 'PH', year(c.id)), unitOf(c.id), {}, lang)}</td>)}
+          </tr>
+          {groups.map(g => (
+            <>
+              <tr><th colspan={cols.length + 2} scope="colgroup" class="pb-1.5 pt-5 text-left font-mono-ed text-[11px] font-medium uppercase tracking-[0.14em] text-ed-navy">{g}</th></tr>
+              {site.regions.filter(r => r.islandGroup === g).map(r => (
+                <tr class="border-b border-ed-rule">
+                  <th scope="row" class="py-2.5 pr-3 text-left font-normal">
+                    <a href={path(`/regions/${r.slug}/`)} class="font-medium text-ed-ink hover:text-ed-navy">{r.name}</a>
+                    <span class="ml-2 font-mono-ed text-[10px] uppercase tracking-[0.12em] text-ed-ink-3">{r.short}</span>
+                  </th>
+                  <td class="py-2.5 pr-3 text-right tabular-nums text-ed-ink-2">{formatValue(pop(r.psgc), 'persons')}</td>
+                  {cols.map(c => {
+                    const o = obs(c.id, r.psgc, year(c.id));
+                    return <td class:list={['py-2.5 pr-3 text-right tabular-nums', o && o.v !== null ? 'text-ed-ink' : 'text-ed-ink-3']}>{formatObs(o, unitOf(c.id), {}, lang)}</td>;
+                  })}
+                </tr>
+              ))}
+            </>
+          ))}
+        </tbody>
+      </table>
+    </TableScroll>
+    <Notice tag={t('regions.reading')} class="mt-8">
+      <p>{t('regions.readingBody')}</p>
+      <p><a href={path('/methodology/#reading')}>{t('common.howToRead')}</a> · <a href={path('/dashboard/')}>{t('home.card.dashboard.title')}</a></p>
+    </Notice>
+  </Container>
+</Base>

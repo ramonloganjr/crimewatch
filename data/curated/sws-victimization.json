@@ -1,0 +1,125 @@
+{
+  "$comment": "Social Weather Stations crime victimization and public safety survey results. Entered by hand from the text of SWS Social Weather Report releases; every number was read on the cited page. Values printed only in SWS chart images are not included. These are survey estimates of families' experiences in the previous six months — including crimes never reported to police — and are never combined with police statistics.",
+  "dataset": {
+    "id": "sws-victimization",
+    "title": "SWS crime victimization and public safety surveys, 2024–2026",
+    "tier": "survey",
+    "publisher": "sws",
+    "method": "Face-to-face national surveys of 1,200 adults aged 18 and over: 300 each in Metro Manila, Balance Luzon, the Visayas and Mindanao, weighted to PSA population projections.",
+    "marginOfError": { "national": 3, "area": 6 },
+    "caveats": [
+      "Sampling error is ±3 percentage points nationally and ±6 points for each area, so small changes between rounds may not be real changes.",
+      "Victimization asks whether anyone in the respondent's family was a victim in the past six months; it counts families, not incidents.",
+      "SWS notes that victimization reported in its surveys is much higher than crime reported to the police.",
+      "Fear items are the share of adults agreeing with a statement about their neighbourhood; they measure perception, not crime."
+    ]
+  },
+  "areas": ["national", "ncr", "balanceLuzon", "visayas", "mindanao"],
+  "areaLabels": { "national": "Philippines", "ncr": "Metro Manila", "balanceLuzon": "Balance Luzon", "visayas": "Visayas", "mindanao": "Mindanao" },
+  "measures": {
+    "any_common": { "label": "Families victimized by any common crime", "unit": "percent of families", "definition": "Pickpocketing or robbery of personal property, break-ins, carnapping, or physical violence, in the past six months." },
+    "property": { "label": "Families victimized by property crime", "unit": "percent of families", "definition": "Pickpocketing or street robbery, burglary or break-ins, or carnapping, in the past six months." },
+    "street_robbery": { "label": "Street robbery or pickpocketing", "unit": "percent of families" },
+    "break_ins": { "label": "Break-ins at the home", "unit": "percent of families" },
+    "carnapping": { "label": "Carnapping", "unit": "percent of vehicle-owning families" },
+    "physical_violence": { "label": "Physical violence", "unit": "percent of families" },
+    "cybercrime": { "label": "Cybercrime (online scams, hacking, cyberbullying)", "unit": "percent of families", "definition": "Asked since June 2023." },
+    "fear_burglary": { "label": "Say people in the neighbourhood fear burglary", "unit": "percent of adults" },
+    "fear_streets": { "label": "Say people fear walking the streets at night", "unit": "percent of adults" },
+    "fear_drugs": { "label": "Say many people in the neighbourhood are addicted to drugs", "unit": "percent of adults" }
+  },
+  "rounds": [
+    { "id": "2023-12", "label": "December 2023", "fieldwork": null, "source": "sws-2025-q2" },
+    { "id": "2024-03", "label": "March 2024", "fieldwork": null, "source": "sws-2025-q2" },
+    { "id": "2024-06", "label": "June 2024", "fieldwork": null, "source": "sws-2025-q2" },
+    { "id": "2024-09", "label": "September 2024", "fieldwork": null, "source": "sws-2025-q2" },
+    { "id": "2024-12", "label": "December 2024", "fieldwork": null, "source": "sws-2025-q2" },
+    { "id": "2025-04", "label": "April 2025", "fieldwork": null, "source": "sws-2025-q2" },
+    { "id": "2025-06", "label": "June 2025", "fieldwork": "2025-06-25/2025-06-29", "source": "sws-2025-q2" },
+    { "id": "2025-11", "label": "November 2025", "fieldwork": null, "source": "sws-2026-q2" },
+    { "id": "2026-03", "label": "March 2026", "fieldwork": null, "source": "sws-2026-q2" },
+    { "id": "2026-06", "label": "June 2026", "fieldwork": "2026-06-20/2026-06-29", "source": "sws-2026-q2" }
+  ],
+  "values": [
+    { "measure": "any_common", "round": "2024-06", "national": 3.8 },
+    { "measure": "any_common", "round": "2024-09", "national": 6.1 },
+    { "measure": "any_common", "round": "2024-12", "national": 7.8 },
+    { "measure": "any_common", "round": "2025-04", "national": 9.6 },
+    { "measure": "any_common", "round": "2025-06", "national": 8.6 },
+    { "measure": "any_common", "round": "2025-11", "national": 7.5 },
+    { "measure": "any_common", "round": "2026-03", "national": 12.3 },
+    { "measure": "any_common", "round": "2026-06", "national": 10.0 },
+
+    { "measure": "property", "round": "2023-12", "national": 3.2 },
+    { "measure": "property", "round": "2024-12", "national": 7.0 },
+    { "measure": "property", "round": "2025-04", "national": 8.7 },
+    { "measure": "property", "round": "2025-06", "national": 8.3 },
+    { "measure": "property", "round": "2025-11", "national": 6.1 },
+    { "measure": "property", "round": "2026-03", "national": 11.5 },
+    { "measure": "property", "round": "2026-06", "national": 9.1 },
+
+    { "measure": "street_robbery", "round": "2024-06", "national": 1.9 },
+    { "measure": "street_robbery", "round": "2024-12", "national": 6.0 },
+    { "measure": "street_robbery", "round": "2025-04", "national": 7.0, "ncr": 12.7, "balanceLuzon": 6.7, "visayas": 6.3, "mindanao": 5.3 },
+    { "measure": "street_robbery", "round": "2025-06", "national": 6.0, "ncr": 14.3, "balanceLuzon": 5.7, "visayas": 2.7, "mindanao": 4.3 },
+    { "measure": "street_robbery", "round": "2025-11", "national": 4.8 },
+    { "measure": "street_robbery", "round": "2026-03", "national": 8.9, "ncr": 9.6, "balanceLuzon": 11.7, "visayas": 5.1, "mindanao": 6.2 },
+    { "measure": "street_robbery", "round": "2026-06", "national": 7.3, "ncr": 10.7, "balanceLuzon": 5.5, "visayas": 7.1, "mindanao": 9.1 },
+
+    { "measure": "break_ins", "round": "2024-03", "national": 1.0 },
+    { "measure": "break_ins", "round": "2025-04", "national": 3.1, "ncr": 4.0, "balanceLuzon": 3.0, "visayas": 3.0, "mindanao": 2.7 },
+    { "measure": "break_ins", "round": "2025-06", "national": 3.3, "ncr": 4.0, "balanceLuzon": 3.3, "visayas": 3.0, "mindanao": 3.0 },
+    { "measure": "break_ins", "round": "2025-11", "national": 2.0 },
+    { "measure": "break_ins", "round": "2026-03", "national": 4.6, "ncr": 5.6, "balanceLuzon": 5.5, "visayas": 2.1, "mindanao": 4.5 },
+    { "measure": "break_ins", "round": "2026-06", "national": 3.5, "ncr": 5.8, "balanceLuzon": 2.0, "visayas": 4.6, "mindanao": 4.4 },
+
+    { "measure": "carnapping", "round": "2025-04", "national": 1.0, "ncr": 3.1, "balanceLuzon": 0.6, "visayas": 0, "mindanao": 0 },
+    { "measure": "carnapping", "round": "2025-06", "national": 0.5, "ncr": 1.2, "balanceLuzon": 0.4, "visayas": 0.8, "mindanao": 0 },
+    { "measure": "carnapping", "round": "2026-03", "national": 1.1, "ncr": 1.1, "balanceLuzon": 2.0, "visayas": 0, "mindanao": 0 },
+    { "measure": "carnapping", "round": "2026-06", "national": 0.3, "ncr": 0, "balanceLuzon": 0, "visayas": 0, "mindanao": 1.5 },
+
+    { "measure": "physical_violence", "round": "2025-04", "national": 1.2, "ncr": 2.3, "balanceLuzon": 0.7, "visayas": 1.7, "mindanao": 1.0 },
+    { "measure": "physical_violence", "round": "2025-06", "national": 0.5, "ncr": 1.0, "balanceLuzon": 0.3, "visayas": 0.3, "mindanao": 0.7 },
+    { "measure": "physical_violence", "round": "2026-03", "national": 1.7, "ncr": 2.0, "balanceLuzon": 2.0, "visayas": 0.3, "mindanao": 2.3 },
+    { "measure": "physical_violence", "round": "2026-06", "national": 1.4, "ncr": 3.6, "balanceLuzon": 1.1, "visayas": 1.2, "mindanao": 1.0 },
+
+    { "measure": "cybercrime", "round": "2025-04", "national": 7.6, "ncr": 12.7, "balanceLuzon": 9.0, "visayas": 5.0, "mindanao": 6.7 },
+    { "measure": "cybercrime", "round": "2025-06", "national": 4.9, "ncr": 7.3, "balanceLuzon": 4.0, "visayas": 6.7, "mindanao": 4.0 },
+    { "measure": "cybercrime", "round": "2026-03", "national": 5.8, "ncr": 10.1, "balanceLuzon": 5.5, "visayas": 4.1, "mindanao": 5.3 },
+    { "measure": "cybercrime", "round": "2026-06", "national": 8.0, "ncr": 13.4, "balanceLuzon": 5.1, "visayas": 10.4, "mindanao": 8.8 },
+
+    { "measure": "fear_burglary", "round": "2025-04", "national": 56, "ncr": 67, "balanceLuzon": 57, "visayas": 51, "mindanao": 54 },
+    { "measure": "fear_burglary", "round": "2025-06", "national": 55, "ncr": 72, "balanceLuzon": 58, "visayas": 46, "mindanao": 46 },
+    { "measure": "fear_burglary", "round": "2026-03", "national": 60, "ncr": 71, "balanceLuzon": 66, "visayas": 44, "mindanao": 55 },
+    { "measure": "fear_burglary", "round": "2026-06", "national": 62, "ncr": 75, "balanceLuzon": 67, "visayas": 51, "mindanao": 54 },
+
+    { "measure": "fear_streets", "round": "2025-04", "national": 54, "ncr": 64, "balanceLuzon": 54, "visayas": 51, "mindanao": 50 },
+    { "measure": "fear_streets", "round": "2025-06", "national": 46, "ncr": 62, "balanceLuzon": 48, "visayas": 40, "mindanao": 40 },
+    { "measure": "fear_streets", "round": "2026-03", "national": 55, "ncr": 69, "balanceLuzon": 59, "visayas": 45, "mindanao": 48 },
+    { "measure": "fear_streets", "round": "2026-06", "national": 59, "ncr": 72, "balanceLuzon": 60, "visayas": 57, "mindanao": 53 },
+
+    { "measure": "fear_drugs", "round": "2025-04", "national": 45, "ncr": 59, "balanceLuzon": 46, "visayas": 40, "mindanao": 40 },
+    { "measure": "fear_drugs", "round": "2025-06", "national": 37, "ncr": 69, "balanceLuzon": 36, "visayas": 29, "mindanao": 30 },
+    { "measure": "fear_drugs", "round": "2026-03", "national": 50, "ncr": 72, "balanceLuzon": 53, "visayas": 37, "mindanao": 43 },
+    { "measure": "fear_drugs", "round": "2026-06", "national": 51, "ncr": 66, "balanceLuzon": 52, "visayas": 43, "mindanao": 48 }
+  ],
+  "sources": {
+    "sws-2025-q2": {
+      "outlet": "Social Weather Stations",
+      "headline": "Second Quarter 2025 Social Weather Survey: Families victimized by common crimes at 8.6% in June 2025; Cybercrimes fall to 4.9%; fear of unsafe streets and drug addicts falls",
+      "url": "https://sws.org.ph/social-weather-report-second-quarter-2025-social-weather-survey-families-victimized-by-common-crimes-at-8-6-in-june-2025-cybercrimes-fall-to-4-9-fear-of-unsafe-streets-and-drug-addicts-falls/",
+      "published": "2025-09-17",
+      "attributedTo": "Social Weather Stations",
+      "retrieved": "2026-11-26"
+    },
+    "sws-2026-q2": {
+      "outlet": "Social Weather Stations",
+      "headline": "Families victimized by common crimes fall from 12.3% in March 2026 to 10.0% in June 2026; cybercrime hits a new high of 8.0%",
+      "url": "https://sws.org.ph/social-weather-report-second-quarter-2026-social-weather-survey-families-victimized-by-common-crimes-fall-from-12-3-in-march-2026-to-10-0-in-june-2026-cybercrime-hits-a-new-high-of-8-0-fear-of-un/",
+      "published": "2026-09-14",
+      "attributedTo": "Social Weather Stations",
+      "retrieved": "2026-11-26",
+      "notes": "Some news reports give Metro Manila cybercrime as 13.5% (from the PDF release); the HTML release text gives 13.4%, used here."
+    }
+  }
+}
