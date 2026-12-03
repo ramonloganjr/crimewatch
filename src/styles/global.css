@@ -37,6 +37,8 @@
   --color-ed-navy-2: #0a44bd;
   --color-ed-navy-ink: #08286e;
   --color-ed-navy-tint: #e8efff;
+  /* Page masthead band, on every page (PageMasthead.astro). White text 6.6:1. */
+  --color-ed-masthead: #274fd8;
   --color-ed-red: #c8102e;
   --color-ed-red-ink: #8c0a20;
   --color-ed-sage: #4a6b5a;

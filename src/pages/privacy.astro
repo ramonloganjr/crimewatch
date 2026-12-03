@@ -22,6 +22,7 @@ const toc = (
       {collect.map(k => <li set:html={html(k)} />)}
     </ul>
     <p>{t('privacy.collect.hosting')}</p>
+    <p set:html={html('privacy.collect.api', { url: path('/developers/') })} />
 
     <h2 id="offline">{t('privacy.offline.h')}</h2>
     <p>{t('privacy.offline.p')}</p>

@@ -166,6 +166,7 @@ const schema: [string, string][] = [
           <li><code>/data/v1/places-index.json</code> — {t('data.api.places')}</li>
           <li><code>/geo/regions.topo.json</code> — {t('data.api.geo')}</li>
         </ul>
+        <p set:html={html('data.api.more', { url: path('/developers/') })} />
       </div>
       <div>
         <p class="mb-2 font-mono-ed text-[11px] uppercase tracking-[0.12em] text-ed-ink-2">{t('data.schema')}</p>

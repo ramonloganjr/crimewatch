@@ -16,6 +16,7 @@ const PAGES = [
   '/places/',
   '/places/iloilo-city/',
   '/data/',
+  '/developers/',
   '/sources/',
   '/methodology/',
   '/classification/',
@@ -225,5 +226,109 @@ test.describe('BetterGov.PH and community links', () => {
     // Both sit in the About column, after the site's own pages.
     const about = footer.locator('div', { has: page.getByRole('heading', { name: 'About', exact: true }) }).last();
     await expect(about.getByRole('link')).toHaveText(['About and governance', 'Privacy', 'Accessibility', 'Data disclaimer', 'Report an error', /Volunteer/, /GitHub/]);
+  });
+});
+
+test.describe('header, page masthead and footer branding', () => {
+  test('"by BetterGov.PH" sits under the header logo, right-aligned, at every width', async ({ page }) => {
+    for (const width of [1280, 768, 360]) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto('/');
+      const lockup = page.locator('[data-masthead-logo]');
+      const logo = lockup.locator('img');
+      const byline = lockup.locator('[data-masthead-byline]');
+      await expect(byline).toHaveText('by BetterGov.PH');
+      const l = (await logo.boundingBox())!;
+      const b = (await byline.boundingBox())!;
+      expect(b.y, `${width}px: below the logo`).toBeGreaterThanOrEqual(l.y + l.height - 1);
+      expect(Math.abs(b.x + b.width - (l.x + l.width)), `${width}px: right edges align`).toBeLessThan(2);
+      expect(b.width, `${width}px: no wider than the logo`).toBeLessThanOrEqual(l.width);
+    }
+  });
+
+  test('every page title band is #274fd8 with white text', async ({ page }) => {
+    for (const path of ['/about/', '/data/', '/regions/ncr/', '/developers/', '/fil/methodology/']) {
+      await page.goto(path);
+      const band = page.locator('[data-page-masthead]');
+      await expect(band, path).toHaveCSS('background-color', 'rgb(39, 79, 216)');
+      await expect(band.locator('h1'), path).toHaveCSS('color', 'rgb(255, 255, 255)');
+    }
+  });
+
+  test('the footer uses the footer logo', async ({ page }) => {
+    await page.goto('/');
+    const img = page.locator('footer img').first();
+    await expect(img).toHaveAttribute('src', /crimewatch-footer/);
+    await img.scrollIntoViewIfNeeded();
+    await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
+  });
+
+  test('the footer links to BetterGov.PH on Facebook, Instagram and LinkedIn, in matching square tiles', async ({ page }) => {
+    await page.goto('/');
+    const list = page.getByRole('list', { name: 'BetterGov.PH on social media' });
+    const links = list.getByRole('link');
+    await expect(links).toHaveCount(3);
+    const expected = [
+      ['Facebook', 'https://www.facebook.com/bettergovph'],
+      ['Instagram', 'https://www.instagram.com/bettergovph'],
+      ['LinkedIn', 'https://www.linkedin.com/company/bettergovph/'],
+    ];
+    for (const [i, [network, href]] of expected.entries()) {
+      const link = links.nth(i);
+      await expect(link).toHaveAccessibleName(`BetterGov.PH on ${network} (opens in a new tab)`);
+      await expect(link).toHaveAttribute('href', href!);
+      await expect(link).toHaveAttribute('target', '_blank');
+      await expect(link).toHaveAttribute('rel', /\bnoopener\b/);
+      await expect(link).toHaveAttribute('rel', /\bnoreferrer\b/);
+    }
+    await list.scrollIntoViewIfNeeded();
+    const boxes = await links.evaluateAll(as => as.map(a => a.getBoundingClientRect().toJSON() as DOMRect));
+    for (const b of boxes) {
+      expect(b.width).toBe(44);
+      expect(b.height).toBe(44);
+      expect(b.top).toBe(boxes[0]!.top);
+    }
+    // Directly under the Data v1 and Open source labels.
+    const chips = page.locator('footer').getByText('Open source', { exact: true });
+    const c = (await chips.boundingBox())!;
+    expect(boxes[0]!.top).toBeGreaterThan(c.y + c.height);
+    expect(boxes[0]!.top - (c.y + c.height)).toBeLessThan(24);
+    // Keyboard: each tile takes focus with a visible ring.
+    await links.first().focus();
+    await expect(links.first()).toBeFocused();
+    const outline = await links.first().evaluate(el => getComputedStyle(el).outlineStyle);
+    expect(outline).not.toBe('none');
+  });
+});
+
+test.describe('developers page', () => {
+  test('documents the API and MCP server, with working section links', async ({ page }) => {
+    await page.goto('/developers/');
+    await expect(page.locator('h1')).toHaveText('Developers: API and MCP');
+    await expect(page.getByText('https://crimewatch.bettergov.ph/mcp', { exact: true }).first()).toBeVisible();
+    await expect(page.locator('[data-mcp-tools] li')).toHaveCount(10);
+    const toc = page.getByRole('navigation', { name: 'On this page' });
+    const hrefs = await toc.locator('a').evaluateAll(as => as.map(a => a.getAttribute('href')!));
+    expect(hrefs.length).toBeGreaterThan(4);
+    for (const h of hrefs) await expect(page.locator(`main ${h}`), h).toHaveCount(1);
+    // Code blocks wrap instead of scrolling sideways, even on a phone.
+    await page.setViewportSize({ width: 360, height: 800 });
+    const overflow = await page.locator('[data-code-block] pre').evaluateAll(els => els.filter(e => e.scrollWidth > e.clientWidth + 1).length);
+    expect(overflow).toBe(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  });
+
+  test('is linked from the footer and the open data page', async ({ page }) => {
+    await page.goto('/data/');
+    await expect(page.locator('#api ~ div a[href="/developers/"], main a[href="/developers/"]').first()).toBeVisible();
+    await expect(page.locator('footer').getByRole('link', { name: 'API and MCP for developers' })).toHaveAttribute('href', '/developers/');
+  });
+
+  test('the machine-readable references are published', async ({ request }) => {
+    const openapi = await request.get('/openapi.json');
+    expect(openapi.ok()).toBe(true);
+    expect((await openapi.json()).openapi).toBe('3.1.0');
+    const llms = await request.get('/llms.txt');
+    expect(await llms.text()).toContain('https://crimewatch.bettergov.ph/mcp');
   });
 });

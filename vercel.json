@@ -3,7 +3,26 @@
   "framework": "astro",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "trailingSlash": true,
+  "functions": {
+    "api/*.ts": { "maxDuration": 15 }
+  },
+  "redirects": [
+    {
+      "source": "/((?!api(?:/|$)|mcp(?:/|$)|[.]well-known(?:/|$)|_vercel(?:/|$))(?:[^/]+/)*[^/.]+)",
+      "destination": "/$1/",
+      "permanent": true
+    },
+    {
+      "source": "/((?!api(?:/|$))(?:[^/]+/)*[^/]+[.][a-zA-Z0-9_]+)/",
+      "destination": "/$1",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    { "source": "/api/v1/(.*)", "destination": "/api/v1?path=$1" },
+    { "source": "/mcp", "destination": "/api/mcp" },
+    { "source": "/mcp/", "destination": "/api/mcp" }
+  ],
   "headers": [
     {
       "source": "/(.*)",
@@ -35,6 +54,20 @@
       "source": "/geo/(.*)",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" },
+        { "key": "Access-Control-Allow-Origin", "value": "*" }
+      ]
+    },
+    {
+      "source": "/openapi.json",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=3600, stale-while-revalidate=86400" },
+        { "key": "Access-Control-Allow-Origin", "value": "*" }
+      ]
+    },
+    {
+      "source": "/llms.txt",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=3600, stale-while-revalidate=86400" },
         { "key": "Access-Control-Allow-Origin", "value": "*" }
       ]
     },

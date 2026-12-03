@@ -30,6 +30,7 @@ const PAGES: PageCase[] = [
   { path: '/classification/' },
   { path: '/about/' },
   { path: '/latest/' },
+  { path: '/developers/' },
   // Filipino twins share the templates, but their text is longer: check
   // that it wraps and that the language attributes add no barriers.
   { path: '/fil/' },
@@ -37,6 +38,7 @@ const PAGES: PageCase[] = [
   { path: '/fil/latest/' },
   { path: '/fil/methodology/' },
   { path: '/fil/data/' },
+  { path: '/fil/developers/' },
 ];
 
 async function open(page: Page, { path, ready }: PageCase) {

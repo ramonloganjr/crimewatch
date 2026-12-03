@@ -22,6 +22,12 @@ export const PUBLISHER = {
   aboutUrl: 'https://about.bettergov.ph/',
   /** How to take part. */
   volunteerUrl: 'https://about.bettergov.ph/volunteer/',
+  /** Official social media profiles, linked from the footer. */
+  social: [
+    { network: 'Facebook', url: 'https://www.facebook.com/bettergovph' },
+    { network: 'Instagram', url: 'https://www.instagram.com/bettergovph' },
+    { network: 'LinkedIn', url: 'https://www.linkedin.com/company/bettergovph/' },
+  ],
 } as const;
 
 /** The project's public source repository (issues, code). PUBLIC_REPO_URL overrides it at build time. */
@@ -36,6 +42,7 @@ export const PUBLISHER_LD = {
   '@id': `${PUBLISHER.url}#organization`,
   name: PUBLISHER.name,
   url: PUBLISHER.url,
+  sameAs: PUBLISHER.social.map(s => s.url),
 } as const;
 
 /**

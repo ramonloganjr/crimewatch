@@ -3,6 +3,7 @@ import Container from '../ui/Container.astro';
 import Logo from './Logo.astro';
 import BetterGovMark from './BetterGovMark.astro';
 import ExternalHint from '../ui/ExternalHint.astro';
+import SocialIcon from '../ui/SocialIcon.astro';
 import { PUBLISHER, REPO_URL } from '../../lib/site';
 import { EXTERNAL_LINK } from '../../lib/links';
 import { site } from '../../lib/site';
@@ -28,6 +29,7 @@ const columns = [
       { label: t('nav.sources'), href: '/sources/' },
       { label: t('footer.qualityReport'), href: '/data/#quality' },
       { label: t('footer.api'), href: '/data/#api' },
+      { label: t('footer.developers'), href: '/developers/' },
     ],
   },
   {
@@ -56,13 +58,28 @@ const columns = [
   <Container>
     <div class="grid grid-cols-[2fr_1fr_1fr_1fr_1fr] gap-10 border-b border-white/10 pb-12 max-lg:grid-cols-4 max-lg:gap-x-8 max-md:grid-cols-2 max-md:gap-7 max-md:pb-8 max-[480px]:grid-cols-1">
       <div class="max-lg:col-span-full">
-        <Logo onDark loading="lazy" class="h-10" />
+        <Logo footer loading="lazy" class="h-10" />
         <p class="mt-4 max-w-md text-[14px] leading-relaxed text-white/75">{t('footer.blurb')}</p>
         {reviewNote && <p class="mt-3 max-w-md leading-relaxed text-white/70 [&_a]:text-white [&_a]:underline" set:html={html('i18n.reviewNote', { url: path('/about/#languages') })} />}
         <div class="mt-6 flex flex-wrap gap-3">
           <span class="inline-flex items-center border border-white/25 px-2 py-[3px] font-mono-ed text-[10px] uppercase tracking-[0.14em] text-white/75">{t('footer.dataVersion', { version: site.version })}</span>
           <span class="inline-flex items-center border border-white/25 px-2 py-[3px] font-mono-ed text-[10px] uppercase tracking-[0.14em] text-white/75">{t('footer.openSource')}</span>
         </div>
+        {/* BetterGov.PH's official profiles: square tiles, one size, each opening in a new tab. */}
+        <ul class="m-0 mt-4 flex list-none gap-2 p-0" aria-label={t('footer.social', { publisher: PUBLISHER.name })} data-footer-social>
+          {PUBLISHER.social.map(s => (
+            <li>
+              <a
+                href={s.url}
+                {...EXTERNAL_LINK}
+                class="grid size-11 place-items-center border border-white/25 text-white/80 no-underline transition-colors duration-150 hover:border-white hover:bg-white hover:text-ed-navy-ink focus-visible:border-white"
+              >
+                <SocialIcon network={s.network} />
+                <span class="visually-hidden">{t('footer.socialLink', { publisher: PUBLISHER.name, network: s.network })} {t('common.newTab')}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
       {columns.map(col => (
         <div>

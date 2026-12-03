@@ -5655,6 +5655,511 @@
       "en": "The CrimeWatch homepage: crime and public safety in the Philippines, by the numbers, with a search for any region, province, city or municipality.",
       "fil": "Ang homepage ng CrimeWatch: krimen at kaligtasang pampubliko sa Pilipinas, ayon sa mga numero, na may paghahanap para sa anumang rehiyon, lalawigan, lungsod o munisipalidad.",
       "status": "translated"
+    },
+    "masthead.byline": {
+      "en": "by {publisher}",
+      "fil": "ng {publisher}",
+      "status": "translated"
+    },
+    "footer.social": {
+      "en": "{publisher} on social media",
+      "fil": "{publisher} sa social media",
+      "status": "translated"
+    },
+    "footer.socialLink": {
+      "en": "{publisher} on {network}",
+      "fil": "{publisher} sa {network}",
+      "status": "translated"
+    },
+    "footer.developers": {
+      "en": "API and MCP for developers",
+      "fil": "API at MCP para sa mga developer",
+      "status": "translated"
+    },
+    "data.api.more": {
+      "en": "To filter and compare without downloading everything, use the <a href=\"{url}\">REST API or the MCP server</a>.",
+      "fil": "Para makapagsala at makapaghambing nang hindi dina-download ang lahat, gamitin ang <a href=\"{url}\">REST API o ang MCP server</a>.",
+      "status": "translated"
+    },
+    "dev.title": {
+      "en": "Developers: API and MCP",
+      "fil": "Para sa mga developer: API at MCP",
+      "status": "translated"
+    },
+    "dev.crumb": {
+      "en": "Developers",
+      "fil": "Mga developer",
+      "status": "translated"
+    },
+    "dev.description": {
+      "en": "Query CrimeWatch’s Philippine crime statistics from code or an AI assistant: a free REST API, an MCP server and open data files, each with its sources and caveats.",
+      "fil": "Kunin ang estadistika ng krimen sa Pilipinas ng CrimeWatch mula sa code o sa isang AI assistant: libreng REST API, MCP server at mga open data file, bawat isa kasama ang pinagmulan at mga paalala nito.",
+      "status": "translated"
+    },
+    "dev.lede": {
+      "en": "Three ways to use the same figures: files for bulk downloads, a REST API for queries, and an MCP server for AI assistants. All free, read-only and without a key.",
+      "fil": "Tatlong paraan para gamitin ang parehong mga numero: mga file para sa maramihang download, REST API para sa mga query, at MCP server para sa mga AI assistant. Lahat ay libre, read-only at walang key.",
+      "status": "translated"
+    },
+    "dev.static.title": {
+      "en": "Open data files",
+      "fil": "Mga open data file",
+      "status": "translated"
+    },
+    "dev.static.body": {
+      "en": "Every dataset as JSON and CSV. No limit, cached, and available offline: best for bulk use.",
+      "fil": "Bawat dataset bilang JSON at CSV. Walang limitasyon, naka-cache, at magagamit offline: pinakamainam para sa maramihang paggamit.",
+      "status": "translated"
+    },
+    "dev.static.link": {
+      "en": "Files and their format",
+      "fil": "Mga file at ang anyo nila",
+      "status": "translated"
+    },
+    "dev.rest.title": {
+      "en": "REST API",
+      "fil": "REST API",
+      "status": "translated"
+    },
+    "dev.rest.body": {
+      "en": "Filter by indicator, region and year, compare regions and follow trends, in JSON or CSV.",
+      "fil": "Magsala ayon sa indicator, rehiyon at taon, paghambingin ang mga rehiyon at sundan ang mga trend, sa JSON o CSV.",
+      "status": "translated"
+    },
+    "dev.rest.link": {
+      "en": "Endpoints and examples",
+      "fil": "Mga endpoint at halimbawa",
+      "status": "translated"
+    },
+    "dev.mcp.title": {
+      "en": "MCP server",
+      "fil": "MCP server",
+      "status": "translated"
+    },
+    "dev.mcp.body": {
+      "en": "Connect Claude, VS Code, Cursor or another Model Context Protocol client, so an assistant can look up and cite the figures.",
+      "fil": "Ikonekta ang Claude, VS Code, Cursor o ibang client ng Model Context Protocol, para makahanap at makabanggit ng mga numero ang isang assistant.",
+      "status": "translated"
+    },
+    "dev.mcp.link": {
+      "en": "Connect a client",
+      "fil": "Ikonekta ang isang client",
+      "status": "translated"
+    },
+    "dev.terms.tag": {
+      "en": "Before you use the data",
+      "fil": "Bago gamitin ang datos",
+      "status": "translated"
+    },
+    "dev.terms.body": {
+      "en": "Every response carries the attribution, licence and <a href=\"{disclaimer}\">disclaimer</a>. Keep them with the figures you show, cite the agency named on each dataset, and follow these reading notes:",
+      "fil": "Kasama sa bawat sagot ang attribution, lisensya at <a href=\"{disclaimer}\">disclaimer</a>. Isama ang mga ito sa mga numerong ipapakita mo, banggitin ang ahensyang nakapangalan sa bawat dataset, at sundin ang mga paalalang ito sa pagbasa:",
+      "status": "translated"
+    },
+    "dev.note.1": {
+      "en": "Recorded crime is not all crime: these are incidents reported to and recorded by the police.",
+      "fil": "Ang naitalang krimen ay hindi lahat ng krimen: ito ang mga insidenteng iniulat sa pulisya at itinala nito.",
+      "status": "translated"
+    },
+    "dev.note.2": {
+      "en": "Compare rates per 100,000 people, not counts, across areas of different size.",
+      "fil": "Paghambingin ang antas bawat 100,000 katao, hindi ang bilang, sa mga lugar na magkakaiba ang laki.",
+      "status": "translated"
+    },
+    "dev.note.3": {
+      "en": "A missing figure has a status (not available, not disaggregated, …); it is never zero.",
+      "fil": "May status ang nawawalang numero (hindi available, hindi hinati, …); hindi ito kailanman zero.",
+      "status": "translated"
+    },
+    "dev.note.4": {
+      "en": "Do not compare values across a documented change in method; each indicator lists its changes.",
+      "fil": "Huwag paghambingin ang mga halaga sa magkabilang panig ng naitalang pagbabago sa pamamaraan; nakalista sa bawat indicator ang mga pagbabago nito.",
+      "status": "translated"
+    },
+    "dev.note.5": {
+      "en": "Official crime figures stop at the region. Provinces, cities and municipalities have population figures only.",
+      "fil": "Hanggang rehiyon lamang ang opisyal na numero ng krimen. Populasyon lamang ang mayroon para sa mga lalawigan, lungsod at bayan.",
+      "status": "translated"
+    },
+    "dev.note.6": {
+      "en": "Provisional 2025–2026 statements, surveys and independent counts are a separate tier, never merged with official statistics.",
+      "fil": "Hiwalay na antas ang mga pansamantalang pahayag, survey at malayang bilang ng 2025–2026, at hindi kailanman isinasama sa opisyal na estadistika.",
+      "status": "translated"
+    },
+    "dev.note.7": {
+      "en": "Do not rank or label places, or call them safe or dangerous.",
+      "fil": "Huwag i-ranggo o lagyan ng tatak ang mga lugar, o tawagin silang ligtas o mapanganib.",
+      "status": "translated"
+    },
+    "dev.toc": {
+      "en": "On this page",
+      "fil": "Sa pahinang ito",
+      "status": "translated"
+    },
+    "dev.rest.meta": {
+      "en": "Version {version} · JSON or CSV",
+      "fil": "Bersyon {version} · JSON o CSV",
+      "status": "translated"
+    },
+    "dev.rest.intro": {
+      "en": "Send <code>GET</code> requests to <code>{url}</code>. No key or sign-up is needed.",
+      "fil": "Magpadala ng mga <code>GET</code> request sa <code>{url}</code>. Hindi kailangan ng key o pag-sign up.",
+      "status": "translated"
+    },
+    "dev.rest.intro2": {
+      "en": "Every successful response has two parts: <code>data</code>, the result, and <code>meta</code>, with the attribution, licence, disclaimer, API version and data version.",
+      "fil": "May dalawang bahagi ang bawat matagumpay na sagot: <code>data</code>, ang resulta, at <code>meta</code>, kasama ang attribution, lisensya, disclaimer, bersyon ng API at bersyon ng datos.",
+      "status": "translated"
+    },
+    "dev.rest.intro3": {
+      "en": "A missing value is <code>null</code> with its <code>status</code>, never zero. Each row names its dataset and links to the official source, and changes are never computed across a change in method.",
+      "fil": "Ang nawawalang halaga ay <code>null</code> kasama ang <code>status</code> nito, hindi kailanman zero. Bawat hilera ay nagsasaad ng dataset nito at may link sa opisyal na pinagmulan, at hindi kinukuwenta ang pagbabago sa magkabilang panig ng pagbabago sa pamamaraan.",
+      "status": "translated"
+    },
+    "dev.endpoints": {
+      "en": "Endpoints",
+      "fil": "Mga endpoint",
+      "status": "translated"
+    },
+    "dev.required": {
+      "en": "* Required.",
+      "fil": "* Kailangan.",
+      "status": "translated"
+    },
+    "dev.ep.index": {
+      "en": "Every endpoint, with links to these docs and the MCP server",
+      "fil": "Lahat ng endpoint, may link sa dokumentasyong ito at sa MCP server",
+      "status": "translated"
+    },
+    "dev.ep.indicators": {
+      "en": "Every indicator with its unit and the years and places it covers",
+      "fil": "Bawat indicator kasama ang yunit nito at ang mga taon at lugar na saklaw nito",
+      "status": "translated"
+    },
+    "dev.ep.indicator": {
+      "en": "One indicator: definition, caveat, breakdowns, changes in method and sources",
+      "fil": "Isang indicator: kahulugan, paalala, mga breakdown, mga pagbabago sa pamamaraan at mga pinagmulan",
+      "status": "translated"
+    },
+    "dev.ep.regions": {
+      "en": "The 18 regions and their codes",
+      "fil": "Ang 18 rehiyon at ang kanilang mga code",
+      "status": "translated"
+    },
+    "dev.ep.observations": {
+      "en": "Published values for one indicator, filtered and paged",
+      "fil": "Mga nailathalang halaga ng isang indicator, sinala at hinati sa mga pahina",
+      "status": "translated"
+    },
+    "dev.ep.trend": {
+      "en": "One place over time, with the change each year",
+      "fil": "Isang lugar sa paglipas ng panahon, kasama ang pagbabago bawat taon",
+      "status": "translated"
+    },
+    "dev.ep.compare": {
+      "en": "Every region in one year, with the spread and the change from the year before (not ranked)",
+      "fil": "Lahat ng rehiyon sa isang taon, kasama ang pagkakaiba-iba at ang pagbabago mula sa nakaraang taon (walang ranggo)",
+      "status": "translated"
+    },
+    "dev.ep.places": {
+      "en": "Find a province, city or municipality and its region (population only)",
+      "fil": "Maghanap ng lalawigan, lungsod o bayan at ang rehiyon nito (populasyon lamang)",
+      "status": "translated"
+    },
+    "dev.ep.datasets": {
+      "en": "Source datasets, with where and when each was retrieved",
+      "fil": "Mga pinagmulang dataset, kasama kung saan at kailan kinuha ang bawat isa",
+      "status": "translated"
+    },
+    "dev.ep.dataset": {
+      "en": "One source dataset",
+      "fil": "Isang pinagmulang dataset",
+      "status": "translated"
+    },
+    "dev.ep.quality": {
+      "en": "Notes from the automatic data quality checks",
+      "fil": "Mga tala mula sa awtomatikong pagsusuri ng kalidad ng datos",
+      "status": "translated"
+    },
+    "dev.ep.provisional": {
+      "en": "Provisional 2025–2026 figures, kept apart from official statistics",
+      "fil": "Mga pansamantalang numero ng 2025–2026, hiwalay sa opisyal na estadistika",
+      "status": "translated"
+    },
+    "dev.ep.health": {
+      "en": "Service status and the data version being served",
+      "fil": "Katayuan ng serbisyo at ang bersyon ng datos na inihahain",
+      "status": "translated"
+    },
+    "dev.params": {
+      "en": "Parameters",
+      "fil": "Mga parameter",
+      "status": "translated"
+    },
+    "dev.param.indicator": {
+      "en": "Indicator id, such as poi_index_rate. See /api/v1/indicators for every id.",
+      "fil": "Id ng indicator, gaya ng poi_index_rate. Tingnan ang /api/v1/indicators para sa lahat ng id.",
+      "status": "translated"
+    },
+    "dev.param.geo": {
+      "en": "PH for the whole country, a 10-digit PSGC code, or a region’s slug or short name (ncr, central-visayas, Region VII).",
+      "fil": "PH para sa buong bansa, isang 10-digit na PSGC code, o ang slug o maikling pangalan ng rehiyon (ncr, central-visayas, Region VII).",
+      "status": "translated"
+    },
+    "dev.param.year": {
+      "en": "One year, or a range from one year to another, both included.",
+      "fil": "Isang taon, o saklaw mula sa isang taon hanggang sa isa pa, kasama ang dalawa.",
+      "status": "translated"
+    },
+    "dev.param.breakdown": {
+      "en": "A breakdown such as a crime type, for indicators that have one.",
+      "fil": "Isang breakdown gaya ng uri ng krimen, para sa mga indicator na mayroon nito.",
+      "status": "translated"
+    },
+    "dev.param.include_missing": {
+      "en": "true (the default) also returns rows with no value, each with its status; false leaves them out.",
+      "fil": "Ang true (ang default) ay nagbabalik din ng mga hilerang walang halaga, bawat isa may status; ang false ay hindi isinasama ang mga ito.",
+      "status": "translated"
+    },
+    "dev.param.limit": {
+      "en": "Rows per page, from 1 to {max} (default {def}). Follow next_offset for the next page.",
+      "fil": "Bilang ng hilera bawat pahina, mula 1 hanggang {max} (default {def}). Sundan ang next_offset para sa susunod na pahina.",
+      "status": "translated"
+    },
+    "dev.param.format": {
+      "en": "json (the default) or csv, on /observations only.",
+      "fil": "json (ang default) o csv, sa /observations lamang.",
+      "status": "translated"
+    },
+    "dev.examples": {
+      "en": "Examples",
+      "fil": "Mga halimbawa",
+      "status": "translated"
+    },
+    "dev.ex.trend": {
+      "en": "Trend for one region",
+      "fil": "Trend ng isang rehiyon",
+      "status": "translated"
+    },
+    "dev.ex.compare": {
+      "en": "All regions in one year",
+      "fil": "Lahat ng rehiyon sa isang taon",
+      "status": "translated"
+    },
+    "dev.ex.csv": {
+      "en": "Download as CSV",
+      "fil": "I-download bilang CSV",
+      "status": "translated"
+    },
+    "dev.ex.response": {
+      "en": "Response (shortened)",
+      "fil": "Sagot (pinaikli)",
+      "status": "translated"
+    },
+    "dev.mcp.meta": {
+      "en": "Version {version} · Streamable HTTP · no sign-in",
+      "fil": "Bersyon {version} · Streamable HTTP · walang sign-in",
+      "status": "translated"
+    },
+    "dev.mcp.intro": {
+      "en": "The MCP server gives AI assistants the same queries as the REST API, as read-only tools. It also tells the assistant how to read the figures: the reading notes above come with every connection.",
+      "fil": "Ibinibigay ng MCP server sa mga AI assistant ang parehong mga query ng REST API, bilang mga read-only na tool. Sinasabi rin nito sa assistant kung paano basahin ang mga numero: kasama sa bawat koneksyon ang mga paalala sa pagbasa sa itaas.",
+      "status": "translated"
+    },
+    "dev.mcp.url": {
+      "en": "Server URL",
+      "fil": "URL ng server",
+      "status": "translated"
+    },
+    "dev.tools": {
+      "en": "Tools",
+      "fil": "Mga tool",
+      "status": "translated"
+    },
+    "dev.tools.meta": {
+      "en": "All read-only. Each result carries its sources, caveats and the terms of use.",
+      "fil": "Lahat ay read-only. Kasama sa bawat resulta ang mga pinagmulan, paalala at mga tuntunin sa paggamit.",
+      "status": "translated"
+    },
+    "dev.tool.list_indicators": {
+      "en": "Find indicators and what they cover",
+      "fil": "Hanapin ang mga indicator at ang saklaw nila",
+      "status": "translated"
+    },
+    "dev.tool.get_indicator": {
+      "en": "Definition, caveat, breakdowns, changes in method and sources",
+      "fil": "Kahulugan, paalala, mga breakdown, mga pagbabago sa pamamaraan at mga pinagmulan",
+      "status": "translated"
+    },
+    "dev.tool.list_regions": {
+      "en": "Region codes to use as geo",
+      "fil": "Mga code ng rehiyon na gagamitin bilang geo",
+      "status": "translated"
+    },
+    "dev.tool.get_observations": {
+      "en": "Published values, filtered and paged",
+      "fil": "Mga nailathalang halaga, sinala at hinati sa mga pahina",
+      "status": "translated"
+    },
+    "dev.tool.get_trend": {
+      "en": "One place over time, with comparable changes only",
+      "fil": "Isang lugar sa paglipas ng panahon, kasama lamang ang maihahambing na pagbabago",
+      "status": "translated"
+    },
+    "dev.tool.compare_regions": {
+      "en": "Every region in one year, not ranked",
+      "fil": "Lahat ng rehiyon sa isang taon, walang ranggo",
+      "status": "translated"
+    },
+    "dev.tool.search_places": {
+      "en": "Find a place and the region it belongs to",
+      "fil": "Hanapin ang isang lugar at ang rehiyong kinabibilangan nito",
+      "status": "translated"
+    },
+    "dev.tool.get_sources": {
+      "en": "Source datasets, with where and when each was retrieved",
+      "fil": "Mga pinagmulang dataset, kasama kung saan at kailan kinuha ang bawat isa",
+      "status": "translated"
+    },
+    "dev.tool.get_quality_issues": {
+      "en": "Notes from the data quality checks",
+      "fil": "Mga tala mula sa pagsusuri ng kalidad ng datos",
+      "status": "translated"
+    },
+    "dev.tool.get_provisional_figures": {
+      "en": "Provisional 2025–2026 figures, clearly labelled",
+      "fil": "Mga pansamantalang numero ng 2025–2026, may malinaw na marka",
+      "status": "translated"
+    },
+    "dev.mcp.extras": {
+      "en": "Also available: the resources <code>crimewatch://about</code>, <code>crimewatch://indicators</code> and <code>crimewatch://regions</code>, and the prompt <code>explain_indicator</code>.",
+      "fil": "Mayroon din: ang mga resource na <code>crimewatch://about</code>, <code>crimewatch://indicators</code> at <code>crimewatch://regions</code>, at ang prompt na <code>explain_indicator</code>.",
+      "status": "translated"
+    },
+    "dev.mcp.setup": {
+      "en": "Connect your client",
+      "fil": "Ikonekta ang iyong client",
+      "status": "translated"
+    },
+    "dev.client.claude": {
+      "en": "<strong>Claude</strong> (web, desktop and mobile): open Settings, then Connectors, choose Add custom connector and paste the server URL.",
+      "fil": "<strong>Claude</strong> (web, desktop at mobile): buksan ang Settings, saka ang Connectors, piliin ang Add custom connector at i-paste ang URL ng server.",
+      "status": "translated"
+    },
+    "dev.client.claudeCode": {
+      "en": "<strong>Claude Code</strong>: run this once.",
+      "fil": "<strong>Claude Code</strong>: patakbuhin ito nang isang beses.",
+      "status": "translated"
+    },
+    "dev.client.vscode": {
+      "en": "<strong>VS Code</strong> (GitHub Copilot): add this to <code>.vscode/mcp.json</code>.",
+      "fil": "<strong>VS Code</strong> (GitHub Copilot): idagdag ito sa <code>.vscode/mcp.json</code>.",
+      "status": "translated"
+    },
+    "dev.client.cursor": {
+      "en": "<strong>Cursor</strong>: add this to <code>~/.cursor/mcp.json</code>.",
+      "fil": "<strong>Cursor</strong>: idagdag ito sa <code>~/.cursor/mcp.json</code>.",
+      "status": "translated"
+    },
+    "dev.client.stdio": {
+      "en": "<strong>Clients that only start local servers</strong>: connect through <code>mcp-remote</code>, which needs Node.js.",
+      "fil": "<strong>Mga client na lokal na server lamang ang pinapatakbo</strong>: kumonekta sa pamamagitan ng <code>mcp-remote</code>, na nangangailangan ng Node.js.",
+      "status": "translated"
+    },
+    "dev.mcp.try": {
+      "en": "Or call a tool directly:",
+      "fil": "O direktang tawagin ang isang tool:",
+      "status": "translated"
+    },
+    "dev.mcp.ask": {
+      "en": "Then ask, for example: “What was the index crime rate in Central Visayas in 2024, how did it change from 2023, and what are the caveats?”",
+      "fil": "Saka magtanong, halimbawa: “Ano ang index crime rate sa Central Visayas noong 2024, paano ito nagbago mula 2023, at ano ang mga paalala?”",
+      "status": "translated"
+    },
+    "dev.limits.h": {
+      "en": "Limits, errors and caching",
+      "fil": "Mga limitasyon, error at caching",
+      "status": "translated"
+    },
+    "dev.limits.rate": {
+      "en": "Each client may make {rest} REST requests and {mcp} MCP requests a minute. The <code>RateLimit-Limit</code>, <code>RateLimit-Remaining</code> and <code>RateLimit-Reset</code> headers show where you stand; past the limit the answer is <code>429</code> with <code>Retry-After</code>. Answers served from the cache do not count. For bulk use, download the files instead.",
+      "fil": "Bawat client ay maaaring gumawa ng {rest} REST request at {mcp} MCP request bawat minuto. Ipinapakita ng mga header na <code>RateLimit-Limit</code>, <code>RateLimit-Remaining</code> at <code>RateLimit-Reset</code> kung nasaan ka na; kapag lumampas, <code>429</code> ang sagot kasama ang <code>Retry-After</code>. Hindi binibilang ang mga sagot mula sa cache. Para sa maramihang paggamit, i-download na lamang ang mga file.",
+      "status": "translated"
+    },
+    "dev.limits.cache": {
+      "en": "REST answers are cached for up to an hour and carry an <code>ETag</code>: send <code>If-None-Match</code> to get <code>304 Not Modified</code> when nothing has changed. The data changes only when the site is rebuilt, and <code>/api/v1/health</code> shows the version being served.",
+      "fil": "Naka-cache ang mga sagot ng REST nang hanggang isang oras at may <code>ETag</code>: ipadala ang <code>If-None-Match</code> para makakuha ng <code>304 Not Modified</code> kapag walang nagbago. Nagbabago lamang ang datos kapag muling binuo ang site, at ipinapakita ng <code>/api/v1/health</code> ang bersyong inihahain.",
+      "status": "translated"
+    },
+    "dev.limits.cors": {
+      "en": "Any website may call the API from the browser (CORS is open). No cookies, keys or personal data are involved.",
+      "fil": "Maaaring tawagin ng anumang website ang API mula sa browser (bukas ang CORS). Walang cookie, key o personal na datos na kasangkot.",
+      "status": "translated"
+    },
+    "dev.limits.errors": {
+      "en": "Errors have one shape: a stable <code>error.code</code>, a readable <code>error.message</code>, and for invalid parameters <code>error.details</code>, naming each field. Unknown parameters are refused rather than ignored. MCP errors follow JSON-RPC.",
+      "fil": "Iisa ang anyo ng mga error: isang matatag na <code>error.code</code>, isang nababasang <code>error.message</code>, at para sa mga maling parameter, <code>error.details</code> na nagsasaad ng bawat field. Tinatanggihan ang mga hindi kilalang parameter sa halip na balewalain. Sumusunod sa JSON-RPC ang mga error ng MCP.",
+      "status": "translated"
+    },
+    "dev.errors": {
+      "en": "Error codes",
+      "fil": "Mga code ng error",
+      "status": "translated"
+    },
+    "dev.err.invalid_parameters": {
+      "en": "A parameter is missing, unknown or malformed",
+      "fil": "May parameter na kulang, hindi kilala o mali ang anyo",
+      "status": "translated"
+    },
+    "dev.err.not_found": {
+      "en": "No such endpoint, indicator, region or dataset",
+      "fil": "Walang ganoong endpoint, indicator, rehiyon o dataset",
+      "status": "translated"
+    },
+    "dev.err.method_not_allowed": {
+      "en": "Only GET (REST) or POST (MCP) is accepted",
+      "fil": "GET (REST) o POST (MCP) lamang ang tinatanggap",
+      "status": "translated"
+    },
+    "dev.err.rate_limited": {
+      "en": "Too many requests: wait for the time in Retry-After",
+      "fil": "Sobrang dami ng request: maghintay ayon sa oras sa Retry-After",
+      "status": "translated"
+    },
+    "dev.err.data_unavailable": {
+      "en": "The data could not be loaded: try again shortly",
+      "fil": "Hindi ma-load ang datos: subukang muli mamaya",
+      "status": "translated"
+    },
+    "dev.versions.h": {
+      "en": "Versions and compatibility",
+      "fil": "Mga bersyon at compatibility",
+      "status": "translated"
+    },
+    "dev.versions.body": {
+      "en": "The API is version {version}, under <code>/api/v1/</code>. Endpoints, fields and parameters may be added, but nothing is renamed or removed within v1; a breaking change gets <code>/api/v2/</code> and v1 keeps working. The files under <code>/data/v1/</code> are unchanged. The site, the REST API and the MCP server all read those same files, so they always agree.",
+      "fil": "Bersyon {version} ang API, sa ilalim ng <code>/api/v1/</code>. Maaaring magdagdag ng mga endpoint, field at parameter, pero walang papalitan ng pangalan o aalisin sa loob ng v1; ang pagbabagong sisira sa compatibility ay mapupunta sa <code>/api/v2/</code> at patuloy na gagana ang v1. Hindi binago ang mga file sa ilalim ng <code>/data/v1/</code>. Iisang mga file ang binabasa ng site, ng REST API at ng MCP server, kaya lagi silang magkatugma.",
+      "status": "translated"
+    },
+    "dev.versions.refs": {
+      "en": "Machine-readable reference: <a href=\"{openapi}\">OpenAPI 3.1</a>. Summary for language models: <a href=\"{llms}\">llms.txt</a>.",
+      "fil": "Sanggunian na nababasa ng makina: <a href=\"{openapi}\">OpenAPI 3.1</a>. Buod para sa mga language model: <a href=\"{llms}\">llms.txt</a>.",
+      "status": "translated"
+    },
+    "dev.licence.h": {
+      "en": "Licence and citation",
+      "fil": "Lisensya at pagbanggit",
+      "status": "translated"
+    },
+    "dev.licence.body": {
+      "en": "Figures are reproduced from public sources and remain subject to their publishers’ terms: cite the agency and dataset named with each figure, then CrimeWatch. Figures computed by CrimeWatch (flag <code>derived</code>) are CC BY 4.0, and the code is MIT. Keep the <a href=\"{disclaimer}\">disclaimer</a> with any figures you republish.",
+      "fil": "Ang mga numero ay kinopya mula sa mga pampublikong pinagmulan at sakop pa rin ng mga tuntunin ng kanilang naglathala: banggitin ang ahensya at dataset na nakapangalan sa bawat numero, saka ang CrimeWatch. Ang mga numerong kinuwenta ng CrimeWatch (flag na <code>derived</code>) ay CC BY 4.0, at MIT ang code. Isama ang <a href=\"{disclaimer}\">disclaimer</a> sa anumang numerong muli mong ilalathala.",
+      "status": "translated"
+    },
+    "privacy.collect.api": {
+      "en": "The <a href=\"{url}\">API and MCP server</a> use the requesting IP address only to count requests for the rate limit. The count is kept in memory for at most a minute and is never stored or logged.",
+      "fil": "Ginagamit ng <a href=\"{url}\">API at MCP server</a> ang IP address ng humihiling para lamang bilangin ang mga request para sa rate limit. Nasa memorya lamang ang bilang nang hindi hihigit sa isang minuto at hindi kailanman iniimbak o itinatala.",
+      "status": "translated"
     }
   }
 }

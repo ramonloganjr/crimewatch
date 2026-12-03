@@ -93,7 +93,7 @@ Turn fragmented, official Philippine crime and public-safety statistics into ver
 | Rendering | **Static-first** (Astro, full prerender) | Zero server cost, CDN-cacheable, SEO-complete HTML, works on 2G, no attack surface beyond static files |
 | Interactivity | **Islands** (React 19) only where needed: dashboard, charts, search | Pages are complete HTML; JavaScript is needed to acknowledge the data disclaimer (§19), and islands load `client:visible`/`client:idle` |
 | Data store | **Git-versioned files**, no database | Every published number is reproducible from a commit; diffs are reviewable; free |
-| API | **Static JSON/CSV under `/data/v1/`** | No keys, no rate limits, CORS-open, offline-cacheable; versioned path for breaking changes |
+| API | **Static JSON/CSV under `/data/v1/`**, plus a query API (`/api/v1`) and an MCP server (`/mcp`) as two Vercel functions | Static files: no keys, no rate limits, CORS-open, offline-cacheable. The functions read those same files, share one query module and one set of input schemas, are read-only and rate-limited per client, and keep `/data/v1/` unchanged. Versioned paths for breaking changes. Reference: `/developers/`, `/openapi.json`, `/llms.txt` |
 | Ingestion | **Scheduled GitHub Action → pull request** | Human review before publication; full audit trail |
 | Canonical raw format | **PC-Axis (.px)** from PxWeb | Self-describing (values, notes, units, source, codepage, status symbols) — the only format that keeps the meaning of every empty cell |
 | Map | **SVG + d3-geo + TopoJSON**, no tile server | No third-party requests (privacy), 132 KB geometry, keyboard-accessible regions |
@@ -116,6 +116,7 @@ New datasets need: (1) an entry in `data/registry/datasets.json`, (2) a transfor
 ├─ /places/               Search + browse 1,725 provinces, HUCs, cities, municipalities
 │  └─ /places/{slug}/     Population (2010–2024), regional context, how to get local data
 ├─ /data/                 Downloads, dataset provenance (#dataset-id), static API (#api), quality report (#quality)
+├─ /developers/           REST API and MCP server: reference, client setup, limits, versions
 ├─ /sources/              Source directory: ingested / planned / reference / evaluated (with reasons)
 ├─ /methodology/          Principles, definitions, rates, status codes, method changes, validation, limits
 ├─ /classification/       Crime taxonomy with legal basis, PNP grouping, data availability

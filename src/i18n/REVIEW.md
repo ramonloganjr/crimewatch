@@ -52,7 +52,7 @@ Terms the translation keeps consistent. PNP and legal category names stay in Eng
 
 ## Status
 
-- Interface strings: 1073 — 0 reviewed, 1073 translated awaiting review, 0 drafts (not shown), 0 not yet translated.
+- Interface strings: 1174 — 0 reviewed, 1174 translated awaiting review, 0 drafts (not shown), 0 not yet translated.
 - Long-form pages shown in English: 0.
 
 ## 1. Not shown in Filipino
@@ -359,7 +359,7 @@ None: every interface string has a published translation.
 - [ ] `sources.missing` — “Know of an official dataset we have missed? &lt;a href="{url}">Tell us&lt;/a>, with a link to where it is published.” → **May alam ka bang opisyal na dataset na hindi namin naisama? &lt;a href="{url}">Sabihin sa amin&lt;/a>, kasama ang link kung saan ito inilathala.**
 - [ ] `about.bettergov.body` — “BetterGov.PH is a volunteer-driven civic technology movement that makes Philippine government data easier to find, understand and use. See who is behind it, what else it builds, and how you can take part.” → **Ang BetterGov.PH ay isang kilusan ng civic technology na pinatatakbo ng mga boluntaryo, na ginagawang mas madaling hanapin, unawain at gamitin ang datos ng pamahalaan ng Pilipinas. Alamin kung sino ang nasa likod nito, ano pa ang binubuo nito, at paano ka makikibahagi.**
 
-### Interface text (784)
+### Interface text (885)
 
 - [ ] `locale.intl` — “en-PH” → **fil-PH**
 - [ ] `statusShort.not_available` — “No data” → **Walang datos**
@@ -1145,6 +1145,107 @@ None: every interface string has a published translation.
 - [ ] `home.map.h` — “The crime map” → **Ang mapa ng krimen**
 - [ ] `home.map.meta` — “Recorded crime rates by region, from official figures” → **Mga naitalang antas ng krimen ayon sa rehiyon, mula sa opisyal na numero**
 - [ ] `home.ogImageAlt` — “The CrimeWatch homepage: crime and public safety in the Philippines, by the numbers, with a search for any region, province, city or municipality.” → **Ang homepage ng CrimeWatch: krimen at kaligtasang pampubliko sa Pilipinas, ayon sa mga numero, na may paghahanap para sa anumang rehiyon, lalawigan, lungsod o munisipalidad.**
+- [ ] `masthead.byline` — “by {publisher}” → **ng {publisher}**
+- [ ] `footer.social` — “{publisher} on social media” → **{publisher} sa social media**
+- [ ] `footer.socialLink` — “{publisher} on {network}” → **{publisher} sa {network}**
+- [ ] `footer.developers` — “API and MCP for developers” → **API at MCP para sa mga developer**
+- [ ] `data.api.more` — “To filter and compare without downloading everything, use the &lt;a href="{url}">REST API or the MCP server&lt;/a>.” → **Para makapagsala at makapaghambing nang hindi dina-download ang lahat, gamitin ang &lt;a href="{url}">REST API o ang MCP server&lt;/a>.**
+- [ ] `dev.title` — “Developers: API and MCP” → **Para sa mga developer: API at MCP**
+- [ ] `dev.crumb` — “Developers” → **Mga developer**
+- [ ] `dev.description` — “Query CrimeWatch’s Philippine crime statistics from code or an AI assistant: a free REST API, an MCP server and open data files, each with its sources and caveats.” → **Kunin ang estadistika ng krimen sa Pilipinas ng CrimeWatch mula sa code o sa isang AI assistant: libreng REST API, MCP server at mga open data file, bawat isa kasama ang pinagmulan at mga paalala nito.**
+- [ ] `dev.lede` — “Three ways to use the same figures: files for bulk downloads, a REST API for queries, and an MCP server for AI assistants. All free, read-only and without a key.” → **Tatlong paraan para gamitin ang parehong mga numero: mga file para sa maramihang download, REST API para sa mga query, at MCP server para sa mga AI assistant. Lahat ay libre, read-only at walang key.**
+- [ ] `dev.static.title` — “Open data files” → **Mga open data file**
+- [ ] `dev.static.body` — “Every dataset as JSON and CSV. No limit, cached, and available offline: best for bulk use.” → **Bawat dataset bilang JSON at CSV. Walang limitasyon, naka-cache, at magagamit offline: pinakamainam para sa maramihang paggamit.**
+- [ ] `dev.static.link` — “Files and their format” → **Mga file at ang anyo nila**
+- [ ] `dev.rest.title` — “REST API” → **REST API**
+- [ ] `dev.rest.body` — “Filter by indicator, region and year, compare regions and follow trends, in JSON or CSV.” → **Magsala ayon sa indicator, rehiyon at taon, paghambingin ang mga rehiyon at sundan ang mga trend, sa JSON o CSV.**
+- [ ] `dev.rest.link` — “Endpoints and examples” → **Mga endpoint at halimbawa**
+- [ ] `dev.mcp.title` — “MCP server” → **MCP server**
+- [ ] `dev.mcp.body` — “Connect Claude, VS Code, Cursor or another Model Context Protocol client, so an assistant can look up and cite the figures.” → **Ikonekta ang Claude, VS Code, Cursor o ibang client ng Model Context Protocol, para makahanap at makabanggit ng mga numero ang isang assistant.**
+- [ ] `dev.mcp.link` — “Connect a client” → **Ikonekta ang isang client**
+- [ ] `dev.terms.tag` — “Before you use the data” → **Bago gamitin ang datos**
+- [ ] `dev.terms.body` — “Every response carries the attribution, licence and &lt;a href="{disclaimer}">disclaimer&lt;/a>. Keep them with the figures you show, cite the agency named on each dataset, and follow these reading notes:” → **Kasama sa bawat sagot ang attribution, lisensya at &lt;a href="{disclaimer}">disclaimer&lt;/a>. Isama ang mga ito sa mga numerong ipapakita mo, banggitin ang ahensyang nakapangalan sa bawat dataset, at sundin ang mga paalalang ito sa pagbasa:**
+- [ ] `dev.note.1` — “Recorded crime is not all crime: these are incidents reported to and recorded by the police.” → **Ang naitalang krimen ay hindi lahat ng krimen: ito ang mga insidenteng iniulat sa pulisya at itinala nito.**
+- [ ] `dev.note.2` — “Compare rates per 100,000 people, not counts, across areas of different size.” → **Paghambingin ang antas bawat 100,000 katao, hindi ang bilang, sa mga lugar na magkakaiba ang laki.**
+- [ ] `dev.note.3` — “A missing figure has a status (not available, not disaggregated, …); it is never zero.” → **May status ang nawawalang numero (hindi available, hindi hinati, …); hindi ito kailanman zero.**
+- [ ] `dev.note.4` — “Do not compare values across a documented change in method; each indicator lists its changes.” → **Huwag paghambingin ang mga halaga sa magkabilang panig ng naitalang pagbabago sa pamamaraan; nakalista sa bawat indicator ang mga pagbabago nito.**
+- [ ] `dev.note.5` — “Official crime figures stop at the region. Provinces, cities and municipalities have population figures only.” → **Hanggang rehiyon lamang ang opisyal na numero ng krimen. Populasyon lamang ang mayroon para sa mga lalawigan, lungsod at bayan.**
+- [ ] `dev.note.6` — “Provisional 2025–2026 statements, surveys and independent counts are a separate tier, never merged with official statistics.” → **Hiwalay na antas ang mga pansamantalang pahayag, survey at malayang bilang ng 2025–2026, at hindi kailanman isinasama sa opisyal na estadistika.**
+- [ ] `dev.note.7` — “Do not rank or label places, or call them safe or dangerous.” → **Huwag i-ranggo o lagyan ng tatak ang mga lugar, o tawagin silang ligtas o mapanganib.**
+- [ ] `dev.toc` — “On this page” → **Sa pahinang ito**
+- [ ] `dev.rest.meta` — “Version {version} · JSON or CSV” → **Bersyon {version} · JSON o CSV**
+- [ ] `dev.rest.intro` — “Send &lt;code>GET&lt;/code> requests to &lt;code>{url}&lt;/code>. No key or sign-up is needed.” → **Magpadala ng mga &lt;code>GET&lt;/code> request sa &lt;code>{url}&lt;/code>. Hindi kailangan ng key o pag-sign up.**
+- [ ] `dev.rest.intro2` — “Every successful response has two parts: &lt;code>data&lt;/code>, the result, and &lt;code>meta&lt;/code>, with the attribution, licence, disclaimer, API version and data version.” → **May dalawang bahagi ang bawat matagumpay na sagot: &lt;code>data&lt;/code>, ang resulta, at &lt;code>meta&lt;/code>, kasama ang attribution, lisensya, disclaimer, bersyon ng API at bersyon ng datos.**
+- [ ] `dev.rest.intro3` — “A missing value is &lt;code>null&lt;/code> with its &lt;code>status&lt;/code>, never zero. Each row names its dataset and links to the official source, and changes are never computed across a change in method.” → **Ang nawawalang halaga ay &lt;code>null&lt;/code> kasama ang &lt;code>status&lt;/code> nito, hindi kailanman zero. Bawat hilera ay nagsasaad ng dataset nito at may link sa opisyal na pinagmulan, at hindi kinukuwenta ang pagbabago sa magkabilang panig ng pagbabago sa pamamaraan.**
+- [ ] `dev.endpoints` — “Endpoints” → **Mga endpoint**
+- [ ] `dev.required` — “\* Required.” → **\* Kailangan.**
+- [ ] `dev.ep.index` — “Every endpoint, with links to these docs and the MCP server” → **Lahat ng endpoint, may link sa dokumentasyong ito at sa MCP server**
+- [ ] `dev.ep.indicators` — “Every indicator with its unit and the years and places it covers” → **Bawat indicator kasama ang yunit nito at ang mga taon at lugar na saklaw nito**
+- [ ] `dev.ep.indicator` — “One indicator: definition, caveat, breakdowns, changes in method and sources” → **Isang indicator: kahulugan, paalala, mga breakdown, mga pagbabago sa pamamaraan at mga pinagmulan**
+- [ ] `dev.ep.regions` — “The 18 regions and their codes” → **Ang 18 rehiyon at ang kanilang mga code**
+- [ ] `dev.ep.observations` — “Published values for one indicator, filtered and paged” → **Mga nailathalang halaga ng isang indicator, sinala at hinati sa mga pahina**
+- [ ] `dev.ep.trend` — “One place over time, with the change each year” → **Isang lugar sa paglipas ng panahon, kasama ang pagbabago bawat taon**
+- [ ] `dev.ep.compare` — “Every region in one year, with the spread and the change from the year before (not ranked)” → **Lahat ng rehiyon sa isang taon, kasama ang pagkakaiba-iba at ang pagbabago mula sa nakaraang taon (walang ranggo)**
+- [ ] `dev.ep.places` — “Find a province, city or municipality and its region (population only)” → **Maghanap ng lalawigan, lungsod o bayan at ang rehiyon nito (populasyon lamang)**
+- [ ] `dev.ep.datasets` — “Source datasets, with where and when each was retrieved” → **Mga pinagmulang dataset, kasama kung saan at kailan kinuha ang bawat isa**
+- [ ] `dev.ep.dataset` — “One source dataset” → **Isang pinagmulang dataset**
+- [ ] `dev.ep.quality` — “Notes from the automatic data quality checks” → **Mga tala mula sa awtomatikong pagsusuri ng kalidad ng datos**
+- [ ] `dev.ep.provisional` — “Provisional 2025–2026 figures, kept apart from official statistics” → **Mga pansamantalang numero ng 2025–2026, hiwalay sa opisyal na estadistika**
+- [ ] `dev.ep.health` — “Service status and the data version being served” → **Katayuan ng serbisyo at ang bersyon ng datos na inihahain**
+- [ ] `dev.params` — “Parameters” → **Mga parameter**
+- [ ] `dev.param.indicator` — “Indicator id, such as poi\_index\_rate. See /api/v1/indicators for every id.” → **Id ng indicator, gaya ng poi\_index\_rate. Tingnan ang /api/v1/indicators para sa lahat ng id.**
+- [ ] `dev.param.geo` — “PH for the whole country, a 10-digit PSGC code, or a region’s slug or short name (ncr, central-visayas, Region VII).” → **PH para sa buong bansa, isang 10-digit na PSGC code, o ang slug o maikling pangalan ng rehiyon (ncr, central-visayas, Region VII).**
+- [ ] `dev.param.year` — “One year, or a range from one year to another, both included.” → **Isang taon, o saklaw mula sa isang taon hanggang sa isa pa, kasama ang dalawa.**
+- [ ] `dev.param.breakdown` — “A breakdown such as a crime type, for indicators that have one.” → **Isang breakdown gaya ng uri ng krimen, para sa mga indicator na mayroon nito.**
+- [ ] `dev.param.include_missing` — “true (the default) also returns rows with no value, each with its status; false leaves them out.” → **Ang true (ang default) ay nagbabalik din ng mga hilerang walang halaga, bawat isa may status; ang false ay hindi isinasama ang mga ito.**
+- [ ] `dev.param.limit` — “Rows per page, from 1 to {max} (default {def}). Follow next\_offset for the next page.” → **Bilang ng hilera bawat pahina, mula 1 hanggang {max} (default {def}). Sundan ang next\_offset para sa susunod na pahina.**
+- [ ] `dev.param.format` — “json (the default) or csv, on /observations only.” → **json (ang default) o csv, sa /observations lamang.**
+- [ ] `dev.examples` — “Examples” → **Mga halimbawa**
+- [ ] `dev.ex.trend` — “Trend for one region” → **Trend ng isang rehiyon**
+- [ ] `dev.ex.compare` — “All regions in one year” → **Lahat ng rehiyon sa isang taon**
+- [ ] `dev.ex.csv` — “Download as CSV” → **I-download bilang CSV**
+- [ ] `dev.ex.response` — “Response (shortened)” → **Sagot (pinaikli)**
+- [ ] `dev.mcp.meta` — “Version {version} · Streamable HTTP · no sign-in” → **Bersyon {version} · Streamable HTTP · walang sign-in**
+- [ ] `dev.mcp.intro` — “The MCP server gives AI assistants the same queries as the REST API, as read-only tools. It also tells the assistant how to read the figures: the reading notes above come with every connection.” → **Ibinibigay ng MCP server sa mga AI assistant ang parehong mga query ng REST API, bilang mga read-only na tool. Sinasabi rin nito sa assistant kung paano basahin ang mga numero: kasama sa bawat koneksyon ang mga paalala sa pagbasa sa itaas.**
+- [ ] `dev.mcp.url` — “Server URL” → **URL ng server**
+- [ ] `dev.tools` — “Tools” → **Mga tool**
+- [ ] `dev.tools.meta` — “All read-only. Each result carries its sources, caveats and the terms of use.” → **Lahat ay read-only. Kasama sa bawat resulta ang mga pinagmulan, paalala at mga tuntunin sa paggamit.**
+- [ ] `dev.tool.list_indicators` — “Find indicators and what they cover” → **Hanapin ang mga indicator at ang saklaw nila**
+- [ ] `dev.tool.get_indicator` — “Definition, caveat, breakdowns, changes in method and sources” → **Kahulugan, paalala, mga breakdown, mga pagbabago sa pamamaraan at mga pinagmulan**
+- [ ] `dev.tool.list_regions` — “Region codes to use as geo” → **Mga code ng rehiyon na gagamitin bilang geo**
+- [ ] `dev.tool.get_observations` — “Published values, filtered and paged” → **Mga nailathalang halaga, sinala at hinati sa mga pahina**
+- [ ] `dev.tool.get_trend` — “One place over time, with comparable changes only” → **Isang lugar sa paglipas ng panahon, kasama lamang ang maihahambing na pagbabago**
+- [ ] `dev.tool.compare_regions` — “Every region in one year, not ranked” → **Lahat ng rehiyon sa isang taon, walang ranggo**
+- [ ] `dev.tool.search_places` — “Find a place and the region it belongs to” → **Hanapin ang isang lugar at ang rehiyong kinabibilangan nito**
+- [ ] `dev.tool.get_sources` — “Source datasets, with where and when each was retrieved” → **Mga pinagmulang dataset, kasama kung saan at kailan kinuha ang bawat isa**
+- [ ] `dev.tool.get_quality_issues` — “Notes from the data quality checks” → **Mga tala mula sa pagsusuri ng kalidad ng datos**
+- [ ] `dev.tool.get_provisional_figures` — “Provisional 2025–2026 figures, clearly labelled” → **Mga pansamantalang numero ng 2025–2026, may malinaw na marka**
+- [ ] `dev.mcp.extras` — “Also available: the resources &lt;code>crimewatch://about&lt;/code>, &lt;code>crimewatch://indicators&lt;/code> and &lt;code>crimewatch://regions&lt;/code>, and the prompt &lt;code>explain\_indicator&lt;/code>.” → **Mayroon din: ang mga resource na &lt;code>crimewatch://about&lt;/code>, &lt;code>crimewatch://indicators&lt;/code> at &lt;code>crimewatch://regions&lt;/code>, at ang prompt na &lt;code>explain\_indicator&lt;/code>.**
+- [ ] `dev.mcp.setup` — “Connect your client” → **Ikonekta ang iyong client**
+- [ ] `dev.client.claude` — “&lt;strong>Claude&lt;/strong> (web, desktop and mobile): open Settings, then Connectors, choose Add custom connector and paste the server URL.” → **&lt;strong>Claude&lt;/strong> (web, desktop at mobile): buksan ang Settings, saka ang Connectors, piliin ang Add custom connector at i-paste ang URL ng server.**
+- [ ] `dev.client.claudeCode` — “&lt;strong>Claude Code&lt;/strong>: run this once.” → **&lt;strong>Claude Code&lt;/strong>: patakbuhin ito nang isang beses.**
+- [ ] `dev.client.vscode` — “&lt;strong>VS Code&lt;/strong> (GitHub Copilot): add this to &lt;code>.vscode/mcp.json&lt;/code>.” → **&lt;strong>VS Code&lt;/strong> (GitHub Copilot): idagdag ito sa &lt;code>.vscode/mcp.json&lt;/code>.**
+- [ ] `dev.client.cursor` — “&lt;strong>Cursor&lt;/strong>: add this to &lt;code>~/.cursor/mcp.json&lt;/code>.” → **&lt;strong>Cursor&lt;/strong>: idagdag ito sa &lt;code>~/.cursor/mcp.json&lt;/code>.**
+- [ ] `dev.client.stdio` — “&lt;strong>Clients that only start local servers&lt;/strong>: connect through &lt;code>mcp-remote&lt;/code>, which needs Node.js.” → **&lt;strong>Mga client na lokal na server lamang ang pinapatakbo&lt;/strong>: kumonekta sa pamamagitan ng &lt;code>mcp-remote&lt;/code>, na nangangailangan ng Node.js.**
+- [ ] `dev.mcp.try` — “Or call a tool directly:” → **O direktang tawagin ang isang tool:**
+- [ ] `dev.mcp.ask` — “Then ask, for example: “What was the index crime rate in Central Visayas in 2024, how did it change from 2023, and what are the caveats?”” → **Saka magtanong, halimbawa: “Ano ang index crime rate sa Central Visayas noong 2024, paano ito nagbago mula 2023, at ano ang mga paalala?”**
+- [ ] `dev.limits.h` — “Limits, errors and caching” → **Mga limitasyon, error at caching**
+- [ ] `dev.limits.rate` — “Each client may make {rest} REST requests and {mcp} MCP requests a minute. The &lt;code>RateLimit-Limit&lt;/code>, &lt;code>RateLimit-Remaining&lt;/code> and &lt;code>RateLimit-Reset&lt;/code> headers show where you stand; past the limit the answer is &lt;code>429&lt;/code> with &lt;code>Retry-After&lt;/code>. Answers served from the cache do not count. For bulk use, download the files instead.” → **Bawat client ay maaaring gumawa ng {rest} REST request at {mcp} MCP request bawat minuto. Ipinapakita ng mga header na &lt;code>RateLimit-Limit&lt;/code>, &lt;code>RateLimit-Remaining&lt;/code> at &lt;code>RateLimit-Reset&lt;/code> kung nasaan ka na; kapag lumampas, &lt;code>429&lt;/code> ang sagot kasama ang &lt;code>Retry-After&lt;/code>. Hindi binibilang ang mga sagot mula sa cache. Para sa maramihang paggamit, i-download na lamang ang mga file.**
+- [ ] `dev.limits.cache` — “REST answers are cached for up to an hour and carry an &lt;code>ETag&lt;/code>: send &lt;code>If-None-Match&lt;/code> to get &lt;code>304 Not Modified&lt;/code> when nothing has changed. The data changes only when the site is rebuilt, and &lt;code>/api/v1/health&lt;/code> shows the version being served.” → **Naka-cache ang mga sagot ng REST nang hanggang isang oras at may &lt;code>ETag&lt;/code>: ipadala ang &lt;code>If-None-Match&lt;/code> para makakuha ng &lt;code>304 Not Modified&lt;/code> kapag walang nagbago. Nagbabago lamang ang datos kapag muling binuo ang site, at ipinapakita ng &lt;code>/api/v1/health&lt;/code> ang bersyong inihahain.**
+- [ ] `dev.limits.cors` — “Any website may call the API from the browser (CORS is open). No cookies, keys or personal data are involved.” → **Maaaring tawagin ng anumang website ang API mula sa browser (bukas ang CORS). Walang cookie, key o personal na datos na kasangkot.**
+- [ ] `dev.limits.errors` — “Errors have one shape: a stable &lt;code>error.code&lt;/code>, a readable &lt;code>error.message&lt;/code>, and for invalid parameters &lt;code>error.details&lt;/code>, naming each field. Unknown parameters are refused rather than ignored. MCP errors follow JSON-RPC.” → **Iisa ang anyo ng mga error: isang matatag na &lt;code>error.code&lt;/code>, isang nababasang &lt;code>error.message&lt;/code>, at para sa mga maling parameter, &lt;code>error.details&lt;/code> na nagsasaad ng bawat field. Tinatanggihan ang mga hindi kilalang parameter sa halip na balewalain. Sumusunod sa JSON-RPC ang mga error ng MCP.**
+- [ ] `dev.errors` — “Error codes” → **Mga code ng error**
+- [ ] `dev.err.invalid_parameters` — “A parameter is missing, unknown or malformed” → **May parameter na kulang, hindi kilala o mali ang anyo**
+- [ ] `dev.err.not_found` — “No such endpoint, indicator, region or dataset” → **Walang ganoong endpoint, indicator, rehiyon o dataset**
+- [ ] `dev.err.method_not_allowed` — “Only GET (REST) or POST (MCP) is accepted” → **GET (REST) o POST (MCP) lamang ang tinatanggap**
+- [ ] `dev.err.rate_limited` — “Too many requests: wait for the time in Retry-After” → **Sobrang dami ng request: maghintay ayon sa oras sa Retry-After**
+- [ ] `dev.err.data_unavailable` — “The data could not be loaded: try again shortly” → **Hindi ma-load ang datos: subukang muli mamaya**
+- [ ] `dev.versions.h` — “Versions and compatibility” → **Mga bersyon at compatibility**
+- [ ] `dev.versions.body` — “The API is version {version}, under &lt;code>/api/v1/&lt;/code>. Endpoints, fields and parameters may be added, but nothing is renamed or removed within v1; a breaking change gets &lt;code>/api/v2/&lt;/code> and v1 keeps working. The files under &lt;code>/data/v1/&lt;/code> are unchanged. The site, the REST API and the MCP server all read those same files, so they always agree.” → **Bersyon {version} ang API, sa ilalim ng &lt;code>/api/v1/&lt;/code>. Maaaring magdagdag ng mga endpoint, field at parameter, pero walang papalitan ng pangalan o aalisin sa loob ng v1; ang pagbabagong sisira sa compatibility ay mapupunta sa &lt;code>/api/v2/&lt;/code> at patuloy na gagana ang v1. Hindi binago ang mga file sa ilalim ng &lt;code>/data/v1/&lt;/code>. Iisang mga file ang binabasa ng site, ng REST API at ng MCP server, kaya lagi silang magkatugma.**
+- [ ] `dev.versions.refs` — “Machine-readable reference: &lt;a href="{openapi}">OpenAPI 3.1&lt;/a>. Summary for language models: &lt;a href="{llms}">llms.txt&lt;/a>.” → **Sanggunian na nababasa ng makina: &lt;a href="{openapi}">OpenAPI 3.1&lt;/a>. Buod para sa mga language model: &lt;a href="{llms}">llms.txt&lt;/a>.**
+- [ ] `dev.licence.h` — “Licence and citation” → **Lisensya at pagbanggit**
+- [ ] `dev.licence.body` — “Figures are reproduced from public sources and remain subject to their publishers’ terms: cite the agency and dataset named with each figure, then CrimeWatch. Figures computed by CrimeWatch (flag &lt;code>derived&lt;/code>) are CC BY 4.0, and the code is MIT. Keep the &lt;a href="{disclaimer}">disclaimer&lt;/a> with any figures you republish.” → **Ang mga numero ay kinopya mula sa mga pampublikong pinagmulan at sakop pa rin ng mga tuntunin ng kanilang naglathala: banggitin ang ahensya at dataset na nakapangalan sa bawat numero, saka ang CrimeWatch. Ang mga numerong kinuwenta ng CrimeWatch (flag na &lt;code>derived&lt;/code>) ay CC BY 4.0, at MIT ang code. Isama ang &lt;a href="{disclaimer}">disclaimer&lt;/a> sa anumang numerong muli mong ilalathala.**
+- [ ] `privacy.collect.api` — “The &lt;a href="{url}">API and MCP server&lt;/a> use the requesting IP address only to count requests for the rate limit. The count is kept in memory for at most a minute and is never stored or logged.” → **Ginagamit ng &lt;a href="{url}">API at MCP server&lt;/a> ang IP address ng humihiling para lamang bilangin ang mga request para sa rate limit. Nasa memorya lamang ang bilang nang hindi hihigit sa isang minuto at hindi kailanman iniimbak o itinatala.**
 
 ## 3. Indicator, classification and data labels
 

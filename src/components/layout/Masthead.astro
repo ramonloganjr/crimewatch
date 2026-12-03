@@ -10,7 +10,7 @@ import Container from '../ui/Container.astro';
 import PhaseBanner from './PhaseBanner.astro';
 import Logo from './Logo.astro';
 import LanguageToggle from './LanguageToggle.astro';
-import { site } from '../../lib/site';
+import { PUBLISHER, site } from '../../lib/site';
 import { formatDate } from '../../lib/format';
 import { getI18n, splitLang } from '../../i18n';
 
@@ -60,8 +60,10 @@ const placesAction = localize('/places/');
     </div>
 
     <div class="grid grid-cols-[auto_1fr_auto] items-center gap-8 py-6 max-lg:grid-cols-[auto_auto] max-lg:justify-between max-md:gap-3 max-md:py-3">
-      <a href={localize('/')} class="inline-flex items-center no-underline">
+      {/* Logo lockup: the byline sits under the wordmark, right-aligned with it. */}
+      <a href={localize('/')} class="inline-flex flex-col items-stretch no-underline" data-masthead-logo>
         <Logo alt={t('masthead.homeLabel')} class="h-11 max-md:h-9" />
+        <span class="mt-1 self-end font-sans-ed text-[12px] font-medium leading-none tracking-[0.01em] text-ed-ink-2 max-md:mt-0.5 max-md:text-[11px]" data-masthead-byline>{t('masthead.byline', { publisher: PUBLISHER.name })}</span>
       </a>
       <div class="max-w-[300px] border-l border-ed-rule pl-6 font-mono-ed text-[10px] uppercase leading-tight tracking-[0.16em] text-ed-ink-3 max-xl:hidden">
         {t('masthead.tagline')}

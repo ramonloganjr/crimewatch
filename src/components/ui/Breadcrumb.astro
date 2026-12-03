@@ -4,7 +4,8 @@ interface Props {
   items: { label: string; href?: string }[];
   onDark?: boolean;
 }
-const { items, onDark = false } = Astro.props;
+// Breadcrumbs sit in the page masthead, which is a dark band on every page.
+const { items, onDark = true } = Astro.props;
 const { t, path } = getI18n(Astro.currentLocale);
 ---
 <nav aria-label={t('common.breadcrumb')} class:list={['mb-4 font-sans-ed text-[13px]', onDark ? 'text-white/80' : 'text-ed-ink-3']}>

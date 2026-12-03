@@ -1,0 +1,315 @@
+---
+/**
+ * Developer documentation: the static files, the REST API (/api/v1) and the
+ * MCP server (/mcp). Limits, versions and examples come from the code the
+ * endpoints run (api/_lib), and the sample response is computed from the
+ * published data at build time, so this page cannot drift from either.
+ */
+import Base from '../layouts/Base.astro';
+import PageMasthead from '../components/layout/PageMasthead.astro';
+import Breadcrumb from '../components/ui/Breadcrumb.astro';
+import Container from '../components/ui/Container.astro';
+import SectionHeader from '../components/ui/SectionHeader.astro';
+import Notice from '../components/ui/Notice.astro';
+import CodeBlock from '../components/ui/CodeBlock.astro';
+import { DatabaseIcon, BracesIcon, BotIcon } from 'lucide-react';
+import { API_URL, API_VERSION, MCP_URL, MCP_VERSION, SITE_ORIGIN, responseMeta } from '../../api/_lib/meta';
+import { MCP_LIMIT, REST_LIMIT } from '../../api/_lib/limits';
+import { DEFAULT_LIMIT, MAX_LIMIT } from '../../api/_lib/schemas';
+import { loadStoreFrom } from '../../api/_lib/store';
+import { getTrend } from '../../api/_lib/query';
+import { PUBLISHER_LD, authorLd } from '../lib/brand';
+import { getI18n, type Key } from '../i18n';
+
+const { lang, t, html, path } = getI18n(Astro.currentLocale);
+
+// A real response, from the files this build publishes.
+const store = await loadStoreFrom('public/data/v1');
+const sampleTrend = getTrend(store, { indicator: 'poi_index_rate', geo: 'central-visayas' });
+const sample = JSON.stringify(
+  { data: { ...sampleTrend, points: sampleTrend.points.filter(p => p.value !== null).slice(-2), series_breaks: [], sources: sampleTrend.sources.slice(0, 1) }, meta: responseMeta(store) },
+  null,
+  2
+);
+
+const endpoints: { path: string; params?: string; key: string }[] = [
+  { path: '/api/v1/', key: 'index' },
+  { path: '/api/v1/indicators', params: 'group, measure, mappable, regional', key: 'indicators' },
+  { path: '/api/v1/indicators/{id}', key: 'indicator' },
+  { path: '/api/v1/regions', key: 'regions' },
+  { path: '/api/v1/observations', params: 'indicator*, geo, year, from, to, breakdown, include_missing, limit, offset, format', key: 'observations' },
+  { path: '/api/v1/trend', params: 'indicator*, geo, breakdown', key: 'trend' },
+  { path: '/api/v1/compare', params: 'indicator*, year', key: 'compare' },
+  { path: '/api/v1/places', params: 'q*, type, region, limit', key: 'places' },
+  { path: '/api/v1/datasets', key: 'datasets' },
+  { path: '/api/v1/datasets/{id}', key: 'dataset' },
+  { path: '/api/v1/quality', params: 'indicator, dataset, rule, severity, limit, offset', key: 'quality' },
+  { path: '/api/v1/provisional', key: 'provisional' },
+  { path: '/api/v1/health', key: 'health' },
+];
+const params: { name: string; key: string; vars?: Record<string, string | number> }[] = [
+  { name: 'indicator', key: 'indicator' },
+  { name: 'geo', key: 'geo' },
+  { name: 'year, from, to', key: 'year' },
+  { name: 'breakdown', key: 'breakdown' },
+  { name: 'include_missing', key: 'include_missing' },
+  { name: 'limit, offset', key: 'limit', vars: { max: MAX_LIMIT.toLocaleString('en-PH'), def: DEFAULT_LIMIT } },
+  { name: 'format', key: 'format' },
+];
+const tools = ['list_indicators', 'get_indicator', 'list_regions', 'get_observations', 'get_trend', 'compare_regions', 'search_places', 'get_sources', 'get_quality_issues', 'get_provisional_figures'];
+const errors: [string, number][] = [
+  ['invalid_parameters', 400],
+  ['not_found', 404],
+  ['method_not_allowed', 405],
+  ['rate_limited', 429],
+  ['data_unavailable', 503],
+];
+const notes = [1, 2, 3, 4, 5, 6, 7].map(n => t(`dev.note.${n}` as Key));
+
+const ex = {
+  trend: `curl "${API_URL}/trend?indicator=poi_index_rate&geo=central-visayas"`,
+  compare: `curl "${API_URL}/compare?indicator=poi_index_rate&year=2024"`,
+  csv: `curl -o ncr.csv "${API_URL}/observations?indicator=poi_total&geo=ncr&format=csv"`,
+  js: `const res = await fetch('${API_URL}/trend?indicator=poi_index_rate');
+const { data, meta } = await res.json();
+for (const p of data.points) console.log(p.period, p.value ?? p.status);
+console.log(meta.attribution, '·', meta.license);`,
+  py: `import requests
+
+r = requests.get("${API_URL}/compare",
+                 params={"indicator": "poi_index_rate", "year": "2024"}, timeout=30)
+r.raise_for_status()
+for region in r.json()["data"]["regions"]:
+    print(region["name"], region["value"], region["status"])`,
+  claudeCode: `claude mcp add --transport http crimewatch ${MCP_URL}`,
+  vscode: JSON.stringify({ servers: { crimewatch: { type: 'http', url: MCP_URL } } }, null, 2),
+  cursor: JSON.stringify({ mcpServers: { crimewatch: { url: MCP_URL } } }, null, 2),
+  stdio: JSON.stringify({ mcpServers: { crimewatch: { command: 'npx', args: ['-y', 'mcp-remote', MCP_URL] } } }, null, 2),
+  rpc: `curl -X POST ${MCP_URL} \\
+  -H "Content-Type: application/json" \\
+  -H "Accept: application/json, text/event-stream" \\
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_trend","arguments":{"indicator":"poi_index_rate"}}}'`,
+};
+
+const toc = [
+  ['rest', t('dev.rest.title')],
+  ['examples', t('dev.examples')],
+  ['mcp', t('dev.mcp.title')],
+  ['limits', t('dev.limits.h')],
+  ['versions', t('dev.versions.h')],
+  ['licence', t('dev.licence.h')],
+] as const;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'TechArticle',
+    headline: t('dev.title'),
+    description: t('dev.description'),
+    url: new URL(path('/developers/'), Astro.site).toString(),
+    inLanguage: lang === 'fil' ? 'fil-PH' : 'en-PH',
+    author: authorLd(Astro.site),
+    publisher: PUBLISHER_LD,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebAPI',
+    name: 'CrimeWatch API',
+    description: t('dev.rest.body'),
+    url: API_URL,
+    documentation: new URL(path('/developers/'), Astro.site).toString(),
+    termsOfService: new URL(path('/disclaimer/'), Astro.site).toString(),
+    provider: PUBLISHER_LD,
+    isAccessibleForFree: true,
+  },
+];
+const card = 'flex flex-col border border-ed-rule p-6 max-md:p-5';
+const rowLabel = 'font-mono-ed text-[13px] font-medium text-ed-ink break-words';
+---
+<Base title={t('dev.title')} description={t('dev.description')} jsonLd={jsonLd}>
+  <PageMasthead title={t('dev.title')} lede={t('dev.lede')}>
+    <Breadcrumb slot="before" items={[{ label: t('nav.home'), href: '/' }, { label: t('dev.crumb') }]} />
+  </PageMasthead>
+
+  <Container class="mt-10">
+    <div class="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-3">
+      <section class={card} aria-labelledby="dev-static">
+        <DatabaseIcon size={20} aria-hidden="true" className="text-ed-navy" />
+        <h2 id="dev-static" class="mt-3 font-serif-ed text-[19px] font-semibold text-ed-ink">{t('dev.static.title')}</h2>
+        <p class="mt-1.5 flex-1 font-sans-ed text-[14px] leading-relaxed text-ed-ink-2">{t('dev.static.body')}</p>
+        <p class="mt-4 break-all font-mono-ed text-[12px] text-ed-ink-3" translate="no">{SITE_ORIGIN}/data/v1/</p>
+        <a href={path('/data/#api')} class="mt-3 font-sans-ed text-[14px]">{t('dev.static.link')}</a>
+      </section>
+      <section class={card} aria-labelledby="dev-rest">
+        <BracesIcon size={20} aria-hidden="true" className="text-ed-navy" />
+        <h2 id="dev-rest" class="mt-3 font-serif-ed text-[19px] font-semibold text-ed-ink">{t('dev.rest.title')}</h2>
+        <p class="mt-1.5 flex-1 font-sans-ed text-[14px] leading-relaxed text-ed-ink-2">{t('dev.rest.body')}</p>
+        <p class="mt-4 break-all font-mono-ed text-[12px] text-ed-ink-3" translate="no">{API_URL}/</p>
+        <a href="#rest" class="mt-3 font-sans-ed text-[14px]">{t('dev.rest.link')}</a>
+      </section>
+      <section class={card} aria-labelledby="dev-mcp">
+        <BotIcon size={20} aria-hidden="true" className="text-ed-navy" />
+        <h2 id="dev-mcp" class="mt-3 font-serif-ed text-[19px] font-semibold text-ed-ink">{t('dev.mcp.title')}</h2>
+        <p class="mt-1.5 flex-1 font-sans-ed text-[14px] leading-relaxed text-ed-ink-2">{t('dev.mcp.body')}</p>
+        <p class="mt-4 break-all font-mono-ed text-[12px] text-ed-ink-3" translate="no">{MCP_URL}</p>
+        <a href="#mcp" class="mt-3 font-sans-ed text-[14px]">{t('dev.mcp.link')}</a>
+      </section>
+    </div>
+
+    <Notice tag={t('dev.terms.tag')} class="mt-8">
+      <p set:html={html('dev.terms.body', { disclaimer: path('/disclaimer/') })} />
+      <ul class="mt-2 list-disc space-y-1 pl-5">
+        {notes.map(n => <li>{n}</li>)}
+      </ul>
+    </Notice>
+
+    <nav aria-label={t('dev.toc')} class="mt-8 border-y border-ed-rule py-3 font-sans-ed text-[14px]">
+      <span class="mr-3 font-mono-ed text-[11px] uppercase tracking-[0.12em] text-ed-ink-3">{t('dev.toc')}</span>
+      <ul class="m-0 inline-flex list-none flex-wrap gap-x-5 gap-y-1 p-0">
+        {toc.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}
+      </ul>
+    </nav>
+  </Container>
+
+  <Container class="mt-14">
+    <SectionHeader label={t('dev.rest.title')} id="rest">{t('dev.rest.meta', { version: API_VERSION })}</SectionHeader>
+    <div class="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+      <div class="prose-ed [overflow-wrap:anywhere]">
+        <p set:html={html('dev.rest.intro', { url: API_URL })} />
+        <p set:html={html('dev.rest.intro2')} />
+        <p set:html={html('dev.rest.intro3')} />
+      </div>
+      <div>
+        <h3 class="mb-2 font-mono-ed text-[11px] uppercase tracking-[0.12em] text-ed-ink-2">{t('dev.endpoints')}</h3>
+        <ul class="m-0 list-none border-t border-ed-rule p-0 font-sans-ed text-[14px]">
+          {endpoints.map(e => (
+            <li class="grid grid-cols-[minmax(0,230px)_minmax(0,1fr)] gap-x-5 gap-y-1 border-b border-ed-rule py-2.5 max-sm:grid-cols-1">
+              <code class={rowLabel} translate="no"><span class="text-ed-ink-3">GET </span>{e.path}</code>
+              <div>
+                <p class="m-0 text-ed-ink-2">{t(`dev.ep.${e.key}` as Key)}</p>
+                {e.params && <p class="m-0 mt-0.5 font-mono-ed text-[12px] text-ed-ink-3" translate="no">{e.params}</p>}
+              </div>
+            </li>
+          ))}
+        </ul>
+        <p class="mt-2 font-sans-ed text-[13px] text-ed-ink-3">{t('dev.required')}</p>
+      </div>
+    </div>
+
+    <h3 id="parameters" class="mt-12 font-serif-ed text-[19px] font-semibold text-ed-ink">{t('dev.params')}</h3>
+    <ul class="m-0 mt-3 list-none border-t border-ed-rule p-0 font-sans-ed text-[14px]">
+      {params.map(p => (
+        <li class="grid grid-cols-[minmax(0,230px)_minmax(0,1fr)] gap-x-5 gap-y-1 border-b border-ed-rule py-2.5 max-sm:grid-cols-1">
+          <code class={rowLabel} translate="no">{p.name}</code>
+          <p class="m-0 text-ed-ink-2">{t(`dev.param.${p.key}` as Key, p.vars)}</p>
+        </li>
+      ))}
+    </ul>
+  </Container>
+
+  <Container class="mt-14">
+    <SectionHeader label={t('dev.examples')} id="examples" />
+    <div class="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-2">
+      <div class="space-y-5">
+        <CodeBlock label={t('dev.ex.trend')} code={ex.trend} />
+        <CodeBlock label={t('dev.ex.compare')} code={ex.compare} />
+        <CodeBlock label={t('dev.ex.csv')} code={ex.csv} />
+        <CodeBlock label="JavaScript" code={ex.js} />
+        <CodeBlock label="Python" code={ex.py} />
+      </div>
+      <CodeBlock label={t('dev.ex.response')} code={sample} class="[&_pre]:max-h-[46rem]" />
+    </div>
+  </Container>
+
+  <Container class="mt-14">
+    <SectionHeader label={t('dev.mcp.title')} id="mcp">{t('dev.mcp.meta', { version: MCP_VERSION })}</SectionHeader>
+    <div class="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+      <div>
+        <div class="prose-ed [overflow-wrap:anywhere]">
+          <p>{t('dev.mcp.intro')}</p>
+        </div>
+        <p class="mt-5 font-mono-ed text-[11px] uppercase tracking-[0.12em] text-ed-ink-2">{t('dev.mcp.url')}</p>
+        <p class="mt-1 break-all font-mono-ed text-[15px] font-medium text-ed-ink" translate="no">{MCP_URL}</p>
+
+        <h3 id="tools" class="mt-8 font-serif-ed text-[19px] font-semibold text-ed-ink">{t('dev.tools')}</h3>
+        <p class="mt-1 font-sans-ed text-[13px] text-ed-ink-3">{t('dev.tools.meta')}</p>
+        <ul class="m-0 mt-3 list-none border-t border-ed-rule p-0 font-sans-ed text-[14px]" data-mcp-tools>
+          {tools.map(name => (
+            <li class="grid grid-cols-[minmax(0,200px)_minmax(0,1fr)] gap-x-4 gap-y-0.5 border-b border-ed-rule py-2 max-sm:grid-cols-1">
+              <code class={rowLabel} translate="no">{name}</code>
+              <span class="text-ed-ink-2">{t(`dev.tool.${name}` as Key)}</span>
+            </li>
+          ))}
+        </ul>
+        <p class="mt-3 font-sans-ed text-[14px] text-ed-ink-2" set:html={html('dev.mcp.extras')} />
+      </div>
+      <div class="space-y-5">
+        <h3 class="font-serif-ed text-[19px] font-semibold text-ed-ink">{t('dev.mcp.setup')}</h3>
+        <p class="font-sans-ed text-[15px] leading-relaxed text-ed-ink-2" set:html={html('dev.client.claude')} />
+        <div>
+          <p class="mb-2 font-sans-ed text-[15px] text-ed-ink-2" set:html={html('dev.client.claudeCode')} />
+          <CodeBlock code={ex.claudeCode} />
+        </div>
+        <div>
+          <p class="mb-2 font-sans-ed text-[15px] text-ed-ink-2" set:html={html('dev.client.vscode')} />
+          <CodeBlock code={ex.vscode} />
+        </div>
+        <div>
+          <p class="mb-2 font-sans-ed text-[15px] text-ed-ink-2" set:html={html('dev.client.cursor')} />
+          <CodeBlock code={ex.cursor} />
+        </div>
+        <div>
+          <p class="mb-2 font-sans-ed text-[15px] text-ed-ink-2" set:html={html('dev.client.stdio')} />
+          <CodeBlock code={ex.stdio} />
+        </div>
+        <div>
+          <p class="mb-2 font-sans-ed text-[15px] text-ed-ink-2">{t('dev.mcp.try')}</p>
+          <CodeBlock code={ex.rpc} />
+        </div>
+        <p class="font-sans-ed text-[15px] leading-relaxed text-ed-ink-2">{t('dev.mcp.ask')}</p>
+      </div>
+    </div>
+  </Container>
+
+  <Container class="mt-14">
+    <SectionHeader label={t('dev.limits.h')} id="limits" />
+    <div class="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-2">
+      <div class="prose-ed [overflow-wrap:anywhere]">
+        <p set:html={html('dev.limits.rate', { rest: REST_LIMIT.limit, mcp: MCP_LIMIT.limit })} />
+        <p set:html={html('dev.limits.cache')} />
+        <p>{t('dev.limits.cors')}</p>
+        <p set:html={html('dev.limits.errors')} />
+      </div>
+      <div>
+        <h3 class="mb-2 font-mono-ed text-[11px] uppercase tracking-[0.12em] text-ed-ink-2">{t('dev.errors')}</h3>
+        <ul class="m-0 list-none border-t border-ed-rule p-0 font-sans-ed text-[14px]">
+          {errors.map(([code, status]) => (
+            <li class="grid grid-cols-[minmax(0,190px)_3rem_minmax(0,1fr)] gap-x-4 border-b border-ed-rule py-2.5 max-sm:grid-cols-[minmax(0,1fr)_3rem]">
+              <code class={rowLabel} translate="no">{code}</code>
+              <span class="font-mono-ed text-[13px] tabular-nums text-ed-ink-2">{status}</span>
+              <span class="text-ed-ink-2 max-sm:col-span-2">{t(`dev.err.${code}` as Key)}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </Container>
+
+  <Container class="mt-14">
+    <div class="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-2">
+      <section aria-labelledby="versions">
+        <SectionHeader label={t('dev.versions.h')} id="versions" />
+        <div class="prose-ed [overflow-wrap:anywhere]">
+          <p set:html={html('dev.versions.body', { version: API_VERSION })} />
+          <p set:html={html('dev.versions.refs', { openapi: '/openapi.json', llms: '/llms.txt' })} />
+        </div>
+      </section>
+      <section aria-labelledby="licence">
+        <SectionHeader label={t('dev.licence.h')} id="licence" />
+        <div class="prose-ed [overflow-wrap:anywhere]">
+          <p set:html={html('dev.licence.body', { disclaimer: path('/disclaimer/') })} />
+        </div>
+      </section>
+    </div>
+  </Container>
+</Base>

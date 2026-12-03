@@ -3,7 +3,8 @@
  * Run after the artwork changes: `npm run icons`. Outputs are committed.
  *
  *   src/assets/brand/crimewatch-logo.svg          header wordmark (light backgrounds)
- *   src/assets/brand/crimewatch-logo-on-dark.svg  footer wordmark (dark backgrounds)
+ *   src/assets/brand/crimewatch-logo-on-dark.svg  wordmark for dark backgrounds
+ *   src/assets/brand/crimewatch-footer.svg        footer wordmark (white with the red accent)
  *   public/favicon.svg                            scalable favicon
  *   public/favicon.ico                            16, 32 and 48 px for older browsers
  *   public/apple-touch-icon.png                   180 px, opaque (iOS adds its own mask)
@@ -160,6 +161,7 @@ async function main() {
 
   writeFileSync(resolve(ASSETS, 'crimewatch-logo.svg'), logo);
   writeFileSync(resolve(ASSETS, 'crimewatch-logo-on-dark.svg'), logoOnDark);
+  writeFileSync(resolve(ASSETS, 'crimewatch-footer.svg'), tidySvg(readFileSync(resolve(SRC, 'crimewatch-footer.svg'), 'utf8')));
   writeFileSync(resolve(PUBLIC, 'favicon.svg'), fav);
   const bettergov = await cropToContent(tidySvg(readFileSync(resolve(SRC, 'bettergov-logo.svg'), 'utf8').replace(/\s+id="Design"/, '')));
   writeFileSync(resolve(ASSETS, 'bettergov-logo.svg'), bettergov);

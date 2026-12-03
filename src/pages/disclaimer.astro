@@ -17,7 +17,7 @@ const toc = DISCLAIMER_SECTIONS.map(([id, key]) => ({ id, label: t(key) }));
 ---
 <Base title={t('disclaimer.title')} description={t('disclaimer.description')}>
   <PageMasthead title={t('disclaimer.title')} lede={t('disclaimer.lede')}>
-    <p class="m-0 font-mono-ed text-[11px] uppercase tracking-[0.14em] text-ed-ink-3">{t('disclaimer.meta', { date: formatDate(DISCLAIMER_VERSION, lang) })}</p>
+    <p class="m-0 font-mono-ed text-[11px] uppercase tracking-[0.14em] text-white/85">{t('disclaimer.meta', { date: formatDate(DISCLAIMER_VERSION, lang) })}</p>
   </PageMasthead>
   <LongForm toc={toc}>
     <DisclaimerTerms variant="page" />

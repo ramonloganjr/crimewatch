@@ -10,6 +10,7 @@
 [![CI](https://github.com/ramonloganjr/crimewatch/actions/workflows/ci.yml/badge.svg)](https://github.com/ramonloganjr/crimewatch/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-0A44BD?style=flat-square)](LICENSE)
 [![Node.js](https://img.shields.io/badge/node-%E2%89%A5%2022.23-5FA04E?style=flat-square&logo=nodedotjs&logoColor=white)](package.json)
+[![MCP server](https://img.shields.io/badge/MCP-server-274FD8?style=flat-square)](#api-and-mcp-server)
 [![WCAG 2.2 AA](https://img.shields.io/badge/WCAG-2.2%20AA-0A44BD?style=flat-square)](#accessibility-performance-and-security)
 [![Lighthouse](https://img.shields.io/badge/Lighthouse-100%20%C2%B7%20100%20%C2%B7%20100%20%C2%B7%20100-F44B21?style=flat-square&logo=lighthouse&logoColor=white)](#accessibility-performance-and-security)
 [![Languages](https://img.shields.io/badge/languages-English%20%C2%B7%20Filipino-0C1B33?style=flat-square)](#internationalisation)
@@ -52,6 +53,7 @@
 - [Project structure](#project-structure)
 - [Configuration and deployment](#configuration-and-deployment)
 - [Open data](#open-data)
+- [API and MCP server](#api-and-mcp-server)
 - [Contributing](#contributing)
 - [Licences and acknowledgements](#licences-and-acknowledgements)
 
@@ -65,7 +67,7 @@ It is a static site: fast on slow connections, installable, readable offline, an
 |---|---|
 | **Data** | 19 registered source tables (PSA OpenSTAT, World Bank, OCHA), 3 curated tiers for 2025–2026, 40 indicators, 5,779 published observations |
 | **Coverage** | National, 18 regions, and 1,725 provinces, cities and municipalities (population only below the region) |
-| **Site** | 3,518 static pages in English and Filipino |
+| **Site** | 3,520 static pages in English and Filipino, a REST API and an MCP server |
 | **Principles** | Official sources only · missing is never zero · rates, not counts, on maps · no rankings or labels for places |
 
 ## Features
@@ -77,7 +79,8 @@ It is a static site: fast on slow connections, installable, readable offline, an
 | **National** | Headline figures; crime by type as a zoomable treemap and a stacked area; violence; clearance and solution efficiency; public safety; drugs; justice and jails. |
 | **Latest figures** | Official 2025 releases, provisional PNP statements with a monthly calendar, SWS victimization surveys and independent monitoring, each in its own clearly labelled tier. |
 | **Regions and places** | 18 region pages with trends and a "compared with other regions" view; 1,725 place pages with census population, and place search. |
-| **Open data** | Static JSON/CSV API under `/data/v1/`, per-dataset provenance with SHA-256 hashes, and a full data quality report. |
+| **Open data** | Static JSON/CSV files under `/data/v1/`, per-dataset provenance with SHA-256 hashes, and a full data quality report. |
+| **API and MCP** | A read-only REST API (`/api/v1`) and an MCP server (`/mcp`) for AI assistants, both public, rate-limited and documented at `/developers/`, answering from the same files. |
 | **Trust** | Every chart names its measure, source, period, coverage, update dates and method; every figure links to the official table. |
 
 ## Technology stack
@@ -109,13 +112,16 @@ flowchart LR
   C["data/curated/*.json<br/>2025–2026 tiers, every figure cited"] --> B
   B --> API[("public/data/v1/<br/>JSON · CSV · quality report")]
   B --> GEN[("src/generated/<br/>build bundle")]
-  GEN --> A["Astro build<br/>3,518 static pages<br/>+ React islands"]
+  GEN --> A["Astro build<br/>3,520 static pages<br/>+ React islands"]
   API --> A
   A --> V["Vercel<br/>static hosting"]
+  API --> F["api/v1.ts · api/mcp.ts<br/>Vercel functions:<br/>REST API and MCP server"]
+  F --> V
 ```
 
 - **Static first.** Every page is complete HTML. JavaScript loads only for islands (`client:load` for the dashboard, `client:visible` for charts), so pages stay light on slow connections.
 - **Reproducible data.** Nothing in `public/data`, `public/geo` or `src/generated` is committed: it is rebuilt from the archived sources in `data/raw` on every build, offline and deterministically.
+- **One dataset, three interfaces.** The site, the REST API and the MCP server all read the files in `/data/v1/`; the API and the MCP tools share one query module (`api/_lib/query.ts`), so they always return the same figures.
 - **One source of truth per concern.** Indicators, crime classification, regions and changes in method live in `data/registry`; chart colours in `src/lib/viz.ts`; statistics in `src/lib/stats.ts`; brand constants in `src/lib/brand.ts`; the disclaimer version in `src/lib/disclaimer.ts`.
 
 ## Data sources and integrity
@@ -177,7 +183,7 @@ English and Filipino are equals: every page exists under `/` and `/fil/`, from o
 | **Accessibility** | WCAG 2.2 AA, checked with axe-core at 1280, 768 and 360 px on every page type and every chart view; keyboard-operable maps and charts; a table for every chart; reduced-motion support |
 | **Performance** | Lighthouse 100 in performance, accessibility, best practices and SEO on mobile with simulated slow 4G (three runs each on the home page, dashboard and a region page); LCP about 1 s, CLS 0; fonts self-hosted and preloaded; islands load no data before consent |
 | **Offline** | Installable PWA; core pages, the dashboard data and the map are cached on the first visit |
-| **Security** | Static output only; Content-Security-Policy, HSTS, `X-Frame-Options: DENY`, `nosniff`, strict referrer and permissions policies (`vercel.json`); every outside link opens with `rel="noopener noreferrer"` |
+| **Security** | Static pages; two read-only functions for the API and MCP server with strict input validation, per-client rate limits, body size limits and no stack traces in errors; Content-Security-Policy, HSTS, `X-Frame-Options: DENY`, `nosniff`, strict referrer and permissions policies (`vercel.json`); every outside link opens with `rel="noopener noreferrer"` |
 | **Privacy** | No accounts, cookies, analytics or third-party requests; nothing about visitors is collected |
 
 ## Getting started
@@ -209,7 +215,7 @@ npm run dev        # builds the data from data/raw, then serves http://localhost
 
 | Command | Suite |
 |---|---|
-| `npm test` | Unit and regression tests (Vitest): PX parser, transforms, validation rules, hand-checked published values, chart statistics and data, translations, disclaimer governance |
+| `npm test` | Unit and regression tests (Vitest): PX parser, transforms, validation rules, hand-checked published values, chart statistics and data, translations, disclaimer governance, and the REST API and MCP server (same figures as the files, validation, errors, limits, a real MCP client) |
 | `npm run audit:site` | Every built page: broken links and anchors, blank pages, unrendered values, ARIA references, language markup, metadata, and data files against the manifest |
 | `npm run test:e2e` | Browser tests (Playwright): every page type, islands, loading and error states, linked charts, the consent gate |
 | `npm run test:a11y` | axe-core WCAG 2.2 AA and layout at three widths, with every chart view drawn |
@@ -233,6 +239,10 @@ scripts/
   build-data.ts        parse, validate, reconcile, derive, publish
   lib/, transforms/    PX parser, validation, per-table transforms
   audit-site.ts        built-site audit
+api/
+  v1.ts                REST API (/api/v1/…)
+  mcp.ts               MCP server (/mcp), Streamable HTTP, stateless
+  _lib/                shared queries, input schemas, data loader, HTTP and rate limits
 src/
   pages/               routes in English, and pages/fil/ in Filipino
   layouts/Base.astro   document shell, metadata, consent check
@@ -254,9 +264,10 @@ docs/BLUEPRINT.md      development blueprint
 | Variable | Purpose |
 |---|---|
 | `SITE_URL` | Canonical URL for the sitemap, canonical links and Open Graph tags (default `https://crimewatch.bettergov.ph`) |
+| `CRIMEWATCH_DATA_DIR` | API and MCP only: read the published files from a folder (for tests and local runs) instead of fetching them from `SITE_URL` |
 | `PUBLIC_REPO_URL` | Repository URL for the footer's GitHub link and the "report an error" link (default in `src/lib/brand.ts`) |
 
-The output is plain static files and can be deployed to any static host. `vercel.json` sets the build command, output directory, trailing slashes, security headers and cache rules. A full build takes about a minute.
+The pages are plain static files and can be deployed to any static host; the API and MCP server are two Vercel functions in `api/`. `vercel.json` sets the build command, output directory, trailing-slash redirects (which leave `/api` and `/mcp` alone), the `/mcp` and `/api/v1/…` rewrites, security headers and cache rules. A full build takes about a minute.
 
 ## Open data
 
@@ -266,6 +277,30 @@ All published figures are available without the site:
 - `/data/v1/datasets/*.csv` and `*.json`: one file per source table
 - `/data/v1/curated/*.csv`: the 2025–2026 tiers
 - `/data/v1/manifest.json` and `quality.json`: what was published, and every data quality finding
+
+## API and MCP server
+
+Full reference, client setup and examples: [`/developers/`](https://crimewatch.bettergov.ph/developers/) · [OpenAPI 3.1](https://crimewatch.bettergov.ph/openapi.json) · [llms.txt](https://crimewatch.bettergov.ph/llms.txt).
+
+**REST API**, `https://crimewatch.bettergov.ph/api/v1/`: read-only, no key, JSON or CSV. Endpoints: `indicators`, `indicators/{id}`, `regions`, `observations`, `trend`, `compare`, `places`, `datasets`, `datasets/{id}`, `quality`, `provisional`, `health`.
+
+```bash
+curl "https://crimewatch.bettergov.ph/api/v1/trend?indicator=poi_index_rate&geo=central-visayas"
+```
+
+**MCP server**, `https://crimewatch.bettergov.ph/mcp`: Streamable HTTP, stateless, no sign-in. Ten read-only tools (`list_indicators`, `get_indicator`, `list_regions`, `get_observations`, `get_trend`, `compare_regions`, `search_places`, `get_sources`, `get_quality_issues`, `get_provisional_figures`), three resources and one prompt. The server's instructions carry the reading notes (recorded crime is not all crime, compare rates, missing is not zero, no comparisons across changes in method, no rankings).
+
+```bash
+claude mcp add --transport http crimewatch https://crimewatch.bettergov.ph/mcp
+```
+
+| | REST API | MCP server | Static files |
+|---|---|---|---|
+| Limit per client | 120 requests a minute | 60 requests a minute | none |
+| Caching | 1 h at the edge, `ETag` / `304` | none | 1 h, offline in the PWA |
+| Errors | `{ error: { code, message, details } }` | JSON-RPC | — |
+
+Every response carries the attribution, licence and disclaimer. Inputs are validated against strict schemas shared by both interfaces (`api/_lib/schemas.ts`); unknown parameters are refused. `/api/v1` is stable: additions only, and a breaking change would get `/api/v2`. The static files are unchanged.
 
 ## Contributing
 

@@ -55,7 +55,8 @@ export default defineConfig({
         navigateFallback: null,
         runtimeCaching: [
           {
-            urlPattern: ({ request }) => request.mode === 'navigate',
+            // Pages only: the live API and MCP endpoints are never cached by the service worker.
+            urlPattern: ({ request, url }) => request.mode === 'navigate' && !/^\/(api|mcp)(\/|$)/.test(url.pathname),
             handler: 'NetworkFirst',
             options: {
               cacheName: 'pages',

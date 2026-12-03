@@ -1,0 +1,19 @@
+---
+/**
+ * A block of code or a command, on the navy ink colour (white text, 15:1).
+ * Long lines wrap (indentation is kept), so nothing scrolls sideways on a
+ * phone; a tall block scrolls and takes keyboard focus so it can be scrolled
+ * without a mouse. Code is never translated.
+ */
+interface Props {
+  code: string;
+  /** What the block is, e.g. a file name or "Request". */
+  label?: string;
+  class?: string;
+}
+const { code, label, class: className = '' } = Astro.props;
+---
+<figure class:list={['m-0 min-w-0', className]} data-code-block>
+  {label && <figcaption class="mb-1.5 font-mono-ed text-[11px] uppercase tracking-[0.12em] text-ed-ink-3">{label}</figcaption>}
+  <pre tabindex="0" class="m-0 overflow-auto whitespace-pre-wrap bg-ed-navy-ink p-4 font-mono-ed text-[13px] leading-relaxed text-white [overflow-wrap:anywhere] max-md:text-[12px]" lang="en" translate="no"><code>{code.trim()}</code></pre>
+</figure>
