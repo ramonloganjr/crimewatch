@@ -267,7 +267,7 @@
       "measure": "recorded-incidents",
       "group": "public-safety",
       "description": "Reckless imprudence resulting in homicide, physical injury or damage to property, from vehicular and other causes.",
-      "datasets": ["psy-17-2"],
+      "datasets": ["psy-17-2", "psy-17-1"],
       "mappable": false,
       "breakdowns": true
     },
@@ -456,7 +456,7 @@
       "formula": "all_incidents ÷ mid-year population × 100,000",
       "description": "All PNP-recorded incidents, including road-crash cases, per 100,000 residents in a year. Computed by this platform.",
       "caveat": "Includes road-crash (reckless imprudence) cases, which are not intentional crimes.",
-      "datasets": ["psy-17-4", "census-population"],
+      "datasets": ["psy-17-4", "psy-17-1", "census-population"],
       "mappable": true
     },
     {

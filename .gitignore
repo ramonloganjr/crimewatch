@@ -6,6 +6,8 @@ dist/
 .astro/
 .vercel/
 dev-dist/
+dist-hf/
+dist-hf.staging/
 
 # generated from data/raw by `npm run data:build` — reproducible, not committed
 public/data/

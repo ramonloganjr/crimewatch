@@ -207,6 +207,7 @@ npm run dev        # builds the data from data/raw, then serves http://localhost
 | `npm run data:build` | Parse, validate, reconcile, derive and publish the data |
 | `npm run data:ingest` | Download every registered dataset again (unchanged sources produce no diff) |
 | `npm run data:refresh` | Ingest, then build the data |
+| `npm run data:hf` | Build the Hugging Face dataset (Parquet, CSV, dataset card) into `dist-hf/`; see [docs/DATASET.md](docs/DATASET.md) |
 | `npm run i18n:sync` | After changing English text: update the Filipino files, client catalogue and review checklist |
 | `npm run icons` | Regenerate favicons, app icons and sharing images from the brand artwork |
 | `npm run check` | Type-check pages, islands and scripts (`astro check`) |
@@ -237,6 +238,7 @@ data/
 scripts/
   ingest.ts            download and archive
   build-data.ts        parse, validate, reconcile, derive, publish
+  build-hf-dataset.ts  Hugging Face dataset; hf/ holds its schema, builder and card
   lib/, transforms/    PX parser, validation, per-table transforms
   audit-site.ts        built-site audit
 api/
@@ -257,6 +259,7 @@ src/
   styles/global.css    design tokens and base styles
 tests/                 unit (Vitest), e2e/, a11y/ and visual/ (Playwright)
 docs/BLUEPRINT.md      development blueprint
+docs/DATASET.md        Hugging Face dataset: build, checks, releases
 ```
 
 ## Configuration and deployment
@@ -277,6 +280,8 @@ All published figures are available without the site:
 - `/data/v1/datasets/*.csv` and `*.json`: one file per source table
 - `/data/v1/curated/*.csv`: the 2025–2026 tiers
 - `/data/v1/manifest.json` and `quality.json`: what was published, and every data quality finding
+
+The same data is packaged for [Hugging Face](https://huggingface.co/docs/hub/datasets) with `npm run data:hf`: seventeen keyed tables in Parquet and CSV (every figure in long format, with its indicator, geography, source dataset, status and flags), a Frictionless Data Package descriptor, checksums and a dataset card covering sources, methods, limitations and licensing. Every figure is checked against the published files before anything is written. See [docs/DATASET.md](docs/DATASET.md).
 
 ## API and MCP server
 

@@ -35,6 +35,10 @@ jobs:
       - name: Unit and regression tests
         run: npm test
 
+      # The Hugging Face dataset: every table checked, written and read back.
+      - name: Build and validate the Hugging Face dataset
+        run: npm run data:hf
+
       - name: Type check
         run: npx astro check
 
