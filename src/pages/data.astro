@@ -121,6 +121,7 @@ const schema: [string, string][] = [
               <dt class="font-mono-ed text-[11px] uppercase tracking-[0.12em] text-ed-ink-3">{t('common.source')}</dt><dd class="m-0 text-ed-ink-2" lang="en">{d.sourceLine}</dd>
               <dt class="font-mono-ed text-[11px] uppercase tracking-[0.12em] text-ed-ink-3">{t('data.ds.coverage')}</dt><dd class="m-0 text-ed-ink-2">{coverage(d.geography)}; {d.periods.length ? `${d.periods[0]}–${d.periods.at(-1)}` : t('data.ds.notTimeBased')}</dd>
               <dt class="font-mono-ed text-[11px] uppercase tracking-[0.12em] text-ed-ink-3">{t('data.ds.updated')}</dt><dd class="m-0 text-ed-ink-2">{formatDate(d.sourceLastUpdated, lang)}</dd>
+              {d.sourceNextUpdate && <><dt class="font-mono-ed text-[11px] uppercase tracking-[0.12em] text-ed-ink-3">{t('data.ds.next')}</dt><dd class="m-0 text-ed-ink-2">{formatDate(d.sourceNextUpdate, lang)}</dd></>}
               <dt class="font-mono-ed text-[11px] uppercase tracking-[0.12em] text-ed-ink-3">{t('data.ds.retrieved')}</dt><dd class="m-0 text-ed-ink-2">{formatDate(d.retrievedAt, lang)}</dd>
               <dt class="font-mono-ed text-[11px] uppercase tracking-[0.12em] text-ed-ink-3">{t('data.ds.units')}</dt><dd class="m-0 text-ed-ink-2" lang="en">{d.units}</dd>
               <dt class="font-mono-ed text-[11px] uppercase tracking-[0.12em] text-ed-ink-3">{t('data.ds.sha')}</dt><dd class="m-0 break-all font-mono-ed text-[12px] text-ed-ink-3">{d.sha256}</dd>

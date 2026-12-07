@@ -83,6 +83,8 @@ export interface Dataset {
   sha256?: string;
   sourceLine?: string;
   sourceLastUpdated?: string | null;
+  /** The next update the source has scheduled, from its own metadata; null when it gives none. */
+  sourceNextUpdate?: string | null;
   periods?: string[];
   observations?: number;
 }

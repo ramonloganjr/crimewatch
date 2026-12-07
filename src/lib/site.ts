@@ -7,7 +7,7 @@ import siteJson from '../generated/site.json';
 import placesJson from '../generated/places.json';
 import type { Breakdown, DatasetMeta, Indicator, Observation, Place, QaIssue, Region } from './types';
 import { breakdownKey, localizedData, t, type FilFields, type Lang } from '../i18n';
-import type { CrossCheck, DahasFile, PnpFile, SwsFile } from '../../scripts/lib/curated';
+import type { CrossCheck, DahasFile, PdeaFile, PnpFile, SwsFile } from '../../scripts/lib/curated';
 
 interface Source {
   id: string;
@@ -70,6 +70,7 @@ interface SiteData {
     pnp: PnpFile;
     sws: SwsFile;
     dahas: DahasFile;
+    pdea: PdeaFile;
     crossChecks: CrossCheck[];
   };
 }

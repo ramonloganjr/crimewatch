@@ -2140,8 +2140,8 @@
       "note": "statistical"
     },
     "data.dl.curatedNote": {
-      "en": "PNP statements, SWS surveys and Dahas counts with sources and validation flags. CSVs on the Latest figures page.",
-      "fil": "Mga pahayag ng PNP, sarbey ng SWS at bilang ng Dahas, kasama ang mga pinagmulan at flag ng pagsusuri. Nasa pahina ng Pinakabagong datos ang mga CSV.",
+      "en": "PNP and PDEA statements, SWS surveys and Dahas counts with sources and validation flags. CSVs on the Latest figures page.",
+      "fil": "Mga pahayag ng PNP at PDEA, sarbey ng SWS at bilang ng Dahas, kasama ang mga pinagmulan at flag ng pagsusuri. Nasa pahina ng Pinakabagong datos ang mga CSV.",
       "status": "translated",
       "note": "statistical"
     },
@@ -2175,6 +2175,11 @@
     "data.ds.updated": {
       "en": "Source updated",
       "fil": "Na-update ang pinagmulan",
+      "status": "translated"
+    },
+    "data.ds.next": {
+      "en": "Next update scheduled by source",
+      "fil": "Susunod na update na itinakda ng pinagmulan",
       "status": "translated"
     },
     "data.ds.retrieved": {
@@ -2608,6 +2613,26 @@
     "latest.dahas.more": {
       "en": "Details and earlier years",
       "fil": "Mga detalye at mga naunang taon",
+      "status": "translated"
+    },
+    "latest.pdea.flag": {
+      "en": "Provisional statement",
+      "fil": "Pansamantalang pahayag",
+      "status": "translated"
+    },
+    "latest.pdea.title": {
+      "en": "PDEA reported {arrests} people arrested in {ops} anti-drug operations in 2025",
+      "fil": "Iniulat ng PDEA na {arrests} katao ang inaresto sa {ops} operasyon laban sa droga noong 2025",
+      "status": "translated"
+    },
+    "latest.pdea.body": {
+      "en": "Year-end figures from PDEA, read in a news report; they are not yet in the official table above. PDEA's statement for 2024 differed from the yearbook figures published later by {opsDiff} for operations and {arrestsDiff} for arrests. PSA gives {date} as the next scheduled update of the table.",
+      "fil": "Mga numero ng PDEA sa pagtatapos ng taon, na binasa sa isang ulat ng balita; wala pa ang mga ito sa opisyal na talahanayan sa itaas. Ang pahayag ng PDEA para sa 2024 ay naiba nang {opsDiff} para sa mga operasyon at {arrestsDiff} para sa mga pag-aresto sa mga numero ng yearbook na inilathala kalaunan. {date} ang ibinibigay ng PSA bilang susunod na nakatakdang update ng talahanayan.",
+      "status": "translated"
+    },
+    "latest.pdea.more": {
+      "en": "2025 figures and how they compare",
+      "fil": "Mga numero ng 2025 at kung paano ito naihahambing",
       "status": "translated"
     },
     "jails.in": {
@@ -3550,6 +3575,11 @@
       "fil": "Pansamantalang pahayag na inihambing sa opisyal na yearbook",
       "status": "translated"
     },
+    "qa.pdea-vs-official": {
+      "en": "PDEA year-end statement compared with the official yearbook",
+      "fil": "Pahayag ng PDEA sa pagtatapos ng taon na inihambing sa opisyal na yearbook",
+      "status": "translated"
+    },
     "data.ld.name": {
       "en": "CrimeWatch open data",
       "fil": "Bukas na datos ng CrimeWatch",
@@ -3611,8 +3641,8 @@
       "status": "translated"
     },
     "lp.tiers.provisional": {
-      "en": "Figures announced at PNP press briefings, as reported by news outlets. Revised later; periods differ between briefings.",
-      "fil": "Mga numerong inihayag sa mga press briefing ng PNP, ayon sa ulat ng mga balita. Binabago pa sa kalaunan; nagkakaiba ang mga panahon sa bawat briefing.",
+      "en": "Figures announced by the PNP at press briefings and by PDEA after the year ends, as reported by news outlets. Revised later; periods differ between briefings.",
+      "fil": "Mga numerong inihayag ng PNP sa mga press briefing at ng PDEA pagkatapos ng taon, ayon sa ulat ng mga balita. Binabago pa sa kalaunan; nagkakaiba ang mga panahon sa bawat briefing.",
       "status": "translated"
     },
     "lp.tiers.survey": {
@@ -3626,8 +3656,8 @@
       "status": "translated"
     },
     "lp.tiers.pending": {
-      "en": "Official crime counts for 2025 by region and by crime type have not yet been published by PSA. Until they are, the provisional figures below are the most recent available.",
-      "fil": "Hindi pa inilalathala ng PSA ang opisyal na bilang ng krimen para sa 2025 ayon sa rehiyon at ayon sa uri ng krimen. Hangga't wala pa ang mga ito, ang mga pansamantalang numero sa ibaba ang pinakabagong makukuha.",
+      "en": "Official crime counts for 2025 by region and by crime type have not yet been published by PSA; its crime tables schedule their next updates between {from} and {to}. Until then, the provisional figures below are the most recent available.",
+      "fil": "Hindi pa inilalathala ng PSA ang opisyal na bilang ng krimen para sa 2025 ayon sa rehiyon at ayon sa uri ng krimen; nakatakda ang susunod na update ng mga talahanayan nito ng krimen sa pagitan ng {from} at {to}. Hangga't wala pa ang mga ito, ang mga pansamantalang numero sa ibaba ang pinakabagong makukuha.",
       "status": "translated"
     },
     "lp.keyPoints": {
@@ -3693,6 +3723,11 @@
     "lp.insight.dahas": {
       "en": "The Dahas Project counted {count} reported drug-related killings in 2025, against {prev} in 2024; {state} of the 2025 killings were attributed to state agents.",
       "fil": "Binilang ng Dahas Project ang {count} iniulat na pagpatay na may kaugnayan sa droga noong 2025, kumpara sa {prev} noong 2024; {state} sa mga pagpatay noong 2025 ang iniugnay sa mga ahente ng estado.",
+      "status": "translated"
+    },
+    "lp.insight.pdea": {
+      "en": "PDEA reported {arrests} people arrested in {ops} anti-drug operations in 2025, against {arrestsPrev} and {opsPrev} in its statement for 2024. These are provisional; PSA gives {date} as the next scheduled update of the official table.",
+      "fil": "Iniulat ng PDEA na {arrests} katao ang inaresto sa {ops} operasyon laban sa droga noong 2025, kumpara sa {arrestsPrev} at {opsPrev} sa pahayag nito para sa 2024. Pansamantala ang mga ito; {date} ang ibinibigay ng PSA bilang susunod na nakatakdang update ng opisyal na talahanayan.",
       "status": "translated"
     },
     "lp.jails.h": {
@@ -4000,6 +4035,71 @@
       "fil": "Binasa ang bawat numero sa naka-link na pahina; mga nakalimbag na numero lang ang itinatala. Hindi pa napatunayan at hindi ipinapakita ang buwanang numero para sa iba pang buwan ng 2026.",
       "status": "translated"
     },
+    "lp.pnp26.also": {
+      "en": "Also reported by {outlets}",
+      "fil": "Iniulat din ng {outlets}",
+      "status": "translated"
+    },
+    "lp.pnp26.reviewedH": {
+      "en": "Statements read but not recorded",
+      "fil": "Mga pahayag na binasa ngunit hindi itinala",
+      "status": "translated"
+    },
+    "lp.pnp26.reviewed": {
+      "en": "{outlet}, {date} ({period}): {reason}.",
+      "fil": "{outlet}, {date} ({period}): {reason}.",
+      "status": "translated"
+    },
+    "lp.reviewed.no-counts": {
+      "en": "a change in percent, without the counts behind it",
+      "fil": "pagbabago sa porsiyento lamang, nang walang mga bilang na pinagbatayan nito",
+      "status": "translated"
+    },
+    "lp.reviewed.all-crimes-no-counts": {
+      "en": "a change in percent for index and non-index crimes together, without the counts behind it (the focus-crime counts in the same report are recorded)",
+      "fil": "pagbabago sa porsiyento para sa index at non-index crimes nang magkasama, nang walang mga bilang na pinagbatayan nito (itinala ang mga bilang ng focus crimes sa parehong ulat)",
+      "status": "translated"
+    },
+    "lp.reviewed.approximate-counts": {
+      "en": "counts given only as rough bounds",
+      "fil": "mga bilang na ibinigay lamang bilang tinatayang hangganan",
+      "status": "translated"
+    },
+    "lp.pdea.h": {
+      "en": "Drug enforcement in 2025, as stated by PDEA",
+      "fil": "Pagpapatupad ng batas laban sa droga noong 2025, ayon sa pahayag ng PDEA",
+      "status": "translated"
+    },
+    "lp.pdea.tableLabel": {
+      "en": "Anti-drug operations and arrests, 2024 and 2025",
+      "fil": "Mga operasyon at pag-aresto laban sa droga, 2024 at 2025",
+      "status": "translated"
+    },
+    "lp.pdea.caption": {
+      "en": "Anti-drug operations and persons arrested, 2024 and 2025, as stated by PDEA, with the official 2024 yearbook figure for comparison",
+      "fil": "Mga operasyon laban sa droga at mga inarestong tao, 2024 at 2025, ayon sa pahayag ng PDEA, kasama ang opisyal na numero ng yearbook para sa 2024 bilang paghahambing",
+      "status": "translated"
+    },
+    "lp.pdea.col.measure": {
+      "en": "Measure",
+      "fil": "Sukatan",
+      "status": "translated"
+    },
+    "lp.pdea.howTag": {
+      "en": "How close year-end statements come",
+      "fil": "Gaano kalapit ang mga pahayag sa pagtatapos ng taon",
+      "status": "translated"
+    },
+    "lp.pdea.howBody": {
+      "en": "PDEA's year-end statement for 2024 put operations at {ops} and arrests at {arrests}; the yearbook, published later, has {opsOfficial} and {arrestsOfficial}. PSA gives {date} as the next scheduled update of the yearbook table. Until the official 2025 figures appear, compare the 2025 statement with the 2024 statement, not with the yearbook.",
+      "fil": "Sa pahayag ng PDEA sa pagtatapos ng 2024, {ops} ang mga operasyon at {arrests} ang mga pag-aresto; {opsOfficial} at {arrestsOfficial} naman ang nasa yearbook, na inilathala kalaunan. {date} ang ibinibigay ng PSA bilang susunod na nakatakdang update ng talahanayan ng yearbook. Hangga't wala pa ang opisyal na numero para sa 2025, ihambing ang pahayag para sa 2025 sa pahayag para sa 2024, hindi sa yearbook.",
+      "status": "translated"
+    },
+    "lp.pdea.series": {
+      "en": "Anti-drug operations and arrests, 2013–2024 (official)",
+      "fil": "Mga operasyon at pag-aresto laban sa droga, 2013–2024 (opisyal)",
+      "status": "translated"
+    },
     "lp.sws.h": {
       "en": "Victimization and fear of crime: SWS surveys",
       "fil": "Pagiging biktima at takot sa krimen: mga sarbey ng SWS",
@@ -4126,8 +4226,8 @@
       "status": "translated"
     },
     "lp.pending.3": {
-      "en": "PDEA anti-drug operations and arrests for 2025 in an official table (2013–2024 are on the <a href=\"{national}\">national page</a>).",
-      "fil": "Mga operasyon at pag-aresto ng PDEA laban sa droga para sa 2025 sa isang opisyal na talahanayan (nasa <a href=\"{national}\">pambansang pahina</a> ang 2013–2024).",
+      "en": "PDEA anti-drug operations and arrests for 2025 in an official table. PDEA's provisional year-end figures are <a href=\"{pdea}\">shown above</a>; 2013–2024 are on the <a href=\"{national}\">national page</a>.",
+      "fil": "Mga operasyon at pag-aresto ng PDEA laban sa droga para sa 2025 sa isang opisyal na talahanayan. Ang pansamantalang numero ng PDEA sa pagtatapos ng taon ay <a href=\"{pdea}\">nasa itaas</a>; nasa <a href=\"{national}\">pambansang pahina</a> ang 2013–2024.",
       "status": "translated"
     },
     "lp.pending.outro": {
@@ -4138,6 +4238,11 @@
     "lp.dl.pnp": {
       "en": "PNP statements (CSV)",
       "fil": "Mga pahayag ng PNP (CSV)",
+      "status": "translated"
+    },
+    "lp.dl.pdea": {
+      "en": "PDEA statements (CSV)",
+      "fil": "Mga pahayag ng PDEA (CSV)",
       "status": "translated"
     },
     "lp.dl.sws": {
@@ -4235,6 +4340,11 @@
       "fil": "Para sa {period}, {provisional} ang ibinibigay ng isang pahayag ng PNP ({measure}); {official} naman ang sa opisyal na yearbook ({diff}%). Maaaring magkaiba ang mga numero dahil gumagamit ang yearbook ng mga rekord hanggang sa isang takdang petsa, habang maaaring kasama sa mas huling pahayag ang mga kasong naitala pagkatapos noon.",
       "status": "translated"
     },
+    "qa.msg.pdea-vs-official": {
+      "en": "For {period}, PDEA's year-end statement gives {provisional} ({measure}); the official yearbook gives {official} ({diff}%). Figures can differ because the yearbook uses records as of a cut-off date, while a later statement may include cases recorded afterwards.",
+      "fil": "Para sa {period}, {provisional} ang ibinibigay ng pahayag ng PDEA sa pagtatapos ng taon ({measure}); {official} naman ang sa opisyal na yearbook ({diff}%). Maaaring magkaiba ang mga numero dahil gumagamit ang yearbook ng mga rekord hanggang sa isang takdang petsa, habang maaaring kasama sa mas huling pahayag ang mga kasong naitala pagkatapos noon.",
+      "status": "translated"
+    },
     "qa.measure.total": {
       "en": "focus crimes",
       "fil": "focus crimes",
@@ -4278,6 +4388,16 @@
     "qa.measure.carnapping-mc": {
       "en": "carnapping of motorcycles",
       "fil": "carnapping ng mga motorsiklo",
+      "status": "translated"
+    },
+    "qa.measure.drug_operations": {
+      "en": "anti-drug operations",
+      "fil": "mga operasyon laban sa droga",
+      "status": "translated"
+    },
+    "qa.measure.drug_arrests": {
+      "en": "persons arrested for drug offenses",
+      "fil": "mga inarestong tao dahil sa mga paglabag kaugnay ng droga",
       "status": "translated"
     },
     "pwa.name": {

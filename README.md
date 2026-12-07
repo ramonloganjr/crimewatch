@@ -77,7 +77,7 @@ It is a static site: fast on slow connections, installable, readable offline, an
 | **Homepage map** | The crime map up front: index crime, murder or all-incident rates by region for any published year, the national figure, region details and a link that opens the same view in the dashboard. |
 | **Dashboard** | One row of filters (indicator, year, comparison year) driving linked views: choropleth with region drill-down, change between two years, spread across regions, population–count–rate bubbles, and lines, heatmap or ridgeline over time. Shareable URLs; CSV and JSON export of exactly what is shown. |
 | **National** | Headline figures; crime by type as a zoomable treemap and a stacked area; violence; clearance and solution efficiency; public safety; drugs; justice and jails. |
-| **Latest figures** | Official 2025 releases, provisional PNP statements with a monthly calendar, SWS victimization surveys and independent monitoring, each in its own clearly labelled tier. |
+| **Latest figures** | Official 2025 releases, provisional PNP statements with a monthly calendar, PDEA's provisional 2025 year-end figures, SWS victimization surveys and independent monitoring, each in its own clearly labelled tier. |
 | **Regions and places** | 18 region pages with trends and a "compared with other regions" view; 1,725 place pages with census population, and place search. |
 | **Open data** | Static JSON/CSV files under `/data/v1/`, per-dataset provenance with SHA-256 hashes, and a full data quality report. |
 | **API and MCP** | A read-only REST API (`/api/v1`) and an MCP server (`/mcp`) for AI assistants, both public, rate-limited and documented at `/developers/`, answering from the same files. |
@@ -131,7 +131,7 @@ flowchart LR
 | Philippine Statistics Authority (OpenSTAT) | PNP CIRAS, PDEA, CHR, BJMP, DBM, PSA surveys and census | Recorded crime, crime by type, clearance and solution efficiency, kidnapping, human rights cases, violence against women and children, drug operations, jails, justice budget, SDG 16 indicators, population |
 | World Bank | UNODC | Intentional homicide rate, for international context |
 | OCHA (COD-AB) | NAMRIA and PSA | Regional boundaries |
-| Curated tiers | PNP statements, SWS, Dahas Project (UP TWSC) | Provisional 2025–2026 figures, victimization surveys, independent monitoring, never merged with official statistics |
+| Curated tiers | PNP and PDEA statements, SWS, Dahas Project (UP TWSC) | Provisional 2025–2026 figures, victimization surveys, independent monitoring, never merged with official statistics |
 
 Rules enforced on every build:
 

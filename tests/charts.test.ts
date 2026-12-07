@@ -75,12 +75,15 @@ describe.skipIf(!built)('calendar of provisional PNP figures', async () => {
     expect(values('2025-12')).toEqual([2687]);
     expect(values('2026-02')).toEqual([2269]);
     expect(values('2026-07')).toEqual([2209]);
+    expect(values('2025-08')).toEqual([3584]);
+    expect(values('2026-08')).toEqual([2087]);
     expect(values('2026-09')).toEqual([2063]);
     // Two reports disagree on January 2026: both are kept.
     expect(values('2026-01')).toEqual([2449, 2581]);
     // February 2025 was compared with, but its count was not printed.
     expect(months.has('2025-02')).toBe(false);
-    expect(months.size).toBe(8);
+    // Crime-type figures (August and September 2026) are not totals and are not placed.
+    expect(months.size).toBe(10);
   });
 
   it('every figure comes from a record and its source', () => {

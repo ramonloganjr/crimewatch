@@ -17,6 +17,8 @@ export interface PxFile {
   units: string;
   source: string;
   lastUpdated: string | null;
+  /** When the publisher says the table will next be updated (NEXT-UPDATE), if stated. */
+  nextUpdate: string | null;
   /** Notes as plain text (PX uses '#' for line breaks; HTML tags removed). */
   notes: string;
   /** Variable names in data order: stub variables first, then heading. */
@@ -149,6 +151,7 @@ export function parsePx(text: string): PxFile {
       .filter(Boolean)
       .join('; '),
     lastUpdated: get('LAST-UPDATED') || null,
+    nextUpdate: get('NEXT-UPDATE') || null,
     notes: cleanNotes(rawNotes),
     variables,
     values,

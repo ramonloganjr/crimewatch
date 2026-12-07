@@ -12,17 +12,27 @@ import StatTile from '../ui/StatTile.astro';
 import SourceNote from '../ui/SourceNote.astro';
 import ArrowLink from '../ui/ArrowLink.astro';
 import TrendChart from '../islands/TrendChart.tsx';
-import { curated, series } from '../../lib/site';
+import { curated, dataset, series } from '../../lib/site';
+import { formatDate } from '../../lib/format';
 import { SERIES_COLORS } from '../../lib/charts';
 import { getI18n } from '../../i18n';
 
 interface Props {
-  part: 'justice' | 'dahas';
+  part: 'justice' | 'dahas' | 'pdea';
 }
 const { part } = Astro.props;
-const { lang, t } = getI18n(Astro.currentLocale);
+const { lang, t, path } = getI18n(Astro.currentLocale);
 const budgetBn = series('cjs_budget', 'PH').map(o => ({ p: o.p, v: o.v === null ? null : Math.round(o.v / 100_000) / 10, s: o.s }));
 const d = curated.dahas.years.find(y => y.year === '2025');
+// PDEA's provisional 2025 statement, and how its 2024 statement compared with the yearbook.
+const pdea2025 = (i: string) => curated.pdea.records.find(r => r.indicator === i && r.period.start === '2025-01-01' && r.period.end === '2025-12-31');
+const pdeaOps = pdea2025('drug_operations');
+const pdeaArrests = pdea2025('drug_arrests');
+const pdeaDiff = (i: string) => {
+  const c = curated.crossChecks.find(x => x.collection === 'pdea-statements' && x.measure === i && x.period === '2024');
+  return c ? `${c.differencePct > 0 ? '+' : c.differencePct < 0 ? '−' : '±'}${Math.abs(c.differencePct).toFixed(2)}%` : '—';
+};
+const drugNext = dataset('psy-17-16')?.sourceNextUpdate ?? null;
 ---
 {part === 'justice' && (
   <Container class="mt-16 max-md:mt-10">
@@ -59,5 +69,13 @@ const d = curated.dahas.years.find(y => y.year === '2025');
     <p class="mt-3 font-serif-ed text-[18px] font-semibold leading-snug text-ed-ink">{t('latest.dahas.title', { count: d.killings.toLocaleString('en-PH') })}</p>
     <p class="mt-2 max-w-measure font-sans-ed text-[14px] leading-relaxed text-ed-ink-2">{t('latest.dahas.body', { state: d.byStateAgents?.toLocaleString('en-PH') ?? '—' })}</p>
     <div class="mt-3"><ArrowLink href="/latest/#independent">{t('latest.dahas.more')}</ArrowLink></div>
+  </div>
+)}
+{part === 'pdea' && pdeaOps && pdeaArrests && drugNext && (
+  <div class="mt-8 border border-ed-rule p-6 max-md:p-5">
+    <Flag variant="outline">{t('latest.pdea.flag')}</Flag>
+    <p class="mt-3 font-serif-ed text-[18px] font-semibold leading-snug text-ed-ink">{t('latest.pdea.title', { arrests: pdeaArrests.value.toLocaleString('en-PH'), ops: pdeaOps.value.toLocaleString('en-PH') })}</p>
+    <p class="mt-2 max-w-measure font-sans-ed text-[14px] leading-relaxed text-ed-ink-2">{t('latest.pdea.body', { opsDiff: pdeaDiff('drug_operations'), arrestsDiff: pdeaDiff('drug_arrests'), date: formatDate(drugNext, lang) })}</p>
+    <div class="mt-3"><ArrowLink href={path('/latest/#pdea')}>{t('latest.pdea.more')}</ArrowLink></div>
   </div>
 )}

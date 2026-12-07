@@ -31,14 +31,55 @@ export interface PnpRecord {
   statedChangePct: number | null;
   efficiency?: { clearancePct?: number; solutionPct?: number; regionsWithDecrease?: number };
   source: string;
+  /** Other reports that print the same figures for the same period (corroboration, never a second record). */
+  alsoReportedBy?: string[];
   /** Added by the build. */
   computedChangePct?: number | null;
   flags?: string[];
 }
 
+/** A statement that was read and deliberately not recorded, with the reason, so it is not re-added later. */
+export interface ReviewedStatement {
+  url: string;
+  outlet: string;
+  published: string;
+  period: Period;
+  /** no-counts: a percentage without counts; all-crimes-no-counts: the same, for index and non-index crimes together; approximate-counts: only rough bounds. */
+  reason: 'no-counts' | 'all-crimes-no-counts' | 'approximate-counts';
+  note: string;
+}
+
 export interface PnpFile {
   dataset: { id: string; title: string; tier: string; publisher: string; definition: string; caveats: string[] };
   records: PnpRecord[];
+  sources: Record<string, CuratedSource>;
+  reviewed?: ReviewedStatement[];
+}
+
+/** The PNP's eight focus crimes, with the ids the official breakdowns use. */
+export const FOCUS_TYPES = ['murder', 'homicide', 'physical-injury', 'rape', 'robbery', 'theft', 'carnapping-mv', 'carnapping-mc'] as const;
+
+/** Official series that PDEA year-end statements give provisional figures for (PSY Table 17.16). */
+export const PDEA_INDICATORS = ['drug_operations', 'drug_arrests'] as const;
+
+export interface PdeaRecord {
+  id: string;
+  indicator: (typeof PDEA_INDICATORS)[number];
+  period: Period;
+  value: number;
+  comparison: { period: Period; value: number | null };
+  statedChangePct: number | null;
+  source: string;
+  /** The earlier statement the comparison figure first appeared in, where it was read there too. */
+  comparisonSource?: string;
+  /** Added by the build. */
+  computedChangePct?: number | null;
+  flags?: string[];
+}
+
+export interface PdeaFile {
+  dataset: { id: string; title: string; tier: string; publisher: string; definition: string; caveats: string[] };
+  records: PdeaRecord[];
   sources: Record<string, CuratedSource>;
 }
 
@@ -69,6 +110,8 @@ export interface DahasFile {
 }
 
 export interface CrossCheck {
+  /** Which provisional collection the figure comes from. */
+  collection: 'pnp-statements' | 'pdea-statements';
   measure: string;
   period: string;
   provisional: number;
@@ -107,6 +150,20 @@ export function checkSources(dataset: string, sources: Record<string, CuratedSou
 
 const pct = (a: number, b: number) => Math.round(((a - b) / b) * 10000) / 100;
 const samePeriod = (a: Period, b: Period) => a.start === b.start && a.end === b.end && a.start !== null;
+/** Every report a record's figures were read in. */
+const reportsOf = (r: Pick<PnpRecord, 'source' | 'alsoReportedBy'>) => [r.source, ...(r.alsoReportedBy ?? [])];
+const periodOk = (p: Period) => !!p.start && !!p.end && ISO.test(p.start) && ISO.test(p.end) && p.start <= p.end;
+
+/** Statements read and not recorded: each needs a link, a date and a reason. */
+export function checkReviewed(dataset: string, reviewed: ReviewedStatement[] = []): QaIssue[] {
+  const out: QaIssue[] = [];
+  for (const r of reviewed) {
+    if (!/^https:\/\//.test(r.url)) out.push(issue('curated-source-url', 'error', dataset, `Reviewed statement ${r.url} needs an https URL.`));
+    if (!ISO.test(r.published)) out.push(issue('curated-source-date', 'error', dataset, `Reviewed statement ${r.url} needs an ISO publication date.`));
+    if (!['no-counts', 'all-crimes-no-counts', 'approximate-counts'].includes(r.reason)) out.push(issue('curated-field', 'error', dataset, `Reviewed statement ${r.url}: unknown reason ${r.reason}.`));
+  }
+  return out;
+}
 
 /**
  * Validate provisional PNP statements. Never changes a value: adds the
@@ -114,12 +171,17 @@ const samePeriod = (a: Period, b: Period) => a.start === b.start && a.end === b.
  */
 export function validatePnp(file: PnpFile): QaIssue[] {
   const ds = file.dataset.id;
-  const out = checkSources(ds, file.sources, file.records.map(r => r.source));
+  const out = [...checkSources(ds, file.sources, file.records.flatMap(reportsOf)), ...checkReviewed(ds, file.reviewed)];
   const ids = new Set<string>();
   for (const r of file.records) {
     r.flags = [];
     if (ids.has(r.id)) out.push(issue('curated-duplicate-id', 'error', ds, `Duplicate record id ${r.id}.`));
     ids.add(r.id);
+    if (r.type !== null && !(FOCUS_TYPES as readonly string[]).includes(r.type))
+      out.push(issue('curated-type', 'error', ds, `${r.id}: unknown crime type ${r.type}; use one of ${FOCUS_TYPES.join(', ')}.`));
+    const also = r.alsoReportedBy ?? [];
+    if (also.includes(r.source) || new Set(also).size !== also.length)
+      out.push(issue('curated-field', 'error', ds, `${r.id}: alsoReportedBy must list other reports, once each.`));
     if (!Number.isInteger(r.value) || r.value < 0) out.push(issue('curated-value', 'error', ds, `${r.id}: value must be a non-negative whole number.`));
     if (!r.period.start || !r.period.end || !ISO.test(r.period.start) || !ISO.test(r.period.end) || r.period.start > r.period.end)
       out.push(issue('curated-period', 'error', ds, `${r.id}: period needs valid start and end dates.`));
@@ -207,10 +269,19 @@ export function validatePnp(file: PnpFile): QaIssue[] {
   }
 
   // Crime types reported for a period cannot exceed that period's total.
+  // Types and total are compared when one report prints both (a total
+  // corroborated by another outlet counts as printed there too).
   for (const whole of totals) {
-    const types = file.records.filter(r => r.type !== null && r.source === whole.source && samePeriod(r.period, whole.period));
+    const wholeReports = reportsOf(whole);
+    const types = file.records.filter(r => r.type !== null && samePeriod(r.period, whole.period) && reportsOf(r).some(s => wholeReports.includes(s)));
     if (types.length < 2) continue;
     const sum = types.reduce((a, r) => a + r.value, 0);
+    const base = whole.comparison.value;
+    if (base !== null && types.every(r => r.comparison.value !== null && samePeriod(r.comparison.period, whole.comparison.period))) {
+      const baseSum = types.reduce((a, r) => a + r.comparison.value!, 0);
+      if (baseSum > base)
+        out.push(issue('types-exceed-total', 'warning', ds, `${whole.comparison.period.label}: crime types add up to more than the reported total.`, whole.comparison.period.label));
+    }
     if (sum > whole.value) out.push(issue('types-exceed-total', 'warning', ds, `${whole.period.label}: crime types add up to more than the reported total.`, whole.period.label));
     else if (sum < whole.value)
       out.push(
@@ -236,6 +307,7 @@ const OFFICIAL_TYPE: Record<string, string> = {
   robbery: 'robbery',
   theft: 'theft',
   'carnapping-mv': 'carnapping-mv',
+  'carnapping-mc': 'carnapping-mc',
 };
 
 /**
@@ -272,6 +344,7 @@ export function crossCheckPnp(file: PnpFile, official: Observation[]): CrossChec
       }
       if (officialValue === undefined || !officialDataset) continue;
       out.push({
+        collection: 'pnp-statements',
         measure: r.type ?? 'total',
         period: y,
         provisional: c.value,
@@ -341,6 +414,84 @@ export function validateDahas(file: DahasFile): QaIssue[] {
           { year: y.year, first: y.killings, revised: y.revisedValue }
         )
       );
+  }
+  return out;
+}
+
+/**
+ * Validate provisional PDEA year-end statements. Never changes a value: adds
+ * the computed change and flags, and returns issues for the quality report.
+ */
+export function validatePdea(file: PdeaFile): QaIssue[] {
+  const ds = file.dataset.id;
+  const out = checkSources(ds, file.sources, file.records.flatMap(r => [r.source, ...(r.comparisonSource ? [r.comparisonSource] : [])]));
+  const ids = new Set<string>();
+  for (const r of file.records) {
+    r.flags = [];
+    if (ids.has(r.id)) out.push(issue('curated-duplicate-id', 'error', ds, `Duplicate record id ${r.id}.`));
+    ids.add(r.id);
+    if (!(PDEA_INDICATORS as readonly string[]).includes(r.indicator))
+      out.push(issue('curated-indicator', 'error', ds, `${r.id}: indicator must be one of ${PDEA_INDICATORS.join(', ')}.`));
+    if (!Number.isInteger(r.value) || r.value < 0) out.push(issue('curated-value', 'error', ds, `${r.id}: value must be a non-negative whole number.`));
+    const base = r.comparison.value;
+    if (base !== null && (!Number.isInteger(base) || base < 0)) out.push(issue('curated-value', 'error', ds, `${r.id}: comparison value must be a non-negative whole number.`));
+    if (!periodOk(r.period) || !periodOk(r.comparison.period)) out.push(issue('curated-period', 'error', ds, `${r.id}: periods need valid start and end dates.`));
+    r.computedChangePct = base ? pct(r.value, base) : null;
+    if (r.statedChangePct !== null && r.computedChangePct !== null && Math.abs(r.statedChangePct - r.computedChangePct) > 0.6) {
+      r.flags.push('stated-change-mismatch');
+      out.push(
+        issue('stated-change-mismatch', 'warning', ds, `${r.period.label}: the report states ${r.statedChangePct}% but its own counts (${r.value.toLocaleString('en-PH')} vs ${base!.toLocaleString('en-PH')}) give ${r.computedChangePct}%.`, r.period.label, {
+          ...periodParams(r.period),
+          stated: r.statedChangePct,
+          value: r.value.toLocaleString('en-PH'),
+          base: base!.toLocaleString('en-PH'),
+          computed: r.computedChangePct,
+        })
+      );
+    }
+  }
+  for (let i = 0; i < file.records.length; i++)
+    for (let j = i + 1; j < file.records.length; j++) {
+      const a = file.records[i]!;
+      const b = file.records[j]!;
+      if (a.indicator === b.indicator && samePeriod(a.period, b.period) && a.value !== b.value) {
+        a.flags!.push('conflicting-reports');
+        b.flags!.push('conflicting-reports');
+        out.push(
+          issue('conflicting-reports', 'warning', ds, `${a.period.label}: two different totals were reported — ${a.value.toLocaleString('en-PH')} (${file.sources[a.source]?.outlet}, ${file.sources[a.source]?.published}) and ${b.value.toLocaleString('en-PH')} (${file.sources[b.source]?.outlet}, ${file.sources[b.source]?.published}). Neither is shown as correct.`, a.period.label, {
+            ...periodParams(a.period),
+            a: a.value.toLocaleString('en-PH'),
+            outletA: file.sources[a.source]?.outlet ?? '',
+            dateA: file.sources[a.source]?.published ?? '',
+            b: b.value.toLocaleString('en-PH'),
+            outletB: file.sources[b.source]?.outlet ?? '',
+            dateB: file.sources[b.source]?.published ?? '',
+          })
+        );
+      }
+    }
+  return out;
+}
+
+/**
+ * Compare full-year figures in PDEA statements with the official yearbook
+ * (PSY Table 17.16) for the same year and series, wherever both exist.
+ */
+export function crossCheckPdea(file: PdeaFile, official: Observation[]): CrossCheck[] {
+  const out: CrossCheck[] = [];
+  for (const r of file.records) {
+    const candidates = [
+      { period: r.period, value: r.value as number | null, source: r.source },
+      { period: r.comparison.period, value: r.comparison.value, source: r.comparisonSource ?? r.source },
+    ];
+    for (const c of candidates) {
+      const y = c.period.start?.slice(0, 4);
+      if (!y || c.value === null || c.period.start !== `${y}-01-01` || c.period.end !== `${y}-12-31`) continue;
+      if (out.some(x => x.measure === r.indicator && x.period === y)) continue;
+      const o = official.find(x => x.i === r.indicator && x.g === 'PH' && x.p === y && !x.b && x.v !== null);
+      if (!o) continue;
+      out.push({ collection: 'pdea-statements', measure: r.indicator, period: y, provisional: c.value, provisionalSource: c.source, official: o.v!, officialDataset: o.d, differencePct: pct(c.value, o.v!) });
+    }
   }
   return out;
 }

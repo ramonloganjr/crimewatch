@@ -52,7 +52,7 @@ Terms the translation keeps consistent. PNP and legal category names stay in Eng
 
 ## Status
 
-- Interface strings: 1174 — 0 reviewed, 1174 translated awaiting review, 0 drafts (not shown), 0 not yet translated.
+- Interface strings: 1198 — 0 reviewed, 1198 translated awaiting review, 0 drafts (not shown), 0 not yet translated.
 - Long-form pages shown in English: 0.
 
 ## 1. Not shown in Filipino
@@ -222,7 +222,7 @@ None: every interface string has a published translation.
 - [ ] `data.dl.json` — “All observations (JSON)” → **Lahat ng obserbasyon (JSON)**
 - [ ] `data.dl.populationNote` — “Every province, city and municipality with 2010–2024 census counts.” → **Bawat lalawigan, lungsod at bayan, kasama ang bilang ayon sa mga senso mula 2010 hanggang 2024.**
 - [ ] `data.dl.curated` — “2025–2026 provisional, survey and independent figures (JSON)” → **Pansamantala, sarbey at independiyenteng numero para sa 2025–2026 (JSON)**
-- [ ] `data.dl.curatedNote` — “PNP statements, SWS surveys and Dahas counts with sources and validation flags. CSVs on the Latest figures page.” → **Mga pahayag ng PNP, sarbey ng SWS at bilang ng Dahas, kasama ang mga pinagmulan at flag ng pagsusuri. Nasa pahina ng Pinakabagong datos ang mga CSV.**
+- [ ] `data.dl.curatedNote` — “PNP and PDEA statements, SWS surveys and Dahas counts with sources and validation flags. CSVs on the Latest figures page.” → **Mga pahayag ng PNP at PDEA, sarbey ng SWS at bilang ng Dahas, kasama ang mga pinagmulan at flag ng pagsusuri. Nasa pahina ng Pinakabagong datos ang mga CSV.**
 - [ ] `data.ds.notTimeBased` — “not time-based” → **hindi batay sa panahon**
 - [ ] `data.ds.units` — “Units” → **Mga yunit**
 - [ ] `data.ds.symbols` — “Symbols in source” → **Mga simbolo sa pinagmulan**
@@ -359,7 +359,7 @@ None: every interface string has a published translation.
 - [ ] `sources.missing` — “Know of an official dataset we have missed? &lt;a href="{url}">Tell us&lt;/a>, with a link to where it is published.” → **May alam ka bang opisyal na dataset na hindi namin naisama? &lt;a href="{url}">Sabihin sa amin&lt;/a>, kasama ang link kung saan ito inilathala.**
 - [ ] `about.bettergov.body` — “BetterGov.PH is a volunteer-driven civic technology movement that makes Philippine government data easier to find, understand and use. See who is behind it, what else it builds, and how you can take part.” → **Ang BetterGov.PH ay isang kilusan ng civic technology na pinatatakbo ng mga boluntaryo, na ginagawang mas madaling hanapin, unawain at gamitin ang datos ng pamahalaan ng Pilipinas. Alamin kung sino ang nasa likod nito, ano pa ang binubuo nito, at paano ka makikibahagi.**
 
-### Interface text (885)
+### Interface text (909)
 
 - [ ] `locale.intl` — “en-PH” → **fil-PH**
 - [ ] `statusShort.not_available` — “No data” → **Walang datos**
@@ -520,6 +520,7 @@ None: every interface string has a published translation.
 - [ ] `data.datasetsMeta` — “{count} source tables” → **{count} talahanayan ng pinagmulan**
 - [ ] `data.ds.coverage` — “Coverage” → **Saklaw**
 - [ ] `data.ds.updated` — “Source updated” → **Na-update ang pinagmulan**
+- [ ] `data.ds.next` — “Next update scheduled by source” → **Susunod na update na itinakda ng pinagmulan**
 - [ ] `data.ds.retrieved` — “Retrieved” → **Kinuha**
 - [ ] `data.ds.sha` — “SHA-256 of raw file” → **SHA-256 ng orihinal na file**
 - [ ] `data.ds.notes` — “Notes published with this table” → **Mga talang inilathala kasama ng talahanayang ito**
@@ -543,6 +544,10 @@ None: every interface string has a published translation.
 - [ ] `sources.count.other` — “{count} sources” → **{count} pinagmulan**
 - [ ] `sources.access` — “Access:” → **Paraan ng pagkuha:**
 - [ ] `latest.dahas.more` — “Details and earlier years” → **Mga detalye at mga naunang taon**
+- [ ] `latest.pdea.flag` — “Provisional statement” → **Pansamantalang pahayag**
+- [ ] `latest.pdea.title` — “PDEA reported {arrests} people arrested in {ops} anti-drug operations in 2025” → **Iniulat ng PDEA na {arrests} katao ang inaresto sa {ops} operasyon laban sa droga noong 2025**
+- [ ] `latest.pdea.body` — “Year-end figures from PDEA, read in a news report; they are not yet in the official table above. PDEA's statement for 2024 differed from the yearbook figures published later by {opsDiff} for operations and {arrestsDiff} for arrests. PSA gives {date} as the next scheduled update of the table.” → **Mga numero ng PDEA sa pagtatapos ng taon, na binasa sa isang ulat ng balita; wala pa ang mga ito sa opisyal na talahanayan sa itaas. Ang pahayag ng PDEA para sa 2024 ay naiba nang {opsDiff} para sa mga operasyon at {arrestsDiff} para sa mga pag-aresto sa mga numero ng yearbook na inilathala kalaunan. {date} ang ibinibigay ng PSA bilang susunod na nakatakdang update ng talahanayan.**
+- [ ] `latest.pdea.more` — “2025 figures and how they compare” → **Mga numero ng 2025 at kung paano ito naihahambing**
 - [ ] `base.ogImageAlt` — “CrimeWatch logo with the line: public safety statistics for the Philippines, every figure traced to an official source.” → **Logo ng CrimeWatch na may linyang: estadistika ng kaligtasang pampubliko sa Pilipinas, bawat numero ay may opisyal na pinagmulan.**
 - [ ] `i18n.reviewNote` — “This Filipino translation was checked against a glossary of statistical and legal terms and is awaiting review by native speakers. If something reads wrongly, &lt;a href="{url}">tell us&lt;/a>.” → **Sinuri ang salin sa Filipino gamit ang isang glosaryo ng mga terminong pang-estadistika at pambatas, at hinihintay pa nito ang pagsusuri ng mga katutubong tagapagsalita. Kung may mali o malabo, &lt;a href="{url}">ipaalam sa amin&lt;/a>.**
 - [ ] `about.title` — “About and governance” → **Tungkol sa amin at pamamahala**
@@ -725,6 +730,7 @@ None: every interface string has a published translation.
 - [ ] `qa.types-incomplete` — “Provisional statement: crime types reported for only part of the total” → **Pansamantalang pahayag: bahagi lang ng kabuuan ang iniulat ayon sa uri ng krimen**
 - [ ] `qa.revised-count` — “Independent count revised after first publication” → **Binago ang independiyenteng bilang matapos ang unang paglalathala**
 - [ ] `qa.provisional-vs-official` — “Provisional statement compared with the official yearbook” → **Pansamantalang pahayag na inihambing sa opisyal na yearbook**
+- [ ] `qa.pdea-vs-official` — “PDEA year-end statement compared with the official yearbook” → **Pahayag ng PDEA sa pagtatapos ng taon na inihambing sa opisyal na yearbook**
 - [ ] `data.ld.name` — “CrimeWatch open data” → **Bukas na datos ng CrimeWatch**
 - [ ] `data.ld.description` — “Philippine crime and public safety statistics from official sources, validated and republished as CSV and JSON.” → **Estadistika ng krimen at kaligtasang pampubliko sa Pilipinas mula sa mga opisyal na pinagmulan, sinuri at muling inilathala bilang CSV at JSON.**
 - [ ] `home.latest.all` — “All latest figures and how final they are” → **Lahat ng pinakabagong datos at kung gaano kapinal ang mga ito**
@@ -737,10 +743,10 @@ None: every interface string has a published translation.
 - [ ] `lp.tiers.tag` — “Four kinds of figures” → **Apat na uri ng numero**
 - [ ] `lp.tiers.title` — “Not all recent numbers are equally final” → **Hindi pare-parehong pinal ang mga bagong numero**
 - [ ] `lp.tiers.official` — “Published by PSA from agency records, with a reference date and notes. Comparable with earlier yearbook figures.” → **Inilathala ng PSA mula sa mga rekord ng ahensiya, kasama ang reference date at mga tala. Maihahambing sa mga naunang numero ng yearbook.**
-- [ ] `lp.tiers.provisional` — “Figures announced at PNP press briefings, as reported by news outlets. Revised later; periods differ between briefings.” → **Mga numerong inihayag sa mga press briefing ng PNP, ayon sa ulat ng mga balita. Binabago pa sa kalaunan; nagkakaiba ang mga panahon sa bawat briefing.**
+- [ ] `lp.tiers.provisional` — “Figures announced by the PNP at press briefings and by PDEA after the year ends, as reported by news outlets. Revised later; periods differ between briefings.” → **Mga numerong inihayag ng PNP sa mga press briefing at ng PDEA pagkatapos ng taon, ayon sa ulat ng mga balita. Binabago pa sa kalaunan; nagkakaiba ang mga panahon sa bawat briefing.**
 - [ ] `lp.tiers.survey` — “Social Weather Stations asks families about crimes they experienced, including unreported ones. Estimates carry sampling error.” → **Tinatanong ng Social Weather Stations ang mga pamilya tungkol sa mga krimeng naranasan nila, pati ang mga hindi iniulat. May sampling error ang mga tantiya.**
 - [ ] `lp.tiers.independent` — “Civil-society monitoring of news reports. Measures something different from police records.” → **Pagmamanman ng civil society sa mga ulat ng balita. Iba ang sinusukat nito kaysa sa mga rekord ng pulisya.**
-- [ ] `lp.tiers.pending` — “Official crime counts for 2025 by region and by crime type have not yet been published by PSA. Until they are, the provisional figures below are the most recent available.” → **Hindi pa inilalathala ng PSA ang opisyal na bilang ng krimen para sa 2025 ayon sa rehiyon at ayon sa uri ng krimen. Hangga't wala pa ang mga ito, ang mga pansamantalang numero sa ibaba ang pinakabagong makukuha.**
+- [ ] `lp.tiers.pending` — “Official crime counts for 2025 by region and by crime type have not yet been published by PSA; its crime tables schedule their next updates between {from} and {to}. Until then, the provisional figures below are the most recent available.” → **Hindi pa inilalathala ng PSA ang opisyal na bilang ng krimen para sa 2025 ayon sa rehiyon at ayon sa uri ng krimen; nakatakda ang susunod na update ng mga talahanayan nito ng krimen sa pagitan ng {from} at {to}. Hangga't wala pa ang mga ito, ang mga pansamantalang numero sa ibaba ang pinakabagong makukuha.**
 - [ ] `lp.keyPoints` — “Key points” → **Mahahalagang punto**
 - [ ] `lp.keyPointsMeta` — “Generated from the data below” → **Binuo mula sa datos sa ibaba**
 - [ ] `lp.details` — “Details” → **Mga detalye**
@@ -754,6 +760,7 @@ None: every interface string has a published translation.
 - [ ] `lp.insight.cyber` — “Families victimized by cybercrime reached {pct}% in {round}, the highest since SWS began asking in {since}.” → **Umabot sa {pct}% noong {round} ang mga pamilyang nabiktima ng cybercrime, ang pinakamataas mula nang simulan itong itanong ng SWS noong {since}.**
 - [ ] `lp.insight.measureDifferent` — “Police records and surveys measure different things and need not move together: police count incidents reported to them; surveys count families’ experiences, including crimes never reported.” → **Magkaiba ang sinusukat ng mga rekord ng pulisya at ng mga sarbey, at hindi kailangang sabay ang galaw nila: binibilang ng pulisya ang mga insidenteng iniulat dito; binibilang ng mga sarbey ang naranasan ng mga pamilya, pati ang mga krimeng hindi kailanman iniulat.**
 - [ ] `lp.insight.dahas` — “The Dahas Project counted {count} reported drug-related killings in 2025, against {prev} in 2024; {state} of the 2025 killings were attributed to state agents.” → **Binilang ng Dahas Project ang {count} iniulat na pagpatay na may kaugnayan sa droga noong 2025, kumpara sa {prev} noong 2024; {state} sa mga pagpatay noong 2025 ang iniugnay sa mga ahente ng estado.**
+- [ ] `lp.insight.pdea` — “PDEA reported {arrests} people arrested in {ops} anti-drug operations in 2025, against {arrestsPrev} and {opsPrev} in its statement for 2024. These are provisional; PSA gives {date} as the next scheduled update of the official table.” → **Iniulat ng PDEA na {arrests} katao ang inaresto sa {ops} operasyon laban sa droga noong 2025, kumpara sa {arrestsPrev} at {opsPrev} sa pahayag nito para sa 2024. Pansamantala ang mga ito; {date} ang ibinibigay ng PSA bilang susunod na nakatakdang update ng opisyal na talahanayan.**
 - [ ] `lp.jails.h` — “Jails on {date}” → **Mga piitan noong {date}**
 - [ ] `lp.jails.meta` — “Bureau of Jail Management and Penology, via PSA” → **Bureau of Jail Management and Penology, sa pamamagitan ng PSA**
 - [ ] `lp.jails.barTitle` — “Average congestion rate of congested jails, by region, {date}” → **Karaniwang antas ng pagsisikip ng mga siksikang piitan, ayon sa rehiyon, {date}**
@@ -815,6 +822,19 @@ None: every interface string has a published translation.
 - [ ] `lp.pnp26.moreNotStated` — “{count} more (count not stated)” → **{count} pa (hindi nakasaad ang bilang)**
 - [ ] `lp.pnp26.efficiency` — “Clearance {clearance}%, solution {solution}%; {regions} regions lower than December” → **Clearance {clearance}%, solution {solution}%; {regions} rehiyon ang mas mababa kaysa noong Disyembre**
 - [ ] `lp.pnp26.verified` — “Every figure was read on the linked page; only printed numbers are recorded. Monthly figures for other months of 2026 have not been verified and are not shown.” → **Binasa ang bawat numero sa naka-link na pahina; mga nakalimbag na numero lang ang itinatala. Hindi pa napatunayan at hindi ipinapakita ang buwanang numero para sa iba pang buwan ng 2026.**
+- [ ] `lp.pnp26.also` — “Also reported by {outlets}” → **Iniulat din ng {outlets}**
+- [ ] `lp.pnp26.reviewedH` — “Statements read but not recorded” → **Mga pahayag na binasa ngunit hindi itinala**
+- [ ] `lp.pnp26.reviewed` — “{outlet}, {date} ({period}): {reason}.” → **{outlet}, {date} ({period}): {reason}.**
+- [ ] `lp.reviewed.no-counts` — “a change in percent, without the counts behind it” → **pagbabago sa porsiyento lamang, nang walang mga bilang na pinagbatayan nito**
+- [ ] `lp.reviewed.all-crimes-no-counts` — “a change in percent for index and non-index crimes together, without the counts behind it (the focus-crime counts in the same report are recorded)” → **pagbabago sa porsiyento para sa index at non-index crimes nang magkasama, nang walang mga bilang na pinagbatayan nito (itinala ang mga bilang ng focus crimes sa parehong ulat)**
+- [ ] `lp.reviewed.approximate-counts` — “counts given only as rough bounds” → **mga bilang na ibinigay lamang bilang tinatayang hangganan**
+- [ ] `lp.pdea.h` — “Drug enforcement in 2025, as stated by PDEA” → **Pagpapatupad ng batas laban sa droga noong 2025, ayon sa pahayag ng PDEA**
+- [ ] `lp.pdea.tableLabel` — “Anti-drug operations and arrests, 2024 and 2025” → **Mga operasyon at pag-aresto laban sa droga, 2024 at 2025**
+- [ ] `lp.pdea.caption` — “Anti-drug operations and persons arrested, 2024 and 2025, as stated by PDEA, with the official 2024 yearbook figure for comparison” → **Mga operasyon laban sa droga at mga inarestong tao, 2024 at 2025, ayon sa pahayag ng PDEA, kasama ang opisyal na numero ng yearbook para sa 2024 bilang paghahambing**
+- [ ] `lp.pdea.col.measure` — “Measure” → **Sukatan**
+- [ ] `lp.pdea.howTag` — “How close year-end statements come” → **Gaano kalapit ang mga pahayag sa pagtatapos ng taon**
+- [ ] `lp.pdea.howBody` — “PDEA's year-end statement for 2024 put operations at {ops} and arrests at {arrests}; the yearbook, published later, has {opsOfficial} and {arrestsOfficial}. PSA gives {date} as the next scheduled update of the yearbook table. Until the official 2025 figures appear, compare the 2025 statement with the 2024 statement, not with the yearbook.” → **Sa pahayag ng PDEA sa pagtatapos ng 2024, {ops} ang mga operasyon at {arrests} ang mga pag-aresto; {opsOfficial} at {arrestsOfficial} naman ang nasa yearbook, na inilathala kalaunan. {date} ang ibinibigay ng PSA bilang susunod na nakatakdang update ng talahanayan ng yearbook. Hangga't wala pa ang opisyal na numero para sa 2025, ihambing ang pahayag para sa 2025 sa pahayag para sa 2024, hindi sa yearbook.**
+- [ ] `lp.pdea.series` — “Anti-drug operations and arrests, 2013–2024 (official)” → **Mga operasyon at pag-aresto laban sa droga, 2013–2024 (opisyal)**
 - [ ] `lp.sws.h` — “Victimization and fear of crime: SWS surveys” → **Pagiging biktima at takot sa krimen: mga sarbey ng SWS**
 - [ ] `lp.sws.chart1` — “Families victimized in the past six months” → **Mga pamilyang nabiktima sa nakaraang anim na buwan**
 - [ ] `lp.sws.chart1Desc` — “Percent of families, national. Survey rounds by year and month. Sampling error ±{moe} points. Gaps: the figure was not stated in the release text.” → **Porsiyento ng mga pamilya, pambansa. Mga round ng sarbey ayon sa taon at buwan. Sampling error na ±{moe} puntos. Mga puwang: hindi nakasaad ang numero sa teksto ng release.**
@@ -840,9 +860,10 @@ None: every interface string has a published translation.
 - [ ] `lp.pending.h` — “Not yet published” → **Hindi pa inilalathala**
 - [ ] `lp.pending.1` — “Official 2025 crime counts by type, clearance and region (Philippine Statistical Yearbook, Chapter 17). The 2025 columns of the PSA SDG crime indicators are still marked “data not yet available”.” → **Opisyal na bilang ng krimen para sa 2025 ayon sa uri, clearance at rehiyon (Philippine Statistical Yearbook, Kabanata 17). Nakamarka pa rin bilang “data not yet available” ang mga column ng 2025 sa PSA SDG crime indicators.**
 - [ ] `lp.pending.2` — “Regional breakdowns of PNP focus crimes for 2025 and 2026 in any verifiable form.” → **Panrehiyong hati ng focus crimes ng PNP para sa 2025 at 2026 sa anumang anyong napapatunayan.**
-- [ ] `lp.pending.3` — “PDEA anti-drug operations and arrests for 2025 in an official table (2013–2024 are on the &lt;a href="{national}">national page&lt;/a>).” → **Mga operasyon at pag-aresto ng PDEA laban sa droga para sa 2025 sa isang opisyal na talahanayan (nasa &lt;a href="{national}">pambansang pahina&lt;/a> ang 2013–2024).**
+- [ ] `lp.pending.3` — “PDEA anti-drug operations and arrests for 2025 in an official table. PDEA's provisional year-end figures are &lt;a href="{pdea}">shown above&lt;/a>; 2013–2024 are on the &lt;a href="{national}">national page&lt;/a>.” → **Mga operasyon at pag-aresto ng PDEA laban sa droga para sa 2025 sa isang opisyal na talahanayan. Ang pansamantalang numero ng PDEA sa pagtatapos ng taon ay &lt;a href="{pdea}">nasa itaas&lt;/a>; nasa &lt;a href="{national}">pambansang pahina&lt;/a> ang 2013–2024.**
 - [ ] `lp.pending.outro` — “These will be added when published. The weekly data check opens a review as soon as PSA updates a registered table.” → **Idadagdag ang mga ito kapag nailathala na. Nagbubukas ng pagsusuri ang lingguhang pagtingin sa datos sa sandaling i-update ng PSA ang isang nakarehistrong talahanayan.**
 - [ ] `lp.dl.pnp` — “PNP statements (CSV)” → **Mga pahayag ng PNP (CSV)**
+- [ ] `lp.dl.pdea` — “PDEA statements (CSV)” → **Mga pahayag ng PDEA (CSV)**
 - [ ] `lp.dl.sws` — “SWS survey results (CSV)” → **Mga resulta ng sarbey ng SWS (CSV)**
 - [ ] `lp.dl.dahas` — “Dahas counts (CSV)” → **Mga bilang ng Dahas (CSV)**
 - [ ] `lp.dl.all` — “All of the above with validation flags (JSON)” → **Lahat ng nasa itaas, kasama ang mga flag ng pagsusuri (JSON)**
@@ -862,6 +883,7 @@ None: every interface string has a published translation.
 - [ ] `qa.msg.types-incomplete` — “{period}: the crime types reported add up to {sum} of {total}; the rest ({rest}) was not broken down in the report.” → **{period}: {sum} sa {total} ang kabuuan ng mga iniulat na uri ng krimen; hindi hinati sa ulat ang natitirang {rest}.**
 - [ ] `qa.msg.revised-count` — “{year}: reported as {first} in one Dahas publication and {revised} in a later one. Both are shown.” → **{year}: iniulat na {first} sa isang publikasyon ng Dahas at {revised} sa isang mas bago. Parehong ipinapakita.**
 - [ ] `qa.msg.provisional-vs-official` — “For {period}, a PNP statement gives {provisional} ({measure}); the official yearbook gives {official} ({diff}%). Figures can differ because the yearbook uses records as of a cut-off date, while a later statement may include cases recorded afterwards.” → **Para sa {period}, {provisional} ang ibinibigay ng isang pahayag ng PNP ({measure}); {official} naman ang sa opisyal na yearbook ({diff}%). Maaaring magkaiba ang mga numero dahil gumagamit ang yearbook ng mga rekord hanggang sa isang takdang petsa, habang maaaring kasama sa mas huling pahayag ang mga kasong naitala pagkatapos noon.**
+- [ ] `qa.msg.pdea-vs-official` — “For {period}, PDEA's year-end statement gives {provisional} ({measure}); the official yearbook gives {official} ({diff}%). Figures can differ because the yearbook uses records as of a cut-off date, while a later statement may include cases recorded afterwards.” → **Para sa {period}, {provisional} ang ibinibigay ng pahayag ng PDEA sa pagtatapos ng taon ({measure}); {official} naman ang sa opisyal na yearbook ({diff}%). Maaaring magkaiba ang mga numero dahil gumagamit ang yearbook ng mga rekord hanggang sa isang takdang petsa, habang maaaring kasama sa mas huling pahayag ang mga kasong naitala pagkatapos noon.**
 - [ ] `qa.measure.total` — “focus crimes” → **focus crimes**
 - [ ] `qa.measure.murder` — “murder” → **murder**
 - [ ] `qa.measure.homicide` — “homicide” → **homicide**
@@ -871,6 +893,8 @@ None: every interface string has a published translation.
 - [ ] `qa.measure.theft` — “theft” → **pagnanakaw**
 - [ ] `qa.measure.carnapping-mv` — “carnapping of motor vehicles” → **carnapping ng mga sasakyang de-motor**
 - [ ] `qa.measure.carnapping-mc` — “carnapping of motorcycles” → **carnapping ng mga motorsiklo**
+- [ ] `qa.measure.drug_operations` — “anti-drug operations” → **mga operasyon laban sa droga**
+- [ ] `qa.measure.drug_arrests` — “persons arrested for drug offenses” → **mga inarestong tao dahil sa mga paglabag kaugnay ng droga**
 - [ ] `pwa.name` — “CrimeWatch — Public safety statistics” → **CrimeWatch — Estadistika ng kaligtasang pampubliko**
 - [ ] `pwa.description` — “Recorded crime and public safety statistics for the Philippines, traced to official sources.” → **Naitalang krimen at estadistika ng kaligtasang pampubliko sa Pilipinas, na may opisyal na pinagmulan ang bawat numero.**
 - [ ] `chart.tableRegion` — “{title}: table” → **{title}: talahanayan**
@@ -1555,7 +1579,7 @@ Published, awaiting native-speaker review (42):
 - [ ] `psa-openstat.offers` — “Machine-readable distribution of PSA and partner-agency statistical tables, including Chapter 17 (Public Order, Safety and Justice) of the Philippine Statistical Yearbook and SDG Goal 16 indicators.” → **Pamamahagi sa anyong mababasa ng makina ng mga talahanayang pang-estadistika ng PSA at ng mga katuwang na ahensiya, kasama ang Kabanata 17 (Public Order, Safety and Justice) ng Philippine Statistical Yearbook at ang mga indikador ng SDG Goal 16.**
 - [ ] `psa-openstat.access` — “PxWeb REST API: GET a table path for its metadata, POST a query for its data.” → **PxWeb REST API: GET sa path ng talahanayan para sa metadata nito, POST ng query para sa datos nito.**
 - [ ] `pdea.offers` — “Anti-drug operations conducted and persons arrested for violations of Republic Act No. 9165.” → **Mga isinagawang operasyon laban sa droga at mga inaresto dahil sa paglabag sa Republic Act No. 9165.**
-- [ ] `pdea.access` — “Annual totals published through PSA OpenSTAT (Philippine Statistical Yearbook Table 17.16).” → **Inilalathala ang taunang kabuuan sa pamamagitan ng PSA OpenSTAT (Philippine Statistical Yearbook Table 17.16).**
+- [ ] `pdea.access` — “Annual totals published through PSA OpenSTAT (Philippine Statistical Yearbook Table 17.16). Year-end figures announced by PDEA before the yearbook appears are shown separately as provisional statements.” → **Inilalathala ang taunang kabuuan sa pamamagitan ng PSA OpenSTAT (Philippine Statistical Yearbook Table 17.16). Ang mga numerong inihayag ng PDEA sa pagtatapos ng taon, bago lumabas ang yearbook, ay ipinapakita nang hiwalay bilang mga pansamantalang pahayag.**
 - [ ] `dbm.offers` — “Budget appropriations by agency (Budget of Expenditures and Sources of Financing), compiled by PSA into criminal justice system budgets by pillar.” → **Mga laang-gugulin ayon sa ahensiya (Budget of Expenditures and Sources of Financing), na tinipon ng PSA bilang badyet ng sistema ng hustisyang kriminal ayon sa haligi.**
 - [ ] `dbm.access` — “Published through PSA OpenSTAT (Philippine Statistical Yearbook Table 17.34).” → **Inilalathala sa pamamagitan ng PSA OpenSTAT (Philippine Statistical Yearbook Table 17.34).**
 - [ ] `chr.offers` — “Investigated cases of alleged human rights violations, by region.” → **Mga inimbestigahang kaso ng umano'y paglabag sa karapatang pantao, ayon sa rehiyon.**
@@ -1617,7 +1641,7 @@ Published, awaiting native-speaker review (1):
 
 ### 2025–2026 statements, surveys and independent counts (`src/i18n/data.fil.json → curated`)
 
-Published, awaiting native-speaker review (45):
+Published, awaiting native-speaker review (51):
 
 - [ ] `pnp.dataset.title` — “PNP statements on focus crimes, 2025–2026 (provisional, as reported)” → **Mga pahayag ng PNP tungkol sa focus crimes, 2025–2026 (pansamantala, ayon sa ulat)**
 - [ ] `pnp.dataset.definition` — “The PNP's eight focus crimes: murder, homicide, physical injury, rape, robbery, theft, carnapping of motor vehicles and carnapping of motorcycles (list as given by the PNP chief, GMA News, 3 August 2026).” → **Ang walong focus crime ng PNP: murder, homicide, physical injury, rape, robbery, theft, carnapping ng mga sasakyang de-motor at carnapping ng mga motorsiklo (listahan ayon sa hepe ng PNP, GMA News, Agosto 3, 2026).**
@@ -1625,6 +1649,7 @@ Published, awaiting native-speaker review (45):
 - [ ] `pnp.dataset.caveat.1` — “These figures were read from news reports that attribute them to the PNP. The PNP's own releases were not available for verification.” → **Binasa ang mga numerong ito mula sa mga ulat ng balita na nag-uugnay sa mga ito sa PNP. Hindi makuha ang sariling mga release ng PNP para mapatunayan ang mga ito.**
 - [ ] `pnp.dataset.caveat.2` — “Different briefings compare different periods (month on month, year on year, quarter on quarter). Only like-for-like comparisons are meaningful.” → **Magkakaibang panahon ang inihahambing ng iba't ibang briefing (buwan sa buwan, taon sa taon, kuwarter sa kuwarter). Ang paghahambing lang ng magkatulad na panahon ang may kabuluhan.**
 - [ ] `pnp.periods.previous three-month period (dates not stated)` — “previous three-month period (dates not stated)” → **naunang tatlong buwan (hindi nakasaad ang mga petsa)**
+- [ ] `pnp.periods.22 February – 5 April against 6 April – 18 May (year not stated)` — “22 February – 5 April against 6 April – 18 May (year not stated)” → **22 Pebrero – 5 Abril kumpara sa 6 Abril – 18 Mayo (hindi nakasaad ang taon)**
 - [ ] `sws.dataset.title` — “SWS crime victimization and public safety surveys, 2024–2026” → **Mga sarbey ng SWS tungkol sa pagiging biktima ng krimen at kaligtasang pampubliko, 2024–2026**
 - [ ] `sws.dataset.method` — “Face-to-face national surveys of 1,200 adults aged 18 and over: 300 each in Metro Manila, Balance Luzon, the Visayas and Mindanao, weighted to PSA population projections.” → **Harapang pambansang sarbey sa 1,200 nasa hustong gulang na edad 18 pataas: 300 bawat isa sa Metro Manila, Balance Luzon, Visayas at Mindanao, na tinimbang ayon sa projection ng populasyon ng PSA.**
 - [ ] `sws.dataset.caveat.0` — “Sampling error is ±3 percentage points nationally and ±6 points for each area, so small changes between rounds may not be real changes.” → **±3 percentage point ang sampling error sa buong bansa at ±6 puntos sa bawat lugar, kaya maaaring hindi tunay na pagbabago ang maliliit na pagbabago sa pagitan ng mga round.**
@@ -1664,6 +1689,11 @@ Published, awaiting native-speaker review (45):
 - [ ] `dahas.dataset.caveat.0` — “Counts only killings that are reported in the media, so the true number may be higher.” → **Ang mga pagpatay na iniulat lang sa media ang binibilang, kaya maaaring mas mataas ang tunay na bilang.**
 - [ ] `dahas.dataset.caveat.1` — “Not an official statistic, and not comparable with police-recorded murder or homicide counts.” → **Hindi opisyal na estadistika, at hindi maihahambing sa bilang ng murder o homicide na itinala ng pulisya.**
 - [ ] `dahas.dataset.caveat.2` — “The project's own figure for 2024 differs between its January 2025 report (364) and its February 2026 report (367).” → **Magkaiba ang sariling numero ng proyekto para sa 2024 sa ulat nito noong Enero 2025 (364) at sa ulat nito noong Pebrero 2026 (367).**
+- [ ] `pdea.dataset.title` — “PDEA year-end statements on anti-drug operations and arrests (provisional, as reported)” → **Mga pahayag ng PDEA sa pagtatapos ng taon tungkol sa mga operasyon at pag-aresto laban sa droga (pansamantala, ayon sa ulat)**
+- [ ] `pdea.dataset.definition` — “Anti-drug operations conducted, and persons arrested, for violations of Republic Act No. 9165 nationwide in a calendar year, as stated by PDEA after the year ends. PDEA's totals include operations led by PDEA, the PNP, the NBI and other agencies. PSA later publishes the final figures for the same series in Philippine Statistical Yearbook Table 17.16.” → **Mga operasyon laban sa droga na isinagawa, at mga taong inaresto, dahil sa paglabag sa Republic Act No. 9165 sa buong bansa sa isang taon ng kalendaryo, ayon sa pahayag ng PDEA pagkatapos ng taon. Kasama sa kabuuan ng PDEA ang mga operasyong pinangunahan ng PDEA, ng PNP, ng NBI at ng iba pang ahensiya. Inilalathala ng PSA sa kalaunan ang huling numero para sa parehong serye sa Philippine Statistical Yearbook Table 17.16.**
+- [ ] `pdea.dataset.caveat.0` — “Year-end statements are provisional. The yearbook figures, published later, can differ.” → **Pansamantala ang mga pahayag sa pagtatapos ng taon. Maaaring maiba ang mga numero ng yearbook, na inilalathala kalaunan.**
+- [ ] `pdea.dataset.caveat.1` — “These figures were read from news reports that attribute them to PDEA. PDEA's own release was not available for verification.” → **Binasa ang mga numerong ito sa mga ulat ng balita na nag-uugnay sa mga ito sa PDEA. Hindi makuha ang sariling pahayag ng PDEA upang mapatunayan ang mga ito.**
+- [ ] `pdea.dataset.caveat.2` — “Operations and arrests measure enforcement activity, not how common drug offenses are. An arrest is not a conviction.” → **Sinusukat ng mga operasyon at pag-aresto ang gawain ng pagpapatupad ng batas, hindi kung gaano kadalas ang mga paglabag kaugnay ng droga. Ang pag-aresto ay hindi hatol.**
 
 ## 4. Long-form pages shown in English
 

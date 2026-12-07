@@ -109,6 +109,28 @@ describe('REST API: same figures as the published files', () => {
     expect(body.data.results[0].name).toMatch(/Iloilo/);
     expect(body.data.note).toMatch(/region/);
   });
+
+  it("gives each dataset's next update as the source scheduled it, and null where it gives none", async () => {
+    const manifest = JSON.parse(readFileSync('public/data/v1/manifest.json', 'utf8')) as { datasets: { id: string; sourceNextUpdate?: string | null }[] };
+    const { body } = await call('/api/v1/datasets?id=psy-17-16');
+    expect(body.data.next_update_by_source).toBe(manifest.datasets.find(d => d.id === 'psy-17-16')!.sourceNextUpdate);
+    expect(body.data.next_update_by_source).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect((await call('/api/v1/datasets?id=wb-homicide')).body.data.next_update_by_source).toBeNull();
+  });
+
+  it('serves the provisional tier apart, with PDEA statements and their check against the yearbook', async () => {
+    const { body } = await call('/api/v1/provisional');
+    expect(body.data.tier).toMatch(/not official/);
+    const arrests = body.data.data.pdea.records.find((r: { id: string }) => r.id === 'fy2025-arrests');
+    expect(arrests).toMatchObject({ indicator: 'drug_arrests', value: 51614, comparison: { value: 51264 } });
+    const check = body.data.data.crossChecks.find((c: { collection: string; measure: string }) => c.collection === 'pdea-statements' && c.measure === 'drug_arrests');
+    const official = observations.find(o => o.i === 'drug_arrests' && !o.b && o.g === 'PH' && o.p === '2024')!;
+    expect(check).toMatchObject({ period: '2024', provisional: 51264, official: official.v });
+    const issues = (await call('/api/v1/quality?dataset=pdea-statements')).body.data.issues;
+    expect(issues.map((i: { rule: string }) => i.rule)).toEqual(['pdea-vs-official', 'pdea-vs-official']);
+    // Never merged: the official series has no 2025 value from the statement.
+    expect(observations.some(o => o.i === 'drug_arrests' && o.p === '2025' && o.v === 51614)).toBe(false);
+  });
 });
 
 describe('REST API: validation and errors', () => {

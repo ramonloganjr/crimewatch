@@ -39,7 +39,7 @@
       "type": "national-government",
       "url": "https://pdea.gov.ph/",
       "offers": "Anti-drug operations conducted and persons arrested for violations of Republic Act No. 9165.",
-      "access": "Annual totals published through PSA OpenSTAT (Philippine Statistical Yearbook Table 17.16).",
+      "access": "Annual totals published through PSA OpenSTAT (Philippine Statistical Yearbook Table 17.16). Year-end figures announced by PDEA before the yearbook appears are shown separately as provisional statements.",
       "status": "ingested",
       "via": "psa-openstat"
     },
