@@ -11,15 +11,16 @@ interface Props {
 const { datasets, class: className = '' } = Astro.props;
 const ds = [...new Set(datasets)].map(dataset).filter(d => !!d);
 const { lang, t, path } = getI18n(Astro.currentLocale);
-const publishedOn = (publisher: string) =>
-  publisher === 'psa' ? t('source.publishedPsa') : publisher === 'world-bank' ? t('source.publishedWorldBank') : t('source.published');
+// Files archived by hand (kind manual-*) come from the publisher's website, not OpenSTAT.
+const publishedOn = (publisher: string, kind: string) =>
+  publisher === 'psa' && !kind.startsWith('manual-') ? t('source.publishedPsa') : publisher === 'world-bank' ? t('source.publishedWorldBank') : t('source.published');
 ---
 <div class:list={['font-sans-ed text-[12px] leading-relaxed text-ed-ink-3', className]}>
   {ds.map(d => (
     <p class="m-0">
       <span class="font-mono-ed text-[10px] uppercase tracking-[0.12em]">{t('common.source')}</span>{' '}
       <span lang="en">{d!.sourceLine}. {d!.table}: “{d!.title}”.</span>{' '}
-      {t('source.citation', { published: publishedOn(d!.publisher), updated: formatDate(d!.sourceLastUpdated, lang), retrieved: formatDate(d!.retrievedAt, lang) })}{' '}
+      {t('source.citation', { published: publishedOn(d!.publisher, d!.kind), updated: formatDate(d!.sourceLastUpdated, lang), retrieved: formatDate(d!.retrievedAt, lang) })}{' '}
       <a href={d!.webUrl} class="text-ed-ink-3 underline hover:text-ed-navy" target="_blank" rel="noopener noreferrer">{t('common.originalTable')}<span class="visually-hidden"> {t('common.newTab')}</span></a>
       {' · '}
       <a href={path(`/data/#${d!.id}`)} class="text-ed-ink-3 underline hover:text-ed-navy">{t('common.datasetDetails')}</a>

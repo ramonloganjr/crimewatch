@@ -221,6 +221,7 @@ export function buildTables(src: Inputs): Tables {
       label_fil: filText(src.dataFil.breakdowns?.[`${b.indicator}.${b.id}`]?.label, b.label),
       category_id: str(b.category),
       parent_id: str(b.parent),
+      dimension: str(b.dimension),
       sort_order: int(b.order),
     }));
 

@@ -208,6 +208,11 @@
       "fil": "Pambansa",
       "status": "translated"
     },
+    "nav.cybercrime": {
+      "en": "Cybercrime",
+      "fil": "Cybercrime",
+      "status": "translated"
+    },
     "nav.latest": {
       "en": "Latest figures",
       "fil": "Pinakabagong datos",
@@ -603,6 +608,11 @@
       "fil": "Gastos sa sistema ng hustisyang kriminal",
       "status": "translated",
       "note": "statistical"
+    },
+    "group.cybercrime": {
+      "en": "Cybercrime",
+      "fil": "Cybercrime",
+      "status": "translated"
     },
     "dash.loadError": {
       "en": "The data could not be loaded. If you are offline, open a page you have visited before, or try again.",
@@ -1698,6 +1708,321 @@
       "status": "translated",
       "note": "legal"
     },
+    "cyber.title": {
+      "en": "Cybercrime statistics",
+      "fil": "Estadistika ng cybercrime",
+      "status": "translated"
+    },
+    "cyber.description": {
+      "en": "Official Philippine cybercrime figures: the PSA's 2024 survey of people's experience of cybersecurity incidents, and DOJ Office of Cybercrime counts of complaints received by law enforcement from 2014 to 2016.",
+      "fil": "Mga opisyal na numero ng cybercrime sa Pilipinas: ang sarbey ng PSA noong 2024 tungkol sa karanasan ng mga tao sa mga insidente sa cybersecurity, at ang bilang ng DOJ Office of Cybercrime ng mga reklamong natanggap ng mga tagapagpatupad ng batas mula 2014 hanggang 2016.",
+      "status": "translated"
+    },
+    "cyber.heading": {
+      "en": "Cybercrime in the Philippines",
+      "fil": "Cybercrime sa Pilipinas",
+      "status": "translated"
+    },
+    "cyber.lede": {
+      "en": "What official sources publish about cybercrime: a national survey of people's experience in 2024, and counts of complaints brought to law enforcement from 2013 to 2016. The two measure different things, so they are shown apart.",
+      "fil": "Ang inilalathala ng mga opisyal na pinagmulan tungkol sa cybercrime: isang pambansang sarbey ng karanasan ng mga tao noong 2024, at bilang ng mga reklamong idinulog sa mga tagapagpatupad ng batas mula 2013 hanggang 2016. Magkaiba ang sinusukat ng dalawa, kaya magkahiwalay itong ipinapakita.",
+      "status": "translated"
+    },
+    "cyber.measures.title": {
+      "en": "Two kinds of figures, never added together",
+      "fil": "Dalawang uri ng numero, hindi kailanman pinagsasama",
+      "status": "translated"
+    },
+    "cyber.measures.p1": {
+      "en": "The PSA's 2024 National ICT Household Survey asked people aged 10 and over about cybersecurity incidents such as SMS fraud, hacking, phishing and cyberbullying. Its figures estimate how many people had such an experience, including the many who never reported it.",
+      "fil": "Tinanong ng 2024 National ICT Household Survey ng PSA ang mga taong 10 taong gulang pataas tungkol sa mga insidente sa cybersecurity gaya ng SMS fraud, hacking, phishing at cyberbullying. Tinatantiya ng mga numero nito kung ilang tao ang nakaranas nito, kasama ang maraming hindi kailanman nag-ulat.",
+      "status": "translated"
+    },
+    "cyber.measures.p2": {
+      "en": "The DOJ Office of Cybercrime's reports count complaints received by the PNP Anti-Cybercrime Group, the NBI Cybercrime Division and the Office itself. They show what was brought to law enforcement, not how much cybercrime happened, and they end in 2016. CrimeWatch holds no official yearly counts for later years; the end of this page lists sources that publish other figures and why they are not used.",
+      "fil": "Binibilang ng mga ulat ng DOJ Office of Cybercrime ang mga reklamong natanggap ng PNP Anti-Cybercrime Group, ng NBI Cybercrime Division at ng Office mismo. Ipinapakita nito kung ano ang idinulog sa mga tagapagpatupad ng batas, hindi kung gaano karami ang cybercrime na nangyari, at nagtatapos ito sa 2016. Walang hawak ang CrimeWatch na opisyal na taunang bilang para sa mga sumunod na taon; nakalista sa dulo ng pahinang ito ang mga pinagmulang naglalathala ng iba pang numero at kung bakit hindi ito ginagamit.",
+      "status": "translated"
+    },
+    "cyber.survey.h": {
+      "en": "Experience of cybersecurity incidents, 2024",
+      "fil": "Karanasan sa mga insidente sa cybersecurity, 2024",
+      "status": "translated"
+    },
+    "cyber.survey.meta": {
+      "en": "PSA National ICT Household Survey",
+      "fil": "PSA National ICT Household Survey",
+      "status": "translated"
+    },
+    "cyber.survey.intro": {
+      "en": "Shares of people aged 10 and over: who experienced an incident, who reported it, and who is aware of cybersecurity or data privacy. Each is an estimate from a sample survey.",
+      "fil": "Bahagdan ng mga taong 10 taong gulang pataas: ang nakaranas ng insidente, ang nag-ulat nito, at ang may kamalayan sa cybersecurity o data privacy. Bawat isa ay tantiya mula sa isang sample survey.",
+      "status": "translated"
+    },
+    "cyber.survey.careTitle": {
+      "en": "Read survey estimates with care",
+      "fil": "Basahin nang maingat ang mga tantiya ng sarbey",
+      "status": "translated"
+    },
+    "cyber.survey.care1": {
+      "en": "These are estimates from a sample of households. The PSA tables give no margins of error, so small differences between regions or groups may not be meaningful.",
+      "fil": "Mga tantiya ito mula sa isang sample ng mga sambahayan. Walang margin of error sa mga talahanayan ng PSA, kaya maaaring walang kahulugan ang maliliit na pagkakaiba sa pagitan ng mga rehiyon o grupo.",
+      "status": "translated"
+    },
+    "cyber.survey.care2": {
+      "en": "Each figure has its own base. Experience of an incident is a share of people who used an ICT device; reporting and the types of incident are shares of people who experienced one; awareness is a share of everyone aged 10 and over.",
+      "fil": "May sariling batayan ang bawat numero. Ang karanasan ng insidente ay bahagdan ng mga taong gumamit ng ICT device; ang pag-uulat at ang mga uri ng insidente ay bahagdan ng mga nakaranas nito; ang kamalayan ay bahagdan ng lahat ng 10 taong gulang pataas.",
+      "status": "translated"
+    },
+    "cyber.survey.care3": {
+      "en": "Figures based on fewer than 25 unweighted cases are suppressed by the PSA and shown as not available, never as zero. Regions VI and VII still include the provinces of the Negros Island Region.",
+      "fil": "Ang mga numerong batay sa wala pang 25 unweighted na kaso ay itinatago ng PSA at ipinapakitang hindi makukuha, hindi kailanman bilang zero. Kasama pa rin sa Rehiyon VI at VII ang mga lalawigan ng Negros Island Region.",
+      "status": "translated"
+    },
+    "cyber.types.title": {
+      "en": "Types of incident among people who experienced one, {year}",
+      "fil": "Mga uri ng insidente sa mga nakaranas nito, {year}",
+      "status": "translated"
+    },
+    "cyber.types.note": {
+      "en": "One person can experience more than one type, so the shares do not add up to 100.",
+      "fil": "Maaaring makaranas ang isang tao ng higit sa isang uri, kaya hindi 100 ang kabuuan ng mga bahagdan.",
+      "status": "translated"
+    },
+    "cyber.regions.caption": {
+      "en": "Experience, reporting and awareness by region, {year}",
+      "fil": "Karanasan, pag-uulat at kamalayan ayon sa rehiyon, {year}",
+      "status": "translated"
+    },
+    "cyber.regions.order": {
+      "en": "Regions in the standard PSA order, not ranked.",
+      "fil": "Nakaayos ang mga rehiyon ayon sa karaniwang pagkakasunod ng PSA, hindi niraranggo.",
+      "status": "translated"
+    },
+    "cyber.regions.notes": {
+      "en": "Each column has its own base: see the note above. Regions VI and VII include the provinces of the Negros Island Region.",
+      "fil": "May sariling batayan ang bawat hanay: tingnan ang paalala sa itaas. Kasama sa Rehiyon VI at VII ang mga lalawigan ng Negros Island Region.",
+      "status": "translated"
+    },
+    "cyber.regions.map": {
+      "en": "See the regions on the dashboard map",
+      "fil": "Tingnan ang mga rehiyon sa mapa ng dashboard",
+      "status": "translated"
+    },
+    "cyber.typesByRegion.caption": {
+      "en": "Types of incident by region, {year}",
+      "fil": "Mga uri ng insidente ayon sa rehiyon, {year}",
+      "status": "translated"
+    },
+    "cyber.typesByRegion.note": {
+      "en": "Share of people who experienced any cybersecurity incident who were victims of each type. The shares do not add up to 100.",
+      "fil": "Bahagdan ng mga nakaranas ng anumang insidente sa cybersecurity na naging biktima ng bawat uri. Hindi 100 ang kabuuan ng mga bahagdan.",
+      "status": "translated"
+    },
+    "cyber.groups.caption": {
+      "en": "Experience, reporting and awareness by population group, Philippines, {year}",
+      "fil": "Karanasan, pag-uulat at kamalayan ayon sa grupo ng populasyon, Pilipinas, {year}",
+      "status": "translated"
+    },
+    "cyber.groups.note": {
+      "en": "Groups as the PSA defines them. A dash means that table gives no figure for the group.",
+      "fil": "Mga grupo ayon sa kahulugan ng PSA. Ang gitling ay nangangahulugang walang numero ang talahanayang iyon para sa grupo.",
+      "status": "translated"
+    },
+    "cyber.dim.residence": {
+      "en": "Type of residence",
+      "fil": "Uri ng tirahan",
+      "status": "translated"
+    },
+    "cyber.dim.sex": {
+      "en": "Sex",
+      "fil": "Kasarian",
+      "status": "translated"
+    },
+    "cyber.dim.age": {
+      "en": "Age group",
+      "fil": "Pangkat ng edad",
+      "status": "translated"
+    },
+    "cyber.dim.education": {
+      "en": "Highest grade completed",
+      "fil": "Pinakamataas na baitang na natapos",
+      "status": "translated"
+    },
+    "cyber.col.region": {
+      "en": "Region",
+      "fil": "Rehiyon",
+      "status": "translated"
+    },
+    "cyber.col.incidents": {
+      "en": "Experienced an incident (% of ICT device users)",
+      "fil": "Nakaranas ng insidente (% ng mga gumagamit ng ICT device)",
+      "status": "translated"
+    },
+    "cyber.col.reported": {
+      "en": "Reported it (% of those with an incident)",
+      "fil": "Nag-ulat nito (% ng mga nakaranas ng insidente)",
+      "status": "translated"
+    },
+    "cyber.col.aware": {
+      "en": "Aware of cybersecurity (% of people aged 10 and over)",
+      "fil": "May kamalayan sa cybersecurity (% ng 10 taong gulang pataas)",
+      "status": "translated"
+    },
+    "cyber.col.group": {
+      "en": "Group",
+      "fil": "Grupo",
+      "status": "translated"
+    },
+    "cyber.col.offense": {
+      "en": "Offense",
+      "fil": "Paglabag",
+      "status": "translated"
+    },
+    "cyber.col.year": {
+      "en": "Year",
+      "fil": "Taon",
+      "status": "translated"
+    },
+    "cyber.col.incidentsRecorded": {
+      "en": "Incidents recorded",
+      "fil": "Naitalang insidente",
+      "status": "translated"
+    },
+    "cyber.col.series": {
+      "en": "Law and victims",
+      "fil": "Batas at mga biktima",
+      "status": "translated"
+    },
+    "cyber.complaints.h": {
+      "en": "Complaints to law enforcement",
+      "fil": "Mga reklamo sa mga tagapagpatupad ng batas",
+      "status": "translated"
+    },
+    "cyber.complaints.intro": {
+      "en": "Complaints for cybercrime and cyber-related offenses received by the PNP Anti-Cybercrime Group, the NBI Cybercrime Division and the DOJ Office of Cybercrime, as published in the Office's 2016-2017 Philippine Cybercrime Report.",
+      "fil": "Mga reklamo para sa cybercrime at mga kaugnay na paglabag na natanggap ng PNP Anti-Cybercrime Group, ng NBI Cybercrime Division at ng DOJ Office of Cybercrime, ayon sa inilathala sa 2016-2017 Philippine Cybercrime Report ng Office.",
+      "status": "translated"
+    },
+    "cyber.complaints.chart": {
+      "en": "Cybercrime complaints received, {range}",
+      "fil": "Mga natanggap na reklamo sa cybercrime, {range}",
+      "status": "translated"
+    },
+    "cyber.complaints.chartDesc": {
+      "en": "Complaints received in the year, in total and by agency.",
+      "fil": "Mga reklamong natanggap sa taon, kabuuan at ayon sa ahensya.",
+      "status": "translated"
+    },
+    "cyber.complaints.careTitle": {
+      "en": "A complaint is not a confirmed crime",
+      "fil": "Ang reklamo ay hindi kumpirmadong krimen",
+      "status": "translated"
+    },
+    "cyber.complaints.care1": {
+      "en": "A complaint is counted when it is received. It is not a finding that a crime happened, and it is not a case filed in court. More complaints can mean more people coming forward or more places to report, as well as more crime.",
+      "fil": "Binibilang ang reklamo kapag ito ay natanggap. Hindi ito patunay na may krimeng nangyari, at hindi ito kasong isinampa sa hukuman. Ang mas maraming reklamo ay maaaring mangahulugan ng mas maraming taong lumalapit o mas maraming lugar na mapag-uulatan, at hindi lang ng mas maraming krimen.",
+      "status": "translated"
+    },
+    "cyber.complaints.care2": {
+      "en": "The Office published these counts for 2014 to 2016 only.",
+      "fil": "Inilathala ng Office ang mga bilang na ito para sa 2014 hanggang 2016 lamang.",
+      "status": "translated"
+    },
+    "cyber.series.total": {
+      "en": "All complaints",
+      "fil": "Lahat ng reklamo",
+      "status": "translated"
+    },
+    "cyber.offenses.caption": {
+      "en": "Complaints received by offense, {range}",
+      "fil": "Mga natanggap na reklamo ayon sa paglabag, {range}",
+      "status": "translated"
+    },
+    "cyber.offenses.allComplaints": {
+      "en": "All complaints received, as reported",
+      "fil": "Lahat ng natanggap na reklamo, ayon sa ulat",
+      "status": "translated"
+    },
+    "cyber.offenses.conflictTag": {
+      "en": "Figures that do not agree",
+      "fil": "Mga numerong hindi nagtutugma",
+      "status": "translated"
+    },
+    "cyber.offenses.conflict": {
+      "en": "In each year the offense groups do not add up to the total complaints the same report gives. CrimeWatch shows both as published and does not choose between them.",
+      "fil": "Sa bawat taon, hindi tugma ang kabuuan ng mga grupo ng paglabag sa kabuuang bilang ng reklamo na ibinibigay ng parehong ulat. Ipinapakita ng CrimeWatch ang dalawa ayon sa pagkakalathala at hindi pumipili sa pagitan nila.",
+      "status": "translated"
+    },
+    "cyber.offenses.ncmec": {
+      "en": "The content-related total printed in the report includes NCMEC CyberTipline reports: reports of suspected online child sexual exploitation forwarded by the US National Center for Missing & Exploited Children. They are not complaints, so the sums above leave them out. The 2014 figure covers April to December.",
+      "fil": "Kasama sa kabuuang content-related na nakalimbag sa ulat ang mga ulat ng NCMEC CyberTipline: mga ulat ng hinihinalang online na sekswal na pagsasamantala sa bata na ipinapasa ng US National Center for Missing & Exploited Children. Hindi ito mga reklamo, kaya hindi ito kasama sa mga kabuuan sa itaas. Sakop ng numero ng 2014 ang Abril hanggang Disyembre.",
+      "status": "translated"
+    },
+    "cyber.offenses.transcribed": {
+      "en": "These figures were transcribed by hand from tables printed as images in the report. The build checks every table's lines against the total the report prints. <a href=\"{url}\">The transcription</a> gives the page of each table and the report's own words.",
+      "fil": "Mano-manong kinopya ang mga numerong ito mula sa mga talahanayang nakalimbag bilang larawan sa ulat. Sinusuri ng build ang mga linya ng bawat talahanayan laban sa kabuuang nakalimbag sa ulat. Nakasaad sa <a href=\"{url}\">transkripsiyon</a> ang pahina ng bawat talahanayan at ang sariling pananalita ng ulat.",
+      "status": "translated"
+    },
+    "cyber.acg.h": {
+      "en": "Incidents recorded by the PNP Anti-Cybercrime Group",
+      "fil": "Mga insidenteng naitala ng PNP Anti-Cybercrime Group",
+      "status": "translated"
+    },
+    "cyber.acg.caption": {
+      "en": "Cybercrime incidents recorded by the PNP Anti-Cybercrime Group",
+      "fil": "Mga insidente ng cybercrime na naitala ng PNP Anti-Cybercrime Group",
+      "status": "translated"
+    },
+    "cyber.related.h": {
+      "en": "Related lines in police data",
+      "fil": "Mga kaugnay na linya sa datos ng pulisya",
+      "status": "translated"
+    },
+    "cyber.related.intro": {
+      "en": "The PNP counts cases under two laws on offenses that often involve technology, child pornography and photo and video voyeurism, among its cases of violence against women and children, published in the PSA's Philippine Statistical Yearbook. They are reported cases under each law, whether or not committed online, not a measure of all cybercrime.",
+      "fil": "Binibilang ng PNP ang mga kaso sa ilalim ng dalawang batas tungkol sa mga paglabag na madalas may kinalaman sa teknolohiya, ang child pornography at ang photo and video voyeurism, kasama ng mga kaso nito ng karahasan laban sa kababaihan at mga bata, na inilalathala sa Philippine Statistical Yearbook ng PSA. Mga iniulat na kaso ito sa ilalim ng bawat batas, ginawa man online o hindi, at hindi sukatan ng lahat ng cybercrime.",
+      "status": "translated"
+    },
+    "cyber.related.caption": {
+      "en": "Reported cases under the Anti-Child Pornography Act and the Anti-Photo and Video Voyeurism Act",
+      "fil": "Mga iniulat na kaso sa ilalim ng Anti-Child Pornography Act at ng Anti-Photo and Video Voyeurism Act",
+      "status": "translated"
+    },
+    "cyber.related.vac9775": {
+      "en": "Anti-Child Pornography Act (RA 9775), child victims",
+      "fil": "Anti-Child Pornography Act (RA 9775), mga batang biktima",
+      "status": "translated"
+    },
+    "cyber.related.vac9995": {
+      "en": "Anti-Photo and Video Voyeurism Act (RA 9995), child victims",
+      "fil": "Anti-Photo and Video Voyeurism Act (RA 9995), mga batang biktima",
+      "status": "translated"
+    },
+    "cyber.related.vaw9995": {
+      "en": "Anti-Photo and Video Voyeurism Act (RA 9995), women victims",
+      "fil": "Anti-Photo and Video Voyeurism Act (RA 9995), mga babaeng biktima",
+      "status": "translated"
+    },
+    "cyber.related.note": {
+      "en": "Cases handled by the PNP Women and Children Protection Center and desks. All offenses are on the <a href=\"{url}\">national page</a>.",
+      "fil": "Mga kasong hinawakan ng PNP Women and Children Protection Center at ng mga desk nito. Nasa <a href=\"{url}\">pambansang pahina</a> ang lahat ng paglabag.",
+      "status": "translated"
+    },
+    "cyber.sws": {
+      "en": "Social Weather Stations, an independent survey organization, asks whether anyone in the family was a victim of cybercrime such as online scams, hacking or cyberbullying in the past six months. In its {round} survey, {pct}% of families said yes. <a href=\"{url}\">See the survey figures</a>.",
+      "fil": "Tinatanong ng Social Weather Stations, isang independiyenteng organisasyon ng sarbey, kung may sinuman sa pamilya na naging biktima ng cybercrime gaya ng online scam, hacking o cyberbullying sa nakaraang anim na buwan. Sa sarbey nito noong {round}, {pct}% ng mga pamilya ang sumagot ng oo. <a href=\"{url}\">Tingnan ang mga numero ng sarbey</a>.",
+      "status": "translated"
+    },
+    "cyber.gaps.h": {
+      "en": "Not published here",
+      "fil": "Hindi inilalathala rito",
+      "status": "translated"
+    },
+    "cyber.gaps.intro": {
+      "en": "These sources publish figures about cybercrime that CrimeWatch does not use, or not yet. Each one says why.",
+      "fil": "Naglalathala ang mga pinagmulang ito ng mga numero tungkol sa cybercrime na hindi ginagamit ng CrimeWatch, o hindi pa. Nakasaad sa bawat isa kung bakit.",
+      "status": "translated"
+    },
     "regions.description": {
       "en": "Crime and public safety statistics for all 17 Philippine regions and the Negros Island Region: index crime rates, murder rates, clearance efficiency and sense of safety.",
       "fil": "Estadistika ng krimen at kaligtasang pampubliko para sa lahat ng 17 rehiyon ng Pilipinas at sa Negros Island Region: antas ng index crime, antas ng murder, clearance efficiency at pakiramdam ng kaligtasan.",
@@ -2223,6 +2548,16 @@
     "data.ds.api": {
       "en": "Source API",
       "fil": "API ng pinagmulan",
+      "status": "translated"
+    },
+    "data.ds.manual": {
+      "en": "Downloaded by hand from the publisher's website, which offers no API. The archived file is kept byte for byte.",
+      "fil": "Mano-manong na-download mula sa website ng naglathala, na walang API. Iniingatan ang naka-archive na file bilang eksaktong kopya.",
+      "status": "translated"
+    },
+    "data.ds.transcription": {
+      "en": "Transcription (JSON)",
+      "fil": "Transkripsiyon (JSON)",
       "status": "translated"
     },
     "data.api.meta": {
@@ -3580,6 +3915,46 @@
       "fil": "Pahayag ng PDEA sa pagtatapos ng taon na inihambing sa opisyal na yearbook",
       "status": "translated"
     },
+    "qa.survey-share-mismatch": {
+      "en": "Survey share does not match the counts in the same table",
+      "fil": "Hindi tugma ang bahagdan ng sarbey sa mga bilang sa parehong talahanayan",
+      "status": "translated"
+    },
+    "qa.survey-regional-sum": {
+      "en": "Regional survey estimates do not add up to the national estimate",
+      "fil": "Hindi tugma sa pambansang tantiya ang kabuuan ng mga tantiya ng rehiyon",
+      "status": "translated"
+    },
+    "qa.survey-base-disagreement": {
+      "en": "Two survey tables give different numbers of people for the same group",
+      "fil": "Magkaibang bilang ng tao ang ibinibigay ng dalawang talahanayan ng sarbey para sa parehong grupo",
+      "status": "translated"
+    },
+    "qa.survey-subset-exceeds": {
+      "en": "Survey table gives more ICT device users than people",
+      "fil": "Mas marami ang gumagamit ng ICT device kaysa sa bilang ng tao sa talahanayan ng sarbey",
+      "status": "translated"
+    },
+    "qa.transcription-total": {
+      "en": "Transcribed lines do not add up to the printed total",
+      "fil": "Hindi tugma ang kabuuan ng mga kinopyang linya sa nakalimbag na kabuuan",
+      "status": "translated"
+    },
+    "qa.statement-vs-table": {
+      "en": "Report text gives a different figure from its table",
+      "fil": "Magkaiba ang numero sa teksto ng ulat at sa talahanayan nito",
+      "status": "translated"
+    },
+    "qa.offense-total-mismatch": {
+      "en": "Complaints by offense do not add up to total complaints",
+      "fil": "Hindi tugma ang kabuuan ng mga reklamo ayon sa paglabag sa kabuuang bilang ng reklamo",
+      "status": "translated"
+    },
+    "qa.cross-report-difference": {
+      "en": "Two reports give different figures for the same agency and year",
+      "fil": "Magkaibang numero ang ibinibigay ng dalawang ulat para sa parehong ahensya at taon",
+      "status": "translated"
+    },
     "data.ld.name": {
       "en": "CrimeWatch open data",
       "fil": "Bukas na datos ng CrimeWatch",
@@ -4345,6 +4720,41 @@
       "fil": "Para sa {period}, {provisional} ang ibinibigay ng pahayag ng PDEA sa pagtatapos ng taon ({measure}); {official} naman ang sa opisyal na yearbook ({diff}%). Maaaring magkaiba ang mga numero dahil gumagamit ang yearbook ng mga rekord hanggang sa isang takdang petsa, habang maaaring kasama sa mas huling pahayag ang mga kasong naitala pagkatapos noon.",
       "status": "translated"
     },
+    "qa.msg.survey-share-mismatch": {
+      "en": "{row}: the published share is {published}%, but the counts in the same table give {computed}%.",
+      "fil": "{row}: {published}% ang nakalathalang bahagdan, pero {computed}% ang lumalabas sa mga bilang sa parehong talahanayan.",
+      "status": "translated"
+    },
+    "qa.msg.survey-regional-sum": {
+      "en": "Regional estimates sum to {sum} thousand, against {national} thousand for the Philippines.",
+      "fil": "{sum} libo ang kabuuan ng mga tantiya ng rehiyon, laban sa {national} libo para sa Pilipinas.",
+      "status": "translated"
+    },
+    "qa.msg.survey-base-disagreement": {
+      "en": "{row}: this table gives {value} thousand people who experienced an incident; Table 2 gives {other} thousand.",
+      "fil": "{row}: {value} libong taong nakaranas ng insidente ang ibinibigay ng talahanayang ito; {other} libo naman sa Table 2.",
+      "status": "translated"
+    },
+    "qa.msg.survey-subset-exceeds": {
+      "en": "{row}: this table gives {value} thousand ICT device users, more than the {other} thousand people aged 10 and over in Table 1.",
+      "fil": "{row}: {value} libong gumagamit ng ICT device ang ibinibigay ng talahanayang ito, higit sa {other} libong taong 10 taong gulang pataas sa Table 1.",
+      "status": "translated"
+    },
+    "qa.msg.statement-vs-table": {
+      "en": "{period}: the report's text gives {stated}, but its table gives {table} (page {page}).",
+      "fil": "{period}: {stated} ang ibinibigay ng teksto ng ulat, pero {table} ang nasa talahanayan nito (pahina {page}).",
+      "status": "translated"
+    },
+    "qa.msg.offense-total-mismatch": {
+      "en": "{period}: complaints by offense add up to {sum}, not counting NCMEC reports, while the same report gives {total} complaints received in total. Both are shown as published.",
+      "fil": "{period}: {sum} ang kabuuan ng mga reklamo ayon sa paglabag, hindi kasama ang mga ulat ng NCMEC, samantalang {total} ang kabuuang natanggap na reklamo ayon sa parehong ulat. Ipinapakita ang dalawa ayon sa pagkakalathala.",
+      "status": "translated"
+    },
+    "qa.msg.cross-report-difference": {
+      "en": "{period}: the DOJ's 2014-2015 report gives {incidents} cybercrime incidents recorded by the PNP Anti-Cybercrime Group; its 2016-2017 report gives {complaints} complaints received by the group. They may count different things, so both are shown as published.",
+      "fil": "{period}: {incidents} insidente ng cybercrime na naitala ng PNP Anti-Cybercrime Group ang ibinibigay ng 2014-2015 na ulat ng DOJ; {complaints} reklamong natanggap ng grupo naman ang nasa 2016-2017 na ulat nito. Maaaring magkaiba ang binibilang nila, kaya ipinapakita ang dalawa ayon sa pagkakalathala.",
+      "status": "translated"
+    },
     "qa.measure.total": {
       "en": "focus crimes",
       "fil": "focus crimes",
@@ -4829,6 +5239,16 @@
     "viz.measure.complaints-investigated": {
       "en": "Complaints investigated",
       "fil": "Mga reklamong inimbestigahan",
+      "status": "translated"
+    },
+    "viz.measure.survey-estimate": {
+      "en": "Survey estimate (% of people)",
+      "fil": "Tantiya mula sa sarbey (% ng mga tao)",
+      "status": "translated"
+    },
+    "viz.measure.complaints-received": {
+      "en": "Complaints received",
+      "fil": "Mga natanggap na reklamo",
       "status": "translated"
     },
     "viz.measure.reported-cases": {

@@ -9,6 +9,7 @@ const PAGES = [
   '/',
   '/dashboard/',
   '/national/',
+  '/cybercrime/',
   '/latest/',
   '/regions/',
   '/regions/ncr/',

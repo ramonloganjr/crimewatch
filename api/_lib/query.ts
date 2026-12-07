@@ -283,14 +283,21 @@ export function listDatasets(store: Store, id?: string) {
     geography: d.geography ?? null,
     frequency: d.frequency ?? null,
     url: d.webUrl,
-    api_url: d.apiUrl ?? null,
+    kind: d.kind ?? null,
+    // Files archived by hand have no machine-readable endpoint.
+    api_url: d.apiUrl || null,
     last_updated_by_source: d.sourceLastUpdated ?? null,
     next_update_by_source: d.sourceNextUpdate ?? null,
     retrieved: d.retrievedAt ?? null,
     sha256: d.sha256 ?? null,
     periods: d.periods ?? [],
     observations: d.observations ?? null,
-    files: { json: `/data/v1/datasets/${d.id}.json`, csv: `/data/v1/datasets/${d.id}.csv` },
+    files: {
+      json: `/data/v1/datasets/${d.id}.json`,
+      csv: `/data/v1/datasets/${d.id}.csv`,
+      // Figures transcribed by hand from a PDF: the transcription, with page references.
+      ...(d.kind === 'manual-pdf' ? { transcription: `/data/v1/transcribed/${d.id}.json` } : {}),
+    },
   });
   if (id) {
     const d = store.datasets.find(x => x.id === id);

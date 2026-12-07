@@ -16,7 +16,8 @@ const PXWEB_API = 'https://openstat.psa.gov.ph/PXWeb/api/v1/en/DB/';
 
 interface DatasetEntry {
   id: string;
-  kind: 'pxweb' | 'worldbank' | 'file';
+  /** manual-* datasets are archived by hand: their publishers block automated download. */
+  kind: 'pxweb' | 'worldbank' | 'file' | 'manual-xlsx' | 'manual-pdf';
   path?: string;
   indicator?: string;
   country?: string;
@@ -63,9 +64,21 @@ async function main() {
 
   for (const d of datasets) {
     if (only.length && !only.includes(d.id)) continue;
+    if (d.kind.startsWith('manual-')) {
+      console.log(`- ${d.id.padEnd(24)} archived by hand; not downloaded`);
+      continue;
+    }
     try {
       const r =
-        d.kind === 'pxweb' ? await ingestPxweb(d) : d.kind === 'worldbank' ? await ingestWorldBank(d) : await ingestFile(d);
+        d.kind === 'pxweb'
+          ? await ingestPxweb(d)
+          : d.kind === 'worldbank'
+            ? await ingestWorldBank(d)
+            : d.kind === 'file'
+              ? await ingestFile(d)
+              : (() => {
+                  throw new Error(`Unknown dataset kind "${d.kind}"`);
+                })();
       const provPath = resolve(RAW_DIR, 'provenance', `${d.id}.json`);
       const hash = sha256(r.bytes);
       // Unchanged source: keep the existing record so a scheduled refresh

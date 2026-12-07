@@ -1,0 +1,13 @@
+{
+  "datasetId": "nicths-2024-t3a",
+  "url": "https://psa.gov.ph/statistics/nicths",
+  "method": "MANUAL",
+  "retrievedAt": "2026-12-07T11:14:19.000Z",
+  "sha256": "71e5980c3cd4f3095e0f6e5722c1c7d5d9186fdb327b0871ae6aa28e596be38d",
+  "bytes": 17754,
+  "cells": null,
+  "sourceLastUpdated": "2026-06-16",
+  "file": "psa-web/nicths-2024-t3a.xlsx",
+  "originalName": "Table 3a Percentage of Individuals 10 Years and Over Who Experienced Any Cybersecurity Incidents and Reported Being a Victim of Cybersecurity Incident by Region,.xlsx",
+  "note": "Downloaded by hand in a web browser, because psa.gov.ph blocks automated download, and archived byte for byte."
+}

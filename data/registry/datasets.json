@@ -252,6 +252,119 @@
       "frequency": "quarterly",
       "license": "Boundaries CC BY-IGO (NAMRIA, PSA via OCHA COD-AB); TopoJSON build MIT",
       "webUrl": "https://github.com/faeldon/philippines-json-maps/releases/tag/2023-4q"
+    },
+    {
+      "id": "nicths-2024-t1",
+      "kind": "manual-xlsx",
+      "file": "psa-web/nicths-2024-t1.xlsx",
+      "title": "Number and Percentage of Individuals 10 Years and Over Who were Aware of Cybersecurity or Data Privacy, by Region, Type of Residence, Sex, Age Group, and Highest Grade Completed, Philippines: 2024",
+      "table": "2024 National ICT Household Survey (NICTHS), Table 1",
+      "publisher": "psa",
+      "originator": "psa",
+      "originSystem": "2024 National Information and Communications Technology Household Survey (NICTHS)",
+      "geography": "national, regional",
+      "frequency": "irregular",
+      "license": "CC BY 4.0",
+      "webUrl": "https://psa.gov.ph/statistics/nicths",
+      "units": "Number in thousands; percent of individuals aged 10 years and over in each category",
+      "release": {
+        "title": "One in Three Filipinos was Aware of Cybersecurity; Majority of Information and Communications Technology Users Report Cybersecurity Incidents in 2024",
+        "reference": "PSA Reference No. 2026-184",
+        "date": "2026-06-16"
+      }
+    },
+    {
+      "id": "nicths-2024-t2",
+      "kind": "manual-xlsx",
+      "file": "psa-web/nicths-2024-t2.xlsx",
+      "title": "Number and Percentage of Individuals 10 Years and Over Who Used an ICT Device Who Experienced Any Cybersecurity Incidents, by Region, Type of Residence, Sex, Age Group, and Highest Grade Completed, Philippines: 2024",
+      "table": "2024 National ICT Household Survey (NICTHS), Table 2",
+      "publisher": "psa",
+      "originator": "psa",
+      "originSystem": "2024 National Information and Communications Technology Household Survey (NICTHS)",
+      "geography": "national, regional",
+      "frequency": "irregular",
+      "license": "CC BY 4.0",
+      "webUrl": "https://psa.gov.ph/statistics/nicths",
+      "units": "Number in thousands; percent of individuals aged 10 years and over who used an ICT device in each category",
+      "release": {
+        "title": "One in Three Filipinos was Aware of Cybersecurity; Majority of Information and Communications Technology Users Report Cybersecurity Incidents in 2024",
+        "reference": "PSA Reference No. 2026-184",
+        "date": "2026-06-16"
+      }
+    },
+    {
+      "id": "nicths-2024-t3a",
+      "kind": "manual-xlsx",
+      "file": "psa-web/nicths-2024-t3a.xlsx",
+      "title": "Percentage of Individuals 10 Years and Over Who Experienced Any Cybersecurity Incidents and Reported Being a Victim of Cybersecurity Incident by Region, Type of Residence, Sex, Age Group, and Highest Grade Completed, Philippines: 2024",
+      "table": "2024 National ICT Household Survey (NICTHS), Table 3a",
+      "publisher": "psa",
+      "originator": "psa",
+      "originSystem": "2024 National Information and Communications Technology Household Survey (NICTHS)",
+      "geography": "national, regional",
+      "frequency": "irregular",
+      "license": "CC BY 4.0",
+      "webUrl": "https://psa.gov.ph/statistics/nicths",
+      "units": "Number in thousands; percent of individuals aged 10 years and over who experienced any cybersecurity incident in each category",
+      "release": {
+        "title": "One in Three Filipinos was Aware of Cybersecurity; Majority of Information and Communications Technology Users Report Cybersecurity Incidents in 2024",
+        "reference": "PSA Reference No. 2026-184",
+        "date": "2026-06-16"
+      }
+    },
+    {
+      "id": "nicths-2024-t3b",
+      "kind": "manual-xlsx",
+      "file": "psa-web/nicths-2024-t3b.xlsx",
+      "title": "Percentage of Individuals 10 Years and Over Who Experienced Any Cybersecurity Incidents and the Type of Cybersecurity Incident Involved, by Region, Type of Residence, Sex, Age Group, and Highest Grade Completed, Philippines: 2024",
+      "table": "2024 National ICT Household Survey (NICTHS), Table 3b",
+      "publisher": "psa",
+      "originator": "psa",
+      "originSystem": "2024 National Information and Communications Technology Household Survey (NICTHS)",
+      "geography": "national, regional",
+      "frequency": "irregular",
+      "license": "CC BY 4.0",
+      "webUrl": "https://psa.gov.ph/statistics/nicths",
+      "units": "Number in thousands; percent of individuals aged 10 years and over who experienced any cybersecurity incident (multiple response)",
+      "release": {
+        "title": "One in Three Filipinos was Aware of Cybersecurity; Majority of Information and Communications Technology Users Report Cybersecurity Incidents in 2024",
+        "reference": "PSA Reference No. 2026-184",
+        "date": "2026-06-16"
+      }
+    },
+    {
+      "id": "doj-ooc-2016-2017",
+      "kind": "manual-pdf",
+      "file": "doj-web/doj-ooc-2016-2017.pdf",
+      "transcription": "doj-ooc-2016-2017.json",
+      "title": "Complaints for cybercrime and cyber-related offenses received by the PNP Anti-Cybercrime Group, NBI Cybercrime Division and DOJ Office of Cybercrime, 2014 to 2016",
+      "table": "DOJ Office of Cybercrime, 2016-2017 Philippine Cybercrime Report, pages 8 to 10",
+      "publisher": "doj",
+      "originator": "doj",
+      "originSystem": "Complaints received by the PNP Anti-Cybercrime Group, the NBI Cybercrime Division and the DOJ Office of Cybercrime, compiled by the DOJ Office of Cybercrime",
+      "geography": "national",
+      "frequency": "irregular",
+      "webUrl": "https://cybercrime.doj.gov.ph/",
+      "units": "complaints (count); NCMEC CyberTipline reports (count)",
+      "sourceLine": "Department of Justice – Office of Cybercrime, 2016-2017 Philippine Cybercrime Report"
+    },
+    {
+      "id": "doj-ooc-2014-2015",
+      "kind": "manual-pdf",
+      "file": "doj-web/doj-ooc-2014-2015.pdf",
+      "transcription": "doj-ooc-2014-2015.json",
+      "title": "Cybercrime incidents recorded by the PNP Anti-Cybercrime Group, 2013 and 2014, and NCMEC reports received by the DOJ Office of Cybercrime, April to December 2014",
+      "table": "DOJ Office of Cybercrime, 2014-2015 Cybercrime Report (15 March 2015), pages 13 and 25",
+      "publisher": "doj",
+      "originator": "doj",
+      "originSystem": "PNP Anti-Cybercrime Group records and NCMEC CyberTipline notifications, compiled by the DOJ Office of Cybercrime",
+      "geography": "national",
+      "frequency": "irregular",
+      "webUrl": "https://cybercrime.doj.gov.ph/",
+      "units": "incidents (count); NCMEC CyberTipline reports (count)",
+      "sourceLine": "Department of Justice – Office of Cybercrime, 2014-2015 Cybercrime Report",
+      "released": "2015-03-15"
     }
   ]
 }

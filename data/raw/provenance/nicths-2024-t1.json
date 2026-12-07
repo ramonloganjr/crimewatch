@@ -1,0 +1,13 @@
+{
+  "datasetId": "nicths-2024-t1",
+  "url": "https://psa.gov.ph/statistics/nicths",
+  "method": "MANUAL",
+  "retrievedAt": "2026-12-07T11:14:16.000Z",
+  "sha256": "fb57a5fb3fca32164e298fce414e14d8a21efda649d21ebe58a1059f54cc7587",
+  "bytes": 34542,
+  "cells": null,
+  "sourceLastUpdated": "2026-06-16",
+  "file": "psa-web/nicths-2024-t1.xlsx",
+  "originalName": "Table 1 Number and Percentage of Individuals 10 Years and Over Who were Aware of Cybersecurity or Data Privacy, by Region, Type of Residence, Sex, Age Group, and Highest Grade.xlsx",
+  "note": "Downloaded by hand in a web browser, because psa.gov.ph blocks automated download, and archived byte for byte."
+}

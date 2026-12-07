@@ -49,6 +49,7 @@ const GROUP_KEY: Record<string, Key> = {
   'women-and-children': 'group.women-and-children',
   jails: 'group.jails',
   spending: 'group.spending',
+  cybercrime: 'group.cybercrime',
 };
 /** Rates computed from a count and the same population base, so a bubble chart can show all three. */
 const COUNT_FOR: Record<string, string> = {

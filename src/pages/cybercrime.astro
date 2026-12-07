@@ -1,0 +1,350 @@
+---
+/**
+ * Cybercrime: every official figure the platform holds, kept apart by what
+ * it measures. The PSA survey (2024) estimates who experienced incidents;
+ * the DOJ reports (2013–2016) count complaints and incidents brought to law
+ * enforcement. The two are never compared or combined, and places are
+ * listed in the registry's order, never ranked.
+ */
+import Base from '../layouts/Base.astro';
+import PageMasthead from '../components/layout/PageMasthead.astro';
+import Container from '../components/ui/Container.astro';
+import SectionHeader from '../components/ui/SectionHeader.astro';
+import StatTile from '../components/ui/StatTile.astro';
+import Notice from '../components/ui/Notice.astro';
+import SourceNote from '../components/ui/SourceNote.astro';
+import TableScroll from '../components/ui/TableScroll.astro';
+import BarList from '../components/ui/BarList.astro';
+import Flag from '../components/ui/Flag.astro';
+import TrendChart from '../components/islands/TrendChart.tsx';
+import { breakdownLabel, breakdownsFor, curated, geoName, obs, series, site, source, sourceText } from '../lib/site';
+import { trend, SERIES_COLORS, NATIONAL_COLOR } from '../lib/charts';
+import { formatMonth, formatObs, noData, statusShort } from '../lib/format';
+import { qaMessage } from '../lib/quality-rules';
+import { TIERS } from '../lib/tiers';
+import { getI18n, type Key } from '../i18n';
+
+const { lang, t, html, path } = getI18n(Astro.currentLocale);
+const SURVEY_YEAR = '2024';
+const survey = ['nicths-2024-t1', 'nicths-2024-t2', 'nicths-2024-t3a', 'nicths-2024-t3b'];
+
+// Regions with a survey figure, in the registry's order (never sorted by value).
+const regions = site.regions.filter(r => obs('cyber_incidents', r.psgc, SURVEY_YEAR));
+const types = breakdownsFor('cyber_incident_types');
+const cell = (i: string, g: string, b?: string, p = SURVEY_YEAR) => formatObs(obs(i, g, p, b), 'percent', {}, lang);
+const muted = (i: string, g: string, b?: string, p = SURVEY_YEAR) => {
+  const o = obs(i, g, p, b);
+  return !o || o.v === null;
+};
+const DIMENSIONS: { id: 'residence' | 'sex' | 'age' | 'education'; key: Key }[] = [
+  { id: 'residence', key: 'cyber.dim.residence' },
+  { id: 'sex', key: 'cyber.dim.sex' },
+  { id: 'age', key: 'cyber.dim.age' },
+  { id: 'education', key: 'cyber.dim.education' },
+];
+// The three group tables list the same groups (Table 1 alone adds "age not reported").
+const groups = breakdownsFor('cyber_awareness_by_group');
+const groupCols = ['cyber_incidents_by_group', 'cyber_reported_by_group', 'cyber_awareness_by_group'];
+const groupCell = (i: string, b: string) => {
+  const o = obs(i, 'PH', SURVEY_YEAR, b);
+  return o ? formatObs(o, 'percent', {}, lang) : '—';
+};
+
+const typeRows = types.map(b => {
+  const o = obs('cyber_incident_types', 'PH', SURVEY_YEAR, b.id);
+  return { label: breakdownLabel(b, lang), value: o && o.v !== null ? o.v : null, status: o ? statusShort(o.s, lang) || undefined : noData(lang) };
+});
+
+// ------------------------------------------------------------ DOJ reports
+const complaintYears = series('cyber_complaints', 'PH').map(o => o.p);
+const complaintRange = `${complaintYears[0]}–${complaintYears.at(-1)}`;
+const agencies = breakdownsFor('cyber_complaints_by_agency');
+const offenses = breakdownsFor('cyber_complaints_by_offense');
+const offenseParents = offenses.filter(b => !b.parent);
+const issueFor = (rule: string) => site.quality.issues.filter(i => i.rule === rule).sort((a, b) => (a.period ?? '').localeCompare(b.period ?? ''));
+const totalMismatch = issueFor('offense-total-mismatch');
+const pnpDifference = issueFor('cross-report-difference');
+const acgYears = series('cyber_incidents_pnp_acg', 'PH').map(o => o.p);
+
+// ------------------------------------------- related lines in police data
+const related = [
+  { i: 'vac_cases', b: 'anti-child-pornography-act-of-2009-ra-9775', key: 'cyber.related.vac9775' as Key },
+  { i: 'vac_cases', b: 'anti-photo-and-video-voyeurism-act-of-2009-ra-9995', key: 'cyber.related.vac9995' as Key },
+  { i: 'vaw_cases', b: 'anti-photo-and-video-voyeurism-act-of-2009-ra-9995', key: 'cyber.related.vaw9995' as Key },
+];
+const relatedYears = [...new Set(related.flatMap(r => series(r.i, 'PH', r.b).map(o => o.p)))].sort();
+
+// The SWS survey's cybercrime question, from the curated survey tier.
+const sws = curated.sws;
+const swsRounds = [...sws.rounds].sort((a, b) => a.id.localeCompare(b.id));
+const swsLatest = [...swsRounds].reverse().find(r => sws.values.some(v => v.measure === 'cybercrime' && v.round === r.id && typeof v.national === 'number'));
+const swsValue = swsLatest ? (sws.values.find(v => v.measure === 'cybercrime' && v.round === swsLatest.id)?.national as number) : null;
+
+// Sources that publish something about cybercrime but are not used, and why.
+const gaps = ['pnp-acg', 'cicc', 'nbi', 'dict', 'npc', 'bsp', 'dswd', 'ncmec'].map(source).filter(s => !!s);
+const th = 'py-2.5 pr-3 font-mono-ed text-[10px] font-medium uppercase tracking-[0.12em] text-ed-ink-2';
+---
+<Base title={t('cyber.title')} description={t('cyber.description')}>
+  <PageMasthead title={t('cyber.heading')} lede={t('cyber.lede')} />
+
+  <Container class="mt-12 max-md:mt-8">
+    <Notice tag={t('national.whatThisMeasures')} title={t('cyber.measures.title')}>
+      <p>{t('cyber.measures.p1')}</p>
+      <p>{t('cyber.measures.p2')}</p>
+    </Notice>
+  </Container>
+
+  {/* ---------------------------------------------------------- PSA survey */}
+  <Container class="mt-16 max-md:mt-10">
+    <div class="mb-2"><Flag variant={TIERS.official.variant}>{t(TIERS.official.key)}</Flag></div>
+    <SectionHeader label={t('cyber.survey.h')} id="survey">{t('cyber.survey.meta')}</SectionHeader>
+    <p class="m-0 mb-8 max-w-measure font-sans-ed text-[15px] leading-relaxed text-ed-ink-2">{t('cyber.survey.intro')}</p>
+    <div class="grid grid-cols-3 gap-8 max-lg:grid-cols-2 max-md:grid-cols-1 max-md:gap-6">
+      <StatTile indicatorId="cyber_incidents" period={SURVEY_YEAR} />
+      <StatTile indicatorId="cyber_reported" period={SURVEY_YEAR} />
+      <StatTile indicatorId="cyber_awareness" period={SURVEY_YEAR} />
+    </div>
+    <div class="mt-12 grid gap-12 lg:grid-cols-[1fr_1.2fr]">
+      <div>
+        <BarList title={t('cyber.types.title', { year: SURVEY_YEAR })} rows={typeRows} unit="percent" />
+        <p class="mt-3 font-sans-ed text-[14px] leading-relaxed text-ed-ink-2">{t('cyber.types.note')}</p>
+      </div>
+      <Notice tag={t('dash.readWithCare')} tone="caution" title={t('cyber.survey.careTitle')}>
+        <p>{t('cyber.survey.care1')}</p>
+        <p>{t('cyber.survey.care2')}</p>
+        <p>{t('cyber.survey.care3')}</p>
+      </Notice>
+    </div>
+
+    <TableScroll class="mt-12" label={t('cyber.regions.caption', { year: SURVEY_YEAR })}>
+      <table class="w-full min-w-[640px] border-collapse font-sans-ed text-[14px]">
+        <caption class="mb-3 text-left font-serif-ed text-[18px] font-semibold text-ed-ink">
+          {t('cyber.regions.caption', { year: SURVEY_YEAR })}
+          <span class="mt-1 block font-sans-ed text-[13px] font-normal text-ed-ink-3">{t('cyber.regions.order')}</span>
+        </caption>
+        <thead>
+          <tr class="border-b border-ed-ink">
+            <th scope="col" class:list={[th, 'text-left']}>{t('cyber.col.region')}</th>
+            <th scope="col" class:list={[th, 'text-right']}>{t('cyber.col.incidents')}</th>
+            <th scope="col" class:list={[th, 'text-right']}>{t('cyber.col.reported')}</th>
+            <th scope="col" class:list={[th, 'text-right']}>{t('cyber.col.aware')}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {['PH', ...regions.map(r => r.psgc)].map(g => (
+            <tr class:list={['border-b', g === 'PH' ? 'border-ed-ink font-semibold' : 'border-ed-rule']}>
+              <th scope="row" class:list={['py-2 pr-3 text-left text-ed-ink', g === 'PH' ? 'font-semibold' : 'font-normal']}>{geoName(g, lang)}</th>
+              {['cyber_incidents', 'cyber_reported', 'cyber_awareness'].map(i => (
+                <td class:list={['py-2 pr-3 text-right tabular-nums', muted(i, g) ? 'text-ed-ink-3' : 'text-ed-ink']}>{cell(i, g)}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </TableScroll>
+    <p class="mt-3 font-sans-ed text-[13px] leading-relaxed text-ed-ink-2 [&_a]:underline">
+      {t('cyber.regions.notes')}{' '}
+      <a href={path(`/dashboard/?i=cyber_incidents&y=${SURVEY_YEAR}`)}>{t('cyber.regions.map')}</a>
+    </p>
+
+    <TableScroll class="mt-12" label={t('cyber.typesByRegion.caption', { year: SURVEY_YEAR })}>
+      <table class="w-full min-w-[720px] border-collapse font-sans-ed text-[14px]">
+        <caption class="mb-3 text-left font-serif-ed text-[18px] font-semibold text-ed-ink">{t('cyber.typesByRegion.caption', { year: SURVEY_YEAR })}</caption>
+        <thead>
+          <tr class="border-b border-ed-ink">
+            <th scope="col" class:list={[th, 'text-left']}>{t('cyber.col.region')}</th>
+            {types.map(b => <th scope="col" class:list={[th, 'text-right']}>{breakdownLabel(b, lang)}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {['PH', ...regions.map(r => r.psgc)].map(g => (
+            <tr class:list={['border-b', g === 'PH' ? 'border-ed-ink' : 'border-ed-rule']}>
+              <th scope="row" class:list={['py-2 pr-3 text-left text-ed-ink', g === 'PH' ? 'font-semibold' : 'font-normal']}>{geoName(g, lang)}</th>
+              {types.map(b => (
+                <td class:list={['py-2 pr-3 text-right tabular-nums', muted('cyber_incident_types', g, b.id) ? 'text-ed-ink-3' : 'text-ed-ink']}>{cell('cyber_incident_types', g, b.id)}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </TableScroll>
+    <p class="mt-3 font-sans-ed text-[13px] leading-relaxed text-ed-ink-2">{t('cyber.typesByRegion.note')}</p>
+
+    <TableScroll class="mt-12" label={t('cyber.groups.caption', { year: SURVEY_YEAR })}>
+      <table class="w-full min-w-[640px] border-collapse font-sans-ed text-[14px]">
+        <caption class="mb-3 text-left font-serif-ed text-[18px] font-semibold text-ed-ink">{t('cyber.groups.caption', { year: SURVEY_YEAR })}</caption>
+        <thead>
+          <tr class="border-b border-ed-ink">
+            <th scope="col" class:list={[th, 'text-left']}>{t('cyber.col.group')}</th>
+            <th scope="col" class:list={[th, 'text-right']}>{t('cyber.col.incidents')}</th>
+            <th scope="col" class:list={[th, 'text-right']}>{t('cyber.col.reported')}</th>
+            <th scope="col" class:list={[th, 'text-right']}>{t('cyber.col.aware')}</th>
+          </tr>
+        </thead>
+        {DIMENSIONS.map(d => (
+          <tbody>
+            <tr class="border-b border-ed-rule bg-ed-paper-2">
+              <th scope="colgroup" colspan="4" class="py-2 pr-3 text-left font-mono-ed text-[11px] font-medium uppercase tracking-[0.12em] text-ed-ink-2">{t(d.key)}</th>
+            </tr>
+            {groups.filter(b => b.dimension === d.id).map(b => (
+              <tr class="border-b border-ed-rule">
+                <th scope="row" class="py-2 pr-3 text-left font-normal text-ed-ink">{breakdownLabel(b, lang)}</th>
+                {groupCols.map(i => (
+                  <td class:list={['py-2 pr-3 text-right tabular-nums', muted(i, 'PH', b.id) ? 'text-ed-ink-3' : 'text-ed-ink']}>{groupCell(i, b.id)}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        ))}
+      </table>
+    </TableScroll>
+    <p class="mt-3 font-sans-ed text-[13px] leading-relaxed text-ed-ink-2">{t('cyber.groups.note')}</p>
+    <SourceNote datasets={survey} class="mt-6" />
+  </Container>
+
+  {/* --------------------------------------------------------- DOJ reports */}
+  <Container class="mt-16 max-md:mt-10">
+    <div class="mb-2"><Flag variant={TIERS.official.variant}>{t(TIERS.official.key)}</Flag></div>
+    <SectionHeader label={t('cyber.complaints.h')} id="complaints">{complaintRange}</SectionHeader>
+    <p class="m-0 mb-8 max-w-measure font-sans-ed text-[15px] leading-relaxed text-ed-ink-2">{t('cyber.complaints.intro')}</p>
+    <div class="grid gap-12 lg:grid-cols-[1.4fr_1fr]">
+      <TrendChart
+        client:visible
+        lang={lang}
+        title={t('cyber.complaints.chart', { range: complaintRange })}
+        description={t('cyber.complaints.chartDesc')}
+        unit="count"
+        series={[
+          trend('cyber_complaints', 'PH', { label: t('cyber.series.total'), color: NATIONAL_COLOR }),
+          ...agencies.map((b, k) => trend('cyber_complaints_by_agency', 'PH', { b: b.id, label: breakdownLabel(b, lang), color: SERIES_COLORS[k]! })),
+        ]}
+      />
+      <Notice tag={t('dash.readWithCare')} tone="caution" title={t('cyber.complaints.careTitle')}>
+        <p>{t('cyber.complaints.care1')}</p>
+        <p>{t('cyber.complaints.care2')}</p>
+      </Notice>
+    </div>
+
+    <TableScroll class="mt-12" label={t('cyber.offenses.caption', { range: complaintRange })}>
+      <table class="w-full min-w-[640px] border-collapse font-sans-ed text-[14px]">
+        <caption class="mb-3 text-left font-serif-ed text-[18px] font-semibold text-ed-ink">{t('cyber.offenses.caption', { range: complaintRange })}</caption>
+        <thead>
+          <tr class="border-b border-ed-ink">
+            <th scope="col" class:list={[th, 'text-left']}>{t('cyber.col.offense')}</th>
+            {complaintYears.map(y => <th scope="col" class:list={[th, 'text-right']}>{y}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="border-b border-ed-ink">
+            <th scope="row" class="py-2 pr-3 text-left font-semibold text-ed-ink">{t('cyber.offenses.allComplaints')}</th>
+            {complaintYears.map(y => <td class="py-2 pr-3 text-right font-semibold tabular-nums text-ed-ink">{formatObs(obs('cyber_complaints', 'PH', y), 'count', {}, lang)}</td>)}
+          </tr>
+        </tbody>
+        {offenseParents.map(p => (
+          <tbody>
+            <tr class="border-b border-ed-rule bg-ed-paper-2">
+              <th scope="row" class="py-2 pr-3 text-left font-semibold text-ed-ink">{breakdownLabel(p, lang)}</th>
+              {complaintYears.map(y => <td class="py-2 pr-3 text-right font-semibold tabular-nums text-ed-ink">{formatObs(obs('cyber_complaints_by_offense', 'PH', y, p.id), 'count', {}, lang)}</td>)}
+            </tr>
+            {offenses.filter(b => b.parent === p.id).map(b => (
+              <tr class="border-b border-ed-rule">
+                <th scope="row" class="py-1.5 pl-4 pr-3 text-left font-normal text-ed-ink">{breakdownLabel(b, lang)}</th>
+                {complaintYears.map(y => <td class="py-1.5 pr-3 text-right tabular-nums text-ed-ink">{formatObs(obs('cyber_complaints_by_offense', 'PH', y, b.id), 'count', {}, lang)}</td>)}
+              </tr>
+            ))}
+          </tbody>
+        ))}
+      </table>
+    </TableScroll>
+    <Notice tag={t('cyber.offenses.conflictTag')} tone="caution" class="mt-6">
+      <p>{t('cyber.offenses.conflict')}</p>
+      <ul class="m-0 mt-2 list-disc pl-5">
+        {totalMismatch.map(i => (m => <li lang={m.lang}>{m.text}</li>)(qaMessage(i, lang)))}
+      </ul>
+      <p>{t('cyber.offenses.ncmec')}</p>
+    </Notice>
+    <p class="mt-4 font-sans-ed text-[13px] leading-relaxed text-ed-ink-2 [&_a]:underline" set:html={html('cyber.offenses.transcribed', { url: '/data/v1/transcribed/doj-ooc-2016-2017.json' })} />
+    <SourceNote datasets={['doj-ooc-2016-2017']} class="mt-4" />
+  </Container>
+
+  <Container class="mt-16 max-md:mt-10">
+    <SectionHeader label={t('cyber.acg.h')} id="pnp-acg">{acgYears.length ? `${acgYears[0]}–${acgYears.at(-1)}` : ''}</SectionHeader>
+    <div class="grid gap-12 lg:grid-cols-[1fr_1.4fr]">
+      <TableScroll label={t('cyber.acg.caption')}>
+        <table class="w-full border-collapse font-sans-ed text-[14px]">
+          <caption class="mb-3 text-left font-serif-ed text-[18px] font-semibold text-ed-ink">{t('cyber.acg.caption')}</caption>
+          <thead>
+            <tr class="border-b border-ed-ink">
+              <th scope="col" class:list={[th, 'text-left']}>{t('cyber.col.year')}</th>
+              <th scope="col" class:list={[th, 'text-right']}>{t('cyber.col.incidentsRecorded')}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {acgYears.map(y => (
+              <tr class="border-b border-ed-rule">
+                <th scope="row" class="py-2 pr-3 text-left font-normal text-ed-ink">{y}</th>
+                <td class="py-2 pr-3 text-right tabular-nums text-ed-ink">{formatObs(obs('cyber_incidents_pnp_acg', 'PH', y), 'count', {}, lang)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </TableScroll>
+      <Notice tag={t('cyber.offenses.conflictTag')} tone="caution">
+        {pnpDifference.map(i => (m => <p lang={m.lang}>{m.text}</p>)(qaMessage(i, lang)))}
+      </Notice>
+    </div>
+    <p class="mt-6 font-sans-ed text-[13px] leading-relaxed text-ed-ink-2 [&_a]:underline" set:html={html('cyber.offenses.transcribed', { url: '/data/v1/transcribed/doj-ooc-2014-2015.json' })} />
+    <SourceNote datasets={['doj-ooc-2014-2015']} class="mt-4" />
+  </Container>
+
+  {/* ----------------------------------------------------- related figures */}
+  <Container class="mt-16 max-md:mt-10">
+    <SectionHeader label={t('cyber.related.h')} id="related" />
+    <p class="m-0 mb-6 max-w-measure font-sans-ed text-[15px] leading-relaxed text-ed-ink-2">{t('cyber.related.intro')}</p>
+    <TableScroll label={t('cyber.related.caption')}>
+      <table class="w-full min-w-[640px] border-collapse font-sans-ed text-[14px]">
+        <caption class="mb-3 text-left font-serif-ed text-[18px] font-semibold text-ed-ink">{t('cyber.related.caption')}</caption>
+        <thead>
+          <tr class="border-b border-ed-ink">
+            <th scope="col" class:list={[th, 'text-left']}>{t('cyber.col.series')}</th>
+            {relatedYears.map(y => <th scope="col" class:list={[th, 'text-right']}>{y}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {related.map(r => (
+            <tr class="border-b border-ed-rule">
+              <th scope="row" class="py-2 pr-3 text-left font-normal text-ed-ink">{t(r.key)}</th>
+              {relatedYears.map(y => {
+                const o = obs(r.i, 'PH', y, r.b);
+                return <td class:list={['py-2 pr-3 text-right tabular-nums', !o || o.v === null ? 'text-ed-ink-3' : 'text-ed-ink']}>{formatObs(o, 'count', {}, lang)}</td>;
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </TableScroll>
+    <p class="mt-3 font-sans-ed text-[13px] leading-relaxed text-ed-ink-2 [&_a]:underline" set:html={html('cyber.related.note', { url: path('/national/#women-children') })} />
+    <SourceNote datasets={['psy-17-11', 'psy-17-12']} class="mt-4" />
+
+    {swsLatest && swsValue !== null && (
+      <div class="mt-10 border-t border-ed-rule pt-6">
+        <div class="mb-2"><Flag variant={TIERS.survey.variant}>{t(TIERS.survey.key)}</Flag></div>
+        <p class="m-0 max-w-measure font-sans-ed text-[15px] leading-relaxed text-ed-ink-2 [&_a]:underline" set:html={html('cyber.sws', { pct: swsValue.toFixed(1), round: formatMonth(swsLatest.id, lang), url: path('/latest/#survey') })} />
+      </div>
+    )}
+  </Container>
+
+  {/* --------------------------------------------------- not published here */}
+  <Container class="mt-16 max-md:mt-10">
+    <SectionHeader label={t('cyber.gaps.h')} id="not-published" />
+    <p class="m-0 mb-6 max-w-measure font-sans-ed text-[15px] leading-relaxed text-ed-ink-2">{t('cyber.gaps.intro')}</p>
+    <dl class="m-0 border-t border-ed-ink font-sans-ed text-[14px] [&_a]:underline">
+      {gaps.map(s => (
+        <div class="grid grid-cols-[minmax(180px,260px)_1fr] gap-6 border-b border-ed-rule py-3 max-md:grid-cols-1 max-md:gap-1">
+          <dt class="font-semibold text-ed-ink"><a href={path(`/sources/#${s!.id}`)}>{s!.acronym}</a> <span class="font-normal text-ed-ink-3" lang="en">{s!.name}</span></dt>
+          <dd class="m-0 leading-relaxed text-ed-ink-2">{sourceText(s!, s!.reason ? 'reason' : 'access', lang)}</dd>
+        </div>
+      ))}
+    </dl>
+  </Container>
+</Base>

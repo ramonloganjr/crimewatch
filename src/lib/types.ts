@@ -94,6 +94,8 @@ export interface Breakdown {
   label: string;
   category?: string;
   parent?: string;
+  /** For survey breakdowns by population group: the characteristic the group describes. */
+  dimension?: 'residence' | 'sex' | 'age' | 'education';
   order: number;
 }
 

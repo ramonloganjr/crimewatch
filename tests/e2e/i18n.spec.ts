@@ -10,7 +10,7 @@ import filJson from '../../src/i18n/fil.json' with { type: 'json' };
 const fil = (filJson as { strings: Record<string, { en: string; fil: string; status: string }> }).strings;
 const F = (key: string) => fil[key]!.fil;
 
-const FIL_PAGES = ['/fil/', '/fil/dashboard/', '/fil/national/', '/fil/latest/', '/fil/regions/', '/fil/regions/ncr/', '/fil/places/', '/fil/places/iloilo-city/', '/fil/data/', '/fil/sources/', '/fil/methodology/', '/fil/classification/', '/fil/about/', '/fil/privacy/', '/fil/accessibility/'];
+const FIL_PAGES = ['/fil/', '/fil/dashboard/', '/fil/national/', '/fil/cybercrime/', '/fil/latest/', '/fil/regions/', '/fil/regions/ncr/', '/fil/places/', '/fil/places/iloilo-city/', '/fil/data/', '/fil/sources/', '/fil/methodology/', '/fil/classification/', '/fil/about/', '/fil/privacy/', '/fil/accessibility/'];
 
 for (const path of FIL_PAGES) {
   test(`${path} renders in Filipino with one h1 and alternates`, async ({ page }) => {

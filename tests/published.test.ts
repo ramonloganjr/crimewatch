@@ -23,6 +23,25 @@ describe.skipIf(!site)('published figures match the official tables', () => {
     expect(find('poi_index', 'PH', '2017')?.v).toBe(107653);
   });
 
+  it('PSA 2024 NICTHS Tables 2, 3a and 3b: cybersecurity incidents, with suppressed cells never zero', () => {
+    // Table 2, PHILIPPINES: 62.496688… percent; Table 3a: 1.948962…; Table 3b, SMS fraud: 57.090708…
+    expect(find('cyber_incidents', 'PH', '2024')?.v).toBe(62.5);
+    expect(find('cyber_reported', 'PH', '2024')?.v).toBe(1.95);
+    expect(find('cyber_incident_types', 'PH', '2024', 'sms-fraud')?.v).toBe(57.09);
+    // Table 3a, Region I - Ilocos Region: "*" (fewer than 25 unweighted cases).
+    expect(find('cyber_reported', '0100000000', '2024')).toMatchObject({ v: null, s: 'not_available', r: '*' });
+  });
+
+  it('DOJ Office of Cybercrime reports: complaints received and PNP-ACG incidents', () => {
+    // 2016-2017 Philippine Cybercrime Report, page 8: "Cybercrime Complaints 2014-2016".
+    expect(find('cyber_complaints', 'PH', '2016')?.v).toBe(3951);
+    expect(find('cyber_complaints_by_agency', 'PH', '2016', 'nbi-ccd')?.v).toBe(1964);
+    // Page 10, trafficking in persons, 2014: printed 0.
+    expect(find('cyber_complaints_by_offense', 'PH', '2014', 'trafficking')).toMatchObject({ v: 0, s: 'zero' });
+    // 2014-2015 Cybercrime Report, page 13: 288 incidents in 2013.
+    expect(find('cyber_incidents_pnp_acg', 'PH', '2013')?.v).toBe(288);
+  });
+
   it('Table 17.2: crime by type, including not-available cells', () => {
     expect(find('poi_by_type', 'PH', '2024', 'murder')?.v).toBe(4151);
     expect(find('poi_by_type', 'PH', '2024', 'theft')?.v).toBe(12931);

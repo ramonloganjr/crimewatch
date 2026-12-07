@@ -1,0 +1,13 @@
+{
+  "datasetId": "doj-ooc-2016-2017",
+  "url": "https://cybercrime.doj.gov.ph/",
+  "method": "MANUAL",
+  "retrievedAt": "2026-12-07T11:24:47.000Z",
+  "sha256": "a8df1a0a2ca86b3ec5a2beb4e9e79d470b2ce6ace7151a74846005f64f8b2699",
+  "bytes": 3083997,
+  "cells": null,
+  "sourceLastUpdated": null,
+  "file": "doj-web/doj-ooc-2016-2017.pdf",
+  "originalName": "ooc_report_corrected.pdf",
+  "note": "Supplied by the maintainer as a PDF downloaded by hand in a web browser, and archived byte for byte. 'url' is the DOJ Office of Cybercrime's website; the address of the file itself was not recorded."
+}

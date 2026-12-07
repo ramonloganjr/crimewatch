@@ -539,6 +539,643 @@
         "fil": "Public Attorney's Office (PAO)",
         "status": "translated"
       }
+    },
+    "cyber_awareness_by_group.urban": {
+      "label": {
+        "en": "Urban",
+        "fil": "Urban (kalunsuran)",
+        "status": "translated"
+      }
+    },
+    "cyber_awareness_by_group.rural": {
+      "label": {
+        "en": "Rural",
+        "fil": "Rural (kanayunan)",
+        "status": "translated"
+      }
+    },
+    "cyber_awareness_by_group.residence-not-classified": {
+      "label": {
+        "en": "Not yet classified as urban or rural",
+        "fil": "Hindi pa nauuri bilang urban o rural",
+        "status": "translated"
+      }
+    },
+    "cyber_awareness_by_group.male": {
+      "label": {
+        "en": "Male",
+        "fil": "Lalaki",
+        "status": "translated"
+      }
+    },
+    "cyber_awareness_by_group.female": {
+      "label": {
+        "en": "Female",
+        "fil": "Babae",
+        "status": "translated"
+      }
+    },
+    "cyber_awareness_by_group.age-10-14": {
+      "label": {
+        "en": "Aged 10–14",
+        "fil": "Edad 10–14",
+        "status": "translated"
+      }
+    },
+    "cyber_awareness_by_group.age-15-24": {
+      "label": {
+        "en": "Aged 15–24",
+        "fil": "Edad 15–24",
+        "status": "translated"
+      }
+    },
+    "cyber_awareness_by_group.age-25-34": {
+      "label": {
+        "en": "Aged 25–34",
+        "fil": "Edad 25–34",
+        "status": "translated"
+      }
+    },
+    "cyber_awareness_by_group.age-35-44": {
+      "label": {
+        "en": "Aged 35–44",
+        "fil": "Edad 35–44",
+        "status": "translated"
+      }
+    },
+    "cyber_awareness_by_group.age-45-54": {
+      "label": {
+        "en": "Aged 45–54",
+        "fil": "Edad 45–54",
+        "status": "translated"
+      }
+    },
+    "cyber_awareness_by_group.age-55-64": {
+      "label": {
+        "en": "Aged 55–64",
+        "fil": "Edad 55–64",
+        "status": "translated"
+      }
+    },
+    "cyber_awareness_by_group.age-65-74": {
+      "label": {
+        "en": "Aged 65–74",
+        "fil": "Edad 65–74",
+        "status": "translated"
+      }
+    },
+    "cyber_awareness_by_group.age-75-plus": {
+      "label": {
+        "en": "Aged 75 and over",
+        "fil": "Edad 75 pataas",
+        "status": "translated"
+      }
+    },
+    "cyber_awareness_by_group.age-not-reported": {
+      "label": {
+        "en": "Age not reported",
+        "fil": "Hindi iniulat ang edad",
+        "status": "translated"
+      }
+    },
+    "cyber_awareness_by_group.education-primary": {
+      "label": {
+        "en": "Primary education or lower",
+        "fil": "Primary na edukasyon o mas mababa",
+        "status": "translated"
+      }
+    },
+    "cyber_awareness_by_group.education-lower-secondary": {
+      "label": {
+        "en": "Lower secondary education",
+        "fil": "Lower secondary na edukasyon",
+        "status": "translated"
+      }
+    },
+    "cyber_awareness_by_group.education-upper-secondary": {
+      "label": {
+        "en": "Upper secondary or post-secondary non-tertiary",
+        "fil": "Upper secondary o post-secondary non-tertiary na edukasyon",
+        "status": "translated"
+      }
+    },
+    "cyber_awareness_by_group.education-tertiary": {
+      "label": {
+        "en": "Tertiary or post-tertiary education",
+        "fil": "Tertiary o post-tertiary na edukasyon",
+        "status": "translated"
+      }
+    },
+    "cyber_incidents_by_group.urban": {
+      "label": {
+        "en": "Urban",
+        "fil": "Urban (kalunsuran)",
+        "status": "translated"
+      }
+    },
+    "cyber_incidents_by_group.rural": {
+      "label": {
+        "en": "Rural",
+        "fil": "Rural (kanayunan)",
+        "status": "translated"
+      }
+    },
+    "cyber_incidents_by_group.residence-not-classified": {
+      "label": {
+        "en": "Not yet classified as urban or rural",
+        "fil": "Hindi pa nauuri bilang urban o rural",
+        "status": "translated"
+      }
+    },
+    "cyber_incidents_by_group.male": {
+      "label": {
+        "en": "Male",
+        "fil": "Lalaki",
+        "status": "translated"
+      }
+    },
+    "cyber_incidents_by_group.female": {
+      "label": {
+        "en": "Female",
+        "fil": "Babae",
+        "status": "translated"
+      }
+    },
+    "cyber_incidents_by_group.age-10-14": {
+      "label": {
+        "en": "Aged 10–14",
+        "fil": "Edad 10–14",
+        "status": "translated"
+      }
+    },
+    "cyber_incidents_by_group.age-15-24": {
+      "label": {
+        "en": "Aged 15–24",
+        "fil": "Edad 15–24",
+        "status": "translated"
+      }
+    },
+    "cyber_incidents_by_group.age-25-34": {
+      "label": {
+        "en": "Aged 25–34",
+        "fil": "Edad 25–34",
+        "status": "translated"
+      }
+    },
+    "cyber_incidents_by_group.age-35-44": {
+      "label": {
+        "en": "Aged 35–44",
+        "fil": "Edad 35–44",
+        "status": "translated"
+      }
+    },
+    "cyber_incidents_by_group.age-45-54": {
+      "label": {
+        "en": "Aged 45–54",
+        "fil": "Edad 45–54",
+        "status": "translated"
+      }
+    },
+    "cyber_incidents_by_group.age-55-64": {
+      "label": {
+        "en": "Aged 55–64",
+        "fil": "Edad 55–64",
+        "status": "translated"
+      }
+    },
+    "cyber_incidents_by_group.age-65-74": {
+      "label": {
+        "en": "Aged 65–74",
+        "fil": "Edad 65–74",
+        "status": "translated"
+      }
+    },
+    "cyber_incidents_by_group.age-75-plus": {
+      "label": {
+        "en": "Aged 75 and over",
+        "fil": "Edad 75 pataas",
+        "status": "translated"
+      }
+    },
+    "cyber_incidents_by_group.education-primary": {
+      "label": {
+        "en": "Primary education or lower",
+        "fil": "Primary na edukasyon o mas mababa",
+        "status": "translated"
+      }
+    },
+    "cyber_incidents_by_group.education-lower-secondary": {
+      "label": {
+        "en": "Lower secondary education",
+        "fil": "Lower secondary na edukasyon",
+        "status": "translated"
+      }
+    },
+    "cyber_incidents_by_group.education-upper-secondary": {
+      "label": {
+        "en": "Upper secondary or post-secondary non-tertiary",
+        "fil": "Upper secondary o post-secondary non-tertiary na edukasyon",
+        "status": "translated"
+      }
+    },
+    "cyber_incidents_by_group.education-tertiary": {
+      "label": {
+        "en": "Tertiary or post-tertiary education",
+        "fil": "Tertiary o post-tertiary na edukasyon",
+        "status": "translated"
+      }
+    },
+    "cyber_reported_by_group.urban": {
+      "label": {
+        "en": "Urban",
+        "fil": "Urban (kalunsuran)",
+        "status": "translated"
+      }
+    },
+    "cyber_reported_by_group.rural": {
+      "label": {
+        "en": "Rural",
+        "fil": "Rural (kanayunan)",
+        "status": "translated"
+      }
+    },
+    "cyber_reported_by_group.residence-not-classified": {
+      "label": {
+        "en": "Not yet classified as urban or rural",
+        "fil": "Hindi pa nauuri bilang urban o rural",
+        "status": "translated"
+      }
+    },
+    "cyber_reported_by_group.male": {
+      "label": {
+        "en": "Male",
+        "fil": "Lalaki",
+        "status": "translated"
+      }
+    },
+    "cyber_reported_by_group.female": {
+      "label": {
+        "en": "Female",
+        "fil": "Babae",
+        "status": "translated"
+      }
+    },
+    "cyber_reported_by_group.age-10-14": {
+      "label": {
+        "en": "Aged 10–14",
+        "fil": "Edad 10–14",
+        "status": "translated"
+      }
+    },
+    "cyber_reported_by_group.age-15-24": {
+      "label": {
+        "en": "Aged 15–24",
+        "fil": "Edad 15–24",
+        "status": "translated"
+      }
+    },
+    "cyber_reported_by_group.age-25-34": {
+      "label": {
+        "en": "Aged 25–34",
+        "fil": "Edad 25–34",
+        "status": "translated"
+      }
+    },
+    "cyber_reported_by_group.age-35-44": {
+      "label": {
+        "en": "Aged 35–44",
+        "fil": "Edad 35–44",
+        "status": "translated"
+      }
+    },
+    "cyber_reported_by_group.age-45-54": {
+      "label": {
+        "en": "Aged 45–54",
+        "fil": "Edad 45–54",
+        "status": "translated"
+      }
+    },
+    "cyber_reported_by_group.age-55-64": {
+      "label": {
+        "en": "Aged 55–64",
+        "fil": "Edad 55–64",
+        "status": "translated"
+      }
+    },
+    "cyber_reported_by_group.age-65-74": {
+      "label": {
+        "en": "Aged 65–74",
+        "fil": "Edad 65–74",
+        "status": "translated"
+      }
+    },
+    "cyber_reported_by_group.age-75-plus": {
+      "label": {
+        "en": "Aged 75 and over",
+        "fil": "Edad 75 pataas",
+        "status": "translated"
+      }
+    },
+    "cyber_reported_by_group.education-primary": {
+      "label": {
+        "en": "Primary education or lower",
+        "fil": "Primary na edukasyon o mas mababa",
+        "status": "translated"
+      }
+    },
+    "cyber_reported_by_group.education-lower-secondary": {
+      "label": {
+        "en": "Lower secondary education",
+        "fil": "Lower secondary na edukasyon",
+        "status": "translated"
+      }
+    },
+    "cyber_reported_by_group.education-upper-secondary": {
+      "label": {
+        "en": "Upper secondary or post-secondary non-tertiary",
+        "fil": "Upper secondary o post-secondary non-tertiary na edukasyon",
+        "status": "translated"
+      }
+    },
+    "cyber_reported_by_group.education-tertiary": {
+      "label": {
+        "en": "Tertiary or post-tertiary education",
+        "fil": "Tertiary o post-tertiary na edukasyon",
+        "status": "translated"
+      }
+    },
+    "cyber_incident_types.sms-fraud": {
+      "label": {
+        "en": "SMS fraud",
+        "fil": "Panloloko sa SMS (SMS fraud)",
+        "status": "translated"
+      }
+    },
+    "cyber_incident_types.hacking": {
+      "label": {
+        "en": "Hacking",
+        "fil": "Hacking",
+        "status": "translated"
+      }
+    },
+    "cyber_incident_types.phishing": {
+      "label": {
+        "en": "Phishing",
+        "fil": "Phishing",
+        "status": "translated"
+      }
+    },
+    "cyber_incident_types.cyberbullying": {
+      "label": {
+        "en": "Cyberbullying or cyber libel",
+        "fil": "Cyberbullying o cyber libel",
+        "status": "translated"
+      }
+    },
+    "cyber_complaints_by_agency.pnp-acg": {
+      "label": {
+        "en": "PNP Anti-Cybercrime Group",
+        "fil": "PNP Anti-Cybercrime Group",
+        "status": "translated"
+      }
+    },
+    "cyber_complaints_by_agency.nbi-ccd": {
+      "label": {
+        "en": "NBI Cybercrime Division",
+        "fil": "NBI Cybercrime Division",
+        "status": "translated"
+      }
+    },
+    "cyber_complaints_by_agency.doj-ooc": {
+      "label": {
+        "en": "DOJ Office of Cybercrime",
+        "fil": "DOJ Office of Cybercrime",
+        "status": "translated"
+      }
+    },
+    "cyber_complaints_by_offense.core": {
+      "label": {
+        "en": "Offenses against computer data and systems (Section 4(a)), total",
+        "fil": "Mga paglabag laban sa computer data at systems (Section 4(a)), kabuuan",
+        "status": "translated"
+      }
+    },
+    "cyber_complaints_by_offense.hacking": {
+      "label": {
+        "en": "Hacking (illegal access)",
+        "fil": "Hacking (ilegal na pag-access)",
+        "status": "translated"
+      }
+    },
+    "cyber_complaints_by_offense.cyber-squatting": {
+      "label": {
+        "en": "Cyber-squatting",
+        "fil": "Cyber-squatting",
+        "status": "translated"
+      }
+    },
+    "cyber_complaints_by_offense.data-interference": {
+      "label": {
+        "en": "Data interference",
+        "fil": "Data interference (panghihimasok sa datos)",
+        "status": "translated"
+      }
+    },
+    "cyber_complaints_by_offense.computer-related": {
+      "label": {
+        "en": "Computer-related offenses (Section 4(b)), total",
+        "fil": "Mga computer-related na paglabag (Section 4(b)), kabuuan",
+        "status": "translated"
+      }
+    },
+    "cyber_complaints_by_offense.computer-forgery": {
+      "label": {
+        "en": "Computer-related forgery",
+        "fil": "Computer-related forgery (palsipikasyon)",
+        "status": "translated"
+      }
+    },
+    "cyber_complaints_by_offense.computer-fraud": {
+      "label": {
+        "en": "Computer-related fraud",
+        "fil": "Computer-related fraud (panloloko)",
+        "status": "translated"
+      }
+    },
+    "cyber_complaints_by_offense.identity-theft": {
+      "label": {
+        "en": "Computer-related identity theft",
+        "fil": "Computer-related identity theft (pagnanakaw ng pagkakakilanlan)",
+        "status": "translated"
+      }
+    },
+    "cyber_complaints_by_offense.content-related": {
+      "label": {
+        "en": "Content-related offenses (Section 4(c)), total as printed, including NCMEC reports",
+        "fil": "Mga content-related na paglabag (Section 4(c)), kabuuan ayon sa pagkakalimbag, kasama ang mga ulat ng NCMEC",
+        "status": "translated"
+      }
+    },
+    "cyber_complaints_by_offense.cybersex": {
+      "label": {
+        "en": "Cybersex",
+        "fil": "Cybersex",
+        "status": "translated"
+      }
+    },
+    "cyber_complaints_by_offense.child-pornography": {
+      "label": {
+        "en": "Child pornography",
+        "fil": "Child pornography",
+        "status": "translated"
+      }
+    },
+    "cyber_complaints_by_offense.libel": {
+      "label": {
+        "en": "Libel (cyber libel)",
+        "fil": "Libel (cyber libel)",
+        "status": "translated"
+      }
+    },
+    "cyber_complaints_by_offense.ncmec-reports": {
+      "label": {
+        "en": "NCMEC CyberTipline reports received (not complaints)",
+        "fil": "Mga natanggap na ulat ng NCMEC CyberTipline (hindi mga reklamo)",
+        "status": "translated"
+      }
+    },
+    "cyber_complaints_by_offense.ict-enabled": {
+      "label": {
+        "en": "Crimes committed through ICT (Section 6), total",
+        "fil": "Mga krimeng ginawa sa pamamagitan ng ICT (Section 6), kabuuan",
+        "status": "translated"
+      }
+    },
+    "cyber_complaints_by_offense.qualified-theft": {
+      "label": {
+        "en": "Qualified theft",
+        "fil": "Qualified theft",
+        "status": "translated"
+      }
+    },
+    "cyber_complaints_by_offense.theft": {
+      "label": {
+        "en": "Theft",
+        "fil": "Pagnanakaw (theft)",
+        "status": "translated"
+      }
+    },
+    "cyber_complaints_by_offense.grave-threats": {
+      "label": {
+        "en": "Grave threats",
+        "fil": "Grave threats (mabigat na pagbabanta)",
+        "status": "translated"
+      }
+    },
+    "cyber_complaints_by_offense.photo-voyeurism": {
+      "label": {
+        "en": "Photo and video voyeurism (Republic Act No. 9995)",
+        "fil": "Photo and video voyeurism (Republic Act No. 9995)",
+        "status": "translated"
+      }
+    },
+    "cyber_complaints_by_offense.access-device": {
+      "label": {
+        "en": "Access device fraud (Republic Act No. 8484)",
+        "fil": "Access device fraud (Republic Act No. 8484)",
+        "status": "translated"
+      }
+    },
+    "cyber_complaints_by_offense.vawc": {
+      "label": {
+        "en": "Violence against women and their children (Republic Act No. 9262)",
+        "fil": "Karahasan laban sa kababaihan at kanilang mga anak (Republic Act No. 9262)",
+        "status": "translated"
+      }
+    },
+    "cyber_complaints_by_offense.passport-act": {
+      "label": {
+        "en": "Passport Act",
+        "fil": "Passport Act",
+        "status": "translated"
+      }
+    },
+    "cyber_complaints_by_offense.e-commerce-act": {
+      "label": {
+        "en": "Electronic Commerce Act (Republic Act No. 8792)",
+        "fil": "Electronic Commerce Act (Republic Act No. 8792)",
+        "status": "translated"
+      }
+    },
+    "cyber_complaints_by_offense.trafficking": {
+      "label": {
+        "en": "Trafficking in persons (Republic Acts No. 9208 and 10364)",
+        "fil": "Trafficking in persons (Republic Acts No. 9208 at 10364)",
+        "status": "translated"
+      }
+    },
+    "cyber_complaints_by_offense.unjust-vexation": {
+      "label": {
+        "en": "Unjust vexation",
+        "fil": "Unjust vexation",
+        "status": "translated"
+      }
+    },
+    "cyber_complaints_by_offense.online-fraud": {
+      "label": {
+        "en": "Online fraud or scam",
+        "fil": "Online na panloloko o scam",
+        "status": "translated"
+      }
+    },
+    "cyber_complaints_by_offense.intellectual-property": {
+      "label": {
+        "en": "Intellectual property",
+        "fil": "Intellectual property",
+        "status": "translated"
+      }
+    },
+    "cyber_complaints_by_offense.illegal-gambling": {
+      "label": {
+        "en": "Illegal gambling (Presidential Decree No. 1602)",
+        "fil": "Ilegal na sugal (Presidential Decree No. 1602)",
+        "status": "translated"
+      }
+    },
+    "cyber_complaints_by_offense.robbery-extortion": {
+      "label": {
+        "en": "Robbery or extortion",
+        "fil": "Robbery o extortion (pangingikil)",
+        "status": "translated"
+      }
+    },
+    "cyber_complaints_by_offense.falsification": {
+      "label": {
+        "en": "Falsification",
+        "fil": "Falsification (palsipikasyon)",
+        "status": "translated"
+      }
+    },
+    "cyber_complaints_by_offense.child-abuse": {
+      "label": {
+        "en": "Child abuse (Republic Act No. 7610)",
+        "fil": "Pang-aabuso sa bata (Republic Act No. 7610)",
+        "status": "translated"
+      }
+    },
+    "cyber_complaints_by_offense.illegal-recruitment": {
+      "label": {
+        "en": "Illegal recruitment",
+        "fil": "Illegal recruitment",
+        "status": "translated"
+      }
+    },
+    "cyber_complaints_by_offense.ict-other": {
+      "label": {
+        "en": "Others (not specified)",
+        "fil": "Iba pa (hindi tinukoy)",
+        "status": "translated"
+      }
     }
   },
   "sources": {
@@ -556,13 +1193,13 @@
     },
     "psa": {
       "offers": {
-        "en": "Census population counts (2010, 2015, 2020, 2024), the Philippine Statistical Yearbook, the Philippine SDG indicators, and the Philippine Standard Geographic Code (PSGC).",
-        "fil": "Bilang ng populasyon ayon sa senso (2010, 2015, 2020, 2024), ang Philippine Statistical Yearbook, ang Philippine SDG indicators, at ang Philippine Standard Geographic Code (PSGC).",
+        "en": "Census population counts (2010, 2015, 2020, 2024), the Philippine Statistical Yearbook, the Philippine SDG indicators, the Philippine Standard Geographic Code (PSGC), and the 2024 National ICT Household Survey (NICTHS) tables on cybersecurity and data privacy.",
+        "fil": "Bilang ng populasyon ayon sa senso (2010, 2015, 2020, 2024), ang Philippine Statistical Yearbook, ang Philippine SDG indicators, ang Philippine Standard Geographic Code (PSGC), at ang mga talahanayan ng 2024 National ICT Household Survey (NICTHS) tungkol sa cybersecurity at data privacy.",
         "status": "translated"
       },
       "access": {
-        "en": "OpenSTAT PxWeb API at https://openstat.psa.gov.ph/ (JSON, CSV, PX).",
-        "fil": "OpenSTAT PxWeb API sa https://openstat.psa.gov.ph/ (JSON, CSV, PX).",
+        "en": "OpenSTAT PxWeb API at https://openstat.psa.gov.ph/ (JSON, CSV, PX). NICTHS tables are Excel files on psa.gov.ph, downloaded by hand because the site blocks automated download.",
+        "fil": "OpenSTAT PxWeb API sa https://openstat.psa.gov.ph/ (JSON, CSV, PX). Ang mga talahanayan ng NICTHS ay mga Excel file sa psa.gov.ph, na mano-manong dina-download dahil hinaharangan ng site ang awtomatikong pag-download.",
         "status": "translated"
       }
     },
@@ -628,13 +1265,13 @@
     },
     "doj": {
       "offers": {
-        "en": "Prosecution statistics (complaints received, cases resolved, cases filed in court) through the National Prosecution Service.",
-        "fil": "Estadistika ng pag-uusig (mga reklamong natanggap, mga kasong naresolba, mga kasong isinampa sa hukuman) sa pamamagitan ng National Prosecution Service.",
+        "en": "Prosecution statistics (complaints received, cases resolved, cases filed in court) through the National Prosecution Service. Its Office of Cybercrime published national counts of cybercrime complaints received by the PNP, NBI and DOJ for 2014 to 2016, by agency and offense, and PNP Anti-Cybercrime Group incident totals for 2013 and 2014.",
+        "fil": "Estadistika ng pag-uusig (mga reklamong natanggap, mga kasong naresolba, mga kasong isinampa sa hukuman) sa pamamagitan ng National Prosecution Service. Naglathala ang Office of Cybercrime nito ng pambansang bilang ng mga reklamo sa cybercrime na natanggap ng PNP, NBI at DOJ para sa 2014 hanggang 2016, ayon sa ahensya at paglabag, at ng kabuuang insidente ng PNP Anti-Cybercrime Group para sa 2013 at 2014.",
         "status": "translated"
       },
       "access": {
-        "en": "Annual reports (PDF). Needs extraction and validation before ingestion.",
-        "fil": "Mga taunang ulat (PDF). Kailangang kunin at suriin muna bago isama.",
+        "en": "Annual reports (PDF). The Office of Cybercrime reports for 2014-2015 and 2016-2017 are transcribed by hand, with each figure checked against the report's printed totals. Prosecution statistics need extraction and validation before ingestion.",
+        "fil": "Mga taunang ulat (PDF). Mano-manong kinopya ang mga ulat ng Office of Cybercrime para sa 2014-2015 at 2016-2017, at sinuri ang bawat numero laban sa mga kabuuang nakalimbag sa ulat. Kailangang kunin at suriin muna ang estadistika ng pag-uusig bago isama.",
         "status": "translated"
       }
     },
@@ -789,6 +1426,137 @@
       "access": {
         "en": "Used through the simplified, PSGC-keyed TopoJSON build at https://github.com/faeldon/philippines-json-maps (MIT). Boundaries are CC BY-IGO; credit NAMRIA and PSA through OCHA COD-AB.",
         "fil": "Ginagamit sa pamamagitan ng pinasimpleng TopoJSON na nakaayos ayon sa PSGC sa https://github.com/faeldon/philippines-json-maps (MIT). CC BY-IGO ang mga hangganan; kilalanin ang NAMRIA at PSA sa pamamagitan ng OCHA COD-AB.",
+        "status": "translated"
+      }
+    },
+    "pnp-acg": {
+      "offers": {
+        "en": "Counts of cybercrime incidents, complaints and arrests handled by the group, by type of offense, announced in press briefings.",
+        "fil": "Bilang ng mga insidente, reklamo at pag-aresto kaugnay ng cybercrime na hinawakan ng grupo, ayon sa uri ng paglabag, na inihahayag sa mga press briefing.",
+        "status": "translated"
+      },
+      "access": {
+        "en": "No statistical table or report from the group itself was found. Figures appear in news reports of briefings. Cases with child victims recorded by the group are counted in the national total of PSA OpenSTAT Table 17.12, and the DOJ Office of Cybercrime reports give the group's complaint and incident totals for 2013 to 2016.",
+        "fil": "Walang nakitang talahanayan ng estadistika o ulat mula mismo sa grupo. Lumalabas ang mga numero sa mga balita tungkol sa mga briefing. Ang mga kasong may batang biktima na naitala ng grupo ay kasama sa pambansang kabuuan ng PSA OpenSTAT Table 17.12, at ibinibigay ng mga ulat ng DOJ Office of Cybercrime ang kabuuang reklamo at insidente ng grupo para sa 2013 hanggang 2016.",
+        "status": "translated"
+      },
+      "reason": {
+        "en": "No series with fixed periods and definitions is published. Cut-off dates change between statements (for example 1 January to 7 December 2023, or 1 January to 4 December 2025), statements do not say whether incidents, complaints or cases are counted, and reported figures for the same offense and year differ (online libel in 2023: 1,342 up to 7 December in one report, 1,403 for the year in another).",
+        "fil": "Walang inilalathalang serye na may takdang panahon at kahulugan. Nagbabago ang mga cut-off date sa bawat pahayag (halimbawa, 1 Enero hanggang 7 Disyembre 2023, o 1 Enero hanggang 4 Disyembre 2025), hindi sinasabi ng mga pahayag kung insidente, reklamo o kaso ang binibilang, at magkakaiba ang iniulat na numero para sa parehong paglabag at taon (online libel noong 2023: 1,342 hanggang 7 Disyembre sa isang ulat, 1,403 para sa buong taon sa isa pa).",
+        "status": "translated"
+      }
+    },
+    "cicc": {
+      "offers": {
+        "en": "Counts of cybercrime complaints received through its complaint center and the 1326 hotline, by type of complaint.",
+        "fil": "Bilang ng mga reklamo sa cybercrime na natanggap sa pamamagitan ng complaint center nito at ng 1326 hotline, ayon sa uri ng reklamo.",
+        "status": "translated"
+      },
+      "access": {
+        "en": "Announced in press briefings and statements. No report or data table was found.",
+        "fil": "Inihahayag sa mga press briefing at pahayag. Walang nakitang ulat o talahanayan ng datos.",
+        "status": "translated"
+      },
+      "reason": {
+        "en": "Complaints, not crimes, and their number grows as new reporting channels open. Statements conflict: 18,633 complaints were reported for 2025 at a briefing in January 2026, and about 6,000 for 2025 at a briefing on 24 December 2025.",
+        "fil": "Mga reklamo, hindi mga krimen, at dumarami ang bilang nito habang nagbubukas ang mga bagong paraan ng pag-uulat. Nagsasalungatan ang mga pahayag: 18,633 reklamo ang iniulat para sa 2025 sa isang briefing noong Enero 2026, at humigit-kumulang 6,000 para sa 2025 sa isang briefing noong 24 Disyembre 2025.",
+        "status": "translated"
+      }
+    },
+    "dict": {
+      "offers": {
+        "en": "Conducts the National ICT Household Survey with the PSA. Its Cybersecurity Bureau (CERT-PH) states counts of cybersecurity incidents it handled, mostly attacks on government systems.",
+        "fil": "Isinasagawa ang National ICT Household Survey kasama ng PSA. Inihahayag ng Cybersecurity Bureau nito (CERT-PH) ang bilang ng mga insidente sa cybersecurity na hinawakan nito, na karamihan ay mga atake sa mga sistema ng pamahalaan.",
+        "status": "translated"
+      },
+      "access": {
+        "en": "Survey results are published by the PSA. Incident counts appear only in press statements.",
+        "fil": "Inilalathala ng PSA ang mga resulta ng sarbey. Sa mga press statement lamang lumalabas ang bilang ng mga insidente.",
+        "status": "translated"
+      },
+      "reason": {
+        "en": "Incident counts measure attacks on computer systems, mostly government ones, not crimes against people, and what is counted changes between statements (incidents handled, cases processed, attempts deterred).",
+        "fil": "Sinusukat ng bilang ng insidente ang mga atake sa mga computer system, karamihan ay sa pamahalaan, hindi mga krimen laban sa mga tao, at nagbabago sa bawat pahayag kung ano ang binibilang (mga insidenteng hinawakan, mga kasong naproseso, mga tangkang napigilan).",
+        "status": "translated"
+      }
+    },
+    "nbi": {
+      "offers": {
+        "en": "Cybercrime complaints and cases investigated by its Cybercrime Division.",
+        "fil": "Mga reklamo at kaso ng cybercrime na inimbestigahan ng Cybercrime Division nito.",
+        "status": "translated"
+      },
+      "access": {
+        "en": "No statistics are published by the NBI. The DOJ Office of Cybercrime reports give the Cybercrime Division's complaint totals for 2014 to 2016.",
+        "fil": "Walang estadistikang inilalathala ang NBI. Ibinibigay ng mga ulat ng DOJ Office of Cybercrime ang kabuuang reklamo ng Cybercrime Division para sa 2014 hanggang 2016.",
+        "status": "translated"
+      },
+      "reason": {
+        "en": "No series published by the NBI itself; its 2014 to 2016 complaint totals are published through the DOJ Office of Cybercrime.",
+        "fil": "Walang seryeng inilalathala mismo ng NBI; inilathala sa pamamagitan ng DOJ Office of Cybercrime ang kabuuang reklamo nito para sa 2014 hanggang 2016.",
+        "status": "translated"
+      }
+    },
+    "npc": {
+      "offers": {
+        "en": "Personal data breach notifications from organizations, and privacy complaints. A data breach is not necessarily a crime: many involve lost documents or staff error.",
+        "fil": "Mga abiso ng personal data breach mula sa mga organisasyon, at mga reklamo tungkol sa privacy. Hindi laging krimen ang data breach: marami ang tungkol sa nawalang dokumento o pagkakamali ng kawani.",
+        "status": "translated"
+      },
+      "access": {
+        "en": "Annual reports (PDF), 2016 to 2024. Needs extraction, and a check of how the notification rules changed, before ingestion.",
+        "fil": "Mga taunang ulat (PDF), 2016 hanggang 2024. Kailangang kunin ang datos, at suriin kung paano nagbago ang mga patakaran sa abiso, bago isama.",
+        "status": "translated"
+      }
+    },
+    "bsp": {
+      "offers": {
+        "en": "Financial consumer complaints received through its Consumer Assistance Mechanism, some about unauthorized transactions, phishing and other fraud.",
+        "fil": "Mga reklamo ng mga financial consumer na natanggap sa pamamagitan ng Consumer Assistance Mechanism nito, ang ilan ay tungkol sa mga hindi awtorisadong transaksyon, phishing at iba pang panloloko.",
+        "status": "translated"
+      },
+      "access": {
+        "en": "Totals appear in BSP annual reports and statements.",
+        "fil": "Lumalabas ang mga kabuuan sa mga taunang ulat at pahayag ng BSP.",
+        "status": "translated"
+      },
+      "reason": {
+        "en": "Complaints by bank and e-money customers on every kind of issue, not cybercrime statistics, and the reported share about fraud differs between statements.",
+        "fil": "Mga reklamo ng mga kliyente ng bangko at e-money tungkol sa lahat ng uri ng isyu, hindi estadistika ng cybercrime, at magkakaiba sa bawat pahayag ang iniulat na bahagi na tungkol sa panloloko.",
+        "status": "translated"
+      }
+    },
+    "dswd": {
+      "offers": {
+        "en": "Child abuse cases served by social workers, including victims of cyberbullying and of pornography, and survivors of trafficking and of online sexual abuse and exploitation of children (OSAEC) assisted by its programs.",
+        "fil": "Mga kaso ng pang-aabuso sa bata na pinagsilbihan ng mga social worker, kasama ang mga biktima ng cyberbullying at ng pornograpiya, at mga survivor ng trafficking at ng online sexual abuse and exploitation of children (OSAEC) na tinulungan ng mga programa nito.",
+        "status": "translated"
+      },
+      "access": {
+        "en": "PSA OpenSTAT table \"Number of Child Abuse Cases Served\" (national, 2006 to 2016, last updated in 2018). OSAEC figures appear only in field-office press releases, by region and without a national total.",
+        "fil": "Talahanayan ng PSA OpenSTAT na \"Number of Child Abuse Cases Served\" (pambansa, 2006 hanggang 2016, huling na-update noong 2018). Sa mga press release lamang ng mga field office lumalabas ang mga numero ng OSAEC, ayon sa rehiyon at walang pambansang kabuuan.",
+        "status": "translated"
+      },
+      "reason": {
+        "en": "The OpenSTAT series ends in 2016 and counts people served, not crimes. No national OSAEC series is published.",
+        "fil": "Nagtatapos sa 2016 ang serye sa OpenSTAT at binibilang nito ang mga taong pinagsilbihan, hindi mga krimen. Walang inilalathalang pambansang serye ng OSAEC.",
+        "status": "translated"
+      }
+    },
+    "ncmec": {
+      "offers": {
+        "en": "Reports of suspected online child sexual exploitation made by online platforms and the public, counted by the country the reported upload is traced to.",
+        "fil": "Mga ulat ng hinihinalang online na sekswal na pagsasamantala sa bata na ginawa ng mga online platform at ng publiko, na binibilang ayon sa bansang pinagmulan ng iniulat na upload.",
+        "status": "translated"
+      },
+      "access": {
+        "en": "Annual \"CyberTipline Reports by Country\" PDFs, 2019 to 2025.",
+        "fil": "Mga taunang PDF na \"CyberTipline Reports by Country\", 2019 hanggang 2025.",
+        "status": "translated"
+      },
+      "reason": {
+        "en": "Not an official Philippine statistic. NCMEC states that the counts are not indicative of the level of child sexual abuse in a country, and changes in how platforms report (bundled reports, and new reporting duties from 2024) break the series between 2023 and 2024. The reports NCMEC forwarded to the DOJ Office of Cybercrime in 2014 to 2016 are published here as the DOJ reports them.",
+        "fil": "Hindi opisyal na estadistika ng Pilipinas. Sinasabi ng NCMEC na hindi ipinapahiwatig ng mga bilang ang antas ng sekswal na pang-aabuso sa bata sa isang bansa, at pinuputol ng mga pagbabago sa paraan ng pag-uulat ng mga platform (pinagsamang ulat, at mga bagong tungkulin sa pag-uulat mula 2024) ang serye sa pagitan ng 2023 at 2024. Inilalathala rito ang mga ulat na ipinasa ng NCMEC sa DOJ Office of Cybercrime noong 2014 hanggang 2016 ayon sa pag-uulat ng DOJ.",
         "status": "translated"
       }
     }
