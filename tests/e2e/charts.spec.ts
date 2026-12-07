@@ -117,7 +117,8 @@ test.describe('dashboard views', () => {
     expect(ncr.x).toBeGreaterThanOrEqual(box.x - 1);
     expect(ncr.x).toBeLessThan(box.x + 8);
 
-    // Walk back to the first year: every focused cell is fully clear of the names.
+    // Walk back to the first year: every focused cell is fully clear of the
+    // names, and its readout is fully on screen.
     const national = grid.getByRole('rowheader').filter({ hasText: 'Philippines' });
     await grid.locator('[role=gridcell][tabindex="0"]').focus();
     for (let i = 0; i < 8; i++) {
@@ -125,6 +126,11 @@ test.describe('dashboard views', () => {
       const cell = (await grid.locator('[role=gridcell]:focus').boundingBox())!;
       const label = (await national.boundingBox())!;
       expect(cell.x).toBeGreaterThanOrEqual(label.x + label.width);
+      const readout = page.getByText(`Philippines · ${2023 - i}`, { exact: true }).locator('xpath=..');
+      await expect(readout).toBeVisible();
+      const tip = (await readout.boundingBox())!;
+      expect(tip.x).toBeGreaterThanOrEqual(0);
+      expect(tip.x + tip.width).toBeLessThanOrEqual(360);
     }
     await expect(grid.locator('[role=gridcell]:focus')).toContainText(/Philippines: [\d.]+ in 2016/);
   });

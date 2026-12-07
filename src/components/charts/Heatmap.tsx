@@ -28,7 +28,9 @@ interface Props extends RegionPeriodData {
 
 export default function Heatmap({ rows, cols, get, national, describe, format, breaks, activeCol, hoverRow, onHoverRow, onPick, showValues, caption, lang: langProp }: Props) {
   const { lang, t } = getI18n(langProp);
+  const frame = useRef<HTMLDivElement>(null);
   const wrap = useRef<HTMLDivElement>(null);
+  const tipCellEl = useRef<HTMLElement | null>(null);
   const [rawCursor, setCursor] = useState<{ r: number; c: number }>({ r: 0, c: Math.max(0, cols.length - 1) });
   const [tip, setTip] = useState<{ row: string; col: string; x: number; y: number } | null>(null);
   const allRows = [{ id: 'PH', label: t('geo.philippines'), short: t('geo.philippines') }, ...rows];
@@ -39,11 +41,15 @@ export default function Heatmap({ rows, cols, get, national, describe, format, b
 
   const fillOf = (c?: Cell) => (hasValue(c) ? SEQUENTIAL[Math.min(SEQUENTIAL.length - 1, classOf(c.v, breaks))]! : null);
 
+  // The readout sits outside the scrolling table, placed within the part
+  // that is in view, so the table's edge never cuts it off; it follows its
+  // cell when the table scrolls.
   const show = (row: string, col: string, el: HTMLElement) => {
-    const box = wrap.current?.getBoundingClientRect();
+    const box = frame.current?.getBoundingClientRect();
     const r = el.getBoundingClientRect();
     if (!box) return;
-    setTip({ row, col, x: r.left - box.left + r.width / 2 + (wrap.current?.scrollLeft ?? 0), y: r.bottom - box.top + 6 });
+    tipCellEl.current = el;
+    setTip({ row, col, x: r.left - box.left + r.width / 2, y: r.bottom - box.top + 6 });
   };
 
   // A cell scrolled in from the left can sit under the sticky region names,
@@ -95,90 +101,93 @@ export default function Heatmap({ rows, cols, get, national, describe, format, b
 
   const tipCell = tip ? cellOf(tip.row, tip.col) : undefined;
   const tipNat = tip && tip.row !== 'PH' ? national(tip.col) : undefined;
-  const width = wrap.current?.clientWidth ?? 640;
+  const width = frame.current?.clientWidth ?? 640;
   const th = 'px-1 pb-1.5 text-center font-mono-ed text-[10px] font-medium tracking-[0.06em] text-ed-ink-2';
   // The region names stay put while the years scroll under them; the shadow
   // fills the 2px cell spacing so no sliver of a cell shows beside a name.
   const sticky = 'sticky left-0 z-[1] bg-ed-paper shadow-[2px_0_0_var(--color-ed-paper)]';
 
   return (
-    <div ref={wrap} className="relative overflow-x-auto" onPointerLeave={() => setTip(null)}>
-      <table
-        role="grid"
-        aria-label={caption}
-        className="w-full min-w-[min(100%,520px)] border-separate text-[11px]"
-        style={{ borderSpacing: 2 }}
-        onKeyDown={onKey}
-      >
-        <caption className="visually-hidden">
-          {caption}. {t('viz.heatmap.keys')}
-        </caption>
-        <thead>
-          <tr>
-            <th scope="col" className={`${th} ${sticky} text-left`}>
-              <span className="visually-hidden">{t('common.region')}</span>
-            </th>
-            {cols.map(c => (
-              <th key={c} scope="col" className={th} aria-current={c === activeCol ? 'true' : undefined}>
-                <span className={`inline-block min-w-[2.6em] px-1 py-0.5 tabular-nums ${c === activeCol ? 'bg-ed-ink text-white' : ''}`}>{c}</span>
+    <div ref={frame} className="relative" onPointerLeave={() => setTip(null)}>
+      {/* Relative, so the cells' visually hidden text is clipped here rather than widening the page. */}
+      <div ref={wrap} className="relative overflow-x-auto" onScroll={() => tip && tipCellEl.current && show(tip.row, tip.col, tipCellEl.current)}>
+        <table
+          role="grid"
+          aria-label={caption}
+          className="w-full min-w-[min(100%,520px)] border-separate text-[11px]"
+          style={{ borderSpacing: 2 }}
+          onKeyDown={onKey}
+        >
+          <caption className="visually-hidden">
+            {caption}. {t('viz.heatmap.keys')}
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col" className={`${th} ${sticky} text-left`}>
+                <span className="visually-hidden">{t('common.region')}</span>
               </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {allRows.map((row, ri) => {
-            const isNat = row.id === 'PH';
-            const isHover = hoverRow === row.id;
-            const color = 'color' in row ? (row as { color?: string }).color : undefined;
-            return (
-              <tr key={row.id} onPointerEnter={() => !isNat && onHoverRow(row.id)} onPointerLeave={() => onHoverRow(null)}>
-                <th
-                  scope="row"
-                  className={`${sticky} whitespace-nowrap py-0 pr-2 text-left font-sans-ed text-[12px] font-normal ${isNat ? 'pb-1 font-semibold text-ed-ink' : 'text-ed-ink-2'} ${isHover ? 'font-semibold text-ed-ink' : ''}`}
-                >
-                  <span className="inline-flex items-center gap-1.5">
-                    {color && <span className="inline-block h-2 w-2 rounded-full" style={{ background: color }} aria-hidden="true" />}
-                    <span title={row.label}>{row.short}</span>
-                  </span>
+              {cols.map(c => (
+                <th key={c} scope="col" className={th} aria-current={c === activeCol ? 'true' : undefined}>
+                  <span className={`inline-block min-w-[2.6em] px-1 py-0.5 tabular-nums ${c === activeCol ? 'bg-ed-ink text-white' : ''}`}>{c}</span>
                 </th>
-                {cols.map((col, ci) => {
-                  const cell = cellOf(row.id, col);
-                  const fill = fillOf(cell);
-                  const focused = cursor.r === ri && cursor.c === ci;
-                  return (
-                    <td
-                      key={col}
-                      role="gridcell"
-                      data-cell={`${ri}-${ci}`}
-                      tabIndex={focused ? 0 : -1}
-                      aria-selected={col === activeCol ? true : undefined}
-                      className={`h-7 min-w-[30px] cursor-pointer p-0 text-center align-middle tabular-nums outline-none transition-[background-color,box-shadow] duration-300 focus-visible:shadow-[inset_0_0_0_2px_#0c1b33,0_0_0_2px_#fff] ${fill ? '' : 'no-data-swatch'} ${isHover ? 'shadow-[inset_0_0_0_1.5px_#0c1b33]' : ''}`}
-                      style={fill ? { backgroundColor: fill, color: inkOn(fill), borderRadius: 2 } : { borderRadius: 2 }}
-                      onPointerEnter={e => show(row.id, col, e.currentTarget)}
-                      onFocus={e => {
-                        setCursor({ r: ri, c: ci });
-                        clearOfLabels(e.currentTarget);
-                        show(row.id, col, e.currentTarget);
-                      }}
-                      onBlur={() => setTip(null)}
-                      onClick={() => {
-                        setCursor({ r: ri, c: ci });
-                        onPick?.(row.id, col);
-                      }}
-                    >
-                      <span className={showValues && hasValue(cell) ? 'px-0.5 text-[10px] font-medium' : 'visually-hidden'}>
-                        {showValues && hasValue(cell) ? format(cell.v) : describe(row.id, col)}
-                      </span>
-                    </td>
-                  );
-                })}
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {allRows.map((row, ri) => {
+              const isNat = row.id === 'PH';
+              const isHover = hoverRow === row.id;
+              const color = 'color' in row ? (row as { color?: string }).color : undefined;
+              return (
+                <tr key={row.id} onPointerEnter={() => !isNat && onHoverRow(row.id)} onPointerLeave={() => onHoverRow(null)}>
+                  <th
+                    scope="row"
+                    className={`${sticky} whitespace-nowrap py-0 pr-2 text-left font-sans-ed text-[12px] font-normal ${isNat ? 'pb-1 font-semibold text-ed-ink' : 'text-ed-ink-2'} ${isHover ? 'font-semibold text-ed-ink' : ''}`}
+                  >
+                    <span className="inline-flex items-center gap-1.5">
+                      {color && <span className="inline-block h-2 w-2 rounded-full" style={{ background: color }} aria-hidden="true" />}
+                      <span title={row.label}>{row.short}</span>
+                    </span>
+                  </th>
+                  {cols.map((col, ci) => {
+                    const cell = cellOf(row.id, col);
+                    const fill = fillOf(cell);
+                    const focused = cursor.r === ri && cursor.c === ci;
+                    return (
+                      <td
+                        key={col}
+                        role="gridcell"
+                        data-cell={`${ri}-${ci}`}
+                        tabIndex={focused ? 0 : -1}
+                        aria-selected={col === activeCol ? true : undefined}
+                        className={`h-7 min-w-[30px] cursor-pointer p-0 text-center align-middle tabular-nums outline-none transition-[background-color,box-shadow] duration-300 focus-visible:shadow-[inset_0_0_0_2px_#0c1b33,0_0_0_2px_#fff] ${fill ? '' : 'no-data-swatch'} ${isHover ? 'shadow-[inset_0_0_0_1.5px_#0c1b33]' : ''}`}
+                        style={fill ? { backgroundColor: fill, color: inkOn(fill), borderRadius: 2 } : { borderRadius: 2 }}
+                        onPointerEnter={e => show(row.id, col, e.currentTarget)}
+                        onFocus={e => {
+                          setCursor({ r: ri, c: ci });
+                          clearOfLabels(e.currentTarget);
+                          show(row.id, col, e.currentTarget);
+                        }}
+                        onBlur={() => setTip(null)}
+                        onClick={() => {
+                          setCursor({ r: ri, c: ci });
+                          onPick?.(row.id, col);
+                        }}
+                      >
+                        <span className={showValues && hasValue(cell) ? 'px-0.5 text-[10px] font-medium' : 'visually-hidden'}>
+                          {showValues && hasValue(cell) ? format(cell.v) : describe(row.id, col)}
+                        </span>
+                      </td>
+                    );
+                  })}
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
       {tip && (
-        <Tooltip x={tip.x} y={tip.y} width={Math.max(width, wrap.current?.scrollWidth ?? width)}>
+        <Tooltip x={tip.x} y={tip.y} width={width}>
           <div className="mb-1 font-mono-ed text-[10px] uppercase tracking-[0.12em] text-ed-ink-3">
             {(allRows.find(r => r.id === tip.row) ?? { label: tip.row }).label} · {tip.col}
           </div>
