@@ -31,6 +31,7 @@ export const QA_RULES = [
   'types-incomplete',
   'revised-count',
   'provisional-vs-official',
+  'pdea-vs-official',
 ] as const;
 
 /** A rule's name in `lang`; the rule id itself if it has none. */

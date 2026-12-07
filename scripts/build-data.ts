@@ -30,7 +30,18 @@ import {
 import { makeGeoResolver, type RegionRegistry } from './transforms/common.ts';
 import { PSA_TRANSFORMS, TYPE_BREAKDOWNS } from './transforms/psa.ts';
 import { midYearPopulation, transformCensus } from './transforms/census.ts';
-import { crossCheckPnp, validateDahas, validatePnp, validateSws, type DahasFile, type PnpFile, type SwsFile } from './lib/curated.ts';
+import {
+  crossCheckPdea,
+  crossCheckPnp,
+  validateDahas,
+  validatePdea,
+  validatePnp,
+  validateSws,
+  type DahasFile,
+  type PdeaFile,
+  type PnpFile,
+  type SwsFile,
+} from './lib/curated.ts';
 import type { Breakdown, DatasetMeta, Flag, Indicator, Observation, QaIssue } from '../src/lib/types.ts';
 import enStrings from '../src/i18n/en.json' with { type: 'json' };
 
@@ -133,6 +144,7 @@ for (const d of datasetList) {
       sourceLine: px.source,
       units: px.units,
       sourceLastUpdated: pxDate(px.lastUpdated),
+      sourceNextUpdate: pxDate(px.nextUpdate),
       symbols: symbolMeanings(px.notes),
       periods: [...new Set(produced.map(o => o.p))].sort(),
       observations: produced.length,
@@ -153,6 +165,7 @@ for (const d of datasetList) {
       sourceLine: 'UNODC International Homicide Statistics database, via World Bank World Development Indicators',
       units: 'per 100,000 people',
       sourceLastUpdated: meta.lastupdated,
+      sourceNextUpdate: null,
       symbols: {},
       periods: produced.map(o => o.p).sort(),
       observations: produced.length,
@@ -166,6 +179,7 @@ for (const d of datasetList) {
       sourceLine: 'NAMRIA and PSA via OCHA COD-AB; TopoJSON build by faeldon/philippines-json-maps',
       units: 'geometry',
       sourceLastUpdated: null,
+      sourceNextUpdate: null,
       symbols: {},
       periods: [],
       observations: 0,
@@ -253,16 +267,17 @@ const CURATED = resolve(ROOT, 'data', 'curated');
 const pnp = readJson<PnpFile>(resolve(CURATED, 'pnp-statements.json'));
 const sws = readJson<SwsFile>(resolve(CURATED, 'sws-victimization.json'));
 const dahas = readJson<DahasFile>(resolve(CURATED, 'dahas.json'));
-issues.push(...validatePnp(pnp), ...validateSws(sws), ...validateDahas(dahas));
-const crossChecks = crossCheckPnp(pnp, published);
+const pdea = readJson<PdeaFile>(resolve(CURATED, 'pdea-statements.json'));
+issues.push(...validatePnp(pnp), ...validateSws(sws), ...validateDahas(dahas), ...validatePdea(pdea));
+const crossChecks = [...crossCheckPnp(pnp, published), ...crossCheckPdea(pdea, published)];
 for (const c of crossChecks)
   issues.push({
-    rule: 'provisional-vs-official',
+    rule: c.collection === 'pdea-statements' ? 'pdea-vs-official' : 'provisional-vs-official',
     severity: 'info',
-    dataset: 'pnp-statements',
+    dataset: c.collection,
     indicator: c.measure,
     period: c.period,
-    message: `For ${c.period}, a PNP statement gives ${c.provisional.toLocaleString('en-PH')} (${en[`qa.measure.${c.measure}`] ?? c.measure}); the official yearbook gives ${c.official.toLocaleString('en-PH')} (${c.differencePct > 0 ? '+' : ''}${c.differencePct}%). Figures can differ because the yearbook uses records as of a cut-off date, while a later statement may include cases recorded afterwards.`,
+    message: `For ${c.period}, ${c.collection === 'pdea-statements' ? "PDEA's year-end statement" : 'a PNP statement'} gives ${c.provisional.toLocaleString('en-PH')} (${en[`qa.measure.${c.measure}`] ?? c.measure}); the official yearbook gives ${c.official.toLocaleString('en-PH')} (${c.differencePct > 0 ? '+' : ''}${c.differencePct}%). Figures can differ because the yearbook uses records as of a cut-off date, while a later statement may include cases recorded afterwards.`,
     params: {
       period: c.period,
       provisional: c.provisional.toLocaleString('en-PH'),
@@ -271,7 +286,7 @@ for (const c of crossChecks)
       diff: `${c.differencePct > 0 ? '+' : ''}${c.differencePct}`,
     },
   });
-const curated = { pnp, sws, dahas, crossChecks };
+const curated = { pnp, sws, dahas, pdea, crossChecks };
 
 const errors = issues.filter(i => i.severity === 'error');
 if (errors.length) {
@@ -411,7 +426,7 @@ writeJson(resolve(OUT, 'curated.json'), { generatedAt, ...curated });
 writeText(
   resolve(OUT, 'curated', 'pnp-statements.csv'),
   [
-    'id,crime_type,period_label,period_start,period_end,value,comparison_label,comparison_start,comparison_end,comparison_value,stated_change_pct,computed_change_pct,flags,outlet,headline,url,published,attributed_to',
+    'id,crime_type,period_label,period_start,period_end,value,comparison_label,comparison_start,comparison_end,comparison_value,stated_change_pct,computed_change_pct,flags,outlet,headline,url,published,attributed_to,also_reported_by',
     ...pnp.records.map(r => {
       const s = pnp.sources[r.source]!;
       return [
@@ -433,6 +448,40 @@ writeText(
         s.url,
         s.published,
         s.attributedTo,
+        (r.alsoReportedBy ?? []).map(id => pnp.sources[id]!.url).join(' '),
+      ]
+        .map(csvCell)
+        .join(',');
+    }),
+  ].join('\n') + '\n'
+);
+writeText(
+  resolve(OUT, 'curated', 'pdea-statements.csv'),
+  [
+    'id,indicator,indicator_label,period_label,period_start,period_end,value,comparison_label,comparison_start,comparison_end,comparison_value,stated_change_pct,computed_change_pct,flags,outlet,headline,url,published,attributed_to,comparison_source_url',
+    ...pdea.records.map(r => {
+      const s = pdea.sources[r.source]!;
+      return [
+        r.id,
+        r.indicator,
+        indicators.get(r.indicator)?.label ?? '',
+        r.period.label,
+        r.period.start,
+        r.period.end,
+        r.value,
+        r.comparison.period.label,
+        r.comparison.period.start,
+        r.comparison.period.end,
+        r.comparison.value,
+        r.statedChangePct,
+        r.computedChangePct,
+        (r.flags ?? []).join(';'),
+        s.outlet,
+        s.headline,
+        s.url,
+        s.published,
+        s.attributedTo,
+        r.comparisonSource ? pdea.sources[r.comparisonSource]!.url : '',
       ]
         .map(csvCell)
         .join(',');
@@ -533,7 +582,7 @@ const manifest = {
     breakdowns: '/data/v1/breakdowns.json',
     seriesBreaks: '/data/v1/series-breaks.json',
     geometry: '/geo/regions.topo.json',
-    curated: ['/data/v1/curated.json', '/data/v1/curated/pnp-statements.csv', '/data/v1/curated/sws-victimization.csv', '/data/v1/curated/dahas.csv'],
+    curated: ['/data/v1/curated.json', '/data/v1/curated/pnp-statements.csv', '/data/v1/curated/pdea-statements.csv', '/data/v1/curated/sws-victimization.csv', '/data/v1/curated/dahas.csv'],
   },
   datasets: datasetMeta,
 };

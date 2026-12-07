@@ -1,0 +1,57 @@
+{
+  "$comment": "Provisional PDEA year-end figures on anti-drug operations and arrests, announced by PDEA and published by news outlets. Entered by hand; every number below was read on the cited page. Only printed numbers are recorded — nothing is inferred. These figures are NOT the official annual statistics (PSA publishes those later in Philippine Statistical Yearbook Table 17.16, ingested as psy-17-16) and are never merged with them. The build compares each full-year figure with the yearbook wherever both exist.",
+  "dataset": {
+    "id": "pdea-statements",
+    "title": "PDEA year-end statements on anti-drug operations and arrests (provisional, as reported)",
+    "tier": "provisional-statement",
+    "publisher": "pdea",
+    "definition": "Anti-drug operations conducted, and persons arrested, for violations of Republic Act No. 9165 nationwide in a calendar year, as stated by PDEA after the year ends. PDEA's totals include operations led by PDEA, the PNP, the NBI and other agencies. PSA later publishes the final figures for the same series in Philippine Statistical Yearbook Table 17.16.",
+    "caveats": [
+      "Year-end statements are provisional. The yearbook figures, published later, can differ.",
+      "These figures were read from news reports that attribute them to PDEA. PDEA's own release was not available for verification.",
+      "Operations and arrests measure enforcement activity, not how common drug offenses are. An arrest is not a conviction."
+    ]
+  },
+  "records": [
+    {
+      "id": "fy2025-operations",
+      "indicator": "drug_operations",
+      "period": { "start": "2025-01-01", "end": "2025-12-31", "label": "2025" },
+      "value": 39491,
+      "comparison": { "period": { "start": "2024-01-01", "end": "2024-12-31", "label": "2024" }, "value": 38545 },
+      "statedChangePct": null,
+      "source": "inquirer-2026-01-06",
+      "comparisonSource": "gma-2025-01-14"
+    },
+    {
+      "id": "fy2025-arrests",
+      "indicator": "drug_arrests",
+      "period": { "start": "2025-01-01", "end": "2025-12-31", "label": "2025" },
+      "value": 51614,
+      "comparison": { "period": { "start": "2024-01-01", "end": "2024-12-31", "label": "2024" }, "value": 51264 },
+      "statedChangePct": null,
+      "source": "inquirer-2026-01-06",
+      "comparisonSource": "gma-2025-01-14"
+    }
+  ],
+  "sources": {
+    "inquirer-2026-01-06": {
+      "outlet": "Inquirer.net",
+      "headline": "PDEA: 123% increase in illegal drugs seized in 2025",
+      "url": "https://newsinfo.inquirer.net/2163734/pdea-logs-123-increase-in-illegal-drugs-seized-in-2025-ops",
+      "published": "2026-01-06",
+      "attributedTo": "Philippine Drug Enforcement Agency (statement)",
+      "retrieved": "2026-12-07",
+      "notes": "States the 2024 figures (38,545 operations; 51,264 persons arrested) for comparison, without percentages. The estimated value of drugs seized (P47.8 billion) is not recorded: seizures are not part of Table 17.16. Manila Bulletin also reported PDEA's 2025 year-end figures on 7 January 2026 (https://mb.com.ph/2026/01/07/pdea-p478-b-worth-of-illegal-drugs-seized-in-2025); that page could not be opened for verification."
+    },
+    "gma-2025-01-14": {
+      "outlet": "GMA News",
+      "headline": "PDEA: Seized illegal drugs up by 32% in 2024",
+      "url": "https://www.gmanetwork.com/news/topstories/nation/932840/pdea-seized-illegal-drugs-up-by-32-in-2024/story",
+      "published": "2025-01-14",
+      "attributedTo": "Philippine Drug Enforcement Agency (statement)",
+      "retrieved": "2026-12-07",
+      "notes": "PDEA's 2024 year-end statement, covering 1 January to 31 December 2024: 51,264 persons arrested in 38,545 operations. Arrests are broken down by lead agency (PDEA-led 2,881; joint PDEA–PNP 1,890; PNP 46,450; NBI-led 43), which add up to 51,264. The report prints 5,201 PNP operations; the operations add up to 38,545 only with 35,201."
+    }
+  }
+}

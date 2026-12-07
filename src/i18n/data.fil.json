@@ -585,8 +585,8 @@
         "status": "translated"
       },
       "access": {
-        "en": "Annual totals published through PSA OpenSTAT (Philippine Statistical Yearbook Table 17.16).",
-        "fil": "Inilalathala ang taunang kabuuan sa pamamagitan ng PSA OpenSTAT (Philippine Statistical Yearbook Table 17.16).",
+        "en": "Annual totals published through PSA OpenSTAT (Philippine Statistical Yearbook Table 17.16). Year-end figures announced by PDEA before the yearbook appears are shown separately as provisional statements.",
+        "fil": "Inilalathala ang taunang kabuuan sa pamamagitan ng PSA OpenSTAT (Philippine Statistical Yearbook Table 17.16). Ang mga numerong inihayag ng PDEA sa pagtatapos ng taon, bago lumabas ang yearbook, ay ipinapakita nang hiwalay bilang mga pansamantalang pahayag.",
         "status": "translated"
       }
     },
@@ -895,6 +895,11 @@
         "en": "previous three-month period (dates not stated)",
         "fil": "naunang tatlong buwan (hindi nakasaad ang mga petsa)",
         "status": "translated"
+      },
+      "22 February – 5 April against 6 April – 18 May (year not stated)": {
+        "en": "22 February – 5 April against 6 April – 18 May (year not stated)",
+        "fil": "22 Pebrero – 5 Abril kumpara sa 6 Abril – 18 Mayo (hindi nakasaad ang taon)",
+        "status": "translated"
       }
     },
     "sws.dataset": {
@@ -1123,6 +1128,33 @@
       "caveat.2": {
         "en": "The project's own figure for 2024 differs between its January 2025 report (364) and its February 2026 report (367).",
         "fil": "Magkaiba ang sariling numero ng proyekto para sa 2024 sa ulat nito noong Enero 2025 (364) at sa ulat nito noong Pebrero 2026 (367).",
+        "status": "translated"
+      }
+    },
+    "pdea.dataset": {
+      "title": {
+        "en": "PDEA year-end statements on anti-drug operations and arrests (provisional, as reported)",
+        "fil": "Mga pahayag ng PDEA sa pagtatapos ng taon tungkol sa mga operasyon at pag-aresto laban sa droga (pansamantala, ayon sa ulat)",
+        "status": "translated"
+      },
+      "definition": {
+        "en": "Anti-drug operations conducted, and persons arrested, for violations of Republic Act No. 9165 nationwide in a calendar year, as stated by PDEA after the year ends. PDEA's totals include operations led by PDEA, the PNP, the NBI and other agencies. PSA later publishes the final figures for the same series in Philippine Statistical Yearbook Table 17.16.",
+        "fil": "Mga operasyon laban sa droga na isinagawa, at mga taong inaresto, dahil sa paglabag sa Republic Act No. 9165 sa buong bansa sa isang taon ng kalendaryo, ayon sa pahayag ng PDEA pagkatapos ng taon. Kasama sa kabuuan ng PDEA ang mga operasyong pinangunahan ng PDEA, ng PNP, ng NBI at ng iba pang ahensiya. Inilalathala ng PSA sa kalaunan ang huling numero para sa parehong serye sa Philippine Statistical Yearbook Table 17.16.",
+        "status": "translated"
+      },
+      "caveat.0": {
+        "en": "Year-end statements are provisional. The yearbook figures, published later, can differ.",
+        "fil": "Pansamantala ang mga pahayag sa pagtatapos ng taon. Maaaring maiba ang mga numero ng yearbook, na inilalathala kalaunan.",
+        "status": "translated"
+      },
+      "caveat.1": {
+        "en": "These figures were read from news reports that attribute them to PDEA. PDEA's own release was not available for verification.",
+        "fil": "Binasa ang mga numerong ito sa mga ulat ng balita na nag-uugnay sa mga ito sa PDEA. Hindi makuha ang sariling pahayag ng PDEA upang mapatunayan ang mga ito.",
+        "status": "translated"
+      },
+      "caveat.2": {
+        "en": "Operations and arrests measure enforcement activity, not how common drug offenses are. An arrest is not a conviction.",
+        "fil": "Sinusukat ng mga operasyon at pag-aresto ang gawain ng pagpapatupad ng batas, hindi kung gaano kadalas ang mga paglabag kaugnay ng droga. Ang pag-aresto ay hindi hatol.",
         "status": "translated"
       }
     }

@@ -21,19 +21,19 @@ import TableScroll from '../components/ui/TableScroll.astro';
 import ArrowLink from '../components/ui/ArrowLink.astro';
 import TrendChart from '../components/islands/TrendChart.tsx';
 import MonthlyCalendar from '../components/data/MonthlyCalendar.astro';
-import { breakdownLabel, curated, obs, PUBLISHER_LD, site, breakdownsFor } from '../lib/site';
+import { breakdownLabel, curated, dataset, indicator, obs, PUBLISHER_LD, site, breakdownsFor } from '../lib/site';
 import { SERIES_COLORS, NATIONAL_COLOR } from '../lib/charts';
 import { formatChange, formatDate, formatMonth, listJoin, periodLabel } from '../lib/format';
 import { TIERS, tierLabel, type Tier } from '../lib/tiers';
 import { escapeHtml, getI18n, type Key } from '../i18n';
 import { TriangleAlertIcon } from 'lucide-react';
 
-const { lang, t, html, path, data } = getI18n(Astro.currentLocale);
-const { pnp, sws, dahas, crossChecks } = curated;
+const { lang, t, html, path, data, pick } = getI18n(Astro.currentLocale);
+const { pnp, sws, dahas, pdea, crossChecks } = curated;
 const n = (v: number) => v.toLocaleString('en-PH');
 const signed = (x: number | null | undefined, digits = 1) =>
   x === null || x === undefined ? '—' : `${x > 0 ? '+' : x < 0 ? '−' : '±'}${Math.abs(x).toFixed(digits)}%`;
-const src = (id: string) => pnp.sources[id] ?? sws.sources[id] ?? dahas.sources[id];
+const src = (id: string) => pnp.sources[id] ?? sws.sources[id] ?? dahas.sources[id] ?? pdea.sources[id];
 const cur = (id: string, field: string, english: string) => data('curated', id, field, english);
 const period = (p: { start: string | null; end: string | null; label: string }) =>
   periodLabel(p, lang, cur('pnp.periods', p.label, p.label));
@@ -45,8 +45,27 @@ const sourceLine = (key: Key, s: { outlet: string; headline: string; published: 
     `<span lang="en">${escapeHtml(s.headline)}</span>`
   );
 
+/** "Also reported by …", with each outlet linked to its report. */
+const alsoLine = (ids: string[]) =>
+  html('lp.pnp26.also', { outlets: '\u0000' }).replace(
+    '\u0000',
+    listJoin(
+      ids.map(id => {
+        const a = src(id)!;
+        return `<a href="${escapeHtml(a.url)}" target="_blank" rel="noopener noreferrer" class="text-ed-ink-3 underline">${escapeHtml(a.outlet)}<span class="visually-hidden"> ${escapeHtml(newTab)}</span></a>`;
+      }),
+      lang
+    )
+  );
+
 // ------------------------------------------------------------ official 2025
 const Y = '2025';
+/** The earliest next update PSA has scheduled for its crime tables (from each table's own metadata). */
+const CRIME_TABLES = ['psy-17-1', 'psy-17-2', 'psy-17-3', 'psy-17-4', 'sdg-16-1-1', 'sdg-16-1-s1'];
+const crimeUpdates = CRIME_TABLES.map(id => dataset(id)?.sourceNextUpdate ?? null)
+  .filter((d): d is string => !!d)
+  .sort();
+const nextDrugUpdate = dataset('psy-17-16')?.sourceNextUpdate ?? null;
 const JAIL_DATE = formatDate(`${Y}-06-30`, lang);
 const jailsPH = obs('jail_population', 'PH', Y);
 const shareNcr = obs('jail_congestion_avg', '1300000000', Y);
@@ -71,6 +90,7 @@ const TYPE_KEY: Record<string, Key> = {
   robbery: 'lp.type.robbery',
   theft: 'lp.type.theft',
   'carnapping-mv': 'lp.type.carnapping-mv',
+  'carnapping-mc': 'lp.type.carnapping-mc',
 };
 const typeLabel = (type: string) => (TYPE_KEY[type] ? t(TYPE_KEY[type]!) : type);
 const fy = pnp.records.filter(r => r.period.start === '2025-01-01' && r.period.end === '2025-12-31');
@@ -80,9 +100,21 @@ const fySource = src(fyTotal.source)!;
 const periodRecords = pnp.records
   .filter(r => !(r.period.start === '2025-01-01' && r.period.end === '2025-12-31'))
   .sort((a, b) => (a.period.start ?? '').localeCompare(b.period.start ?? '') || (a.type ?? '').localeCompare(b.type ?? ''));
-const yoy2026 = pnp.records.filter(r => r.type === null && r.period.start?.startsWith('2026') && r.comparison.period.start?.startsWith('2025'));
-const allLower = yoy2026.length > 0 && yoy2026.every(r => r.comparison.value !== null && r.value < r.comparison.value);
-const q3 = pnp.records.find(r => r.id === '2026-q3-yoy');
+// Totals for a 2026 period compared with the same period one year earlier (not month-on-month or quarter-on-quarter).
+const yearBefore = (iso: string | null) => (iso ? `${Number(iso.slice(0, 4)) - 1}${iso.slice(4)}` : null);
+const yoy2026 = pnp.records.filter(
+  r =>
+    r.type === null &&
+    !!r.period.start?.startsWith('2026') &&
+    r.comparison.period.start === yearBefore(r.period.start) &&
+    r.comparison.period.end === yearBefore(r.period.end)
+);
+// Lower when the counts say so, or, where the earlier count was not given, when the report states a fall.
+const lower = (r: (typeof yoy2026)[number]) =>
+  r.comparison.value !== null ? r.value < r.comparison.value : r.comparison.statedDifference !== undefined && r.comparison.statedDifference < 0;
+const allLower = yoy2026.length > 0 && yoy2026.every(lower);
+// The example is the most recent period that no other report contradicts.
+const yoyExample = yoy2026.filter(r => r.comparison.value !== null && !r.flags?.length).sort((a, b) => (a.period.end ?? '').localeCompare(b.period.end ?? '')).at(-1);
 const cross = (measure: string) => crossChecks.find(c => c.measure === measure && c.period === '2024');
 const conflict = pnp.records.filter(r => r.flags?.includes('conflicting-reports'));
 
@@ -109,6 +141,13 @@ const moe = sws.dataset.marginOfError;
 const areaMeasures = ['street_robbery', 'break_ins', 'carnapping', 'physical_violence', 'cybercrime', 'fear_burglary', 'fear_streets', 'fear_drugs'];
 const caveats = (id: string, list: string[]) => list.map((c, i) => cur(id, `caveat.${i}`, c));
 
+// ------------------------------------------------------------- PDEA
+const pdeaRec = (i: string) => pdea.records.find(r => r.indicator === i && r.period.start === '2025-01-01' && r.period.end === '2025-12-31');
+const pdeaOps = pdeaRec('drug_operations');
+const pdeaArrests = pdeaRec('drug_arrests');
+const pdeaSource = pdeaOps ? src(pdeaOps.source) : undefined;
+const pdeaCross = (i: string) => crossChecks.find(c => c.collection === 'pdea-statements' && c.measure === i && c.period === '2024');
+
 // ------------------------------------------------------------- independent
 const d2025 = dahas.years.find(y => y.year === '2025')!;
 const d2024 = dahas.years.find(y => y.year === '2024')!;
@@ -130,10 +169,15 @@ const insights = [
     text: t('lp.insight.fy', { count: n(fyTotal.value), pct: Math.abs(fyTotal.computedChangePct!).toFixed(1), prev: n(fyTotal.comparison.value!) }),
     href: '#pnp',
   },
-  allLower && q3 && {
+  allLower && yoyExample && {
     tier: 'provisional',
-    text: t('lp.insight.allLower', { count: n(q3.value), period: period(q3.period), prev: n(q3.comparison.value!) }),
+    text: t('lp.insight.allLower', { count: n(yoyExample.value), period: period(yoyExample.period), prev: n(yoyExample.comparison.value!) }),
     href: '#pnp-2026',
+  },
+  pdeaOps && pdeaArrests && nextDrugUpdate && {
+    tier: 'provisional',
+    text: t('lp.insight.pdea', { arrests: n(pdeaArrests.value), ops: n(pdeaOps.value), arrestsPrev: n(pdeaArrests.comparison.value!), opsPrev: n(pdeaOps.comparison.value!), date: formatDate(nextDrugUpdate, lang) }),
+    href: '#pdea',
   },
   conflict.length > 0 && {
     tier: 'caution',
@@ -181,6 +225,19 @@ const jsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'Dataset',
+    name: cur('pdea.dataset', 'title', pdea.dataset.title),
+    description: cur('pdea.dataset', 'definition', pdea.dataset.definition),
+    url: new URL(path('/latest/#pdea'), Astro.site).toString(),
+    inLanguage: lang === 'fil' ? 'fil-PH' : 'en-PH',
+    temporalCoverage: '2024/2025',
+    isAccessibleForFree: true,
+    publisher: PUBLISHER_LD,
+    isBasedOn: Object.values(pdea.sources).map(s => s.url),
+    distribution: [{ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: new URL('/data/v1/curated/pdea-statements.csv', Astro.site).toString() }],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Dataset',
     name: cur('sws.dataset', 'title', sws.dataset.title),
     description: t('lp.ld.sws', { method: cur('sws.dataset', 'method', sws.dataset.method) }),
     url: new URL(path('/latest/#survey'), Astro.site).toString(),
@@ -205,7 +262,7 @@ const tierFlag = (tier: Tier) => ({ variant: TIERS[tier].variant, label: tierLab
           <li><Flag variant={tierFlag(tier).variant}>{tierFlag(tier).label}</Flag> {t(`lp.tiers.${tier}` as Key)}</li>
         ))}
       </ul>
-      <p class="mt-3">{t('lp.tiers.pending')}</p>
+      <p class="mt-3">{t('lp.tiers.pending', { from: formatDate(crimeUpdates[0] ?? null, lang), to: formatDate(crimeUpdates.at(-1) ?? null, lang) })}</p>
     </Notice>
   </Container>
 
@@ -378,7 +435,10 @@ const tierFlag = (tier: Tier) => ({ variant: TIERS[tier].variant, label: tierLab
                   ))}
                   {r.efficiency && <span class="block">{t('lp.pnp26.efficiency', { clearance: r.efficiency.clearancePct ?? '—', solution: r.efficiency.solutionPct ?? '—', regions: r.efficiency.regionsWithDecrease ?? '—' })}</span>}
                 </td>
-                <td class="py-2 pr-3 text-[12px] text-ed-ink-2"><a href={s.url} target="_blank" rel="noopener noreferrer" class="text-ed-ink-2 underline">{s.outlet}<span class="visually-hidden"> {newTab}</span></a>, {formatDate(s.published, lang)}</td>
+                <td class="py-2 pr-3 text-[12px] text-ed-ink-2">
+                  <a href={s.url} target="_blank" rel="noopener noreferrer" class="text-ed-ink-2 underline">{s.outlet}<span class="visually-hidden"> {newTab}</span></a>, {formatDate(s.published, lang)}
+                  {(r.alsoReportedBy ?? []).length > 0 && <span class="mt-1 block text-ed-ink-3" set:html={alsoLine(r.alsoReportedBy!)} />}
+                </td>
               </tr>
             );
           })}
@@ -389,7 +449,77 @@ const tierFlag = (tier: Tier) => ({ variant: TIERS[tier].variant, label: tierLab
       {caveats('pnp.dataset', pnp.dataset.caveats).map(c => <li>{c}</li>)}
       <li>{t('lp.pnp26.verified')}</li>
     </ul>
+    {(pnp.reviewed ?? []).length > 0 && (
+      <div class="mt-6 max-w-measure font-sans-ed text-[13px] text-ed-ink-2">
+        <h3 class="m-0 font-mono-ed text-[11px] font-medium uppercase tracking-[0.14em] text-ed-ink-2">{t('lp.pnp26.reviewedH')}</h3>
+        <ul class="mt-2 list-disc space-y-1 pl-5">
+          {(pnp.reviewed ?? []).map(r => (
+            <li><a href={r.url} target="_blank" rel="noopener noreferrer" class="text-ed-ink-2 underline">{t('lp.pnp26.reviewed', { outlet: r.outlet, date: formatDate(r.published, lang), period: period(r.period), reason: t(`lp.reviewed.${r.reason}` as Key) })}<span class="visually-hidden"> {newTab}</span></a></li>
+          ))}
+        </ul>
+      </div>
+    )}
   </Container>
+
+  <!-- ================================================= PDEA provisional -->
+  {pdeaOps && pdeaArrests && pdeaSource && (
+    <Container class="mt-16 max-md:mt-10">
+      <div class="mb-2"><Flag variant={tierFlag('provisional').variant}>{tierFlag('provisional').label}</Flag></div>
+      <SectionHeader label={t('lp.pdea.h')} id="pdea">{t('lp.pnp.meta', { date: formatMonth(pdeaSource.published.slice(0, 7), lang) })}</SectionHeader>
+      <p class="mb-5 max-w-measure font-sans-ed text-[15px] leading-relaxed text-ed-ink-2">{cur('pdea.dataset', 'definition', pdea.dataset.definition)}</p>
+      <TableScroll label={t('lp.pdea.tableLabel')}>
+        <table class="w-full min-w-[760px] border-collapse font-sans-ed text-[14px]">
+          <caption class="visually-hidden">{t('lp.pdea.caption')}</caption>
+          <thead>
+            <tr class="border-b border-ed-ink">
+              <th scope="col" class:list={[th, 'text-left']}>{t('lp.pdea.col.measure')}</th>
+              <th scope="col" class:list={[th, 'text-right']}>{t('lp.pnp.col.statement', { year: '2024' })}</th>
+              <th scope="col" class:list={[th, 'text-right']}>{t('lp.pnp.col.yearbook', { year: '2024' })}</th>
+              <th scope="col" class:list={[th, 'text-right']}>{t('lp.pnp.col.diff')}</th>
+              <th scope="col" class:list={[th, 'text-right']}>{t('lp.pnp.col.statement', { year: '2025' })}</th>
+              <th scope="col" class:list={[th, 'text-right']}>{t('lp.col.change')}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {[pdeaOps, pdeaArrests].map(r => {
+              const c = pdeaCross(r.indicator);
+              return (
+                <tr class="border-b border-ed-rule">
+                  <th scope="row" class="py-2 pr-3 text-left font-normal text-ed-ink">{pick(indicator(r.indicator), 'label')}</th>
+                  <td class="py-2 pr-3 text-right tabular-nums">{r.comparison.value === null ? '—' : n(r.comparison.value)}</td>
+                  <td class="py-2 pr-3 text-right tabular-nums text-ed-ink-2">{c ? n(c.official) : '—'}</td>
+                  <td class="py-2 pr-3 text-right tabular-nums text-ed-ink-2">{c ? signed(c.differencePct, 2) : '—'}</td>
+                  <td class="py-2 pr-3 text-right font-semibold tabular-nums">{n(r.value)}</td>
+                  <td class="py-2 pr-3 text-right tabular-nums">{signed(r.computedChangePct)}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </TableScroll>
+      <div class="mt-6 grid gap-6 lg:grid-cols-2">
+        <Notice tag={t('lp.pdea.howTag')} tone="caution">
+          <p>{t('lp.pdea.howBody', {
+            ops: n(pdeaOps.comparison.value!),
+            arrests: n(pdeaArrests.comparison.value!),
+            opsOfficial: pdeaCross('drug_operations') ? n(pdeaCross('drug_operations')!.official) : '—',
+            arrestsOfficial: pdeaCross('drug_arrests') ? n(pdeaCross('drug_arrests')!.official) : '—',
+            date: formatDate(nextDrugUpdate, lang),
+          })}</p>
+        </Notice>
+        <div class="space-y-3 font-sans-ed text-[13px] leading-relaxed text-ed-ink-3">
+          {Object.values(pdea.sources).map(s => (
+            <p class="m-0"><span class="font-mono-ed text-[10px] uppercase tracking-[0.12em]">{t('common.source')}</span> <Fragment set:html={sourceLine('lp.source.attributed', s)} /> <a href={s.url} target="_blank" rel="noopener noreferrer" class="text-ed-ink-3 underline">{t('lp.source.readReport')}<span class="visually-hidden"> {newTab}</span></a></p>
+          ))}
+          <ArrowLink href={path('/national/#drugs')}>{t('lp.pdea.series')}</ArrowLink>
+        </div>
+      </div>
+      <ul class="mt-4 max-w-measure list-disc space-y-1 pl-5 font-sans-ed text-[13px] text-ed-ink-2">
+        {caveats('pdea.dataset', pdea.dataset.caveats).map(c => <li>{c}</li>)}
+      </ul>
+      <SourceNote datasets={['psy-17-16']} class="mt-4" />
+    </Container>
+  )}
 
   <!-- ============================================================= Survey -->
   <Container class="mt-16 max-md:mt-10">
@@ -507,11 +637,12 @@ const tierFlag = (tier: Tier) => ({ variant: TIERS[tier].variant, label: tierLab
     <ul class="m-0 max-w-measure list-disc space-y-1.5 pl-5 font-sans-ed text-[15px] text-ed-ink-2 [&_a]:underline [&_a]:underline-offset-2">
       <li>{t('lp.pending.1')}</li>
       <li>{t('lp.pending.2')}</li>
-      <li set:html={html('lp.pending.3', { national: path('/national/#drugs') })} />
+      <li set:html={html('lp.pending.3', { pdea: '#pdea', national: path('/national/#drugs') })} />
     </ul>
     <p class="mt-4 font-sans-ed text-[14px] text-ed-ink-2">{t('lp.pending.outro')}</p>
     <div class="mt-6 flex flex-wrap gap-x-6 gap-y-2 font-sans-ed text-[14px]">
       <a href="/data/v1/curated/pnp-statements.csv" download>{t('lp.dl.pnp')}</a>
+      <a href="/data/v1/curated/pdea-statements.csv" download>{t('lp.dl.pdea')}</a>
       <a href="/data/v1/curated/sws-victimization.csv" download>{t('lp.dl.sws')}</a>
       <a href="/data/v1/curated/dahas.csv" download>{t('lp.dl.dahas')}</a>
       <a href="/data/v1/curated.json" download>{t('lp.dl.all')}</a>

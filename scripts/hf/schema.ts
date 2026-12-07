@@ -11,7 +11,7 @@
  * MINOR; corrected values, revised source figures and documentation are PATCH.
  */
 
-export const DATASET_VERSION = '1.0.0';
+export const DATASET_VERSION = '1.1.0';
 
 /** Repository and package name, and the title. The platform's name never takes a "PH" suffix (src/lib/brand.ts). */
 export const DATASET_NAME = 'crimewatch';
@@ -19,6 +19,16 @@ export const DATASET_TITLE = 'CrimeWatch: Philippine Public Safety Statistics';
 
 /** Releases, newest first. Shown in CHANGELOG.md and the dataset card. */
 export const CHANGELOG: { version: string; date: string; changes: string[] }[] = [
+  {
+    version: '1.1.0',
+    date: '2026-12-07',
+    changes: [
+      'New table provisional_pdea_statements: PDEA year-end figures on anti-drug operations and arrests for 2025, with PDEA\'s 2024 statement for comparison.',
+      'provisional_pnp_statements: more 2026 statements (January–12 March, August by crime type, September by crime type, September–November) and a new also_reported_by column listing other reports that give the same figures.',
+      'provisional_cross_checks: new collection column; PDEA\'s 2024 statement compared with the official yearbook (Table 17.16).',
+      'datasets: new source_next_update column, the next update each source has scheduled in its own metadata.',
+    ],
+  },
   {
     version: '1.0.0',
     date: '2026-12-03',
@@ -238,6 +248,7 @@ export const TABLES: TableDef[] = [
       opt('api_url', 'string', 'Machine-readable endpoint the file was retrieved from.'),
       req('retrieved_at', 'datetime', 'When the file was retrieved (UTC).'),
       opt('source_last_updated', 'date', 'Last update date stated by the source.'),
+      opt('source_next_update', 'date', 'Next update the source has scheduled, as stated in its own metadata. A plan, not a promise.'),
       s('sha256', 'SHA-256 of the retrieved file, to verify the input.'),
       opt('license', 'string', 'Licence stated by the publisher, where one is stated.'),
       req('periods', 'list', 'Periods covered. In CSV joined with `|`.'),
@@ -299,7 +310,7 @@ export const TABLES: TableDef[] = [
       s('issue_id', 'Sequential identifier within this release.'),
       s('rule', 'Check that raised it, e.g. large-change, regional-sum, zero-reclassified.'),
       s('severity', 'warning (read with care) or info (how a value was interpreted).', { enum: SEVERITIES }),
-      s('dataset_id', 'Dataset checked: a source dataset (see `datasets`) or a provisional collection (pnp-statements, sws-victimization, dahas).'),
+      s('dataset_id', 'Dataset checked: a source dataset (see `datasets`) or a provisional collection (pnp-statements, pdea-statements, sws-victimization, dahas).'),
       opt('indicator_id', 'string', 'Indicator concerned, where there is one.'),
       opt('geo_code', 'string', 'Geography concerned, where there is one.'),
       opt('period', 'string', 'Period concerned, where there is one.'),
@@ -393,6 +404,39 @@ export const TABLES: TableDef[] = [
       req('flags', 'list', 'Consistency problems: conflicting-reports, stated-change-mismatch, subperiods-do-not-add-up. In CSV joined with `|`.'),
       s('citation_id', 'News report the figures were read from (see `provisional_citations`).'),
       s('source_url', 'Link to that report (copied for convenience).'),
+      req('also_reported_by', 'list', 'Other reports giving the same figures for the same period (citation ids, see `provisional_citations`). Recorded once, not as separate rows. In CSV joined with `|`.'),
+    ],
+  },
+  {
+    name: 'provisional_pdea_statements',
+    title: 'Provisional: PDEA year-end statements on anti-drug operations and arrests',
+    tier: 'provisional',
+    description:
+      'Anti-drug operations and persons arrested nationwide in a year, as stated by PDEA after the year ends and reported by news outlets. Provisional: the final figures for the same series are published later by PSA in Philippine Statistical Yearbook Table 17.16 (indicators drug_operations and drug_arrests in `observations`). Never merged with them.',
+    primaryKey: ['record_id'],
+    foreignKeys: [
+      { fields: ['indicator_id'], table: 'indicators', reference: ['indicator_id'] },
+      { fields: ['citation_id'], table: 'provisional_citations', reference: ['citation_id'] },
+      { fields: ['comparison_citation_id'], table: 'provisional_citations', reference: ['citation_id'] },
+    ],
+    fields: [
+      s('record_id', 'Identifier of the statement.'),
+      s('indicator_id', 'Official indicator measuring the same thing (see `indicators`).'),
+      opt('period_start', 'date', 'First day of the period.'),
+      opt('period_end', 'date', 'Last day of the period.'),
+      s('period_label', 'Period as described in the report.'),
+      req('value', 'integer', 'Figure stated for the period.'),
+      opt('comparison_period_start', 'date', 'First day of the period compared with.'),
+      opt('comparison_period_end', 'date', 'Last day of the period compared with.'),
+      opt('comparison_period_label', 'string', 'Period compared with, as described.'),
+      opt('comparison_value', 'integer', 'Figure for the period compared with, as stated by PDEA.'),
+      opt('stated_change_pct', 'number', 'Percentage change as stated in the report.'),
+      opt('computed_change_pct', 'number', 'Percentage change computed from the two figures.'),
+      req('flags', 'list', 'Consistency problems: conflicting-reports, stated-change-mismatch. In CSV joined with `|`.'),
+      s('citation_id', 'News report the figure was read from (see `provisional_citations`).'),
+      s('source_url', 'Link to that report (copied for convenience).'),
+      opt('comparison_citation_id', 'string', 'Report the comparison figure was read from, when it is not the same report.'),
+      opt('comparison_source_url', 'string', 'Link to that report (copied for convenience).'),
     ],
   },
   {
@@ -444,10 +488,11 @@ export const TABLES: TableDef[] = [
     name: 'provisional_cross_checks',
     title: 'Provisional against official',
     tier: 'provisional',
-    description: 'Where a provisional PNP figure and the later official figure cover the same period, both are shown with the difference, to show how much provisional figures move.',
+    description: 'Where a provisional PNP or PDEA figure and the later official figure cover the same period, both are shown with the difference, to show how much provisional figures move.',
     primaryKey: ['measure', 'period'],
     fields: [
-      s('measure', 'What is compared: total focus crimes or one focus crime.'),
+      s('collection', 'Provisional table the figure comes from.', { enum: ['pnp-statements', 'pdea-statements'] }),
+      s('measure', 'What is compared: total focus crimes, one focus crime, or a PDEA indicator (drug_operations, drug_arrests).'),
       s('period', 'Period compared, YYYY.'),
       req('provisional_value', 'integer', 'Provisional figure.'),
       s('provisional_citation_id', 'Report of the provisional figure.'),
@@ -464,7 +509,7 @@ export const TABLES: TableDef[] = [
     primaryKey: ['citation_id'],
     fields: [
       s('citation_id', 'Identifier, used in the provisional tables.'),
-      s('collection', 'Which provisional table it supports.', { enum: ['pnp-statements', 'sws-victimization', 'dahas'] }),
+      s('collection', 'Which provisional table it supports.', { enum: ['pnp-statements', 'pdea-statements', 'sws-victimization', 'dahas'] }),
       s('outlet', 'Publisher of the report.'),
       s('headline', 'Headline or title.'),
       s('url', 'Link to the report or release.'),

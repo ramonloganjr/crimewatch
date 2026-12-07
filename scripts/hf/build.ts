@@ -257,6 +257,7 @@ export function buildTables(src: Inputs): Tables {
     api_url: str(d.apiUrl),
     retrieved_at: d.retrievedAt ? new Date(d.retrievedAt).toISOString() : null,
     source_last_updated: str(d.sourceLastUpdated),
+    source_next_update: str(d.sourceNextUpdate),
     sha256: str(d.sha256),
     license: str(d.license),
     periods: strs(d.periods),
@@ -356,7 +357,12 @@ export function buildTables(src: Inputs): Tables {
       attributed_to: str(s.attributedTo),
       notes: str(s.notes),
     }));
-  const provisional_citations: Row[] = [...cite('pnp-statements', cur.pnp.sources), ...cite('sws-victimization', cur.sws.sources), ...cite('dahas', cur.dahas.sources)];
+  const provisional_citations: Row[] = [
+    ...cite('pnp-statements', cur.pnp.sources),
+    ...cite('pdea-statements', cur.pdea.sources),
+    ...cite('sws-victimization', cur.sws.sources),
+    ...cite('dahas', cur.dahas.sources),
+  ];
   const citeUrl = new Map(provisional_citations.map(c => [c.citation_id, c.url]));
 
   const provisional_pnp_statements: Row[] = (cur.pnp.records as Json[]).map(r => ({
@@ -378,6 +384,27 @@ export function buildTables(src: Inputs): Tables {
     flags: strs(r.flags),
     citation_id: str(r.source),
     source_url: citeUrl.get(r.source) ?? null,
+    also_reported_by: strs(r.alsoReportedBy),
+  }));
+
+  const provisional_pdea_statements: Row[] = (cur.pdea.records as Json[]).map(r => ({
+    record_id: str(r.id),
+    indicator_id: str(r.indicator),
+    period_start: str(r.period?.start),
+    period_end: str(r.period?.end),
+    period_label: str(r.period?.label),
+    value: int(r.value),
+    comparison_period_start: str(r.comparison?.period?.start),
+    comparison_period_end: str(r.comparison?.period?.end),
+    comparison_period_label: str(r.comparison?.period?.label),
+    comparison_value: int(r.comparison?.value),
+    stated_change_pct: num(r.statedChangePct),
+    computed_change_pct: num(r.computedChangePct),
+    flags: strs(r.flags),
+    citation_id: str(r.source),
+    source_url: citeUrl.get(r.source) ?? null,
+    comparison_citation_id: str(r.comparisonSource),
+    comparison_source_url: r.comparisonSource ? (citeUrl.get(r.comparisonSource) ?? null) : null,
   }));
 
   const sws = cur.sws;
@@ -430,6 +457,7 @@ export function buildTables(src: Inputs): Tables {
   }));
 
   const provisional_cross_checks: Row[] = (cur.crossChecks as Json[]).map(c => ({
+    collection: str(c.collection),
     measure: str(c.measure),
     period: str(c.period),
     provisional_value: int(c.provisional),
@@ -453,6 +481,7 @@ export function buildTables(src: Inputs): Tables {
     crime_categories,
     codelists,
     provisional_pnp_statements,
+    provisional_pdea_statements,
     provisional_sws_surveys,
     provisional_dahas_killings,
     provisional_cross_checks,
@@ -766,7 +795,7 @@ export function validate(tables: Tables, src: Inputs): Check[] {
     'foreign-key:quality_issues.dataset_id',
     'quality_issues.dataset_id names a source dataset or a provisional collection.',
     (() => {
-      const known = new Set([...tables.datasets!.map(d => d.dataset_id), 'pnp-statements', 'sws-victimization', 'dahas']);
+      const known = new Set([...tables.datasets!.map(d => d.dataset_id), 'pnp-statements', 'pdea-statements', 'sws-victimization', 'dahas']);
       return [...new Set(issues.filter(i => !known.has(i.dataset_id)).map(i => `${String(i.dataset_id)} unknown`))];
     })()
   );
@@ -775,7 +804,7 @@ export function validate(tables: Tables, src: Inputs): Check[] {
     'rule:provisional-arithmetic',
     'Provisional tier: each computed change matches its two counts, and each provisional-official difference matches its figures (to 0.01 points).',
     [
-      ...tables.provisional_pnp_statements!.flatMap(r => {
+      ...[...tables.provisional_pnp_statements!, ...tables.provisional_pdea_statements!].flatMap(r => {
         if (r.comparison_value === null || r.computed_change_pct === null) return [];
         const pct = Math.round((((r.value as number) - (r.comparison_value as number)) / (r.comparison_value as number)) * 10000) / 100;
         return Math.abs(pct - (r.computed_change_pct as number)) > 0.01 ? [`${String(r.record_id)}: ${pct} ≠ ${String(r.computed_change_pct)}`] : [];

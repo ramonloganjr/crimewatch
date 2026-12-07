@@ -76,6 +76,15 @@
       "source": "chronicle-2026-03-03"
     },
     {
+      "id": "2026-01-03-12-yoy",
+      "type": null,
+      "period": { "start": "2026-01-01", "end": "2026-03-12", "label": "1 January – 12 March 2026" },
+      "value": 6377,
+      "comparison": { "period": { "start": "2025-01-01", "end": "2025-03-12", "label": "1 January – 12 March 2025" }, "value": 7301 },
+      "statedChangePct": -12.66,
+      "source": "gma-2026-03-18"
+    },
+    {
       "id": "2026-q2-qoq",
       "type": null,
       "period": { "start": "2026-04-06", "end": "2026-07-04", "label": "6 April – 4 July 2026" },
@@ -94,13 +103,29 @@
       "source": "gma-2026-08-03"
     },
     {
+      "id": "2026-08-yoy",
+      "type": null,
+      "period": { "start": "2026-08-01", "end": "2026-08-31", "label": "August 2026" },
+      "value": 2087,
+      "comparison": { "period": { "start": "2025-08-01", "end": "2025-08-31", "label": "August 2025" }, "value": 3584 },
+      "statedChangePct": -41.77,
+      "source": "tribune-2026-09-09",
+      "alsoReportedBy": ["philstar-2026-09-09"]
+    },
+    { "id": "2026-08-physical-injury", "type": "physical-injury", "period": { "start": "2026-08-01", "end": "2026-08-31", "label": "August 2026" }, "value": 277, "comparison": { "period": { "start": "2025-08-01", "end": "2025-08-31", "label": "August 2025" }, "value": 521 }, "statedChangePct": -46.83, "source": "tribune-2026-09-09", "alsoReportedBy": ["philstar-2026-09-09"] },
+    { "id": "2026-08-rape", "type": "rape", "period": { "start": "2026-08-01", "end": "2026-08-31", "label": "August 2026" }, "value": 318, "comparison": { "period": { "start": "2025-08-01", "end": "2025-08-31", "label": "August 2025" }, "value": 769 }, "statedChangePct": -58.65, "source": "tribune-2026-09-09", "alsoReportedBy": ["philstar-2026-09-09"] },
+    { "id": "2026-08-theft", "type": "theft", "period": { "start": "2026-08-01", "end": "2026-08-31", "label": "August 2026" }, "value": 767, "comparison": { "period": { "start": "2025-08-01", "end": "2025-08-31", "label": "August 2025" }, "value": 1315 }, "statedChangePct": -41.67, "source": "tribune-2026-09-09", "alsoReportedBy": ["philstar-2026-09-09"] },
+    { "id": "2026-08-carnapping-mv", "type": "carnapping-mv", "period": { "start": "2026-08-01", "end": "2026-08-31", "label": "August 2026" }, "value": 10, "comparison": { "period": { "start": "2025-08-01", "end": "2025-08-31", "label": "August 2025" }, "value": 31 }, "statedChangePct": -67.74, "source": "tribune-2026-09-09", "alsoReportedBy": ["philstar-2026-09-09"] },
+    { "id": "2026-08-carnapping-mc", "type": "carnapping-mc", "period": { "start": "2026-08-01", "end": "2026-08-31", "label": "August 2026" }, "value": 102, "comparison": { "period": { "start": "2025-08-01", "end": "2025-08-31", "label": "August 2025" }, "value": 220 }, "statedChangePct": -53.64, "source": "tribune-2026-09-09", "alsoReportedBy": ["philstar-2026-09-09"] },
+    {
       "id": "2026-q3-yoy",
       "type": null,
       "period": { "start": "2026-07-01", "end": "2026-09-30", "label": "July–September 2026" },
       "value": 7233,
       "comparison": { "period": { "start": "2025-07-01", "end": "2025-09-30", "label": "July–September 2025" }, "value": 10296 },
       "statedChangePct": -29.75,
-      "source": "tribune-2026-10-05"
+      "source": "tribune-2026-10-05",
+      "alsoReportedBy": ["gma-2026-10-05", "dzrh-2026-10-06"]
     },
     {
       "id": "2026-09-yoy",
@@ -109,8 +134,17 @@
       "value": 2063,
       "comparison": { "period": { "start": "2025-09-01", "end": "2025-09-30", "label": "September 2025" }, "value": 3226 },
       "statedChangePct": -36,
-      "source": "tribune-2026-10-05"
+      "source": "tribune-2026-10-05",
+      "alsoReportedBy": ["gma-2026-10-05", "dzrh-2026-10-06"]
     },
+    { "id": "2026-09-murder", "type": "murder", "period": { "start": "2026-09-01", "end": "2026-09-30", "label": "September 2026" }, "value": 242, "comparison": { "period": { "start": "2025-09-01", "end": "2025-09-30", "label": "September 2025" }, "value": 237 }, "statedChangePct": 2.11, "source": "dzrh-2026-10-06" },
+    { "id": "2026-09-homicide", "type": "homicide", "period": { "start": "2026-09-01", "end": "2026-09-30", "label": "September 2026" }, "value": 92, "comparison": { "period": { "start": "2025-09-01", "end": "2025-09-30", "label": "September 2025" }, "value": 97 }, "statedChangePct": null, "source": "dzrh-2026-10-06" },
+    { "id": "2026-09-physical-injury", "type": "physical-injury", "period": { "start": "2026-09-01", "end": "2026-09-30", "label": "September 2026" }, "value": 231, "comparison": { "period": { "start": "2025-09-01", "end": "2025-09-30", "label": "September 2025" }, "value": 417 }, "statedChangePct": null, "source": "dzrh-2026-10-06" },
+    { "id": "2026-09-rape", "type": "rape", "period": { "start": "2026-09-01", "end": "2026-09-30", "label": "September 2026" }, "value": 309, "comparison": { "period": { "start": "2025-09-01", "end": "2025-09-30", "label": "September 2025" }, "value": 723 }, "statedChangePct": null, "source": "dzrh-2026-10-06" },
+    { "id": "2026-09-robbery", "type": "robbery", "period": { "start": "2026-09-01", "end": "2026-09-30", "label": "September 2026" }, "value": 254, "comparison": { "period": { "start": "2025-09-01", "end": "2025-09-30", "label": "September 2025" }, "value": 336 }, "statedChangePct": null, "source": "dzrh-2026-10-06" },
+    { "id": "2026-09-theft", "type": "theft", "period": { "start": "2026-09-01", "end": "2026-09-30", "label": "September 2026" }, "value": 803, "comparison": { "period": { "start": "2025-09-01", "end": "2025-09-30", "label": "September 2025" }, "value": 1176 }, "statedChangePct": null, "source": "dzrh-2026-10-06" },
+    { "id": "2026-09-carnapping-mv", "type": "carnapping-mv", "period": { "start": "2026-09-01", "end": "2026-09-30", "label": "September 2026" }, "value": 11, "comparison": { "period": { "start": "2025-09-01", "end": "2025-09-30", "label": "September 2025" }, "value": 26 }, "statedChangePct": null, "source": "dzrh-2026-10-06" },
+    { "id": "2026-09-carnapping-mc", "type": "carnapping-mc", "period": { "start": "2026-09-01", "end": "2026-09-30", "label": "September 2026" }, "value": 121, "comparison": { "period": { "start": "2025-09-01", "end": "2025-09-30", "label": "September 2025" }, "value": 214 }, "statedChangePct": null, "source": "dzrh-2026-10-06" },
     {
       "id": "2026-07-10-yoy",
       "type": null,
@@ -119,6 +153,15 @@
       "comparison": { "period": { "start": "2025-07-01", "end": "2025-10-31", "label": "July–October 2025" }, "value": 13401 },
       "statedChangePct": -32,
       "source": "businessmirror-2026-11-09"
+    },
+    {
+      "id": "2026-09-11-yoy",
+      "type": null,
+      "period": { "start": "2026-09-01", "end": "2026-11-30", "label": "September–November 2026" },
+      "value": 7340,
+      "comparison": { "period": { "start": "2025-09-01", "end": "2025-11-30", "label": "September–November 2025" }, "value": 9849 },
+      "statedChangePct": -25,
+      "source": "gma-2026-12-07"
     }
   ],
   "sources": {
@@ -187,6 +230,86 @@
       "published": "2026-11-09",
       "attributedTo": "PNP chief Police General Jose Melencio Nartatez Jr.",
       "retrieved": "2026-11-26"
+    },
+    "gma-2026-03-18": {
+      "outlet": "GMA News",
+      "headline": "PNP: Crime rate down by 7.2% in January-March 2026 compared to last year",
+      "url": "https://www.gmanetwork.com/news/topstories/nation/980453/pnp-crime-rate-down-by-7-2-in-january-march-2026-compared-to-last-year/story/",
+      "published": "2026-03-18",
+      "attributedTo": "PNP spokesperson Police Brigadier General Randulf Tuaño, Kapihan sa Manila Hotel forum",
+      "retrieved": "2026-12-07",
+      "notes": "The focus-crime counts cover 1 January to 12 March of each year. The headline figure (7.2%, given as 7.20% in the text) is for index and non-index crimes together and is printed without counts, so it is not recorded."
+    },
+    "tribune-2026-09-09": {
+      "outlet": "Daily Tribune",
+      "headline": "Focus crimes drop 42%",
+      "url": "https://tribune.net.ph/2026/09/08/focus-crimes-drop-42",
+      "published": "2026-09-09",
+      "attributedTo": "PNP figures; PNP chief Police General Jose Melencio Nartatez Jr.",
+      "retrieved": "2026-12-07",
+      "notes": "Robbery (−33.16%) and homicide (−3.33%) are given as percentages without counts and are not recorded; murder is not mentioned. The report calls the two carnapping lines \"motor vehicle theft\" and \"motorcycle theft\"; Inquirer gives the same percentages for carnapping of motor vehicles and of motorcycles. Inquirer (8 September 2026, https://newsinfo.inquirer.net/2301486/pnp-logs-41-77-drop-in-ph-crime-rates-in-august-2026) says the totals cover January to August; this report and The Philippine Star say August, and the January–February 2026 total alone (4,532) is larger than 2,087."
+    },
+    "philstar-2026-09-09": {
+      "outlet": "The Philippine Star",
+      "headline": "PNP: Crimes down by 42%",
+      "url": "https://www.philstar.com/nation/2026/09/09/2554952/pnp-crimes-down-42",
+      "published": "2026-09-09",
+      "attributedTo": "PNP data; PNP chief Gen. Jose Melencio Nartatez Jr.",
+      "retrieved": "2026-12-07",
+      "notes": "Gives the same August 2026 and August 2025 counts as the Daily Tribune, calling the carnapping lines \"car theft\" and \"motorcycle theft\"."
+    },
+    "gma-2026-10-05": {
+      "outlet": "GMA News",
+      "headline": "PNP: Focus crimes dropped by 29.75% in Q3 2026 compared to Q3 2025",
+      "url": "https://www.gmanetwork.com/news/topstories/nation/1004772/pnp-focus-crimes-dropped-by-29-75-in-q3-2026-compared-to-q3-2025/story/",
+      "published": "2026-10-05",
+      "attributedTo": "PNP chief Police General Jose Melencio Nartatez Jr.",
+      "retrieved": "2026-12-07",
+      "notes": "Describes the July–September decrease as 3,000 cases; its own counts (10,296 and 7,233) differ by 3,063, which matches the stated 29.75%."
+    },
+    "dzrh-2026-10-06": {
+      "outlet": "DZRH News",
+      "headline": "PNP reports 36% drop in focus crimes in September 2026",
+      "url": "https://www.dzrh.com.ph/post/pnp-reports-36percent-drop-in-focus-crimes-in-september-2026",
+      "published": "2026-10-06",
+      "attributedTo": "Data released by the PNP under Chief PGen. Jose Melencio C. Nartatez Jr.",
+      "retrieved": "2026-12-07",
+      "notes": "The eight crime types add up exactly to the stated totals for September 2026 (2,063) and September 2025 (3,226). Only the change for murder (+2.11%) is stated as a percentage."
+    },
+    "gma-2026-12-07": {
+      "outlet": "GMA News",
+      "headline": "PNP: Focus crimes down 25% in September-November 2026",
+      "url": "https://www.gmanetwork.com/news/topstories/nation/1011865/pnp-focus-crimes-down-25-in-september-november-2026/story/",
+      "published": "2026-12-07",
+      "attributedTo": "PNP chief Police General Jose Melencio Nartatez Jr., press briefing",
+      "retrieved": "2026-12-07",
+      "notes": "No breakdown by crime type is given."
     }
-  }
+  },
+  "reviewed": [
+    {
+      "url": "https://www.manilatimes.net/2026/05/04/news/focus-crimes-drop-by-30-in-january-april-2026-compared-to-previous-period-in-2025-pnp/2335107",
+      "outlet": "The Manila Times",
+      "published": "2026-05-04",
+      "period": { "start": "2026-01-01", "end": "2026-04-30", "label": "January–April 2026" },
+      "reason": "no-counts",
+      "note": "A 30% decline against January–April 2025 is stated without incident counts."
+    },
+    {
+      "url": "https://www.philstar.com/nation/2026/05/26/2530503/pnp-focus-crimes-drop-16-safer-cities-cited",
+      "outlet": "The Philippine Star",
+      "published": "2026-05-26",
+      "period": { "start": null, "end": null, "label": "22 February – 5 April against 6 April – 18 May (year not stated)" },
+      "reason": "approximate-counts",
+      "note": "Counts are given only as bounds (more than 4,400; below 3,800), with a decline of nearly 16%."
+    },
+    {
+      "url": "https://www.gmanetwork.com/news/topstories/nation/980453/pnp-crime-rate-down-by-7-2-in-january-march-2026-compared-to-last-year/story/",
+      "outlet": "GMA News",
+      "published": "2026-03-18",
+      "period": { "start": "2026-01-01", "end": "2026-03-12", "label": "1 January – 12 March 2026" },
+      "reason": "all-crimes-no-counts",
+      "note": "The 7.20% decline in index and non-index crimes together is stated without counts. The focus-crime counts in the same report are recorded."
+    }
+  ]
 }

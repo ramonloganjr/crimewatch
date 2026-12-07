@@ -296,7 +296,7 @@ ${table(
     TABLES.map(d => [`\`${d.name}\``, fmt(t[d.name]!.length), TIER_LABEL[d.tier], summary(d), d.primaryKey.map(k => `\`${k}\``).join(' + ')])
   )}
 
-**Tiers.** *Official statistics* are figures published by government agencies, or computed by CrimeWatch from them (flag \`derived\`). *Reference* tables describe places, sources and codes. *Provisional / independent* tables hold 2025–2026 PNP press statements, Social Weather Stations survey estimates and Dahas Project counts: separately labelled context that is never merged with official statistics.
+**Tiers.** *Official statistics* are figures published by government agencies, or computed by CrimeWatch from them (flag \`derived\`). *Reference* tables describe places, sources and codes. *Provisional / independent* tables hold 2025–2026 PNP press statements, PDEA year-end statements, Social Weather Stations survey estimates and Dahas Project counts: separately labelled context that is never merged with official statistics.
 
 ### Conventions
 

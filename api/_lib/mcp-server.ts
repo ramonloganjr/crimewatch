@@ -166,7 +166,7 @@ export function createServer(): McpServer {
     {
       title: 'Provisional 2025–2026 figures',
       description:
-        'PNP press statements, SWS surveys and Dahas Project counts for 2025–2026. NOT official statistics: a separate tier, never to be merged or compared directly with the official series; some are contradicted by later reports (flagged).',
+        'PNP press statements, PDEA year-end statements on anti-drug operations and arrests, SWS surveys and Dahas Project counts for 2025–2026. NOT official statistics: a separate tier, never to be merged or compared directly with the official series; some are contradicted by later reports (flagged). crossChecks shows how earlier statements compared with the official tables.',
       annotations: { title: 'Provisional figures', ...READ_ONLY },
     },
     run(s => provisional(s))

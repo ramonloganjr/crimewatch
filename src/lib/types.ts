@@ -153,6 +153,8 @@ export interface DatasetMeta {
   sourceLine: string;
   units: string;
   sourceLastUpdated: string | null;
+  /** When the source says it will next update the table (PX NEXT-UPDATE); a schedule, not a promise. */
+  sourceNextUpdate: string | null;
   retrievedAt: string;
   sha256: string;
   symbols: Record<string, string>;

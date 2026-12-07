@@ -437,18 +437,21 @@ The validation layer surfaced real issues in official data on its first run — 
 
 ## 17. 2025–2026 data and the curated tier
 
-Official PSA crime tables stop at 2024 (2025–2026 SDG columns are "not yet available"). To cover 2025–2026 without blurring final and provisional figures, the platform has four tiers that are never merged:
+Official PSA crime tables stop at 2024 (2025–2026 SDG columns are "not yet available"); their own metadata (`NEXT-UPDATE`) schedules the next updates for March–May 2027, shown on `/data/` and in the API as `next_update_by_source`. To cover 2025–2026 without blurring final and provisional figures, the platform has four tiers that are never merged:
 
 | Tier | 2025–2026 content | Where |
 |---|---|---|
 | Official table | BJMP jail population and congestion by region (30 June 2025), criminal justice budget 2020–2025, SDG 16.3.2 | `datasets.json` (psy-17-27, psy-17-30, psy-17-34, sdg-16-3-2) |
-| Provisional statement | PNP focus crimes: full-year 2025 by type; 2026 period comparisons | `data/curated/pnp-statements.json` |
+| Provisional statement | PNP focus crimes: full-year 2025 by type; 2026 period comparisons (January–November), August and September 2026 by type | `data/curated/pnp-statements.json` |
+| Provisional statement | PDEA anti-drug operations and arrests: full-year 2025, with PDEA's 2024 statement | `data/curated/pdea-statements.json` |
 | Survey | SWS victimization and fear of crime, Dec 2023–Jun 2026 | `data/curated/sws-victimization.json` |
 | Independent count | Dahas Project drug-related killings 2023–2025 | `data/curated/dahas.json` |
 
-Curated files are validated by `scripts/lib/curated.ts` (source completeness, stated vs recomputed change, conflicting reports, sub-periods adding up, survey parts ≤ totals, provisional vs official cross-check). Published at `/latest/` and `/data/v1/curated*`.
+Curated files are validated by `scripts/lib/curated.ts` (source completeness, stated vs recomputed change, conflicting reports, sub-periods adding up, crime types within totals, survey parts ≤ totals, provisional vs official cross-check for PNP and PDEA). A report that repeats figures already recorded is listed in `alsoReportedBy`, not entered twice; statements read but not recorded (a percentage without counts, or rough bounds) are listed under `reviewed` with the reason. Published at `/latest/` and `/data/v1/curated*`.
 
 **Findings:** two different January 2026 totals were reported (2,449 vs 2,581); a stated −20.6% change is −17.1% from its own counts; January–February 2026 (4,532) does not equal its reported months; the PNP's restated 2024 focus crimes (40,771) are 5.4% above the yearbook's like-for-like 38,667 (rape +15.3%).
+
+**December 2026 update.** Added PNP statements for 1 January–12 March, August (with five crime types), September (all eight types, which add up exactly to the month's 2,063 and 3,226) and September–November 2026, and PDEA's 2025 year-end figures (51,614 persons arrested in 39,491 operations). Findings: July–September 2026 is reported as 7,233, but the reported July, August and September totals add up to 6,359 (flagged); one outlet labelled the August 2026 figures as January–August (the August period is confirmed by two others, and the error is noted in the source record); PDEA's 2024 year-end statement was within 0.03% of the yearbook (−10 operations, −11 arrests), so the 2025 statement is shown as provisional rather than discounted. Dahas Project monthly counts for 2026 were not added: the monthly headings and the weekly entries beneath them do not agree. A report that could not be opened (Manila Bulletin, behind a bot check) is mentioned in the source notes but not used for any figure.
 
 ---
 

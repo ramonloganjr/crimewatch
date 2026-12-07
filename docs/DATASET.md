@@ -24,7 +24,7 @@ dist-hf/
   csv/<table>.csv
 ```
 
-Seventeen tables: `observations` (every figure, long format) with its dimensions (`indicators`, `breakdowns`, `geographies`, `datasets`, `sources`, `crime_categories`, `codelists`), the interpretation records (`series_breaks`, `quality_issues`, `reconciliations`), `places` (population only) and the separate provisional tier (`provisional_*`).
+Eighteen tables: `observations` (every figure, long format) with its dimensions (`indicators`, `breakdowns`, `geographies`, `datasets`, `sources`, `crime_categories`, `codelists`), the interpretation records (`series_breaks`, `quality_issues`, `reconciliations`), `places` (population only) and the separate provisional tier (`provisional_*`).
 
 ## How it works
 

@@ -64,7 +64,7 @@ const breaksFor = (store: Store, indicator: string) =>
 
 function sourceRef(d?: Dataset) {
   if (!d) return null;
-  return { dataset: d.id, title: d.title, table: d.table, source: d.sourceLine ?? d.publisher, url: d.webUrl, last_updated_by_source: d.sourceLastUpdated ?? null, retrieved: d.retrievedAt ?? null };
+  return { dataset: d.id, title: d.title, table: d.table, source: d.sourceLine ?? d.publisher, url: d.webUrl, last_updated_by_source: d.sourceLastUpdated ?? null, next_update_by_source: d.sourceNextUpdate ?? null, retrieved: d.retrievedAt ?? null };
 }
 
 function row(store: Store, o: Observation, ind: Indicator) {
@@ -285,6 +285,7 @@ export function listDatasets(store: Store, id?: string) {
     url: d.webUrl,
     api_url: d.apiUrl ?? null,
     last_updated_by_source: d.sourceLastUpdated ?? null,
+    next_update_by_source: d.sourceNextUpdate ?? null,
     retrieved: d.retrievedAt ?? null,
     sha256: d.sha256 ?? null,
     periods: d.periods ?? [],
@@ -301,7 +302,9 @@ export function listDatasets(store: Store, id?: string) {
 
 export function qualityIssues(store: Store, q: { indicator?: string; dataset?: string; rule?: string; severity?: string; limit?: number; offset?: number }) {
   if (q.indicator) findIndicator(store, q.indicator);
-  if (q.dataset && !store.datasets.some(d => d.id === q.dataset)) throw new NotFoundError(`No dataset "${q.dataset}".`, 'See /api/v1/datasets for every dataset.');
+  // A source dataset, or a provisional collection (e.g. pnp-statements, pdea-statements) the checks name.
+  if (q.dataset && !store.datasets.some(d => d.id === q.dataset) && !store.quality.issues.some(i => i.dataset === q.dataset))
+    throw new NotFoundError(`No dataset "${q.dataset}".`, 'See /api/v1/datasets for every dataset.');
   const issues = store.quality.issues.filter(
     (i: QualityIssue) =>
       (q.indicator ? i.indicator === q.indicator : true) &&
@@ -326,7 +329,7 @@ export function qualityIssues(store: Store, q: { indicator?: string; dataset?: s
 export function provisional(store: Store) {
   return {
     tier: 'provisional and independent figures, not official statistics',
-    note: 'PNP press statements, SWS surveys and Dahas Project counts, each read from the cited page. They are not official statistics, are never merged with them, and some are contradicted by later reports (flagged).',
+    note: 'PNP press statements, PDEA year-end statements, SWS surveys and Dahas Project counts, each read from the cited page. They are not official statistics, are never merged with them, and some are contradicted by later reports (flagged). crossChecks compares statements with the official tables wherever both cover the same period.',
     data: store.curated,
   };
 }

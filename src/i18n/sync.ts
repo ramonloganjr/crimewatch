@@ -73,7 +73,9 @@ interface SiteText {
     pnp: {
       dataset: { title: string; definition: string; caveats: string[] };
       records: { period: { start: string | null; label: string }; comparison: { period: { start: string | null; label: string } } }[];
+      reviewed?: { period: { start: string | null; label: string } }[];
     };
+    pdea: { dataset: { title: string; definition: string; caveats: string[] } };
     sws: {
       dataset: { title: string; method: string; caveats: string[] };
       measures: Record<string, { label: string; unit: string; definition?: string }>;
@@ -109,7 +111,7 @@ export function dataText(site: SiteText): Record<string, TextRow[]> {
       {
         id: 'pnp.periods',
         fields: Object.fromEntries(
-          c.pnp.records.flatMap(r => [r.period, r.comparison.period]).filter(p => !p.start).map(p => [p.label, p.label])
+          [...c.pnp.records.flatMap(r => [r.period, r.comparison.period]), ...(c.pnp.reviewed ?? []).map(r => r.period)].filter(p => !p.start).map(p => [p.label, p.label])
         ),
       },
       { id: 'sws.dataset', fields: { title: c.sws.dataset.title, method: c.sws.dataset.method, ...caveats(c.sws.dataset.caveats) } },
@@ -119,6 +121,7 @@ export function dataText(site: SiteText): Record<string, TextRow[]> {
       })),
       ...Object.entries(c.sws.areaLabels).map(([a, label]) => ({ id: `sws.area.${a}`, fields: { label } })),
       { id: 'dahas.dataset', fields: { title: c.dahas.dataset.title, method: c.dahas.dataset.method, ...caveats(c.dahas.dataset.caveats) } },
+      { id: 'pdea.dataset', fields: { title: c.pdea.dataset.title, definition: c.pdea.dataset.definition, ...caveats(c.pdea.dataset.caveats) } },
     ],
   };
 }
