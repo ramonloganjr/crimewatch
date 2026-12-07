@@ -14,6 +14,14 @@ import { getI18n, type Lang } from '../../i18n/client';
 import { hasValue, type Cell, type RegionPeriodData } from './types';
 import { Tooltip, TipRow } from './Frame';
 
+/**
+ * The widest the table grows, in px: room for the region names, then this
+ * much per year. It fills narrower screens, but with few years the cells
+ * stop at about square tiles instead of stretching into long bars.
+ */
+const LABEL_ROOM = 140;
+const YEAR_ROOM = 88;
+
 interface Props extends RegionPeriodData {
   breaks: number[];
   activeCol?: string;
@@ -21,12 +29,14 @@ interface Props extends RegionPeriodData {
   onHoverRow: (id: string | null) => void;
   /** Called when the reader picks a cell (click, Enter or Space). */
   onPick?: (row: string, col: string) => void;
+  /** Whether a pick in this column can show its year (default: every column). Picking still selects the region elsewhere, but the readout does not offer the year. */
+  canPick?: (col: string) => boolean;
   showValues: boolean;
   caption: string;
   lang?: Lang;
 }
 
-export default function Heatmap({ rows, cols, get, national, describe, format, breaks, activeCol, hoverRow, onHoverRow, onPick, showValues, caption, lang: langProp }: Props) {
+export default function Heatmap({ rows, cols, get, national, describe, format, breaks, activeCol, hoverRow, onHoverRow, onPick, canPick, showValues, caption, lang: langProp }: Props) {
   const { lang, t } = getI18n(langProp);
   const frame = useRef<HTMLDivElement>(null);
   const wrap = useRef<HTMLDivElement>(null);
@@ -114,8 +124,8 @@ export default function Heatmap({ rows, cols, get, national, describe, format, b
         <table
           role="grid"
           aria-label={caption}
-          className="w-full min-w-[min(100%,520px)] border-separate text-[11px]"
-          style={{ borderSpacing: 2 }}
+          className="w-full border-separate text-[11px]"
+          style={{ borderSpacing: 2, maxWidth: LABEL_ROOM + cols.length * YEAR_ROOM }}
           onKeyDown={onKey}
         >
           <caption className="visually-hidden">
@@ -198,7 +208,7 @@ export default function Heatmap({ rows, cols, get, national, describe, format, b
           )}
           {tip.row !== 'PH' && hasValue(tipNat) && <TipRow label={t('geo.philippines')} value={format(tipNat.v)} muted />}
           {tipCell?.flags?.includes('preliminary') && <div className="mt-1 text-ed-ink-3">{t('flag.preliminary')}</div>}
-          {onPick && <div className="mt-1 text-[11px] text-ed-ink-3">{t('viz.heatmap.pick', { year: tip.col })}</div>}
+          {onPick && (canPick?.(tip.col) ?? true) && <div className="mt-1 text-[11px] text-ed-ink-3">{t('viz.heatmap.pick', { year: tip.col })}</div>}
         </Tooltip>
       )}
     </div>

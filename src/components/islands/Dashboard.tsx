@@ -998,6 +998,7 @@ function DashboardView({ lang: langProp }: { lang?: Lang }) {
                     if (years.includes(col)) setYear(col);
                     if (row !== 'PH') setPicked(row);
                   }}
+                  canPick={col => years.includes(col)}
                   showValues={showValues}
                   caption={t('viz.heatmap.title', { indicator: indLabel })}
                   lang={lang}

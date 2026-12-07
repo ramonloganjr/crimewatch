@@ -135,6 +135,23 @@ test.describe('dashboard views', () => {
     await expect(grid.locator('[role=gridcell]:focus')).toContainText(/Philippines: [\d.]+ in 2016/);
   });
 
+  test('the heatmap offers to show a year only where that year has regional figures, and stays compact with few years', async ({ page }) => {
+    await page.goto('/dashboard/?i=feel_safe&y=2024&v=heatmap');
+    await reveal(page, 'time-h');
+    const grid = page.getByRole('grid', { name: /by region and year/ });
+    // 2021 has no regional figures, so it cannot be shown on the map.
+    await grid.getByRole('gridcell', { name: /^National Capital Region: not available for 2021$/i }).hover();
+    await expect(page.getByText('National Capital Region · 2021', { exact: true })).toBeVisible();
+    await expect(page.getByText('Select to show 2021 in every view')).toHaveCount(0);
+    await grid.getByRole('gridcell', { name: /^National Capital Region: .+ in 2022$/ }).hover();
+    await expect(page.getByText('Select to show 2022 in every view')).toBeVisible();
+
+    // Two years do not stretch into bars across the page.
+    await page.selectOption('#dash-indicator', 'poi_index_rate');
+    await expect(grid.getByRole('columnheader')).toHaveCount(3);
+    expect((await grid.boundingBox())!.width).toBeLessThanOrEqual(140 + 2 * 88 + 1);
+  });
+
   test('the heatmap keeps one cell to tab to when another indicator has fewer years', async ({ page }) => {
     await page.goto('/dashboard/?i=murder_rate&y=2024&v=heatmap');
     await reveal(page, 'time-h');
