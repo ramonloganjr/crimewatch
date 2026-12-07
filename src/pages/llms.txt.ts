@@ -29,6 +29,7 @@ export const GET: APIRoute = () =>
       '## Pages',
       '',
       `- [Dashboard](${SITE_ORIGIN}/dashboard/): national and regional figures, charts and map.`,
+      `- [Cybercrime](${SITE_ORIGIN}/cybercrime/): the PSA's 2024 survey of cybersecurity incidents and DOJ counts of cybercrime complaints, 2013–2016.`,
       `- [Methodology](${SITE_ORIGIN}/methodology/): definitions, computations and how to read crime statistics.`,
       `- [Sources](${SITE_ORIGIN}/sources/): every source agency and table.`,
       `- [Disclaimer](${SITE_ORIGIN}/disclaimer/): terms of use.`,

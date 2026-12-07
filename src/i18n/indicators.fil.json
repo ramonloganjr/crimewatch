@@ -767,6 +767,248 @@
         "status": "translated"
       }
     },
+    "cyber_incidents": {
+      "label": {
+        "en": "ICT device users who experienced a cybersecurity incident",
+        "fil": "Mga gumagamit ng ICT device na nakaranas ng insidente sa cybersecurity",
+        "status": "translated"
+      },
+      "short": {
+        "en": "Had a cybersecurity incident",
+        "fil": "Nakaranas ng insidente sa cybersecurity",
+        "status": "translated"
+      },
+      "description": {
+        "en": "Share of individuals aged 10 and over who used an ICT device and experienced at least one cybersecurity incident in 2024, such as SMS fraud, hacking, phishing or cyberbullying (PSA, 2024 National ICT Household Survey, Table 2).",
+        "fil": "Bahagdan ng mga indibidwal na 10 taong gulang pataas na gumamit ng ICT device at nakaranas ng kahit isang insidente sa cybersecurity noong 2024, gaya ng SMS fraud, hacking, phishing o cyberbullying (PSA, 2024 National ICT Household Survey, Table 2).",
+        "status": "translated"
+      },
+      "caveat": {
+        "en": "Self-reported experience in a household survey, not a count of crimes recorded by the police. The base is people who used an ICT device, not the whole population. A survey estimate. The PSA tables do not publish sampling errors, so small differences between areas or groups may not be meaningful. Figures based on fewer than 25 unweighted cases are suppressed by the PSA and shown as not available. Only the 2024 round is published here, so no trend is shown.",
+        "fil": "Sariling ulat ng karanasan sa isang sarbey ng sambahayan, hindi bilang ng mga krimeng naitala ng pulisya. Ang batayan ay ang mga taong gumamit ng ICT device, hindi ang buong populasyon. Tantiya mula sa sarbey. Hindi inilalathala ng mga talahanayan ng PSA ang sampling error, kaya maaaring walang kahulugan ang maliliit na pagkakaiba sa pagitan ng mga lugar o grupo. Ang mga numerong batay sa wala pang 25 unweighted na kaso ay itinatago ng PSA at ipinapakitang hindi makukuha. Ang round ng 2024 lamang ang inilalathala rito, kaya walang ipinapakitang trend.",
+        "status": "translated"
+      }
+    },
+    "cyber_incidents_by_group": {
+      "label": {
+        "en": "ICT device users who experienced a cybersecurity incident, by population group",
+        "fil": "Mga gumagamit ng ICT device na nakaranas ng insidente sa cybersecurity, ayon sa grupo ng populasyon",
+        "status": "translated"
+      },
+      "short": {
+        "en": "Had an incident, by group",
+        "fil": "Nakaranas ng insidente, ayon sa grupo",
+        "status": "translated"
+      },
+      "description": {
+        "en": "Share of individuals aged 10 and over who used an ICT device and experienced at least one cybersecurity incident in 2024, nationally, by type of residence, sex, age group and highest grade completed (PSA, 2024 NICTHS, Table 2).",
+        "fil": "Bahagdan ng mga indibidwal na 10 taong gulang pataas na gumamit ng ICT device at nakaranas ng kahit isang insidente sa cybersecurity noong 2024, sa buong bansa, ayon sa uri ng tirahan, kasarian, pangkat ng edad at pinakamataas na baitang na natapos (PSA, 2024 NICTHS, Table 2).",
+        "status": "translated"
+      },
+      "caveat": {
+        "en": "Self-reported experience in a household survey, not a count of crimes. A survey estimate. The PSA tables do not publish sampling errors, so small differences between areas or groups may not be meaningful. Figures based on fewer than 25 unweighted cases are suppressed by the PSA and shown as not available. Only the 2024 round is published here, so no trend is shown.",
+        "fil": "Sariling ulat ng karanasan sa isang sarbey ng sambahayan, hindi bilang ng mga krimen. Tantiya mula sa sarbey. Hindi inilalathala ng mga talahanayan ng PSA ang sampling error, kaya maaaring walang kahulugan ang maliliit na pagkakaiba sa pagitan ng mga lugar o grupo. Ang mga numerong batay sa wala pang 25 unweighted na kaso ay itinatago ng PSA at ipinapakitang hindi makukuha. Ang round ng 2024 lamang ang inilalathala rito, kaya walang ipinapakitang trend.",
+        "status": "translated"
+      }
+    },
+    "cyber_incident_types": {
+      "label": {
+        "en": "Types of cybersecurity incident experienced",
+        "fil": "Mga uri ng insidente sa cybersecurity na naranasan",
+        "status": "translated"
+      },
+      "short": {
+        "en": "Types of incident",
+        "fil": "Mga uri ng insidente",
+        "status": "translated"
+      },
+      "description": {
+        "en": "Share of individuals aged 10 and over who experienced a cybersecurity incident in 2024 who were victims of each type: SMS fraud, hacking, phishing, and cyberbullying or cyber libel (PSA, 2024 NICTHS, Table 3b). One person can experience more than one type, so the shares do not add up to 100.",
+        "fil": "Bahagdan ng mga indibidwal na 10 taong gulang pataas na nakaranas ng insidente sa cybersecurity noong 2024 na naging biktima ng bawat uri: SMS fraud, hacking, phishing, at cyberbullying o cyber libel (PSA, 2024 NICTHS, Table 3b). Maaaring makaranas ang isang tao ng higit sa isang uri, kaya hindi 100 ang kabuuan ng mga bahagdan.",
+        "status": "translated"
+      },
+      "caveat": {
+        "en": "The base is people who experienced any incident, so a share cannot be read as a share of the population. A survey estimate. The PSA tables do not publish sampling errors, so small differences between areas or groups may not be meaningful. Figures based on fewer than 25 unweighted cases are suppressed by the PSA and shown as not available. Only the 2024 round is published here, so no trend is shown.",
+        "fil": "Ang batayan ay ang mga taong nakaranas ng anumang insidente, kaya hindi mababasa ang bahagdan bilang bahagdan ng populasyon. Tantiya mula sa sarbey. Hindi inilalathala ng mga talahanayan ng PSA ang sampling error, kaya maaaring walang kahulugan ang maliliit na pagkakaiba sa pagitan ng mga lugar o grupo. Ang mga numerong batay sa wala pang 25 unweighted na kaso ay itinatago ng PSA at ipinapakitang hindi makukuha. Ang round ng 2024 lamang ang inilalathala rito, kaya walang ipinapakitang trend.",
+        "status": "translated"
+      }
+    },
+    "cyber_reported": {
+      "label": {
+        "en": "Cybersecurity incident victims who reported to authorities",
+        "fil": "Mga biktima ng insidente sa cybersecurity na nag-ulat sa mga awtoridad",
+        "status": "translated"
+      },
+      "short": {
+        "en": "Reported to authorities",
+        "fil": "Nag-ulat sa mga awtoridad",
+        "status": "translated"
+      },
+      "description": {
+        "en": "Share of individuals aged 10 and over who experienced a cybersecurity incident in 2024 and reported being a victim to the authorities: the barangay, the PNP or NBI, a government agency or official, or a concerned NGO or institution (PSA, 2024 NICTHS, Table 3a).",
+        "fil": "Bahagdan ng mga indibidwal na 10 taong gulang pataas na nakaranas ng insidente sa cybersecurity noong 2024 at nag-ulat sa mga awtoridad na sila ay biktima: sa barangay, sa PNP o NBI, sa isang ahensya o opisyal ng pamahalaan, o sa isang kinauukulang NGO o institusyon (PSA, 2024 NICTHS, Table 3a).",
+        "status": "translated"
+      },
+      "caveat": {
+        "en": "The base is people who experienced any incident. Few people reported, so several figures rest on few survey cases. A survey estimate. The PSA tables do not publish sampling errors, so small differences between areas or groups may not be meaningful. Figures based on fewer than 25 unweighted cases are suppressed by the PSA and shown as not available. Only the 2024 round is published here, so no trend is shown.",
+        "fil": "Ang batayan ay ang mga taong nakaranas ng anumang insidente. Kaunti ang nag-ulat, kaya ilang numero ang nakabatay sa kakaunting kaso sa sarbey. Tantiya mula sa sarbey. Hindi inilalathala ng mga talahanayan ng PSA ang sampling error, kaya maaaring walang kahulugan ang maliliit na pagkakaiba sa pagitan ng mga lugar o grupo. Ang mga numerong batay sa wala pang 25 unweighted na kaso ay itinatago ng PSA at ipinapakitang hindi makukuha. Ang round ng 2024 lamang ang inilalathala rito, kaya walang ipinapakitang trend.",
+        "status": "translated"
+      }
+    },
+    "cyber_reported_by_group": {
+      "label": {
+        "en": "Cybersecurity incident victims who reported to authorities, by population group",
+        "fil": "Mga biktima ng insidente sa cybersecurity na nag-ulat sa mga awtoridad, ayon sa grupo ng populasyon",
+        "status": "translated"
+      },
+      "short": {
+        "en": "Reported, by group",
+        "fil": "Nag-ulat, ayon sa grupo",
+        "status": "translated"
+      },
+      "description": {
+        "en": "Share of individuals aged 10 and over who experienced a cybersecurity incident in 2024 and reported being a victim to the authorities, nationally, by type of residence, sex, age group and highest grade completed (PSA, 2024 NICTHS, Table 3a).",
+        "fil": "Bahagdan ng mga indibidwal na 10 taong gulang pataas na nakaranas ng insidente sa cybersecurity noong 2024 at nag-ulat sa mga awtoridad na sila ay biktima, sa buong bansa, ayon sa uri ng tirahan, kasarian, pangkat ng edad at pinakamataas na baitang na natapos (PSA, 2024 NICTHS, Table 3a).",
+        "status": "translated"
+      },
+      "caveat": {
+        "en": "The base is people who experienced any incident. A survey estimate. The PSA tables do not publish sampling errors, so small differences between areas or groups may not be meaningful. Figures based on fewer than 25 unweighted cases are suppressed by the PSA and shown as not available. Only the 2024 round is published here, so no trend is shown.",
+        "fil": "Ang batayan ay ang mga taong nakaranas ng anumang insidente. Tantiya mula sa sarbey. Hindi inilalathala ng mga talahanayan ng PSA ang sampling error, kaya maaaring walang kahulugan ang maliliit na pagkakaiba sa pagitan ng mga lugar o grupo. Ang mga numerong batay sa wala pang 25 unweighted na kaso ay itinatago ng PSA at ipinapakitang hindi makukuha. Ang round ng 2024 lamang ang inilalathala rito, kaya walang ipinapakitang trend.",
+        "status": "translated"
+      }
+    },
+    "cyber_awareness": {
+      "label": {
+        "en": "People aware of cybersecurity or data privacy",
+        "fil": "Mga taong may kamalayan sa cybersecurity o data privacy",
+        "status": "translated"
+      },
+      "short": {
+        "en": "Aware of cybersecurity",
+        "fil": "May kamalayan sa cybersecurity",
+        "status": "translated"
+      },
+      "description": {
+        "en": "Share of individuals aged 10 and over who were aware of cybersecurity or data privacy issues in 2024 (PSA, 2024 NICTHS, Table 1).",
+        "fil": "Bahagdan ng mga indibidwal na 10 taong gulang pataas na may kamalayan sa mga isyu ng cybersecurity o data privacy noong 2024 (PSA, 2024 NICTHS, Table 1).",
+        "status": "translated"
+      },
+      "caveat": {
+        "en": "Awareness, not experience of crime. The base is everyone aged 10 and over, whether or not they used an ICT device. A survey estimate. The PSA tables do not publish sampling errors, so small differences between areas or groups may not be meaningful. Figures based on fewer than 25 unweighted cases are suppressed by the PSA and shown as not available. Only the 2024 round is published here, so no trend is shown.",
+        "fil": "Kamalayan, hindi karanasan ng krimen. Ang batayan ay ang lahat ng 10 taong gulang pataas, gumamit man o hindi ng ICT device. Tantiya mula sa sarbey. Hindi inilalathala ng mga talahanayan ng PSA ang sampling error, kaya maaaring walang kahulugan ang maliliit na pagkakaiba sa pagitan ng mga lugar o grupo. Ang mga numerong batay sa wala pang 25 unweighted na kaso ay itinatago ng PSA at ipinapakitang hindi makukuha. Ang round ng 2024 lamang ang inilalathala rito, kaya walang ipinapakitang trend.",
+        "status": "translated"
+      }
+    },
+    "cyber_awareness_by_group": {
+      "label": {
+        "en": "People aware of cybersecurity or data privacy, by population group",
+        "fil": "Mga taong may kamalayan sa cybersecurity o data privacy, ayon sa grupo ng populasyon",
+        "status": "translated"
+      },
+      "short": {
+        "en": "Aware, by group",
+        "fil": "May kamalayan, ayon sa grupo",
+        "status": "translated"
+      },
+      "description": {
+        "en": "Share of individuals aged 10 and over who were aware of cybersecurity or data privacy issues in 2024, nationally, by type of residence, sex, age group and highest grade completed (PSA, 2024 NICTHS, Table 1).",
+        "fil": "Bahagdan ng mga indibidwal na 10 taong gulang pataas na may kamalayan sa mga isyu ng cybersecurity o data privacy noong 2024, sa buong bansa, ayon sa uri ng tirahan, kasarian, pangkat ng edad at pinakamataas na baitang na natapos (PSA, 2024 NICTHS, Table 1).",
+        "status": "translated"
+      },
+      "caveat": {
+        "en": "Awareness, not experience of crime. A survey estimate. The PSA tables do not publish sampling errors, so small differences between areas or groups may not be meaningful. Figures based on fewer than 25 unweighted cases are suppressed by the PSA and shown as not available. Only the 2024 round is published here, so no trend is shown.",
+        "fil": "Kamalayan, hindi karanasan ng krimen. Tantiya mula sa sarbey. Hindi inilalathala ng mga talahanayan ng PSA ang sampling error, kaya maaaring walang kahulugan ang maliliit na pagkakaiba sa pagitan ng mga lugar o grupo. Ang mga numerong batay sa wala pang 25 unweighted na kaso ay itinatago ng PSA at ipinapakitang hindi makukuha. Ang round ng 2024 lamang ang inilalathala rito, kaya walang ipinapakitang trend.",
+        "status": "translated"
+      }
+    },
+    "cyber_complaints": {
+      "label": {
+        "en": "Cybercrime complaints received by the PNP, NBI and DOJ cybercrime units",
+        "fil": "Mga reklamo sa cybercrime na natanggap ng mga yunit sa cybercrime ng PNP, NBI at DOJ",
+        "status": "translated"
+      },
+      "short": {
+        "en": "Cybercrime complaints",
+        "fil": "Mga reklamo sa cybercrime",
+        "status": "translated"
+      },
+      "description": {
+        "en": "Complaints for cybercrime and cyber-related offenses received in the year by the PNP Anti-Cybercrime Group, the NBI Cybercrime Division and the DOJ Office of Cybercrime, as published by the DOJ Office of Cybercrime (2016-2017 Philippine Cybercrime Report).",
+        "fil": "Mga reklamo para sa cybercrime at mga kaugnay na paglabag na natanggap sa taon ng PNP Anti-Cybercrime Group, ng NBI Cybercrime Division at ng DOJ Office of Cybercrime, ayon sa inilathala ng DOJ Office of Cybercrime (2016-2017 Philippine Cybercrime Report).",
+        "status": "translated"
+      },
+      "caveat": {
+        "en": "Complaints received, not crimes confirmed or cases filed in court. The count depends on how many people come forward and on where they can report. Published only for 2014 to 2016.",
+        "fil": "Mga natanggap na reklamo, hindi mga kumpirmadong krimen o kasong isinampa sa hukuman. Nakadepende ang bilang sa kung ilang tao ang lumalapit at kung saan sila maaaring mag-ulat. Inilathala lamang para sa 2014 hanggang 2016.",
+        "status": "translated"
+      }
+    },
+    "cyber_complaints_by_agency": {
+      "label": {
+        "en": "Cybercrime complaints received, by agency",
+        "fil": "Mga natanggap na reklamo sa cybercrime, ayon sa ahensya",
+        "status": "translated"
+      },
+      "short": {
+        "en": "Complaints by agency",
+        "fil": "Mga reklamo ayon sa ahensya",
+        "status": "translated"
+      },
+      "description": {
+        "en": "Complaints for cybercrime and cyber-related offenses received in the year by each of the PNP Anti-Cybercrime Group, the NBI Cybercrime Division and the DOJ Office of Cybercrime (DOJ Office of Cybercrime, 2016-2017 Philippine Cybercrime Report).",
+        "fil": "Mga reklamo para sa cybercrime at mga kaugnay na paglabag na natanggap sa taon ng bawat isa sa PNP Anti-Cybercrime Group, NBI Cybercrime Division at DOJ Office of Cybercrime (DOJ Office of Cybercrime, 2016-2017 Philippine Cybercrime Report).",
+        "status": "translated"
+      },
+      "caveat": {
+        "en": "Each agency counts the complaints it receives. Complaints received, not crimes confirmed or cases filed in court.",
+        "fil": "Binibilang ng bawat ahensya ang mga reklamong natatanggap nito. Mga natanggap na reklamo, hindi mga kumpirmadong krimen o kasong isinampa sa hukuman.",
+        "status": "translated"
+      }
+    },
+    "cyber_complaints_by_offense": {
+      "label": {
+        "en": "Cybercrime complaints received, by offense under the Cybercrime Prevention Act",
+        "fil": "Mga natanggap na reklamo sa cybercrime, ayon sa paglabag sa ilalim ng Cybercrime Prevention Act",
+        "status": "translated"
+      },
+      "short": {
+        "en": "Complaints by offense",
+        "fil": "Mga reklamo ayon sa paglabag",
+        "status": "translated"
+      },
+      "description": {
+        "en": "Complaints received by the PNP Anti-Cybercrime Group, the NBI Cybercrime Division and the DOJ Office of Cybercrime, grouped as the Cybercrime Prevention Act of 2012 groups offenses: against computer data and systems (Section 4(a)), computer-related (Section 4(b)), content-related (Section 4(c)), and other crimes committed through information and communications technology (Section 6) (DOJ Office of Cybercrime, 2016-2017 Philippine Cybercrime Report).",
+        "fil": "Mga reklamong natanggap ng PNP Anti-Cybercrime Group, ng NBI Cybercrime Division at ng DOJ Office of Cybercrime, na pinangkat ayon sa pagpapangkat ng Cybercrime Prevention Act of 2012 sa mga paglabag: laban sa computer data at systems (Section 4(a)), computer-related (Section 4(b)), content-related (Section 4(c)), at iba pang krimeng ginawa sa pamamagitan ng information and communications technology (Section 6) (DOJ Office of Cybercrime, 2016-2017 Philippine Cybercrime Report).",
+        "status": "translated"
+      },
+      "caveat": {
+        "en": "In each year the offense groups do not add up to the total complaints the same report gives. The content-related total printed in the report includes NCMEC CyberTipline reports, which are reports forwarded from the United States, not complaints; they are shown on their own line.",
+        "fil": "Sa bawat taon, hindi tugma ang kabuuan ng mga grupo ng paglabag sa kabuuang bilang ng reklamo na ibinibigay ng parehong ulat. Kasama sa kabuuang content-related na nakalimbag sa ulat ang mga ulat ng NCMEC CyberTipline, na mga ulat na ipinasa mula sa Estados Unidos at hindi mga reklamo; ipinapakita ang mga ito sa sarili nilang linya.",
+        "status": "translated"
+      }
+    },
+    "cyber_incidents_pnp_acg": {
+      "label": {
+        "en": "Cybercrime incidents recorded by the PNP Anti-Cybercrime Group",
+        "fil": "Mga insidente ng cybercrime na naitala ng PNP Anti-Cybercrime Group",
+        "status": "translated"
+      },
+      "short": {
+        "en": "PNP-ACG cybercrime incidents",
+        "fil": "Mga insidente ng cybercrime ng PNP-ACG",
+        "status": "translated"
+      },
+      "description": {
+        "en": "Cybercrime incidents recorded by the PNP Anti-Cybercrime Group in the year, as published by the DOJ Office of Cybercrime (2014-2015 Cybercrime Report).",
+        "fil": "Mga insidente ng cybercrime na naitala ng PNP Anti-Cybercrime Group sa taon, ayon sa inilathala ng DOJ Office of Cybercrime (2014-2015 Cybercrime Report).",
+        "status": "translated"
+      },
+      "caveat": {
+        "en": "Published for 2013 and 2014 only, in a different report from the 2014 to 2016 complaint counts. That report gives a different 2014 figure for complaints received by the group; the two may count different things, so they are not compared.",
+        "fil": "Inilathala para sa 2013 at 2014 lamang, sa ibang ulat mula sa mga bilang ng reklamo ng 2014 hanggang 2016. Iba ang numero ng 2014 na ibinibigay ng ulat na iyon para sa mga reklamong natanggap ng grupo; maaaring magkaiba ang binibilang ng dalawa, kaya hindi sila pinaghahambing.",
+        "status": "translated"
+      }
+    },
     "population_base": {
       "label": {
         "en": "Mid-year population used for rates",

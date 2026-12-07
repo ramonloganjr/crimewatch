@@ -64,7 +64,7 @@ export function createServer(): McpServer {
     {
       title: 'List indicators',
       description:
-        'Every published indicator (crime volume, index crime rate, clearance and solution efficiency, perception surveys, jails, spending, …) with its unit, what it counts, and the years and places it covers. Filter by theme or keep only regional or mappable ones.',
+        'Every published indicator (crime volume, index crime rate, clearance and solution efficiency, perception surveys, cybercrime surveys and complaints, jails, spending, …) with its unit, what it counts, and the years and places it covers. Filter by theme or keep only regional or mappable ones.',
       inputSchema: mcp.listIndicators,
       annotations: { title: 'List indicators', ...READ_ONLY },
     },

@@ -226,7 +226,7 @@ export function flagLargeChanges(observations: Observation[], indicators: Map<st
   for (const o of observations) {
     if (!hasValue(o)) continue;
     const ind = indicators.get(o.i);
-    if (!ind || ind.measure === 'perception-survey' || ind.unit === 'persons') continue;
+    if (!ind || ind.measure === 'perception-survey' || ind.measure === 'survey-estimate' || ind.unit === 'persons') continue;
     const prev = idx.get(key({ ...o, p: String(Number(o.p) - 1) }));
     if (!prev || !hasValue(prev) || o.f?.includes('series-break')) continue;
     const a = prev.v!;

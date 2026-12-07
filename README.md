@@ -65,9 +65,9 @@ It is a static site: fast on slow connections, installable, readable offline, an
 
 | | |
 |---|---|
-| **Data** | 19 registered source tables (PSA OpenSTAT, World Bank, OCHA), 3 curated tiers for 2025–2026, 40 indicators, 5,779 published observations |
+| **Data** | 25 registered source tables (PSA OpenSTAT and survey files, World Bank, OCHA, DOJ reports), 3 curated tiers for 2025–2026, 51 indicators, 6,067 published observations |
 | **Coverage** | National, 18 regions, and 1,725 provinces, cities and municipalities (population only below the region) |
-| **Site** | 3,520 static pages in English and Filipino, a REST API and an MCP server |
+| **Site** | 3,522 static pages in English and Filipino, a REST API and an MCP server |
 | **Principles** | Official sources only · missing is never zero · rates, not counts, on maps · no rankings or labels for places |
 
 ## Features
@@ -129,6 +129,8 @@ flowchart LR
 | Publisher | Origin | Content |
 |---|---|---|
 | Philippine Statistics Authority (OpenSTAT) | PNP CIRAS, PDEA, CHR, BJMP, DBM, PSA surveys and census | Recorded crime, crime by type, clearance and solution efficiency, kidnapping, human rights cases, violence against women and children, drug operations, jails, justice budget, SDG 16 indicators, population |
+| Philippine Statistics Authority (psa.gov.ph) | 2024 National ICT Household Survey | Share of people who experienced a cybersecurity incident, reported it, or are aware of cybersecurity, by region and population group (2024); spreadsheets downloaded by hand |
+| Department of Justice – Office of Cybercrime | PNP Anti-Cybercrime Group, NBI Cybercrime Division, DOJ | Cybercrime complaints received, by agency and offense (2014–2016), and PNP-ACG incidents recorded (2013–2014), transcribed by hand from the Office's reports and checked against their printed totals |
 | World Bank | UNODC | Intentional homicide rate, for international context |
 | OCHA (COD-AB) | NAMRIA and PSA | Regional boundaries |
 | Curated tiers | PNP and PDEA statements, SWS, Dahas Project (UP TWSC) | Provisional 2025–2026 figures, victimization surveys, independent monitoring, never merged with official statistics |

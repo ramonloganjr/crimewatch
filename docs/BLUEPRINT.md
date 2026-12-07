@@ -100,7 +100,7 @@ Turn fragmented, official Philippine crime and public-safety statistics into ver
 | Offline | **Workbox service worker** | Precache ~1.2 MB shell + dashboard data; pages cached on visit |
 
 ### Extensibility
-New datasets need: (1) an entry in `data/registry/datasets.json`, (2) a transform function in `scripts/transforms/`, (3) indicator definitions in `indicators.json`, (4) regression values in `tests/published.test.ts`. New geographic levels need only PSGC codes (the schema's `g` field already accepts any 10-digit PSGC). New periods (monthly/quarterly) need only a period-format extension (`YYYY-MM`, `YYYY-Qn`) in `parsePeriod` and the schema check. No page or component changes are required for any of these.
+New datasets need: (1) an entry in `data/registry/datasets.json` (a file with no API is archived by hand as kind `manual-xlsx` or `manual-pdf`, with provenance `method: "MANUAL"`; figures in a PDF's printed tables are transcribed into `data/transcribed/`, and the build checks every table against its printed total), (2) a transform function in `scripts/transforms/`, (3) indicator definitions in `indicators.json`, (4) regression values in `tests/published.test.ts`. New geographic levels need only PSGC codes (the schema's `g` field already accepts any 10-digit PSGC). New periods (monthly/quarterly) need only a period-format extension (`YYYY-MM`, `YYYY-Qn`) in `parsePeriod` and the schema check. No page or component changes are required for any of these.
 
 ---
 
@@ -218,7 +218,7 @@ interface Observation {
 | File | Purpose |
 |---|---|
 | `datasets.json` | Every external table: API path, publisher, originator, origin system, coverage, licence, human URL |
-| `indicators.json` | 32 indicators: label, unit, **measure** (recorded-incidents, cleared-incidents, solved-incidents, efficiency-ratio, rate, reported-cases, arrests, enforcement-activity, complaints-investigated, perception-survey, population), mappable, caveat, formula |
+| `indicators.json` | 51 indicators: label, unit, **measure** (recorded-incidents, cleared-incidents, solved-incidents, efficiency-ratio, rate, reported-cases, arrests, enforcement-activity, complaints-investigated, complaints-received, perception-survey, survey-estimate, population), mappable, caveat, formula |
 | `taxonomy.json` | 7 groups, 27 categories with legal basis, PNP grouping, heinous flag, linked indicators |
 | `regions.json` | 18 regions with PSGC, slug, island group, map status, all PSA label aliases |
 | `series-breaks.json` | Documented method changes with year, note and source |

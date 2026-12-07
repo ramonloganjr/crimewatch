@@ -1,0 +1,145 @@
+{
+  "$comment": "Figures transcribed by hand from the Department of Justice – Office of Cybercrime's 2016-2017 Philippine Cybercrime Report (archived as data/raw/doj-web/doj-ooc-2016-2017.pdf). The tables are printed as images: four charts, each with its data table printed beneath it, and one table. Every value was read from those printed data tables, not estimated from bar heights. Pages are the report's printed page numbers, with the page of the PDF file in brackets. The build checks that each table's lines add up to its printed total and that every figure quoted in the report's text matches its table.",
+  "dataset": "doj-ooc-2016-2017",
+  "periods": ["2014", "2015", "2016"],
+  "tables": [
+    {
+      "id": "complaints",
+      "title": "Cybercrime Complaints 2014-2016",
+      "page": "8 [PDF page 9]",
+      "form": "Bar chart with data table",
+      "indicator": "cyber_complaints_by_agency",
+      "totalIndicator": "cyber_complaints",
+      "rows": [
+        { "b": "pnp-acg", "printed": "PNP-ACG", "label": "PNP Anti-Cybercrime Group", "values": [540, 1098, 1937] },
+        { "b": "nbi-ccd", "printed": "NBI-CCD", "label": "NBI Cybercrime Division", "values": [1013, 1436, 1964] },
+        { "b": "doj-ooc", "printed": "DOJ-OOC", "label": "DOJ Office of Cybercrime", "values": [46, 33, 50] }
+      ],
+      "total": [1599, 2567, 3951]
+    },
+    {
+      "id": "core",
+      "title": "Core Cybercrimes 2014-2016",
+      "page": "8 [PDF page 9]",
+      "form": "Bar chart with data table",
+      "indicator": "cyber_complaints_by_offense",
+      "parent": { "b": "core", "label": "Offenses against computer data and systems (Section 4(a)), total" },
+      "rows": [
+        { "b": "hacking", "printed": "Hacking", "label": "Hacking (illegal access)", "values": [103, 175, 314] },
+        { "b": "cyber-squatting", "printed": "Cyber Squatting", "label": "Cyber-squatting", "values": [4, 2, 1] },
+        { "b": "data-interference", "printed": "Data Interference", "label": "Data interference", "values": [5, 1, 7] }
+      ],
+      "total": [112, 178, 322]
+    },
+    {
+      "id": "computer-related",
+      "title": "Computer-Related Offenses 2014-2016",
+      "page": "9 [PDF page 10]",
+      "form": "Bar chart with data table",
+      "indicator": "cyber_complaints_by_offense",
+      "parent": { "b": "computer-related", "label": "Computer-related offenses (Section 4(b)), total" },
+      "rows": [
+        { "b": "computer-forgery", "printed": "Forgery", "label": "Computer-related forgery", "values": [7, 7, 10] },
+        { "b": "computer-fraud", "printed": "Fraud", "label": "Computer-related fraud", "values": [121, 213, 431] },
+        { "b": "identity-theft", "printed": "Identity Theft", "label": "Computer-related identity theft", "values": [121, 177, 389] }
+      ],
+      "total": [249, 397, 830]
+    },
+    {
+      "id": "content-related",
+      "title": "Content-Related Offenses 2014-2016",
+      "page": "9 [PDF page 10]",
+      "form": "Bar chart with data table",
+      "indicator": "cyber_complaints_by_offense",
+      "parent": { "b": "content-related", "label": "Content-related offenses (Section 4(c)), total as printed, including NCMEC reports" },
+      "rows": [
+        { "b": "cybersex", "printed": "Cybersex", "label": "Cybersex", "values": [355, 287, 5] },
+        { "b": "child-pornography", "printed": "Child Pornography", "label": "Child pornography", "values": [27, 21, 32] },
+        { "b": "libel", "printed": "Libel", "label": "Libel (cyber libel)", "values": [249, 558, 603] },
+        {
+          "b": "ncmec-reports",
+          "printed": "NCMEC Reports",
+          "label": "NCMEC CyberTipline reports received (not complaints)",
+          "values": [12374, 16011, 37715],
+          "note": "Reports of suspected online child sexual exploitation with a Philippine link, which the US National Center for Missing & Exploited Children forwards to DOJ-OOC. The report says they are treated separately from complaints. DOJ-OOC began receiving them in April 2014, so 2014 covers April to December (2014-2015 Cybercrime Report, page 25)."
+        }
+      ],
+      "total": [13005, 16877, 38355]
+    },
+    {
+      "id": "ict-enabled",
+      "title": "Crimes committed by, through and with the use of ICT (Section 6), 2014-2016",
+      "page": "10 [PDF page 11]",
+      "form": "Table",
+      "indicator": "cyber_complaints_by_offense",
+      "parent": { "b": "ict-enabled", "label": "Crimes committed through ICT (Section 6), total" },
+      "rows": [
+        { "b": "qualified-theft", "printed": "Qualified Theft", "label": "Qualified theft", "values": [2, 6, 10] },
+        { "b": "theft", "printed": "Theft", "label": "Theft", "values": [11, 15, 9] },
+        { "b": "grave-threats", "printed": "Grave Threats", "label": "Grave threats", "values": [110, 184, 345] },
+        { "b": "photo-voyeurism", "printed": "Photo and Video Voyeurism (R.A. No. 9995)", "label": "Photo and video voyeurism (Republic Act No. 9995)", "values": [116, 111, 329] },
+        { "b": "access-device", "printed": "Access Device (R.A. No. 8484)", "label": "Access device fraud (Republic Act No. 8484)", "values": [14, 47, 39] },
+        { "b": "vawc", "printed": "Violence against Women and Children (R.A. No. 9262)", "label": "Violence against women and their children (Republic Act No. 9262)", "values": [10, 8, 31] },
+        {
+          "b": "passport-act",
+          "printed": "Passport Act (R.A. No. 8293)",
+          "label": "Passport Act",
+          "values": [6, 6, 7],
+          "note": "Printed as R.A. No. 8293, the number of the Intellectual Property Code; the Philippine Passport Act is R.A. No. 8239."
+        },
+        { "b": "e-commerce-act", "printed": "E-Commerce Act (R.A. No. 8792)", "label": "Electronic Commerce Act (Republic Act No. 8792)", "values": [4, 1, 4] },
+        { "b": "trafficking", "printed": "Trafficking (R.A. No. 9208/10364)", "label": "Trafficking in persons (Republic Acts No. 9208 and 10364)", "values": [0, 3, 6] },
+        { "b": "unjust-vexation", "printed": "Unjust Vexation", "label": "Unjust vexation", "values": [11, 33, 52] },
+        { "b": "online-fraud", "printed": "Online Fraud/Scam", "label": "Online fraud or scam", "values": [277, 523, 607] },
+        { "b": "intellectual-property", "printed": "Intellectual Property", "label": "Intellectual property", "values": [3, 2, 1] },
+        { "b": "illegal-gambling", "printed": "Illegal Gambling (P.D. No. 1602)", "label": "Illegal gambling (Presidential Decree No. 1602)", "values": [1, 2, 5] },
+        { "b": "robbery-extortion", "printed": "Robbery/Extortion", "label": "Robbery or extortion", "values": [42, 54, 70] },
+        { "b": "falsification", "printed": "Falsification", "label": "Falsification", "values": [4, 3, 5] },
+        { "b": "child-abuse", "printed": "Child Abuse (R.A. No. 7610)", "label": "Child abuse (Republic Act No. 7610)", "values": [14, 8, 37] },
+        { "b": "illegal-recruitment", "printed": "Illegal Recruitment", "label": "Illegal recruitment", "values": [1, 1, 1] },
+        { "b": "ict-other", "printed": "Others (Not specified)", "label": "Others (not specified)", "values": [2, 0, 20] }
+      ],
+      "total": [628, 1007, 1578]
+    }
+  ],
+  "statements": [
+    {
+      "page": "8 [PDF page 9]",
+      "quote": "from January to December 2016, the DOJ-OOC, National Bureau of Investigation - Cybercrime Division (NBI-CCD0, and Philippine National Police - Anti-Cybercrime Group (PNP-ACG), received a total of three thousand nine hundred and fifty-one (3,951) complaints for cybercrime and cyber-related offenses",
+      "indicator": "cyber_complaints",
+      "period": "2016",
+      "value": 3951
+    },
+    {
+      "page": "8 [PDF page 9]",
+      "quote": "the number of complaints received last year, which totaled to two thousand five hundred and sixty-seven (2,567)",
+      "indicator": "cyber_complaints",
+      "period": "2015",
+      "value": 2567
+    },
+    {
+      "page": "8 [PDF page 9]",
+      "quote": "only three hundred twenty-two (322) pertains to offenses against the confidentiality, integrity and availability of computer data and system under Section 4 (a) of the Cybercrime Law",
+      "indicator": "cyber_complaints_by_offense",
+      "b": "core",
+      "period": "2016",
+      "value": 322
+    },
+    {
+      "page": "9 [PDF page 10]",
+      "quote": "Eight hundred thirty (830) complaints received by the relative law enforcement agencies (LEAs) in 2016 pertain to computer-related offenses under Section 4 (b) of the Cybercrime Law",
+      "indicator": "cyber_complaints_by_offense",
+      "b": "computer-related",
+      "period": "2016",
+      "value": 830
+    },
+    {
+      "page": "9 [PDF page 10]",
+      "quote": "In 2016, a total of six hundred forty (640) complaints were received by the respective LEAs, with libel as the most complained about offense",
+      "indicator": "cyber_complaints_by_offense",
+      "sumOf": ["cybersex", "child-pornography", "libel"],
+      "period": "2016",
+      "value": 640
+    }
+  ]
+}

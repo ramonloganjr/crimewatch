@@ -192,8 +192,8 @@
       "group": "special-laws",
       "pnpGroup": "non-index",
       "legalBasis": ["Republic Act No. 10175 (Cybercrime Prevention Act of 2012)", "Republic Act No. 12010 (Anti-Financial Account Scamming Act, 2024)"],
-      "note": "No official time series by region has been published in a machine-readable form yet.",
-      "indicators": []
+      "note": "No official count of cybercrime by region is published. The DOJ Office of Cybercrime published national complaint counts for 2014 to 2016, and the PSA 2024 National ICT Household Survey estimates how many people experienced cybersecurity incidents, by region. Child pornography (Republic Act No. 9775) and photo and video voyeurism (Republic Act No. 9995), which often involve technology, are also counted in police statistics under child abuse and sexual harassment.",
+      "indicators": ["cyber_complaints", "cyber_complaints_by_agency", "cyber_complaints_by_offense", "cyber_incidents_pnp_acg", "cyber_incidents", "cyber_incidents_by_group", "cyber_incident_types", "cyber_reported", "cyber_reported_by_group"]
     },
     {
       "id": "firearms",

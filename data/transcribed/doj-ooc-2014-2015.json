@@ -1,0 +1,44 @@
+{
+  "$comment": "Figures transcribed by hand from the Department of Justice – Office of Cybercrime's 2014-2015 Cybercrime Report, dated 15 March 2015 (archived as data/raw/doj-web/doj-ooc-2014-2015.pdf). Pages are the report's printed page numbers, with the page of the PDF file in brackets. The monthly counts are printed in the data table of the chart 'Cybercrime 2013 vs 2014'; only the annual totals are published here. The pie chart 'Distribution of Cybercrime for the year 2014' is not transcribed: it gives only whole-number percentages, without counts, and shows 0% for categories it lists.",
+  "dataset": "doj-ooc-2014-2015",
+  "periods": ["2013", "2014"],
+  "tables": [
+    {
+      "id": "pnp-acg-incidents",
+      "title": "Cybercrime 2013 vs 2014",
+      "page": "13 [PDF page 13]",
+      "form": "Bar chart with data table (monthly counts and annual total)",
+      "indicator": "cyber_incidents_pnp_acg",
+      "months": {
+        "2013": [15, 19, 5, 38, 21, 16, 24, 16, 22, 41, 42, 29],
+        "2014": [54, 36, 41, 36, 45, 70, 53, 62, 54, 65, 47, 51]
+      },
+      "total": [288, 614]
+    }
+  ],
+  "statements": [
+    {
+      "page": "13 [PDF page 13]",
+      "quote": "From January to December of 2014, the Philippine National Police (PNP) - Anti-Cybercrime Group (ACG) recorded six hundred fourteen (614) cybercrime incidents, compared to 2013 where there were only two-hundred and eighty-eight (288) incidents.",
+      "indicator": "cyber_incidents_pnp_acg",
+      "period": "2014",
+      "value": 614
+    },
+    {
+      "page": "13 [PDF page 13]",
+      "quote": "compared to 2013 where there were only two-hundred and eighty-eight (288) incidents",
+      "indicator": "cyber_incidents_pnp_acg",
+      "period": "2013",
+      "value": 288
+    },
+    {
+      "page": "25 [PDF page 25]",
+      "quote": "From April 2014 to December 2014, OOC was notified by NCMEC with Twelve Thousand Three Hundred Seventy Four (12,374) reports of child exploitation where either the offended party or the offender is in the Philippines.",
+      "indicator": "cyber_complaints_by_offense",
+      "b": "ncmec-reports",
+      "period": "2014",
+      "value": 12374,
+      "publish": true
+    }
+  ]
+}
