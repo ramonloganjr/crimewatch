@@ -147,7 +147,7 @@ Each chart form answers a question the data can answer honestly. See "How the ch
 | Chart | Where | What it shows |
 |---|---|---|
 | Crime map with drill-down | Homepage, dashboard | One shared map: crime rates on a light-blue (zero) to deep-red (highest region) gradient, other figures on navy classes; every region marked on the legend; region details with links to provinces and cities |
-| Heatmap (ARIA grid) | Dashboard | Every region and year at once, including where figures are not published by region |
+| Heatmap (ARIA grid) | Dashboard | Every region across the years with regional figures, including where a figure is missing |
 | Ridgeline | Dashboard | Each region's own trend on one shared scale |
 | Lines (values or indexed) | Dashboard, national, regions | National and selected regions over time, with year-on-year change |
 | Diverging bars | Dashboard | Change between two chosen years; "not comparable" across a change in method |

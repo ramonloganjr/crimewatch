@@ -6,6 +6,7 @@
  */
 import type { Indicator, Observation, QaIssue, Region, Status } from './types';
 import { classScale, gradientScale, isCrimeRate, type MapScale } from './map-scale';
+import { quantileBreaks } from './stats';
 
 export interface MapBundle {
   generatedAt: string;
@@ -42,6 +43,43 @@ export function indexObservations(observations: readonly Observation[]): Map<str
 /** Years in which at least one region has a published figure. */
 export function regionalYears(observations: readonly Observation[], indicatorId: string): string[] {
   return [...new Set(observations.filter(o => o.i === indicatorId && o.g !== 'PH' && hasValue(o)).map(o => o.p))].sort();
+}
+
+/**
+ * The columns of the dashboard's region × year heatmap: every published
+ * year from the first to the latest with a regional figure. Years in
+ * between stay as columns, so a gap in a survey shows as missing rather
+ * than vanishing. Years with only a national figure are left out: they
+ * add a grid of empty cells, and for some rates they sit before a change
+ * in method that the national row would then invite comparing across.
+ */
+export function heatmapYears(observations: readonly Observation[], indicatorId: string): string[] {
+  const years = regionalYears(observations, indicatorId);
+  if (!years.length) return [];
+  const first = years[0]!;
+  const last = years.at(-1)!;
+  return [...new Set(observations.filter(o => o.i === indicatorId && !o.b && o.p >= first && o.p <= last).map(o => o.p))].sort();
+}
+
+/**
+ * The region × year heatmap's navy classes: quantile breaks pooled over
+ * the mapped regions in every year shown, so a colour means the same value
+ * in every column. The legend's range also covers the national row. Given
+ * `periods`, only those columns count, so figures in years the heatmap
+ * leaves out cannot stretch its classes.
+ */
+export function heatmapClasses(
+  observations: readonly Observation[],
+  regions: readonly { psgc: string; mapped: boolean }[],
+  indicatorId: string,
+  periods?: readonly string[],
+): { breaks: number[]; domain?: [number, number] } {
+  const mapped = new Set(regions.filter(r => r.mapped).map(r => r.psgc));
+  const inView = periods ? new Set(periods) : null;
+  const rows = observations.filter(o => o.i === indicatorId && !o.b && hasValue(o) && (!inView || inView.has(o.p)));
+  const pooled = rows.filter(o => o.g !== 'PH' && mapped.has(o.g)).map(o => o.v!);
+  const shown = [...pooled, ...rows.filter(o => o.g === 'PH').map(o => o.v!)];
+  return { breaks: quantileBreaks(pooled), ...(shown.length ? { domain: [Math.min(...shown), Math.max(...shown)] as [number, number] } : {}) };
 }
 
 /** One datum per region for the map, keeping the status of missing figures. */

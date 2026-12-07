@@ -19,10 +19,10 @@ import type { Indicator, Observation } from '../../lib/types';
 import { flagLabel, formatChange, formatDate, formatPointChange, formatValue, noData, statusLabel, statusShort, unitLabel } from '../../lib/format';
 import { getI18n, hasKey, type Key, type Lang } from '../../i18n/client';
 import { qaMessage } from '../../lib/quality-rules';
-import { changeBetween, quantileBreaks, summarize, type Change } from '../../lib/stats';
+import { changeBetween, summarize, type Change } from '../../lib/stats';
 import { CATEGORICAL, NATIONAL, SEQUENTIAL } from '../../lib/viz';
 import ChoroplethMap from './ChoroplethMap';
-import { hasValue, indexObservations, mapDataFor, mapScaleFor, type MapBundle } from '../../lib/map-data';
+import { hasValue, heatmapClasses, heatmapYears, indexObservations, mapDataFor, mapScaleFor, type MapBundle } from '../../lib/map-data';
 import { useMapBundle } from '../charts/useMapBundle';
 import ErrorBoundary from './ErrorBoundary';
 import TrendChart, { type TrendSeries } from './TrendChart';
@@ -287,12 +287,13 @@ function DashboardView({ lang: langProp }: { lang?: Lang }) {
   });
   if (sort.key === 'region' && sort.dir === -1) sorted.reverse();
 
-  // The heatmap's navy classes, pooled over every year so colours compare
-  // across years; the legend's range also covers the national row.
-  const pooled = bundle.observations.filter(o => o.i === indicator.id && o.g !== 'PH' && hasValue(o) && codeToRegion.get(o.g)?.mapped).map(o => o.v!);
-  const shown = [...pooled, ...bundle.observations.filter(o => o.i === indicator.id && o.g === 'PH' && hasValue(o)).map(o => o.v!)];
-  const sharedBreaks = quantileBreaks(pooled);
-  const heatDomain: [number, number] | undefined = shown.length ? [Math.min(...shown), Math.max(...shown)] : undefined;
+  // The heatmap shows the years from the first to the latest regional
+  // figure, so its national row never reaches back across a change in
+  // method (the lines view shows every year, with the change marked). Its
+  // navy classes are pooled over those years only, so colours compare
+  // across its columns and earlier national figures cannot stretch them.
+  const heatYears = heatmapYears(bundle.observations, indicator.id);
+  const { breaks: sharedBreaks, domain: heatDomain } = heatmapClasses(bundle.observations, regions, indicator.id, heatYears);
 
   // Map data and colours come from the shared map module, so this map and the
   // homepage map always agree.
@@ -980,22 +981,31 @@ function DashboardView({ lang: langProp }: { lang?: Lang }) {
                   ]}
                 />
               }
-              meta={meta({ coverage: coverage(activeYear), method: [t('viz.method.classes')] })}
+              meta={meta({
+                ...(heatYears.length ? { period: `${heatYears[0]}–${heatYears.at(-1)}` } : {}),
+                coverage: coverage(activeYear),
+                method: [t('viz.method.classes'), t('viz.heatmap.years', { lines: t('viz.time.lines') })],
+              })}
             >
-              <Heatmap
-                {...grid(allYears)}
-                breaks={sharedBreaks}
-                activeCol={activeYear}
-                hoverRow={hoverRow}
-                onHoverRow={setHoverRow}
-                onPick={(row, col) => {
-                  if (years.includes(col)) setYear(col);
-                  if (row !== 'PH') setPicked(row);
-                }}
-                showValues={showValues}
-                caption={t('viz.heatmap.title', { indicator: indLabel })}
-                lang={lang}
-              />
+              {heatYears.length ? (
+                <Heatmap
+                  {...grid(heatYears)}
+                  breaks={sharedBreaks}
+                  activeCol={activeYear}
+                  hoverRow={hoverRow}
+                  onHoverRow={setHoverRow}
+                  onPick={(row, col) => {
+                    if (years.includes(col)) setYear(col);
+                    if (row !== 'PH') setPicked(row);
+                  }}
+                  canPick={col => years.includes(col)}
+                  showValues={showValues}
+                  caption={t('viz.heatmap.title', { indicator: indLabel })}
+                  lang={lang}
+                />
+              ) : (
+                <p className="m-0 text-[14px] text-ed-ink-2">{t('chart.empty')}</p>
+              )}
             </ChartFrame>
           )}
           {view === 'ridges' && (
