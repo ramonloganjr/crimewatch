@@ -391,7 +391,11 @@ function Treemap({
 
 /* ------------------------------------------------------------ Stacked area */
 
-function StackedArea({
+/**
+ * Index crimes by type over time. Also used on the homepage, linked to its
+ * year filter; `copy` replaces the sentences that name the linked view.
+ */
+export function StackedArea({
   years,
   types,
   breaks,
@@ -402,6 +406,7 @@ function StackedArea({
   meta,
   lang,
   t,
+  copy,
 }: {
   years: string[];
   types: StackType[];
@@ -413,6 +418,7 @@ function StackedArea({
   meta: ChartMeta;
   lang: Lang;
   t: ReturnType<typeof getI18n>['t'];
+  copy?: { subtitle: string; keys: string; pick: (year: string) => string };
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const width = useWidth(ref, 900);
@@ -491,7 +497,7 @@ function StackedArea({
       lang={lang}
       measure={share ? t('viz.measure.share') : t('viz.measure.recorded-incidents')}
       title={share ? t('viz.stack.titleShare', { from: years[0]!, to: years.at(-1)! }) : t('viz.stack.title', { from: years[0]!, to: years.at(-1)! })}
-      subtitle={t('viz.stack.subtitle')}
+      subtitle={copy?.subtitle ?? t('viz.stack.subtitle')}
       controls={
         <Segmented
           name="stack-mode"
@@ -555,7 +561,7 @@ function StackedArea({
         className="relative w-full outline-none focus-visible:ring-2 focus-visible:ring-ed-navy focus-visible:ring-offset-2"
         tabIndex={0}
         role="group"
-        aria-label={`${t('viz.stack.aria')} ${t('viz.stack.keys')}`}
+        aria-label={`${t('viz.stack.aria')} ${copy?.keys ?? t('viz.stack.keys')}`}
         onKeyDown={onKey}
         onBlur={() => setCursor(null)}
       >
@@ -623,7 +629,7 @@ function StackedArea({
             <div className="mt-1 border-t border-ed-rule pt-1">
               <TipRow label={t('viz.stack.total')} value={totals[idx] === null ? '—' : formatValue(totals[idx], 'count')} />
             </div>
-            <div className="mt-1 text-[11px] text-ed-ink-3">{t('viz.stack.pick', { year: years[idx]! })}</div>
+            <div className="mt-1 text-[11px] text-ed-ink-3">{copy ? copy.pick(years[idx]!) : t('viz.stack.pick', { year: years[idx]! })}</div>
           </Tooltip>
         )}
         <p className="visually-hidden" aria-live="polite">

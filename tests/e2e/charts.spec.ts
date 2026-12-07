@@ -13,6 +13,23 @@ const hydrated = (page: Page, selector: string) =>
     return !!island && !island.hasAttribute('ssr');
   }, selector);
 
+/**
+ * Scroll the island in `section` into view until it has hydrated. Scrolling
+ * once is not enough on the homepage: the page shifts as the map's data
+ * arrives, which can carry an island back out of view.
+ */
+const hydrateSection = (page: Page, section: string) =>
+  expect(async () => {
+    const done = await page.evaluate(sel => {
+      const island = document.querySelector(`${sel} astro-island`);
+      if (!island) return false;
+      if (!island.hasAttribute('ssr')) return true;
+      (island.firstElementChild ?? island.parentElement)?.scrollIntoView({ block: 'start' });
+      return false;
+    }, section);
+    expect(done).toBe(true);
+  }).toPass({ timeout: 15_000 });
+
 const reveal = async (page: Page, headingId: string) => {
   await page.locator(`#${headingId}`).scrollIntoViewIfNeeded();
   await page.waitForTimeout(150);
@@ -308,9 +325,124 @@ test.describe('homepage crime map', () => {
     expect(dashFill).toBe(homeFill);
   });
 
+  test('the heatmap below the map shows only years with regional figures, and sets the map year', async ({ page }) => {
+    const map = await home(page);
+    await page.locator('[data-home-linked]').scrollIntoViewIfNeeded();
+    const grid = page.getByRole('grid', { name: 'Index crimes per 100,000 population by region and year' });
+    // Regional index crime rates start in 2023; the national row before them would sit across the 2019 change in method.
+    await expect(grid.locator('thead th[scope=col]')).toHaveText(['Region', '2023', '2024']);
+    await grid.locator('[role=gridcell][tabindex="0"]').focus();
+    await page.keyboard.press('ArrowLeft');
+    await page.keyboard.press('Enter');
+    await expect(map.locator('select')).toHaveValue('2023');
+    // Murder rates are published by region for every year from 2016.
+    await map.getByText('Murder rate', { exact: true }).click();
+    const murder = page.getByRole('grid', { name: 'Murder victims per 100,000 population by region and year' });
+    await expect(murder.locator('thead th[scope=col]')).toHaveText(['Region', ...Array.from({ length: 9 }, (_, i) => String(2016 + i))]);
+  });
+
   test('indicators that are not crime levels keep neutral navy classes on the dashboard', async ({ page }) => {
     await page.goto('/dashboard/?i=all_cse&y=2024');
     const fills = await page.locator('section[aria-labelledby=map-h] path[data-region]').evaluateAll(els => els.map(e => e.getAttribute('fill')));
     expect(fills.filter(f => f && f.startsWith('#')).every(f => ['#93b1f1', '#5e8dea', '#2f68df', '#0a44bd', '#08286e'].includes(f!))).toBe(true);
+  });
+});
+
+test.describe('homepage dashboard', () => {
+  const section = async (page: Page, headingId: string, island: string) => {
+    await hydrateSection(page, `section[aria-labelledby=${headingId}]`);
+    return page.locator(island);
+  };
+  const pickYear = (snap: ReturnType<Page['locator']>, year: string) => snap.locator('fieldset').first().locator('label').filter({ hasText: new RegExp(`^${year}$`) }).click();
+
+  test('the headline tiles chart every published year, and the table keeps gaps as gaps', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('[data-home-kpis] [data-sparkline] svg[role=img]')).toHaveCount(5);
+    const table = page.locator('[data-kpi-table]');
+    await table.locator('summary').click();
+    // The share who feel safe has no published figure for 2021: the table says so instead of showing a number.
+    const row = table.locator('tbody tr').filter({ has: page.locator('th', { hasText: /^2021$/ }) });
+    await expect(row.locator('td').last()).toHaveText('No data');
+  });
+
+  test('the trend chart switches measure, keeping one axis', async ({ page }) => {
+    await page.goto('/');
+    const trends = await section(page, 'home-trends-h', '[data-home-trends]');
+    await trends.locator('label').filter({ hasText: /^Crime rates$/ }).click();
+    await expect(trends.getByRole('radio', { name: 'Crime rates' })).toBeChecked();
+    await expect(trends).toContainText('Index and non-index crimes per 100,000 people');
+  });
+
+  test('the total is split into shares only when its parts add up to it', async ({ page }) => {
+    await page.goto('/');
+    const snap = await section(page, 'home-mix-h', '[data-home-snapshot]');
+    const comp = snap.locator('figure[data-chart=home-composition]');
+    await expect(comp).toContainText('All incidents recorded in 2024, by kind');
+    await comp.locator('[data-composition]').focus();
+    await page.keyboard.press('ArrowRight');
+    await expect(comp.locator('p[aria-live]')).toHaveText(/^.+: [\d,]+ \([\d.]+% of the total\)$/);
+    // Until 2019 the total left out public safety incidents: the peace-and-order split is shown, with the reason.
+    await pickYear(snap, '2019');
+    await expect(comp).toContainText('Peace-and-order crimes recorded in 2019, by kind');
+    await expect(comp).toContainText('Until 2019 the total did not include public safety incidents');
+    await expect(snap.locator('figure[data-chart=home-types]')).toContainText('Index crimes by type, 2019');
+  });
+
+  test('index crime types are drawn largest first, and read aloud in the same order', async ({ page }) => {
+    await page.goto('/');
+    const snap = await section(page, 'home-mix-h', '[data-home-snapshot]');
+    const types = snap.locator('figure[data-chart=home-types]');
+    const drawn = await types.locator('[data-type-rows] > [data-type]').evaluateAll(els =>
+      els
+        .map(e => ({ rank: Number((e as HTMLElement).dataset.rank), label: e.firstElementChild!.textContent!.trim() }))
+        .sort((a, b) => a.rank - b.rank)
+        .map(x => x.label)
+    );
+    const read = await types.locator('ol[aria-label^="Index crimes by type"] > li').allTextContents();
+    expect(read).toHaveLength(drawn.length);
+    read.forEach((text, i) => expect(text.startsWith(`${drawn[i]}:`), text).toBe(true));
+    const values = read.map(s => s.match(/: ([\d,]+) \(/)?.[1]).map(v => (v ? Number(v.replace(/,/g, '')) : null));
+    const known = values.filter((v): v is number => v !== null);
+    expect(known).toEqual([...known].sort((a, b) => b - a));
+    expect(values.slice(known.length).every(v => v === null)).toBe(true);
+    await types.locator('[data-type-bars]').focus();
+    await page.keyboard.press('ArrowDown');
+    await expect(types.locator('p[aria-live=polite]')).toContainText(read[0]!);
+  });
+
+  test('a ratio with no figure for the year is shown as missing, never as zero', async ({ page }) => {
+    await page.goto('/');
+    const snap = await section(page, 'home-mix-h', '[data-home-snapshot]');
+    // The share who feel safe has no published figure for 2023.
+    await pickYear(snap, '2023');
+    const meters = snap.locator('[data-meters] > li');
+    await expect(meters.filter({ has: page.locator('.no-data-swatch') })).not.toHaveCount(0);
+    await expect(meters.filter({ has: page.locator('.no-data-swatch') }).first()).toContainText(/No data|Not available|No published figure/);
+  });
+
+  test('picking a year in the stacked area shows it in the charts above', async ({ page }) => {
+    await page.goto('/');
+    const snap = await section(page, 'home-mix-h', '[data-home-snapshot]');
+    const area = snap.getByRole('group', { name: /Stacked area chart of index crimes by type/ });
+    await area.focus();
+    await page.keyboard.press('ArrowLeft');
+    await page.keyboard.press('Enter');
+    await expect(snap.getByRole('radio', { name: '2023' })).toBeChecked();
+    await expect(snap.locator('figure[data-chart=home-types]')).toContainText('Index crimes by type, 2023');
+  });
+});
+
+test.describe('homepage dashboard, reduced motion', () => {
+  test.use({ reducedMotion: 'reduce' });
+  test('the type bars move to their new rank at once', async ({ page }) => {
+    await page.goto('/');
+    await hydrateSection(page, 'section[aria-labelledby=home-mix-h]');
+    const snap = page.locator('[data-home-snapshot]');
+    await snap.locator('fieldset').first().locator('label').filter({ hasText: /^2018$/ }).click();
+    await expect(snap.locator('figure[data-chart=home-types]')).toContainText('Index crimes by type, 2018');
+    const rows = await snap.locator('[data-type-rows] > [data-type]').evaluateAll(els =>
+      els.map(e => ({ rank: Number((e as HTMLElement).dataset.rank), y: new DOMMatrix(getComputedStyle(e).transform).m42 }))
+    );
+    for (const r of rows) expect(r.y).toBe(r.rank * 40);
   });
 });

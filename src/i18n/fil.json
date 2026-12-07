@@ -6706,6 +6706,482 @@
       "en": "The <a href=\"{url}\">API and MCP server</a> use the requesting IP address only to count requests for the rate limit. The count is kept in memory for at most a minute and is never stored or logged.",
       "fil": "Ginagamit ng <a href=\"{url}\">API at MCP server</a> ang IP address ng humihiling para lamang bilangin ang mga request para sa rate limit. Nasa memorya lamang ang bilang nang hindi hihigit sa isang minuto at hindi kailanman iniimbak o itinatala.",
       "status": "translated"
+    },
+    "home.nav.label": {
+      "en": "Sections of the homepage",
+      "fil": "Mga seksiyon ng homepage",
+      "status": "translated"
+    },
+    "home.nav.glance": {
+      "en": "At a glance",
+      "fil": "Sa isang sulyap",
+      "status": "translated"
+    },
+    "home.nav.map": {
+      "en": "Crime map",
+      "fil": "Mapa ng krimen",
+      "status": "translated"
+    },
+    "home.nav.trends": {
+      "en": "Over time",
+      "fil": "Sa paglipas ng panahon",
+      "status": "translated"
+    },
+    "home.nav.mix": {
+      "en": "What is recorded",
+      "fil": "Ano ang naitala",
+      "status": "translated"
+    },
+    "home.nav.latest": {
+      "en": "2025–2026",
+      "fil": "2025–2026",
+      "status": "translated"
+    },
+    "home.nav.notCharted": {
+      "en": "What is left out",
+      "fil": "Ano ang hindi isinama",
+      "status": "translated"
+    },
+    "home.nav.coverage": {
+      "en": "Coverage",
+      "fil": "Saklaw",
+      "status": "translated"
+    },
+    "home.spark.aria": {
+      "en": "{label}: {fromValue} in {from}, {toValue} in {to}",
+      "fil": "{label}: {fromValue} noong {from}, {toValue} noong {to}",
+      "status": "translated",
+      "note": "sentence"
+    },
+    "home.spark.break": {
+      "en": "Method change",
+      "fil": "Nagbago ang paraan",
+      "status": "translated",
+      "note": "statistical"
+    },
+    "home.kpi.table": {
+      "en": "Show these figures as a table",
+      "fil": "Ipakita ang mga numerong ito bilang talahanayan",
+      "status": "translated"
+    },
+    "home.kpi.tableTitle": {
+      "en": "Headline national figures by year",
+      "fil": "Pangunahing pambansang numero ayon sa taon",
+      "status": "translated"
+    },
+    "home.kpi.tableNote": {
+      "en": "“No data” and “Not yet released” mean that no figure has been published for that year. They are not zero.",
+      "fil": "Ang “Walang datos” at “Hindi pa inilalabas” ay nangangahulugang wala pang inilathalang numero para sa taong iyon. Hindi sila sero.",
+      "status": "translated",
+      "note": "statistical"
+    },
+    "home.kpi.sparkNote": {
+      "en": "Each small line shows the whole published series on a scale that starts at zero. It breaks where a year has no figure or where the way a figure is counted changed. The dark dot is the latest year.",
+      "fil": "Ipinapakita ng bawat maliit na linya ang buong inilathalang serye sa sukatang nagsisimula sa sero. Napuputol ito kung walang numero ang isang taon o kung nagbago ang paraan ng pagbilang. Ang madilim na tuldok ang pinakahuling taon.",
+      "status": "translated",
+      "note": "statistical"
+    },
+    "home.trends.h": {
+      "en": "Change over time",
+      "fil": "Pagbabago sa paglipas ng panahon",
+      "status": "translated"
+    },
+    "home.trends.meta": {
+      "en": "National figures, every published year",
+      "fil": "Pambansang numero, bawat inilathalang taon",
+      "status": "translated"
+    },
+    "home.trends.view.recorded": {
+      "en": "Recorded crime",
+      "fil": "Naitalang krimen",
+      "status": "translated",
+      "note": "statistical"
+    },
+    "home.trends.view.rates": {
+      "en": "Crime rates",
+      "fil": "Antas ng krimen",
+      "status": "translated",
+      "note": "statistical"
+    },
+    "home.trends.view.violence": {
+      "en": "Murder and homicide",
+      "fil": "Murder at homicide",
+      "status": "translated",
+      "note": "legal"
+    },
+    "home.trends.view.clearance": {
+      "en": "Clearance",
+      "fil": "Clearance",
+      "status": "translated",
+      "note": "statistical"
+    },
+    "home.trends.view.drugs": {
+      "en": "Drug enforcement",
+      "fil": "Operasyon laban sa droga",
+      "status": "translated"
+    },
+    "home.trends.rates.title": {
+      "en": "Index and non-index crimes per 100,000 people",
+      "fil": "Index at non-index crimes bawat 100,000 katao",
+      "status": "translated",
+      "note": "statistical"
+    },
+    "home.trends.recordedNote": {
+      "en": "Counts rise and fall with population as well as with crime; the crime rates view divides them by population.",
+      "fil": "Tumataas at bumababa ang bilang kasabay ng populasyon at hindi lamang ng krimen; hinahati ito sa populasyon sa view ng antas ng krimen.",
+      "status": "translated",
+      "note": "statistical"
+    },
+    "home.trends.violenceNote": {
+      "en": "The UNODC series begins in 1990; it is shown here for the years the PSA murder rate covers. The two measures count different things and are never merged.",
+      "fil": "Nagsisimula noong 1990 ang serye ng UNODC; ipinapakita ito rito para sa mga taong saklaw ng murder rate ng PSA. Magkaibang bagay ang binibilang ng dalawang sukatan at hindi sila kailanman pinagsasama.",
+      "status": "translated",
+      "note": "statistical"
+    },
+    "home.mix.h": {
+      "en": "What is recorded, year by year",
+      "fil": "Ano ang naitala, taon-taon",
+      "status": "translated"
+    },
+    "home.mix.meta": {
+      "en": "National figures for one year at a time",
+      "fil": "Pambansang numero para sa isang taon sa bawat pagkakataon",
+      "status": "translated"
+    },
+    "home.mix.more": {
+      "en": "Crime by type in full",
+      "fil": "Buong datos ng krimen ayon sa uri",
+      "status": "translated"
+    },
+    "home.mix.method": {
+      "en": "Shares are drawn only when the published parts add up exactly to the published total for that year; otherwise no share is computed.",
+      "fil": "Iginuguhit lamang ang bahagi kapag eksaktong umaabot sa inilathalang kabuuan ng taong iyon ang mga inilathalang bahagi; kung hindi, walang kinukuwentang bahagi.",
+      "status": "translated",
+      "note": "statistical"
+    },
+    "home.types.method": {
+      "en": "Bars are ordered by size in the year shown, largest first, on one baseline that starts at zero. Shares are of the published index-crime total.",
+      "fil": "Nakaayos ang mga bar ayon sa laki sa taong ipinapakita, pinakamalaki muna, sa iisang baseline na nagsisimula sa sero. Ang mga bahagi ay mula sa inilathalang kabuuan ng index crimes.",
+      "status": "translated",
+      "note": "statistical"
+    },
+    "home.meters.method": {
+      "en": "Each bar runs from 0 to 100%, the whole. The tick marks the latest earlier published figure; it is left out when a documented change in method lies between the two years. No targets are drawn: none are published with these figures.",
+      "fil": "Mula 0 hanggang 100%, ang kabuuan, ang bawat bar. Minamarkahan ng guhit ang pinakahuling naunang inilathalang numero; hindi ito isinasama kung may dokumentadong pagbabago sa paraan sa pagitan ng dalawang taon. Walang iginuguhit na target: walang inilathalang target kasama ng mga numerong ito.",
+      "status": "translated",
+      "note": "statistical"
+    },
+    "home.latest.apart": {
+      "en": "Figures for 2025–2026 come from provisional police statements, surveys and the few official tables already released. Each one names its tier. They are kept apart from the charts above, which end with the latest official year, and are never joined to the official series.",
+      "fil": "Nagmumula ang mga numero para sa 2025–2026 sa mga pansamantalang pahayag ng pulisya, mga sarbey, at sa iilang opisyal na talahanayang nailabas na. Nakasaad sa bawat isa ang antas nito. Hiwalay ang mga ito sa mga tsart sa itaas, na nagtatapos sa pinakahuling opisyal na taon, at hindi kailanman idinudugtong sa opisyal na serye.",
+      "status": "translated",
+      "note": "statistical"
+    },
+    "home.notCharted.h": {
+      "en": "What these charts leave out, and why",
+      "fil": "Ano ang hindi isinama sa mga tsart, at bakit",
+      "status": "translated"
+    },
+    "home.notCharted.more": {
+      "en": "How the charts work",
+      "fil": "Paano gumagana ang mga tsart",
+      "status": "translated"
+    },
+    "home.notCharted.intro": {
+      "en": "Each chart on this page was chosen because the published figures support it. These common forms were left out because, with these figures, they would mislead.",
+      "fil": "Pinili ang bawat tsart sa pahinang ito dahil sinusuportahan ito ng mga inilathalang numero. Hindi isinama ang mga karaniwang anyong ito dahil, sa mga numerong ito, makapanlilinlang sila.",
+      "status": "translated"
+    },
+    "home.notCharted.gauge.title": {
+      "en": "Gauges against a target",
+      "fil": "Gauge laban sa target",
+      "status": "translated"
+    },
+    "home.notCharted.gauge.body": {
+      "en": "No targets are published with these figures, so none is drawn. Ratios are shown as plain bars from 0 to 100%, the whole.",
+      "fil": "Walang inilathalang target kasama ng mga numerong ito, kaya walang iginuguhit. Ipinapakita ang mga ratio bilang simpleng bar mula 0 hanggang 100%, ang kabuuan.",
+      "status": "translated",
+      "note": "statistical"
+    },
+    "home.notCharted.pie.title": {
+      "en": "Pie and donut charts",
+      "fil": "Pie at donut chart",
+      "status": "translated"
+    },
+    "home.notCharted.pie.body": {
+      "en": "Parts of a total are drawn as lengths on one baseline, which are easier to compare than angles, and only when the parts add up exactly to the published total.",
+      "fil": "Iginuguhit ang mga bahagi ng isang kabuuan bilang haba sa iisang baseline, na mas madaling paghambingin kaysa mga anggulo, at kapag eksaktong umaabot lamang ang mga bahagi sa inilathalang kabuuan.",
+      "status": "translated",
+      "note": "statistical"
+    },
+    "home.notCharted.histogram.title": {
+      "en": "Histograms of regions",
+      "fil": "Histogram ng mga rehiyon",
+      "status": "translated"
+    },
+    "home.notCharted.histogram.body": {
+      "en": "With 17 regions a year, the choice of bins would decide the shape. Each region is drawn as its own dot instead, with the median and quartiles.",
+      "fil": "Sa 17 rehiyon bawat taon, ang pagpili ng mga bin ang magpapasya ng hugis. Sa halip, iginuguhit ang bawat rehiyon bilang sariling tuldok, kasama ang median at mga quartile.",
+      "status": "translated",
+      "note": "statistical"
+    },
+    "home.notCharted.local.title": {
+      "en": "Maps below the region",
+      "fil": "Mapa sa ibaba ng rehiyon",
+      "status": "translated"
+    },
+    "home.notCharted.daily.title": {
+      "en": "Daily, weekly or monthly patterns",
+      "fil": "Pang-araw-araw, lingguhan o buwanang padron",
+      "status": "translated"
+    },
+    "home.notCharted.daily.body": {
+      "en": "No daily or weekly crime figures are published openly. The few monthly totals the PNP has stated are on the latest figures page, with the gaps left visible.",
+      "fil": "Walang hayagang inilalathalang pang-araw-araw o lingguhang numero ng krimen. Nasa pahina ng pinakabagong datos ang iilang buwanang kabuuang inihayag ng PNP, at nakikita pa rin ang mga puwang.",
+      "status": "translated",
+      "note": "statistical"
+    },
+    "home.notCharted.forecast.title": {
+      "en": "Forecasts and trend lines",
+      "fil": "Pagtataya at trend line",
+      "status": "translated"
+    },
+    "viz.home.measure": {
+      "en": "Measure",
+      "fil": "Sukatan",
+      "status": "translated"
+    },
+    "viz.home.part": {
+      "en": "{label}: {value} ({share} of the total)",
+      "fil": "{label}: {value} ({share} ng kabuuan)",
+      "status": "translated",
+      "note": "sentence"
+    },
+    "viz.home.compTitle": {
+      "en": "All incidents recorded in {year}, by kind",
+      "fil": "Lahat ng insidenteng naitala noong {year}, ayon sa uri",
+      "status": "translated",
+      "note": "statistical"
+    },
+    "viz.home.compTitlePoi": {
+      "en": "Peace-and-order crimes recorded in {year}, by kind",
+      "fil": "Mga krimen sa kapayapaan at kaayusan na naitala noong {year}, ayon sa uri",
+      "status": "translated",
+      "note": "statistical"
+    },
+    "viz.home.compSubtitle": {
+      "en": "{total} incidents. The length of each block is its share of the total.",
+      "fil": "{total} insidente. Ang haba ng bawat bloke ang bahagi nito sa kabuuan.",
+      "status": "translated",
+      "note": "statistical"
+    },
+    "viz.home.compKeys": {
+      "en": "Use the arrow keys to read each part.",
+      "fil": "Gamitin ang mga arrow key para basahin ang bawat bahagi.",
+      "status": "translated"
+    },
+    "viz.home.compHint": {
+      "en": "Point at or move through the bar to read each part.",
+      "fil": "Ituro o daanan ang bar para basahin ang bawat bahagi.",
+      "status": "translated"
+    },
+    "viz.home.compMismatch": {
+      "en": "The published parts for {year} do not add up to the published total, so no shares are shown. The figures are in the table.",
+      "fil": "Hindi umaabot sa inilathalang kabuuan ang mga inilathalang bahagi para sa {year}, kaya walang ipinapakitang bahagi. Nasa talahanayan ang mga numero.",
+      "status": "translated",
+      "note": "statistical"
+    },
+    "viz.home.compMissing": {
+      "en": "Not every part has a published figure for {year}, so no shares are shown.",
+      "fil": "Hindi lahat ng bahagi ay may inilathalang numero para sa {year}, kaya walang ipinapakitang bahagi.",
+      "status": "translated",
+      "note": "statistical"
+    },
+    "viz.home.compBefore2020": {
+      "en": "Until 2019 the total did not include public safety incidents (mostly road crashes), so this year shows peace-and-order crimes only. Do not compare it with the all-incidents totals from 2020 on.",
+      "fil": "Hanggang 2019, hindi kasama sa kabuuan ang mga insidente sa kaligtasang pampubliko (karamihan ay banggaan sa kalsada), kaya mga krimen sa kapayapaan at kaayusan lamang ang ipinapakita sa taong ito. Huwag itong ihambing sa kabuuan ng lahat ng insidente mula 2020.",
+      "status": "translated",
+      "note": "statistical"
+    },
+    "viz.home.colPart": {
+      "en": "Part",
+      "fil": "Bahagi",
+      "status": "translated"
+    },
+    "viz.home.colCount": {
+      "en": "Recorded",
+      "fil": "Naitala",
+      "status": "translated",
+      "note": "statistical"
+    },
+    "viz.home.colShare": {
+      "en": "Share of total",
+      "fil": "Bahagi sa kabuuan",
+      "status": "translated",
+      "note": "statistical"
+    },
+    "viz.home.colTotal": {
+      "en": "Total",
+      "fil": "Kabuuan",
+      "status": "translated"
+    },
+    "viz.home.typesTitle": {
+      "en": "Index crimes by type, {year}",
+      "fil": "Index crimes ayon sa uri, {year}",
+      "status": "translated",
+      "note": "statistical"
+    },
+    "viz.home.typesSubtitle": {
+      "en": "{total} index crimes. Largest first; the bars share one baseline that starts at zero.",
+      "fil": "{total} index crimes. Pinakamalaki muna; iisang baseline na nagsisimula sa sero ang ginagamit ng mga bar.",
+      "status": "translated",
+      "note": "statistical"
+    },
+    "viz.home.typesKeys": {
+      "en": "Use the up and down arrow keys to read each type.",
+      "fil": "Gamitin ang pataas at pababang arrow key para basahin ang bawat uri.",
+      "status": "translated"
+    },
+    "viz.home.typeRow": {
+      "en": "{label}: {value} ({share} of index crimes)",
+      "fil": "{label}: {value} ({share} ng index crimes)",
+      "status": "translated",
+      "note": "sentence"
+    },
+    "viz.home.colShareIndex": {
+      "en": "Share of index crimes",
+      "fil": "Bahagi sa index crimes",
+      "status": "translated",
+      "note": "statistical"
+    },
+    "viz.home.metersTitle": {
+      "en": "Published ratios, {year}",
+      "fil": "Mga inilathalang ratio, {year}",
+      "status": "translated",
+      "note": "statistical"
+    },
+    "viz.home.metersMeasure": {
+      "en": "Percent of a whole",
+      "fil": "Porsiyento ng kabuuan",
+      "status": "translated",
+      "note": "statistical"
+    },
+    "viz.home.metersSubtitle": {
+      "en": "Each bar runs from 0 to 100%. These are different measures from different sources: compare a bar with its own earlier figure, not with the others.",
+      "fil": "Mula 0 hanggang 100% ang bawat bar. Magkakaibang sukatan ang mga ito mula sa magkakaibang pinagmulan: ihambing ang isang bar sa sarili nitong naunang numero, hindi sa iba.",
+      "status": "translated",
+      "note": "statistical"
+    },
+    "viz.home.colMeasure": {
+      "en": "Measure",
+      "fil": "Sukatan",
+      "status": "translated"
+    },
+    "viz.home.colPrevious": {
+      "en": "Earlier figure",
+      "fil": "Naunang numero",
+      "status": "translated"
+    },
+    "viz.home.colChange": {
+      "en": "Change",
+      "fil": "Pagbabago",
+      "status": "translated"
+    },
+    "viz.home.meterAria": {
+      "en": "{label}: {value} in {year}",
+      "fil": "{label}: {value} noong {year}",
+      "status": "translated",
+      "note": "sentence"
+    },
+    "viz.home.meterPrev": {
+      "en": "{change} from {year} ({value})",
+      "fil": "{change} mula {year} ({value})",
+      "status": "translated",
+      "note": "sentence"
+    },
+    "viz.home.meterNoPrev": {
+      "en": "No earlier figure to compare",
+      "fil": "Walang naunang numerong mapaghahambingan",
+      "status": "translated"
+    },
+    "viz.home.meterLegend": {
+      "en": "The thin dark mark is the latest earlier published figure. Hatched bars have no published figure for the year: they are not zero.",
+      "fil": "Ang manipis at madilim na marka ang pinakahuling naunang inilathalang numero. Walang inilathalang numero para sa taon ang mga bar na may guhit: hindi sila sero.",
+      "status": "translated",
+      "note": "statistical"
+    },
+    "viz.home.yearScope": {
+      "en": "The year applies to every chart in this section.",
+      "fil": "Para sa bawat tsart sa seksiyong ito ang taong pinili.",
+      "status": "translated"
+    },
+    "viz.home.stackSubtitle": {
+      "en": "Each band is one type; the top edge is the index-crime total. Select a year to show it in the charts above.",
+      "fil": "Isang uri ang bawat banda; ang itaas na gilid ang kabuuan ng index crimes. Pumili ng taon para ipakita ito sa mga tsart sa itaas.",
+      "status": "translated"
+    },
+    "viz.home.stackKeys": {
+      "en": "Use the left and right arrow keys to read each year and Enter to show it in the charts above.",
+      "fil": "Gamitin ang kaliwa at kanang arrow key para basahin ang bawat taon at Enter para ipakita ito sa mga tsart sa itaas.",
+      "status": "translated"
+    },
+    "viz.home.stackPick": {
+      "en": "Select to show {year} in the charts above",
+      "fil": "Piliin para ipakita ang {year} sa mga tsart sa itaas",
+      "status": "translated"
+    },
+    "viz.home.mapTable": {
+      "en": "{label}, {year}, by region",
+      "fil": "{label}, {year}, ayon sa rehiyon",
+      "status": "translated",
+      "note": "sentence"
+    },
+    "viz.home.colVsNational": {
+      "en": "Compared with the national figure",
+      "fil": "Kumpara sa pambansang numero",
+      "status": "translated"
+    },
+    "viz.home.higher": {
+      "en": "Higher",
+      "fil": "Mas mataas",
+      "status": "translated"
+    },
+    "viz.home.lower": {
+      "en": "Lower",
+      "fil": "Mas mababa",
+      "status": "translated"
+    },
+    "viz.home.same": {
+      "en": "The same",
+      "fil": "Pareho",
+      "status": "translated"
+    },
+    "viz.home.linkedTitle": {
+      "en": "Every region, every year",
+      "fil": "Bawat rehiyon, bawat taon",
+      "status": "translated"
+    },
+    "viz.home.linkedLede": {
+      "en": "The same figure as the map, for every year it is published. Point at a region in any view to highlight it in all three; select a cell in the heatmap to show that year on the map.",
+      "fil": "Ang parehong numero ng mapa, para sa bawat taong inilathala ito. Ituro ang isang rehiyon sa alinmang view para i-highlight ito sa tatlo; pumili ng selda sa heatmap para ipakita ang taong iyon sa mapa.",
+      "status": "translated"
+    },
+    "viz.home.heatSubtitle": {
+      "en": "Darker cells are higher values; hatched cells have no published figure. Select a cell to show that year on the map.",
+      "fil": "Mas madilim ang selda, mas mataas ang halaga; walang inilathalang numero ang mga seldang may guhit. Pumili ng selda para ipakita ang taong iyon sa mapa.",
+      "status": "translated"
+    },
+    "viz.home.heatColours": {
+      "en": "The heatmap's navy classes are shared by every year, so its colours compare across years. The map's blue-to-red gradient is scaled to the year shown, so the two colour the same figure differently.",
+      "fil": "Iisa ang mga klaseng navy ng heatmap para sa bawat taon, kaya maihahambing ang mga kulay nito sa iba't ibang taon. Nakaayon naman sa taong ipinapakita ang gradient na asul hanggang pula ng mapa, kaya magkaiba ang kulay ng dalawa para sa parehong numero.",
+      "status": "translated",
+      "note": "statistical"
+    },
+    "viz.home.heatYears": {
+      "en": "Columns run from the first to the latest year with regional figures. National figures for other years, with any change in method between them, are on the national page.",
+      "fil": "Mula sa unang taon hanggang sa pinakahuling taon na may numero ayon sa rehiyon ang mga hanay. Nasa pambansang pahina ang mga pambansang numero para sa ibang taon, kasama ang anumang pagbabago sa pamamaraan sa pagitan nila.",
+      "status": "translated",
+      "note": "Methodology note under the homepage heatmap; 'pambansang pahina' follows the existing accessibility statement wording."
     }
   }
 }

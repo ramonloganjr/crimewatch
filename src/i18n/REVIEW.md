@@ -52,7 +52,7 @@ Terms the translation keeps consistent. PNP and legal category names stay in Eng
 
 ## Status
 
-- Interface strings: 1283 — 0 reviewed, 1283 translated awaiting review, 0 drafts (not shown), 0 not yet translated.
+- Interface strings: 1370 — 0 reviewed, 1370 translated awaiting review, 0 drafts (not shown), 0 not yet translated.
 - Long-form pages shown in English: 0.
 
 ## 1. Not shown in Filipino
@@ -61,7 +61,7 @@ None: every interface string has a published translation.
 
 ## 2. Published translations awaiting native-speaker review
 
-### Statistical terms and explanations — review first (198)
+### Statistical terms and explanations — review first (231)
 
 - [ ] `status.ok` — “Published” → **Inilathala**
 - [ ] `status.zero` — “Zero (reported as nil)” → **Sero (iniulat na wala)**
@@ -261,8 +261,41 @@ None: every interface string has a published translation.
 - [ ] `jails.refDate` — “BJMP, 30 June {year}” → **BJMP, Hunyo 30, {year}**
 - [ ] `jails.avgCongestion` — “Avg. congestion, congested jails” → **Karaniwang pagsisikip, mga siksikang piitan**
 - [ ] `jails.note` — “Counts of people in BJMP jails on one day, not of crimes. National prisons and provincial jails are not included. A congestion rate of 100% is a jail at its ideal capacity.” → **Bilang ito ng mga tao sa mga piitan ng BJMP sa isang araw, hindi ng mga krimen. Hindi kasama ang mga pambansang bilangguan at mga panlalawigang piitan. Ang 100% na antas ng pagsisikip ay piitang nasa mismong ideal na kapasidad nito.**
+- [ ] `home.spark.break` — “Method change” → **Nagbago ang paraan**
+- [ ] `home.kpi.tableNote` — ““No data” and “Not yet released” mean that no figure has been published for that year. They are not zero.” → **Ang “Walang datos” at “Hindi pa inilalabas” ay nangangahulugang wala pang inilathalang numero para sa taong iyon. Hindi sila sero.**
+- [ ] `home.kpi.sparkNote` — “Each small line shows the whole published series on a scale that starts at zero. It breaks where a year has no figure or where the way a figure is counted changed. The dark dot is the latest year.” → **Ipinapakita ng bawat maliit na linya ang buong inilathalang serye sa sukatang nagsisimula sa sero. Napuputol ito kung walang numero ang isang taon o kung nagbago ang paraan ng pagbilang. Ang madilim na tuldok ang pinakahuling taon.**
+- [ ] `home.trends.view.recorded` — “Recorded crime” → **Naitalang krimen**
+- [ ] `home.trends.view.rates` — “Crime rates” → **Antas ng krimen**
+- [ ] `home.trends.view.clearance` — “Clearance” → **Clearance**
+- [ ] `home.trends.rates.title` — “Index and non-index crimes per 100,000 people” → **Index at non-index crimes bawat 100,000 katao**
+- [ ] `home.trends.recordedNote` — “Counts rise and fall with population as well as with crime; the crime rates view divides them by population.” → **Tumataas at bumababa ang bilang kasabay ng populasyon at hindi lamang ng krimen; hinahati ito sa populasyon sa view ng antas ng krimen.**
+- [ ] `home.trends.violenceNote` — “The UNODC series begins in 1990; it is shown here for the years the PSA murder rate covers. The two measures count different things and are never merged.” → **Nagsisimula noong 1990 ang serye ng UNODC; ipinapakita ito rito para sa mga taong saklaw ng murder rate ng PSA. Magkaibang bagay ang binibilang ng dalawang sukatan at hindi sila kailanman pinagsasama.**
+- [ ] `home.mix.method` — “Shares are drawn only when the published parts add up exactly to the published total for that year; otherwise no share is computed.” → **Iginuguhit lamang ang bahagi kapag eksaktong umaabot sa inilathalang kabuuan ng taong iyon ang mga inilathalang bahagi; kung hindi, walang kinukuwentang bahagi.**
+- [ ] `home.types.method` — “Bars are ordered by size in the year shown, largest first, on one baseline that starts at zero. Shares are of the published index-crime total.” → **Nakaayos ang mga bar ayon sa laki sa taong ipinapakita, pinakamalaki muna, sa iisang baseline na nagsisimula sa sero. Ang mga bahagi ay mula sa inilathalang kabuuan ng index crimes.**
+- [ ] `home.meters.method` — “Each bar runs from 0 to 100%, the whole. The tick marks the latest earlier published figure; it is left out when a documented change in method lies between the two years. No targets are drawn: none are published with these figures.” → **Mula 0 hanggang 100%, ang kabuuan, ang bawat bar. Minamarkahan ng guhit ang pinakahuling naunang inilathalang numero; hindi ito isinasama kung may dokumentadong pagbabago sa paraan sa pagitan ng dalawang taon. Walang iginuguhit na target: walang inilathalang target kasama ng mga numerong ito.**
+- [ ] `home.latest.apart` — “Figures for 2025–2026 come from provisional police statements, surveys and the few official tables already released. Each one names its tier. They are kept apart from the charts above, which end with the latest official year, and are never joined to the official series.” → **Nagmumula ang mga numero para sa 2025–2026 sa mga pansamantalang pahayag ng pulisya, mga sarbey, at sa iilang opisyal na talahanayang nailabas na. Nakasaad sa bawat isa ang antas nito. Hiwalay ang mga ito sa mga tsart sa itaas, na nagtatapos sa pinakahuling opisyal na taon, at hindi kailanman idinudugtong sa opisyal na serye.**
+- [ ] `home.notCharted.gauge.body` — “No targets are published with these figures, so none is drawn. Ratios are shown as plain bars from 0 to 100%, the whole.” → **Walang inilathalang target kasama ng mga numerong ito, kaya walang iginuguhit. Ipinapakita ang mga ratio bilang simpleng bar mula 0 hanggang 100%, ang kabuuan.**
+- [ ] `home.notCharted.pie.body` — “Parts of a total are drawn as lengths on one baseline, which are easier to compare than angles, and only when the parts add up exactly to the published total.” → **Iginuguhit ang mga bahagi ng isang kabuuan bilang haba sa iisang baseline, na mas madaling paghambingin kaysa mga anggulo, at kapag eksaktong umaabot lamang ang mga bahagi sa inilathalang kabuuan.**
+- [ ] `home.notCharted.histogram.body` — “With 17 regions a year, the choice of bins would decide the shape. Each region is drawn as its own dot instead, with the median and quartiles.” → **Sa 17 rehiyon bawat taon, ang pagpili ng mga bin ang magpapasya ng hugis. Sa halip, iginuguhit ang bawat rehiyon bilang sariling tuldok, kasama ang median at mga quartile.**
+- [ ] `home.notCharted.daily.body` — “No daily or weekly crime figures are published openly. The few monthly totals the PNP has stated are on the latest figures page, with the gaps left visible.” → **Walang hayagang inilalathalang pang-araw-araw o lingguhang numero ng krimen. Nasa pahina ng pinakabagong datos ang iilang buwanang kabuuang inihayag ng PNP, at nakikita pa rin ang mga puwang.**
+- [ ] `viz.home.compTitle` — “All incidents recorded in {year}, by kind” → **Lahat ng insidenteng naitala noong {year}, ayon sa uri**
+- [ ] `viz.home.compTitlePoi` — “Peace-and-order crimes recorded in {year}, by kind” → **Mga krimen sa kapayapaan at kaayusan na naitala noong {year}, ayon sa uri**
+- [ ] `viz.home.compSubtitle` — “{total} incidents. The length of each block is its share of the total.” → **{total} insidente. Ang haba ng bawat bloke ang bahagi nito sa kabuuan.**
+- [ ] `viz.home.compMismatch` — “The published parts for {year} do not add up to the published total, so no shares are shown. The figures are in the table.” → **Hindi umaabot sa inilathalang kabuuan ang mga inilathalang bahagi para sa {year}, kaya walang ipinapakitang bahagi. Nasa talahanayan ang mga numero.**
+- [ ] `viz.home.compMissing` — “Not every part has a published figure for {year}, so no shares are shown.” → **Hindi lahat ng bahagi ay may inilathalang numero para sa {year}, kaya walang ipinapakitang bahagi.**
+- [ ] `viz.home.compBefore2020` — “Until 2019 the total did not include public safety incidents (mostly road crashes), so this year shows peace-and-order crimes only. Do not compare it with the all-incidents totals from 2020 on.” → **Hanggang 2019, hindi kasama sa kabuuan ang mga insidente sa kaligtasang pampubliko (karamihan ay banggaan sa kalsada), kaya mga krimen sa kapayapaan at kaayusan lamang ang ipinapakita sa taong ito. Huwag itong ihambing sa kabuuan ng lahat ng insidente mula 2020.**
+- [ ] `viz.home.colCount` — “Recorded” → **Naitala**
+- [ ] `viz.home.colShare` — “Share of total” → **Bahagi sa kabuuan**
+- [ ] `viz.home.typesTitle` — “Index crimes by type, {year}” → **Index crimes ayon sa uri, {year}**
+- [ ] `viz.home.typesSubtitle` — “{total} index crimes. Largest first; the bars share one baseline that starts at zero.” → **{total} index crimes. Pinakamalaki muna; iisang baseline na nagsisimula sa sero ang ginagamit ng mga bar.**
+- [ ] `viz.home.colShareIndex` — “Share of index crimes” → **Bahagi sa index crimes**
+- [ ] `viz.home.metersTitle` — “Published ratios, {year}” → **Mga inilathalang ratio, {year}**
+- [ ] `viz.home.metersMeasure` — “Percent of a whole” → **Porsiyento ng kabuuan**
+- [ ] `viz.home.metersSubtitle` — “Each bar runs from 0 to 100%. These are different measures from different sources: compare a bar with its own earlier figure, not with the others.” → **Mula 0 hanggang 100% ang bawat bar. Magkakaibang sukatan ang mga ito mula sa magkakaibang pinagmulan: ihambing ang isang bar sa sarili nitong naunang numero, hindi sa iba.**
+- [ ] `viz.home.meterLegend` — “The thin dark mark is the latest earlier published figure. Hatched bars have no published figure for the year: they are not zero.” → **Ang manipis at madilim na marka ang pinakahuling naunang inilathalang numero. Walang inilathalang numero para sa taon ang mga bar na may guhit: hindi sila sero.**
+- [ ] `viz.home.heatColours` — “The heatmap's navy classes are shared by every year, so its colours compare across years. The map's blue-to-red gradient is scaled to the year shown, so the two colour the same figure differently.” → **Iisa ang mga klaseng navy ng heatmap para sa bawat taon, kaya maihahambing ang mga kulay nito sa iba't ibang taon. Nakaayon naman sa taong ipinapakita ang gradient na asul hanggang pula ng mapa, kaya magkaiba ang kulay ng dalawa para sa parehong numero.**
 
-### Legal terms and definitions — review first (48)
+### Legal terms and definitions — review first (49)
 
 - [ ] `placeType.huc` — “Highly urbanized city” → **Lubhang urbanisadong lungsod**
 - [ ] `placeType.special-geographic-area` — “Special Geographic Area” → **Special Geographic Area**
@@ -312,8 +345,9 @@ None: every interface string has a published translation.
 - [ ] `latest.budget.byPillar` — “2025 budget by pillar” → **Badyet ng 2025 ayon sa haligi**
 - [ ] `jails.in` — “Jails in {name}” → **Mga piitan sa {name}**
 - [ ] `jails.notSentenced` — “Not yet sentenced” → **Hindi pa nahahatulan**
+- [ ] `home.trends.view.violence` — “Murder and homicide” → **Murder at homicide**
 
-### Full sentences (43)
+### Full sentences (49)
 
 - [ ] `phase.disclaimer` — “CrimeWatch by BetterGov.PH is an independent, open-source civic project. It is not a government website and has no affiliation with the PNP, PSA, or any government agency.” → **Ang CrimeWatch ng BetterGov.PH ay isang independiyente at open-source na proyektong pansibiko. Hindi ito website ng pamahalaan at wala itong kaugnayan sa PNP, PSA, o anumang ahensiya ng pamahalaan.**
 - [ ] `footer.blurb` — “CrimeWatch by BetterGov.PH is an independent, nonpartisan civic technology project that makes official Philippine crime and public safety statistics easier to find, read, and verify. It is not a government website; every figure links to the agency that published it.” → **Ang CrimeWatch ng BetterGov.PH ay isang independiyente at walang kinikilingang proyekto ng civic technology na nagpapadali sa paghahanap, pagbasa at pagpapatunay ng mga opisyal na estadistika ng krimen at kaligtasang pampubliko sa Pilipinas. Hindi ito website ng pamahalaan; naka-link ang bawat numero sa ahensiyang naglathala nito.**
@@ -358,8 +392,14 @@ None: every interface string has a published translation.
 - [ ] `sources.heading.evaluated` — “Reviewed and not ingested” → **Nasuri at hindi isinama**
 - [ ] `sources.missing` — “Know of an official dataset we have missed? &lt;a href="{url}">Tell us&lt;/a>, with a link to where it is published.” → **May alam ka bang opisyal na dataset na hindi namin naisama? &lt;a href="{url}">Sabihin sa amin&lt;/a>, kasama ang link kung saan ito inilathala.**
 - [ ] `about.bettergov.body` — “BetterGov.PH is a volunteer-driven civic technology movement that makes Philippine government data easier to find, understand and use. See who is behind it, what else it builds, and how you can take part.” → **Ang BetterGov.PH ay isang kilusan ng civic technology na pinatatakbo ng mga boluntaryo, na ginagawang mas madaling hanapin, unawain at gamitin ang datos ng pamahalaan ng Pilipinas. Alamin kung sino ang nasa likod nito, ano pa ang binubuo nito, at paano ka makikibahagi.**
+- [ ] `home.spark.aria` — “{label}: {fromValue} in {from}, {toValue} in {to}” → **{label}: {fromValue} noong {from}, {toValue} noong {to}**
+- [ ] `viz.home.part` — “{label}: {value} ({share} of the total)” → **{label}: {value} ({share} ng kabuuan)**
+- [ ] `viz.home.typeRow` — “{label}: {value} ({share} of index crimes)” → **{label}: {value} ({share} ng index crimes)**
+- [ ] `viz.home.meterAria` — “{label}: {value} in {year}” → **{label}: {value} noong {year}**
+- [ ] `viz.home.meterPrev` — “{change} from {year} ({value})” → **{change} mula {year} ({value})**
+- [ ] `viz.home.mapTable` — “{label}, {year}, by region” → **{label}, {year}, ayon sa rehiyon**
 
-### Interface text (994)
+### Interface text (1041)
 
 - [ ] `locale.intl` — “en-PH” → **fil-PH**
 - [ ] `statusShort.not_available` — “No data” → **Walang datos**
@@ -1355,6 +1395,53 @@ None: every interface string has a published translation.
 - [ ] `dev.licence.h` — “Licence and citation” → **Lisensya at pagbanggit**
 - [ ] `dev.licence.body` — “Figures are reproduced from public sources and remain subject to their publishers’ terms: cite the agency and dataset named with each figure, then CrimeWatch. Figures computed by CrimeWatch (flag &lt;code>derived&lt;/code>) are CC BY 4.0, and the code is MIT. Keep the &lt;a href="{disclaimer}">disclaimer&lt;/a> with any figures you republish.” → **Ang mga numero ay kinopya mula sa mga pampublikong pinagmulan at sakop pa rin ng mga tuntunin ng kanilang naglathala: banggitin ang ahensya at dataset na nakapangalan sa bawat numero, saka ang CrimeWatch. Ang mga numerong kinuwenta ng CrimeWatch (flag na &lt;code>derived&lt;/code>) ay CC BY 4.0, at MIT ang code. Isama ang &lt;a href="{disclaimer}">disclaimer&lt;/a> sa anumang numerong muli mong ilalathala.**
 - [ ] `privacy.collect.api` — “The &lt;a href="{url}">API and MCP server&lt;/a> use the requesting IP address only to count requests for the rate limit. The count is kept in memory for at most a minute and is never stored or logged.” → **Ginagamit ng &lt;a href="{url}">API at MCP server&lt;/a> ang IP address ng humihiling para lamang bilangin ang mga request para sa rate limit. Nasa memorya lamang ang bilang nang hindi hihigit sa isang minuto at hindi kailanman iniimbak o itinatala.**
+- [ ] `home.nav.label` — “Sections of the homepage” → **Mga seksiyon ng homepage**
+- [ ] `home.nav.glance` — “At a glance” → **Sa isang sulyap**
+- [ ] `home.nav.map` — “Crime map” → **Mapa ng krimen**
+- [ ] `home.nav.trends` — “Over time” → **Sa paglipas ng panahon**
+- [ ] `home.nav.mix` — “What is recorded” → **Ano ang naitala**
+- [ ] `home.nav.latest` — “2025–2026” → **2025–2026**
+- [ ] `home.nav.notCharted` — “What is left out” → **Ano ang hindi isinama**
+- [ ] `home.nav.coverage` — “Coverage” → **Saklaw**
+- [ ] `home.kpi.table` — “Show these figures as a table” → **Ipakita ang mga numerong ito bilang talahanayan**
+- [ ] `home.kpi.tableTitle` — “Headline national figures by year” → **Pangunahing pambansang numero ayon sa taon**
+- [ ] `home.trends.h` — “Change over time” → **Pagbabago sa paglipas ng panahon**
+- [ ] `home.trends.meta` — “National figures, every published year” → **Pambansang numero, bawat inilathalang taon**
+- [ ] `home.trends.view.drugs` — “Drug enforcement” → **Operasyon laban sa droga**
+- [ ] `home.mix.h` — “What is recorded, year by year” → **Ano ang naitala, taon-taon**
+- [ ] `home.mix.meta` — “National figures for one year at a time” → **Pambansang numero para sa isang taon sa bawat pagkakataon**
+- [ ] `home.mix.more` — “Crime by type in full” → **Buong datos ng krimen ayon sa uri**
+- [ ] `home.notCharted.h` — “What these charts leave out, and why” → **Ano ang hindi isinama sa mga tsart, at bakit**
+- [ ] `home.notCharted.more` — “How the charts work” → **Paano gumagana ang mga tsart**
+- [ ] `home.notCharted.intro` — “Each chart on this page was chosen because the published figures support it. These common forms were left out because, with these figures, they would mislead.” → **Pinili ang bawat tsart sa pahinang ito dahil sinusuportahan ito ng mga inilathalang numero. Hindi isinama ang mga karaniwang anyong ito dahil, sa mga numerong ito, makapanlilinlang sila.**
+- [ ] `home.notCharted.gauge.title` — “Gauges against a target” → **Gauge laban sa target**
+- [ ] `home.notCharted.pie.title` — “Pie and donut charts” → **Pie at donut chart**
+- [ ] `home.notCharted.histogram.title` — “Histograms of regions” → **Histogram ng mga rehiyon**
+- [ ] `home.notCharted.local.title` — “Maps below the region” → **Mapa sa ibaba ng rehiyon**
+- [ ] `home.notCharted.daily.title` — “Daily, weekly or monthly patterns” → **Pang-araw-araw, lingguhan o buwanang padron**
+- [ ] `home.notCharted.forecast.title` — “Forecasts and trend lines” → **Pagtataya at trend line**
+- [ ] `viz.home.measure` — “Measure” → **Sukatan**
+- [ ] `viz.home.compKeys` — “Use the arrow keys to read each part.” → **Gamitin ang mga arrow key para basahin ang bawat bahagi.**
+- [ ] `viz.home.compHint` — “Point at or move through the bar to read each part.” → **Ituro o daanan ang bar para basahin ang bawat bahagi.**
+- [ ] `viz.home.colPart` — “Part” → **Bahagi**
+- [ ] `viz.home.colTotal` — “Total” → **Kabuuan**
+- [ ] `viz.home.typesKeys` — “Use the up and down arrow keys to read each type.” → **Gamitin ang pataas at pababang arrow key para basahin ang bawat uri.**
+- [ ] `viz.home.colMeasure` — “Measure” → **Sukatan**
+- [ ] `viz.home.colPrevious` — “Earlier figure” → **Naunang numero**
+- [ ] `viz.home.colChange` — “Change” → **Pagbabago**
+- [ ] `viz.home.meterNoPrev` — “No earlier figure to compare” → **Walang naunang numerong mapaghahambingan**
+- [ ] `viz.home.yearScope` — “The year applies to every chart in this section.” → **Para sa bawat tsart sa seksiyong ito ang taong pinili.**
+- [ ] `viz.home.stackSubtitle` — “Each band is one type; the top edge is the index-crime total. Select a year to show it in the charts above.” → **Isang uri ang bawat banda; ang itaas na gilid ang kabuuan ng index crimes. Pumili ng taon para ipakita ito sa mga tsart sa itaas.**
+- [ ] `viz.home.stackKeys` — “Use the left and right arrow keys to read each year and Enter to show it in the charts above.” → **Gamitin ang kaliwa at kanang arrow key para basahin ang bawat taon at Enter para ipakita ito sa mga tsart sa itaas.**
+- [ ] `viz.home.stackPick` — “Select to show {year} in the charts above” → **Piliin para ipakita ang {year} sa mga tsart sa itaas**
+- [ ] `viz.home.colVsNational` — “Compared with the national figure” → **Kumpara sa pambansang numero**
+- [ ] `viz.home.higher` — “Higher” → **Mas mataas**
+- [ ] `viz.home.lower` — “Lower” → **Mas mababa**
+- [ ] `viz.home.same` — “The same” → **Pareho**
+- [ ] `viz.home.linkedTitle` — “Every region, every year” → **Bawat rehiyon, bawat taon**
+- [ ] `viz.home.linkedLede` — “The same figure as the map, for every year it is published. Point at a region in any view to highlight it in all three; select a cell in the heatmap to show that year on the map.” → **Ang parehong numero ng mapa, para sa bawat taong inilathala ito. Ituro ang isang rehiyon sa alinmang view para i-highlight ito sa tatlo; pumili ng selda sa heatmap para ipakita ang taong iyon sa mapa.**
+- [ ] `viz.home.heatSubtitle` — “Darker cells are higher values; hatched cells have no published figure. Select a cell to show that year on the map.” → **Mas madilim ang selda, mas mataas ang halaga; walang inilathalang numero ang mga seldang may guhit. Pumili ng selda para ipakita ang taong iyon sa mapa.**
+- [ ] `viz.home.heatYears` — “Columns run from the first to the latest year with regional figures. National figures for other years, with any change in method between them, are on the national page.” → **Mula sa unang taon hanggang sa pinakahuling taon na may numero ayon sa rehiyon ang mga hanay. Nasa pambansang pahina ang mga pambansang numero para sa ibang taon, kasama ang anumang pagbabago sa pamamaraan sa pagitan nila.**
 
 ## 3. Indicator, classification and data labels
 

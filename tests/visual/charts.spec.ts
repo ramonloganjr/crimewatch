@@ -66,3 +66,34 @@ test('home: crime map', async ({ page }) => {
   await page.mouse.move(0, 0);
   await shot(page, 'section[aria-labelledby=home-map-h]', 'home-crime-map');
 });
+
+test('home: headline figures, trends and crime mix', async ({ page }) => {
+  await page.goto('/');
+  // Scroll to each island until it has hydrated (the page can shift as the map's data arrives).
+  for (const id of ['home-trends-h', 'home-mix-h']) {
+    await expect(async () => {
+      const done = await page.evaluate(sel => {
+        const island = document.querySelector(`${sel} astro-island`);
+        if (!island) return false;
+        if (!island.hasAttribute('ssr')) return true;
+        (island.firstElementChild ?? island.parentElement)?.scrollIntoView({ block: 'start' });
+        return false;
+      }, `section[aria-labelledby=${id}]`);
+      expect(done).toBe(true);
+    }).toPass({ timeout: 15_000 });
+  }
+  await page.evaluate(() => document.fonts.ready);
+  await page.mouse.move(0, 0);
+  // Photograph each section from the same scroll position every time: where
+  // the page last scrolled otherwise shifts the image by a fraction of a pixel.
+  for (const [id, name] of [
+    ['home-glance-h', 'home-glance'],
+    ['home-trends-h', 'home-trends'],
+    ['home-mix-h', 'home-mix'],
+  ] as const) {
+    const selector = `section[aria-labelledby=${id}]`;
+    await page.locator(selector).evaluate(el => el.scrollIntoView({ block: 'start' }));
+    await page.evaluate(() => new Promise(requestAnimationFrame));
+    await shot(page, selector, name);
+  }
+});
