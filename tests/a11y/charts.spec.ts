@@ -18,6 +18,20 @@ async function drawEverything(page: Page) {
   await page.waitForTimeout(600); // let entry transitions finish
 }
 
+/** Scroll the island in `section` into view until it has hydrated. */
+async function hydrateSection(page: Page, section: string) {
+  await expect(async () => {
+    const done = await page.evaluate(sel => {
+      const island = document.querySelector(`${sel} astro-island`);
+      if (!island) return false;
+      if (!island.hasAttribute('ssr')) return true;
+      (island.firstElementChild ?? island.parentElement)?.scrollIntoView({ block: 'start' });
+      return false;
+    }, section);
+    expect(done).toBe(true);
+  }).toPass({ timeout: 15_000 });
+}
+
 async function check(page: Page) {
   const { violations } = await new AxeBuilder({ page }).withTags(WCAG_22_AA).analyze();
   expect(violations.map(v => ({ rule: v.id, nodes: v.nodes.slice(0, 4).map(n => n.target.join(' ')) }))).toEqual([]);
@@ -53,6 +67,17 @@ test('national crime mix, zoomed into a group, passes WCAG 2.2 AA and fits', asy
 });
 
 for (const path of ['/', '/fil/']) {
+  test(`${path}: every homepage chart, drawn and with its tables open, passes WCAG 2.2 AA and fits`, async ({ page }) => {
+    await page.goto(path);
+    // Islands hydrate when they scroll into view. The page can shift as the
+    // map's data arrives, so scroll to each again until it has hydrated.
+    for (const id of ['home-map-h', 'home-trends-h', 'home-mix-h']) await hydrateSection(page, `section[aria-labelledby=${id}]`);
+    await expect(page.locator('[data-home-map] svg[role=group] path[role=button]')).toHaveCount(17);
+    await page.locator('main details').evaluateAll(els => els.forEach(d => ((d as HTMLDetailsElement).open = true)));
+    await page.waitForTimeout(600);
+    await check(page);
+  });
+
   test(`${path}: the homepage crime map passes WCAG 2.2 AA and fits`, async ({ page }) => {
     await page.goto(path);
     // The map hydrates when its section scrolls into view.

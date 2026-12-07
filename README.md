@@ -74,7 +74,7 @@ It is a static site: fast on slow connections, installable, readable offline, an
 
 | Area | What it offers |
 |---|---|
-| **Homepage map** | The crime map up front: index crime, murder or all-incident rates by region for any published year, the national figure, region details and a link that opens the same view in the dashboard. |
+| **Homepage dashboard** | Headline national figures with zero-based sparklines that break at gaps and changes in method; the crime map with a table, plus the spread across regions and a region × year heatmap linked to it; national trends by measure (one axis each); and a year-by-year view of what is recorded: the total split into parts only when they add up, index crimes by type ranked on one baseline, published ratios as 0–100% bars marked with their earlier figure, and the stacked area over time. Every chart states its measure, source, period and coverage and has a table; a closing section says which common chart forms were left out and why. |
 | **Dashboard** | One row of filters (indicator, year, comparison year) driving linked views: choropleth with region drill-down, change between two years, spread across regions, population–count–rate bubbles, and lines, heatmap or ridgeline over time. Shareable URLs; CSV and JSON export of exactly what is shown. |
 | **National** | Headline figures; crime by type as a zoomable treemap and a stacked area; violence; clearance and solution efficiency; public safety; drugs; justice and jails. |
 | **Latest figures** | Official 2025 releases, provisional PNP statements with a monthly calendar, PDEA's provisional 2025 year-end figures, SWS victimization surveys and independent monitoring, each in its own clearly labelled tier. |

@@ -3,7 +3,6 @@ import Base from '../layouts/Base.astro';
 import PageMasthead from '../components/layout/PageMasthead.astro';
 import Container from '../components/ui/Container.astro';
 import SectionHeader from '../components/ui/SectionHeader.astro';
-import StatTile from '../components/ui/StatTile.astro';
 import Notice from '../components/ui/Notice.astro';
 import Card from '../components/ui/Card.astro';
 import Eyebrow from '../components/ui/Eyebrow.astro';
@@ -11,15 +10,48 @@ import ArrowLink from '../components/ui/ArrowLink.astro';
 import Flag from '../components/ui/Flag.astro';
 import PlaceSearch from '../components/islands/PlaceSearch.tsx';
 import HomeMap from '../components/islands/HomeMap.tsx';
+import HomeTrends from '../components/islands/HomeTrends.tsx';
+import HomeSnapshot from '../components/islands/HomeSnapshot.tsx';
+import HomeKpis from '../components/data/HomeKpis.astro';
 import LatestStrip from '../components/data/LatestStrip.astro';
 import { latest, site } from '../lib/site';
+import { homeSnapshotProps, homeTrendsProps } from '../lib/charts';
 import { formatObs, formatDate } from '../lib/format';
+import { tierLabel } from '../lib/tiers';
 import { getI18n } from '../i18n';
 import { CheckIcon, MinusIcon } from 'lucide-react';
 
+/*
+ * The homepage is a dashboard, read from the top down: the answer first
+ * (headline figures), then the regions (map and linked views), then change
+ * over time, then what the totals are made of, then the provisional
+ * 2025–2026 tier, kept apart. Every chart names its measure, source,
+ * period and coverage, has a table view and works by keyboard. Chart forms
+ * the data cannot support honestly are listed, with the reason, in
+ * "What these charts leave out".
+ */
 const { lang, t, path } = getI18n(Astro.currentLocale);
 const regionsLite = site.regions.map(r => ({ psgc: r.psgc, name: r.name, slug: r.slug }));
 const updated = site.datasets.map(d => d.sourceLastUpdated ?? '').sort().at(-1);
+const trends = homeTrendsProps(lang);
+const snapshot = homeSnapshotProps(lang);
+const onThisPage = [
+  ['glance', t('home.nav.glance')],
+  ['map', t('home.nav.map')],
+  ['trends', t('home.nav.trends')],
+  ['mix', t('home.nav.mix')],
+  ['latest', t('home.nav.latest')],
+  ['not-charted', t('home.nav.notCharted')],
+  ['coverage', t('home.nav.coverage')],
+] as const;
+const notCharted = [
+  { title: t('home.notCharted.gauge.title'), body: t('home.notCharted.gauge.body') },
+  { title: t('home.notCharted.pie.title'), body: t('home.notCharted.pie.body') },
+  { title: t('home.notCharted.histogram.title'), body: t('home.notCharted.histogram.body') },
+  { title: t('home.notCharted.local.title'), body: t('method.charts.not.2') },
+  { title: t('home.notCharted.daily.title'), body: t('home.notCharted.daily.body') },
+  { title: t('home.notCharted.forecast.title'), body: t('method.charts.not.4') },
+];
 
 const coverage = [
   { level: t('home.cov.national'), status: 'yes', detail: t('home.cov.nationalDetail') },
@@ -41,8 +73,36 @@ const coverage = [
     </div>
   </PageMasthead>
 
-  {/* The crime map: the same map, data and colours as the dashboard (HomeMap.tsx). */}
-  <section class="mt-14 max-md:mt-8" aria-labelledby="home-map-h">
+  <nav aria-label={t('home.nav.label')} class="border-b border-ed-rule bg-white" data-home-nav>
+    <Container>
+      <ul class="m-0 flex list-none flex-wrap items-center gap-x-6 gap-y-1 p-0 py-3 font-sans-ed text-[14px] max-md:gap-x-4 max-md:text-[13px]">
+        <li class="font-mono-ed text-[10px] font-medium uppercase tracking-[0.14em] text-ed-ink-3">{t('common.onThisPage')}</li>
+        {onThisPage.map(([id, label]) => (
+          <li><a href={`#${id}`} class="inline-flex min-h-[32px] items-center text-ed-navy underline-offset-4 hover:underline">{label}</a></li>
+        ))}
+      </ul>
+    </Container>
+  </nav>
+
+  {/* 1. The answer first: headline national figures, each with its whole series. */}
+  <section id="glance" class="mt-12 scroll-mt-6 max-md:mt-8" aria-labelledby="home-glance-h">
+    <Container>
+      <SectionHeader label={t('home.national')} id="home-glance-h">
+        {tierLabel('official', lang)} · {t('home.latestYear')} · <a href={path('/national/')} class="text-ed-navy underline underline-offset-2 hover:text-ed-red">{t('home.allNational')}</a>
+      </SectionHeader>
+      <HomeKpis />
+    </Container>
+  </section>
+
+  <Container class="mt-12 max-md:mt-8">
+    <Notice tag={t('home.before.tag')} title={t('home.before.title')}>
+      <p>{t('home.before.body')}</p>
+      <p><a href={path('/methodology/#reading')}>{t('common.howToRead')}</a></p>
+    </Notice>
+  </Container>
+
+  {/* 2. The regions: the same map, data and colours as the dashboard (HomeMap.tsx), with linked views. */}
+  <section id="map" class="mt-16 scroll-mt-6 max-md:mt-10" aria-labelledby="home-map-h">
     <Container>
       <SectionHeader label={t('home.map.h')} id="home-map-h">
         {t('home.map.meta')} · <a href={path('/dashboard/')} class="text-ed-navy underline underline-offset-2 hover:text-ed-red">{t('home.openDashboard')}</a>
@@ -53,27 +113,55 @@ const coverage = [
     </Container>
   </section>
 
-  <Container class="mt-16 max-md:mt-10">
-    <SectionHeader label={t('home.national')}>
-      {t('home.latestYear')} · <a href={path('/national/')} class="text-ed-navy underline underline-offset-2 hover:text-ed-red">{t('home.allNational')}</a>
-    </SectionHeader>
-    <div class="grid grid-cols-5 gap-8 max-xl:grid-cols-3 max-md:grid-cols-1 max-md:gap-6">
-      <StatTile indicatorId="poi_total" />
-      <StatTile indicatorId="poi_index_rate" label={t('home.tile.indexRate')} />
-      <StatTile indicatorId="murder_rate" />
-      <StatTile indicatorId="poi_index_cce" label={t('home.tile.indexCleared')} />
-      <StatTile indicatorId="feel_safe" />
-    </div>
-  </Container>
+  {/* 3. Change over time, nationally: one line chart, a choice of published measures. */}
+  <section id="trends" class="mt-16 scroll-mt-6 max-md:mt-10" aria-labelledby="home-trends-h">
+    <Container>
+      <SectionHeader label={t('home.trends.h')} id="home-trends-h">
+        {t('home.trends.meta')} · <a href={path('/national/')} class="text-ed-navy underline underline-offset-2 hover:text-ed-red">{t('home.allNational')}</a>
+      </SectionHeader>
+      <div class="border-t-4 border-ed-navy pt-6">
+        <HomeTrends client:visible lang={lang} views={trends.views} />
+      </div>
+    </Container>
+  </section>
 
-  <Container class="mt-14 max-md:mt-8">
-    <Notice tag={t('home.before.tag')} title={t('home.before.title')}>
-      <p>{t('home.before.body')}</p>
-      <p><a href={path('/methodology/#reading')}>{t('common.howToRead')}</a></p>
-    </Notice>
-  </Container>
+  {/* 4. What the totals are made of, for one year at a time. */}
+  <section id="mix" class="mt-16 scroll-mt-6 max-md:mt-10" aria-labelledby="home-mix-h">
+    <Container>
+      <SectionHeader label={t('home.mix.h')} id="home-mix-h">
+        {t('home.mix.meta')} · <a href={path('/national/#by-type')} class="text-ed-navy underline underline-offset-2 hover:text-ed-red">{t('home.mix.more')}</a>
+      </SectionHeader>
+      <div class="border-t-4 border-ed-navy pt-6">
+        <HomeSnapshot client:visible lang={lang} {...snapshot} />
+      </div>
+    </Container>
+  </section>
 
-  {lang === 'en' && <LatestStrip />}
+  {/* 5. The provisional 2025–2026 tier, kept apart from the official series. */}
+  <div id="latest" class="scroll-mt-6">
+    <LatestStrip />
+    <Container>
+      <p class="m-0 mt-4 max-w-measure font-sans-ed text-[13px] leading-relaxed text-ed-ink-2">{t('home.latest.apart')}</p>
+    </Container>
+  </div>
+
+  {/* 6. Chart forms left out, and why. */}
+  <section id="not-charted" class="mt-16 scroll-mt-6 max-md:mt-10" aria-labelledby="home-not-charted-h">
+    <Container>
+      <SectionHeader label={t('home.notCharted.h')} id="home-not-charted-h">
+        <a href={path('/methodology/#charts')} class="text-ed-navy underline underline-offset-2 hover:text-ed-red">{t('home.notCharted.more')}</a>
+      </SectionHeader>
+      <p class="m-0 mb-6 max-w-measure font-sans-ed text-[15px] leading-relaxed text-ed-ink-2">{t('home.notCharted.intro')}</p>
+      <dl class="m-0 grid grid-cols-3 gap-x-8 gap-y-6 border-t border-ed-ink pt-6 max-lg:grid-cols-2 max-md:grid-cols-1">
+        {notCharted.map(n => (
+          <div>
+            <dt class="font-serif-ed text-[17px] font-semibold leading-snug text-ed-ink">{n.title}</dt>
+            <dd class="m-0 mt-1.5 font-sans-ed text-[14px] leading-relaxed text-ed-ink-2">{n.body}</dd>
+          </div>
+        ))}
+      </dl>
+    </Container>
+  </section>
 
   <section class="mt-16 border-y border-ed-navy bg-ed-paper-2 py-[60px] max-md:mt-10 max-md:py-8">
     <Container>
@@ -97,6 +185,7 @@ const coverage = [
     </Container>
   </section>
 
+  <div id="coverage" class="scroll-mt-6"></div>
   <Container class="mt-16 max-md:mt-10">
     <SectionHeader label={t('home.reach')}>
       {t('home.reachMeta')}

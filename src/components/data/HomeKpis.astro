@@ -1,0 +1,54 @@
+---
+/**
+ * The homepage's headline figures: the latest national value of five
+ * official measures, each with its change from the year before (in neutral
+ * ink) and its whole series as a sparkline, plus one table that holds every
+ * year of all five. Different measures stay in separate tiles; nothing is
+ * added together or ranked.
+ */
+import StatTile from '../ui/StatTile.astro';
+import SourceNote from '../ui/SourceNote.astro';
+import { homeKpis } from '../../lib/charts';
+import { formatValue, noData, statusShort } from '../../lib/format';
+import { obs } from '../../lib/site';
+import { getI18n } from '../../i18n';
+
+const { lang, t } = getI18n(Astro.currentLocale);
+const kpis = homeKpis(lang);
+const labels: Record<string, string> = { poi_index_rate: t('home.tile.indexRate'), poi_index_cce: t('home.tile.indexCleared') };
+const years = [...new Set(kpis.flatMap(k => k.points.map(p => p.p)))].sort();
+const datasets = [...new Set(kpis.flatMap(k => k.datasets))];
+const cell = (id: string, y: string, unit: Parameters<typeof formatValue>[1]) => {
+  const o = obs(id, 'PH', y);
+  if (!o) return noData(lang);
+  return o.s === 'ok' || o.s === 'zero' ? formatValue(o.v, unit) : statusShort(o.s, lang) || noData(lang);
+};
+---
+<div class="grid grid-cols-5 gap-8 max-xl:grid-cols-3 max-md:grid-cols-2 max-md:gap-x-5 max-md:gap-y-7 max-sm:grid-cols-1" data-home-kpis>
+  {kpis.map(k => <StatTile indicatorId={k.id} label={labels[k.id]} spark />)}
+</div>
+<details class="mt-6 font-sans-ed text-[13px]" data-kpi-table>
+  <summary class="cursor-pointer text-ed-navy underline underline-offset-2">{t('home.kpi.table')}</summary>
+  <div class="relative mt-2 overflow-x-auto" role="region" aria-label={t('chart.tableRegion', { title: t('home.kpi.tableTitle') })} tabindex="0">
+    <table class="w-full min-w-[640px] border-collapse text-left text-[13px]">
+      <caption class="visually-hidden">{t('home.kpi.tableTitle')}</caption>
+      <thead>
+        <tr class="border-b border-ed-ink">
+          <th scope="col" class="py-2 pr-4 font-mono-ed text-[10px] font-medium uppercase tracking-[0.12em] text-ed-ink-2">{t('common.year')}</th>
+          {kpis.map(k => <th scope="col" class="py-2 pr-4 text-right font-mono-ed text-[10px] font-medium uppercase tracking-[0.12em] text-ed-ink-2">{labels[k.id] ?? k.label}<span class="block normal-case tracking-normal text-ed-ink-3">{k.measure}</span></th>)}
+        </tr>
+      </thead>
+      <tbody>
+        {years.map(y => (
+          <tr class="border-b border-ed-rule">
+            <th scope="row" class="py-1.5 pr-4 font-normal text-ed-ink-2">{y}</th>
+            {kpis.map(k => <td class="py-1.5 pr-4 text-right tabular-nums text-ed-ink">{cell(k.id, y, k.unit)}</td>)}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="m-0 mt-2 max-w-measure text-[12px] leading-relaxed text-ed-ink-3">{t('home.kpi.tableNote')}</p>
+</details>
+<p class="m-0 mt-4 max-w-measure font-sans-ed text-[13px] leading-relaxed text-ed-ink-2">{t('home.kpi.sparkNote')}</p>
+<SourceNote datasets={datasets} class="mt-3" />

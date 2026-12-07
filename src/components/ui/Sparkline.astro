@@ -1,0 +1,59 @@
+---
+/**
+ * A small line of one national series, drawn on the server (no script, no
+ * motion). The scale starts at zero (percentages run 0–100) so a small
+ * change never looks large; the line breaks where a year has no figure or a
+ * documented change in method separates two years. The series is muted and
+ * the latest year is marked; the first and last years are labelled, and the
+ * accessible name states both values. The full series is in the table that
+ * accompanies the tiles.
+ *
+ * The line stretches to the tile's width, so its dots are HTML (they stay
+ * round), placed by percentage over the drawing.
+ */
+import { sparkline, type SparkPoint } from '../../lib/home';
+import { formatValue } from '../../lib/format';
+import { getI18n } from '../../i18n';
+import type { Unit } from '../../lib/types';
+import { INK, MUTED, SURFACE } from '../../lib/viz';
+
+interface Props {
+  points: SparkPoint[];
+  unit: Unit;
+  label: string;
+  breakYears?: number[];
+  max?: number;
+  class?: string;
+}
+const { points, unit, label, breakYears = [], max, class: className = '' } = Astro.props;
+const { t } = getI18n(Astro.currentLocale);
+const W = 200;
+const H = 44;
+const s = sparkline(points, { width: W, height: H, pad: 5, breakYears, ...(max !== undefined ? { max } : {}) });
+const lastPoint = s.points.at(-1);
+const dots = s.points.filter(p => p.alone || p === lastPoint);
+const hasBreak = s.segments.length + s.points.filter(p => p.alone).length > 1 && breakYears.some(y => points.some(p => Number(p.p) === y && p.v !== null) && points.some(p => Number(p.p) < y && p.v !== null));
+const aria = s.first && s.last ? t('home.spark.aria', { label, from: s.first.p, fromValue: formatValue(s.first.v, unit), to: s.last.p, toValue: formatValue(s.last.v, unit) }) : label;
+---
+{s.points.length > 0 && (
+  <div class:list={['mt-3', className]} data-sparkline>
+    <div class="relative h-[44px]">
+      <svg viewBox={`0 0 ${W} ${H}`} width="100%" height={H} preserveAspectRatio="none" role="img" aria-label={aria} class="absolute inset-0 block h-full w-full overflow-visible">
+        <line x1="0" x2={W} y1={H - 5} y2={H - 5} stroke="#d5deeb" stroke-width="1" vector-effect="non-scaling-stroke" />
+        {s.segments.map(d => <path d={d} fill="none" stroke={MUTED} stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke" />)}
+      </svg>
+      {dots.map(p => (
+        <span
+          aria-hidden="true"
+          class:list={['absolute block -translate-x-1/2 -translate-y-1/2 rounded-full', p === lastPoint ? 'h-2.5 w-2.5' : 'h-1.5 w-1.5']}
+          style={`left:${(p.x / W) * 100}%;top:${p.y}px;background:${p === lastPoint ? INK : MUTED};${p === lastPoint ? `box-shadow:0 0 0 2px ${SURFACE}` : ''}`}
+        />
+      ))}
+    </div>
+    <div class="mt-1 flex justify-between gap-2 font-sans-ed text-[11px] tabular-nums text-ed-ink-3" aria-hidden="true">
+      <span>{s.first?.p}</span>
+      {hasBreak && <span class="font-mono-ed text-[9px] uppercase tracking-[0.1em]">{t('home.spark.break')}</span>}
+      <span>{s.last?.p}</span>
+    </div>
+  </div>
+)}

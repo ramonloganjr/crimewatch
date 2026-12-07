@@ -5,11 +5,12 @@
  * direction, it does not grade it.
  */
 import { ArrowDownRightIcon, ArrowUpRightIcon, MinusIcon } from 'lucide-react';
-import { change, dataset, indicator, issuesFor, latest, obs } from '../../lib/site';
+import { change, dataset, indicator, issuesFor, latest, obs, series, seriesBreaksFor } from '../../lib/site';
 import { qaMessage } from '../../lib/quality-rules';
 import { flagLabel, formatChange, formatObs, formatPointChange, statusLabel, unitLabel } from '../../lib/format';
 import { getI18n } from '../../i18n';
 import Flag from './Flag.astro';
+import Sparkline from './Sparkline.astro';
 
 interface Props {
   indicatorId: string;
@@ -18,8 +19,10 @@ interface Props {
   label?: string;
   class?: string;
   compact?: boolean;
+  /** Draw the whole series under the figure (zero-based, broken at gaps and changes in method). */
+  spark?: boolean;
 }
-const { indicatorId, geo = 'PH', period, label, class: className = '', compact = false } = Astro.props;
+const { indicatorId, geo = 'PH', period, label, class: className = '', compact = false, spark = false } = Astro.props;
 const ind = indicator(indicatorId);
 const { lang, t, path, pick } = getI18n(Astro.currentLocale);
 const o = period ? obs(indicatorId, geo, period) : latest(indicatorId, geo);
@@ -51,6 +54,15 @@ const changeText = isPct ? formatPointChange(ch.diff, lang) : formatChange(ch.pc
         </>
       )}
     </p>
+  )}
+  {spark && (
+    <Sparkline
+      points={series(indicatorId, geo).map(x => ({ p: x.p, v: x.s === 'ok' || x.s === 'zero' ? x.v : null }))}
+      unit={ind.unit}
+      label={label ?? pick(ind, 'short')}
+      breakYears={seriesBreaksFor(indicatorId).map(b => b.year)}
+      {...(isPct ? { max: 100 } : {})}
+    />
   )}
   {(shownFlags.length > 0 || warnings.length > 0) && (
     <div class="mt-2 flex flex-wrap gap-1.5">
