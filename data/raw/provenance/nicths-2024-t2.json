@@ -1,0 +1,13 @@
+{
+  "datasetId": "nicths-2024-t2",
+  "url": "https://psa.gov.ph/statistics/nicths",
+  "method": "MANUAL",
+  "retrievedAt": "2026-12-07T11:14:17.000Z",
+  "sha256": "e1bb2741d0176a0a85f1374a3e4b3724437b59259e63356b3edc172a97536d48",
+  "bytes": 25315,
+  "cells": null,
+  "sourceLastUpdated": "2026-06-16",
+  "file": "psa-web/nicths-2024-t2.xlsx",
+  "originalName": "Table 2 Number and Percentage of Individuals 10 Years and Over Who Used an ICT Device Who Experienced Any Cybersecurity Incidents, by Region, Type of Residence, Sex, Age Group.xlsx",
+  "note": "Downloaded by hand in a web browser, because psa.gov.ph blocks automated download, and archived byte for byte."
+}

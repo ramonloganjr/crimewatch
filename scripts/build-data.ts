@@ -30,6 +30,9 @@ import {
 import { makeGeoResolver, type RegionRegistry } from './transforms/common.ts';
 import { PSA_TRANSFORMS, TYPE_BREAKDOWNS } from './transforms/psa.ts';
 import { midYearPopulation, transformCensus } from './transforms/census.ts';
+import { checkNicths, NICTHS_SYMBOLS, nicthsNotes, transformNicths, type ParsedRow } from './transforms/nicths.ts';
+import { checkComplaintTotals, checkPnpAcgFigures, transformTranscription, type Transcription } from './transforms/doj-ooc.ts';
+import { readXlsx } from './lib/xlsx.ts';
 import {
   crossCheckPdea,
   crossCheckPnp,
@@ -69,6 +72,14 @@ interface DatasetEntry {
   indicator?: string;
   country?: string;
   url?: string;
+  /** Files archived by hand (kinds manual-xlsx and manual-pdf), relative to data/raw. */
+  file?: string;
+  /** Hand transcription of a PDF, relative to data/transcribed. */
+  transcription?: string;
+  units?: string;
+  sourceLine?: string;
+  release?: { title: string; reference: string; date: string };
+  released?: string;
 }
 
 const regionsReg = registry<RegionRegistry>('regions');
@@ -88,6 +99,8 @@ const breakdowns: Breakdown[] = [...TYPE_BREAKDOWNS];
 const issues: QaIssue[] = [];
 const skipped: { dataset: string; label: string; reason: string }[] = [];
 const datasetMeta: DatasetMeta[] = [];
+const nicthsRows: Record<string, ParsedRow[]> = {};
+const transcriptions: Record<string, Transcription> = {};
 
 function provenance(id: string) {
   const p = resolve(RAW_DIR, 'provenance', `${id}.json`);
@@ -170,7 +183,49 @@ for (const d of datasetList) {
       periods: produced.map(o => o.p).sort(),
       observations: produced.length,
     });
-  } else {
+  } else if (d.kind === 'manual-xlsx') {
+    // PSA NICTHS tables, downloaded by hand (psa.gov.ph blocks automated download).
+    const sheets = readXlsx(readFileSync(resolve(RAW_DIR, d.file!)));
+    const r = transformNicths(d.id, sheets, geo);
+    nicthsRows[d.id] = r.rows;
+    observations.push(...r.observations);
+    breakdowns.push(...r.breakdowns);
+    skipped.push(...r.skipped.map(s => ({ dataset: d.id, ...s })));
+    const notes = nicthsNotes(d.id, sheets);
+    datasetMeta.push({
+      ...base,
+      apiUrl: '',
+      notes: notes.notes,
+      sourceLine: notes.sourceLine,
+      units: d.units!,
+      sourceLastUpdated: d.release?.date ?? null,
+      sourceNextUpdate: null,
+      symbols: NICTHS_SYMBOLS,
+      periods: [...new Set(r.observations.map(o => o.p))].sort(),
+      observations: r.observations.length,
+    });
+  } else if (d.kind === 'manual-pdf') {
+    // DOJ reports: figures transcribed by hand from the archived PDF.
+    const t = readJson<Transcription>(resolve(ROOT, 'data', 'transcribed', d.transcription!));
+    if (t.dataset !== d.id) throw new Error(`${d.transcription} is for ${t.dataset}, not ${d.id}`);
+    transcriptions[d.id] = t;
+    const r = transformTranscription(t);
+    observations.push(...r.observations);
+    breakdowns.push(...r.breakdowns);
+    issues.push(...r.issues);
+    datasetMeta.push({
+      ...base,
+      apiUrl: '',
+      notes: '',
+      sourceLine: d.sourceLine!,
+      units: d.units!,
+      sourceLastUpdated: d.released ?? null,
+      sourceNextUpdate: null,
+      symbols: {},
+      periods: [...new Set(r.observations.map(o => o.p))].sort(),
+      observations: r.observations.length,
+    });
+  } else if (d.kind === 'file') {
     datasetMeta.push({
       ...base,
       apiUrl: d.url!,
@@ -184,9 +239,12 @@ for (const d of datasetList) {
       periods: [],
       observations: 0,
     });
+  } else {
+    throw new Error(`Unknown dataset kind "${d.kind}" for ${d.id}`);
   }
 }
 if (!census) throw new Error('Census population dataset missing');
+issues.push(...checkNicths(nicthsRows));
 
 // ------------------------------------------------------------- 2. structure
 issues.push(...checkSchema(observations, indicators));
@@ -258,6 +316,7 @@ issues.push(
     'psy-17-6': '',
   })
 );
+issues.push(...checkComplaintTotals(published), ...checkPnpAcgFigures(published));
 const complete = completeness(published, indicatorList, mappedRegions);
 
 // ------------------------------------------------- curated tier (2025–2026)
@@ -515,6 +574,9 @@ writeText(
   ].join('\n') + '\n'
 );
 
+// Hand transcriptions, with the page each figure was read from.
+for (const [id, t] of Object.entries(transcriptions)) writeJson(resolve(OUT, 'transcribed', `${id}.json`), t);
+
 // Compact bundle for the interactive dashboard (no breakdowns).
 const dashboardObs = published.filter(o => !o.b && o.i !== 'population');
 writeJson(
@@ -583,6 +645,8 @@ const manifest = {
     seriesBreaks: '/data/v1/series-breaks.json',
     geometry: '/geo/regions.topo.json',
     curated: ['/data/v1/curated.json', '/data/v1/curated/pnp-statements.csv', '/data/v1/curated/pdea-statements.csv', '/data/v1/curated/sws-victimization.csv', '/data/v1/curated/dahas.csv'],
+    /** Figures transcribed by hand from PDF reports, with the page each was read from. */
+    transcribed: Object.keys(transcriptions).map(id => `/data/v1/transcribed/${id}.json`),
   },
   datasets: datasetMeta,
 };

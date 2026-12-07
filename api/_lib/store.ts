@@ -70,6 +70,8 @@ export interface SeriesBreak {
 }
 export interface Dataset {
   id: string;
+  /** How the file was retrieved: pxweb, worldbank, file, manual-xlsx or manual-pdf. */
+  kind?: string;
   title: string;
   table: string;
   publisher: string;

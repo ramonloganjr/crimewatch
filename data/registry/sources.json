@@ -18,8 +18,8 @@
       "acronym": "PSA",
       "type": "national-government",
       "url": "https://psa.gov.ph/",
-      "offers": "Census population counts (2010, 2015, 2020, 2024), the Philippine Statistical Yearbook, the Philippine SDG indicators, and the Philippine Standard Geographic Code (PSGC).",
-      "access": "OpenSTAT PxWeb API at https://openstat.psa.gov.ph/ (JSON, CSV, PX).",
+      "offers": "Census population counts (2010, 2015, 2020, 2024), the Philippine Statistical Yearbook, the Philippine SDG indicators, the Philippine Standard Geographic Code (PSGC), and the 2024 National ICT Household Survey (NICTHS) tables on cybersecurity and data privacy.",
+      "access": "OpenSTAT PxWeb API at https://openstat.psa.gov.ph/ (JSON, CSV, PX). NICTHS tables are Excel files on psa.gov.ph, downloaded by hand because the site blocks automated download.",
       "status": "ingested"
     },
     {
@@ -81,9 +81,9 @@
       "acronym": "DOJ",
       "type": "national-government",
       "url": "https://doj.gov.ph/",
-      "offers": "Prosecution statistics (complaints received, cases resolved, cases filed in court) through the National Prosecution Service.",
-      "access": "Annual reports (PDF). Needs extraction and validation before ingestion.",
-      "status": "planned"
+      "offers": "Prosecution statistics (complaints received, cases resolved, cases filed in court) through the National Prosecution Service. Its Office of Cybercrime published national counts of cybercrime complaints received by the PNP, NBI and DOJ for 2014 to 2016, by agency and offense, and PNP Anti-Cybercrime Group incident totals for 2013 and 2014.",
+      "access": "Annual reports (PDF). The Office of Cybercrime reports for 2014-2015 and 2016-2017 are transcribed by hand, with each figure checked against the report's printed totals. Prosecution statistics need extraction and validation before ingestion.",
+      "status": "ingested"
     },
     {
       "id": "judiciary",
@@ -209,6 +209,93 @@
       "offers": "Administrative boundary polygons from country to barangay, coded with PSGC.",
       "access": "Used through the simplified, PSGC-keyed TopoJSON build at https://github.com/faeldon/philippines-json-maps (MIT). Boundaries are CC BY-IGO; credit NAMRIA and PSA through OCHA COD-AB.",
       "status": "ingested"
+    },
+    {
+      "id": "pnp-acg",
+      "name": "PNP Anti-Cybercrime Group",
+      "acronym": "PNP-ACG",
+      "type": "national-government",
+      "url": "https://acg.pnp.gov.ph/",
+      "offers": "Counts of cybercrime incidents, complaints and arrests handled by the group, by type of offense, announced in press briefings.",
+      "access": "No statistical table or report from the group itself was found. Figures appear in news reports of briefings. Cases with child victims recorded by the group are counted in the national total of PSA OpenSTAT Table 17.12, and the DOJ Office of Cybercrime reports give the group's complaint and incident totals for 2013 to 2016.",
+      "status": "evaluated",
+      "reason": "No series with fixed periods and definitions is published. Cut-off dates change between statements (for example 1 January to 7 December 2023, or 1 January to 4 December 2025), statements do not say whether incidents, complaints or cases are counted, and reported figures for the same offense and year differ (online libel in 2023: 1,342 up to 7 December in one report, 1,403 for the year in another)."
+    },
+    {
+      "id": "cicc",
+      "name": "Cybercrime Investigation and Coordinating Center",
+      "acronym": "CICC",
+      "type": "national-government",
+      "url": "https://cicc.gov.ph/",
+      "offers": "Counts of cybercrime complaints received through its complaint center and the 1326 hotline, by type of complaint.",
+      "access": "Announced in press briefings and statements. No report or data table was found.",
+      "status": "evaluated",
+      "reason": "Complaints, not crimes, and their number grows as new reporting channels open. Statements conflict: 18,633 complaints were reported for 2025 at a briefing in January 2026, and about 6,000 for 2025 at a briefing on 24 December 2025."
+    },
+    {
+      "id": "dict",
+      "name": "Department of Information and Communications Technology",
+      "acronym": "DICT",
+      "type": "national-government",
+      "url": "https://dict.gov.ph/",
+      "offers": "Conducts the National ICT Household Survey with the PSA. Its Cybersecurity Bureau (CERT-PH) states counts of cybersecurity incidents it handled, mostly attacks on government systems.",
+      "access": "Survey results are published by the PSA. Incident counts appear only in press statements.",
+      "status": "evaluated",
+      "reason": "Incident counts measure attacks on computer systems, mostly government ones, not crimes against people, and what is counted changes between statements (incidents handled, cases processed, attempts deterred)."
+    },
+    {
+      "id": "nbi",
+      "name": "National Bureau of Investigation",
+      "acronym": "NBI",
+      "type": "national-government",
+      "url": "https://nbi.gov.ph/",
+      "offers": "Cybercrime complaints and cases investigated by its Cybercrime Division.",
+      "access": "No statistics are published by the NBI. The DOJ Office of Cybercrime reports give the Cybercrime Division's complaint totals for 2014 to 2016.",
+      "status": "evaluated",
+      "reason": "No series published by the NBI itself; its 2014 to 2016 complaint totals are published through the DOJ Office of Cybercrime."
+    },
+    {
+      "id": "npc",
+      "name": "National Privacy Commission",
+      "acronym": "NPC",
+      "type": "national-government",
+      "url": "https://privacy.gov.ph/",
+      "offers": "Personal data breach notifications from organizations, and privacy complaints. A data breach is not necessarily a crime: many involve lost documents or staff error.",
+      "access": "Annual reports (PDF), 2016 to 2024. Needs extraction, and a check of how the notification rules changed, before ingestion.",
+      "status": "planned"
+    },
+    {
+      "id": "bsp",
+      "name": "Bangko Sentral ng Pilipinas",
+      "acronym": "BSP",
+      "type": "national-government",
+      "url": "https://www.bsp.gov.ph/",
+      "offers": "Financial consumer complaints received through its Consumer Assistance Mechanism, some about unauthorized transactions, phishing and other fraud.",
+      "access": "Totals appear in BSP annual reports and statements.",
+      "status": "evaluated",
+      "reason": "Complaints by bank and e-money customers on every kind of issue, not cybercrime statistics, and the reported share about fraud differs between statements."
+    },
+    {
+      "id": "dswd",
+      "name": "Department of Social Welfare and Development",
+      "acronym": "DSWD",
+      "type": "national-government",
+      "url": "https://www.dswd.gov.ph/",
+      "offers": "Child abuse cases served by social workers, including victims of cyberbullying and of pornography, and survivors of trafficking and of online sexual abuse and exploitation of children (OSAEC) assisted by its programs.",
+      "access": "PSA OpenSTAT table \"Number of Child Abuse Cases Served\" (national, 2006 to 2016, last updated in 2018). OSAEC figures appear only in field-office press releases, by region and without a national total.",
+      "status": "evaluated",
+      "reason": "The OpenSTAT series ends in 2016 and counts people served, not crimes. No national OSAEC series is published."
+    },
+    {
+      "id": "ncmec",
+      "name": "National Center for Missing & Exploited Children (CyberTipline)",
+      "acronym": "NCMEC",
+      "type": "civil-society",
+      "url": "https://www.missingkids.org/cybertiplinedata",
+      "offers": "Reports of suspected online child sexual exploitation made by online platforms and the public, counted by the country the reported upload is traced to.",
+      "access": "Annual \"CyberTipline Reports by Country\" PDFs, 2019 to 2025.",
+      "status": "evaluated",
+      "reason": "Not an official Philippine statistic. NCMEC states that the counts are not indicative of the level of child sexual abuse in a country, and changes in how platforms report (bundled reports, and new reporting duties from 2024) break the series between 2023 and 2024. The reports NCMEC forwarded to the DOJ Office of Cybercrime in 2014 to 2016 are published here as the DOJ reports them."
     }
   ]
 }

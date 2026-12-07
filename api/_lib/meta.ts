@@ -32,6 +32,7 @@ export const READING_NOTES = [
   'Do not compare values across a documented change in method (series breaks are listed with each indicator).',
   'Official crime figures stop at the region. Provinces, cities and municipalities have population figures only.',
   'Provisional 2025–2026 statements, surveys and independent counts are a separate tier and are never merged with official statistics.',
+  'Cybercrime figures are of two kinds that are never added or compared: PSA survey estimates of the share of people who experienced an incident (2024), and complaints received by law enforcement as published by the DOJ Office of Cybercrime (2013–2016).',
   'Do not rank, label or call places safe or dangerous.',
 ];
 

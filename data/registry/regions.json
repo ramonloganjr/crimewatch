@@ -27,7 +27,7 @@
       "short": "Region I",
       "islandGroup": "Luzon",
       "mapped": true,
-      "aliases": ["I - Ilocos Region", "Region I", "Region I (Ilocos Region)", "Ilocos Region"]
+      "aliases": ["I - Ilocos Region", "Region I", "Region I (Ilocos Region)", "Ilocos Region", "Region I - Ilocos Region"]
     },
     {
       "psgc": "0200000000",
@@ -36,7 +36,7 @@
       "short": "Region II",
       "islandGroup": "Luzon",
       "mapped": true,
-      "aliases": ["II - Cagayan Valley", "Region II", "Region II (Cagayan Valley)", "Cagayan Valley"]
+      "aliases": ["II - Cagayan Valley", "Region II", "Region II (Cagayan Valley)", "Cagayan Valley", "Region II - Cagayan Valley"]
     },
     {
       "psgc": "0300000000",
@@ -45,7 +45,7 @@
       "short": "Region III",
       "islandGroup": "Luzon",
       "mapped": true,
-      "aliases": ["III - Central Luzon", "Region III", "Region III (Central Luzon)", "Central Luzon"]
+      "aliases": ["III - Central Luzon", "Region III", "Region III (Central Luzon)", "Central Luzon", "Region III - Central Luzon"]
     },
     {
       "psgc": "0400000000",
@@ -54,7 +54,7 @@
       "short": "Region IV-A",
       "islandGroup": "Luzon",
       "mapped": true,
-      "aliases": ["IV-A CALABARZON", "Region IV-A", "Region IV-A (CALABARZON)", "CALABARZON"]
+      "aliases": ["IV-A CALABARZON", "Region IV-A", "Region IV-A (CALABARZON)", "CALABARZON", "Region IV-A - CALABARZON"]
     },
     {
       "psgc": "1700000000",
@@ -72,7 +72,7 @@
       "short": "Region V",
       "islandGroup": "Luzon",
       "mapped": true,
-      "aliases": ["V - Bicol Region", "Region V", "Region V (Bicol Region)", "Bicol Region"]
+      "aliases": ["V - Bicol Region", "Region V", "Region V (Bicol Region)", "Bicol Region", "Region V - Bicol Region"]
     },
     {
       "psgc": "0600000000",
@@ -81,7 +81,7 @@
       "short": "Region VI",
       "islandGroup": "Visayas",
       "mapped": true,
-      "aliases": ["VI - Western Visayas", "Region VI", "Region VI (Western Visayas)", "Western Visayas"]
+      "aliases": ["VI - Western Visayas", "Region VI", "Region VI (Western Visayas)", "Western Visayas", "Region VI - Western Visayas"]
     },
     {
       "psgc": "1800000000",
@@ -100,7 +100,7 @@
       "short": "Region VII",
       "islandGroup": "Visayas",
       "mapped": true,
-      "aliases": ["VII - Central Visayas", "Region VII", "Region VII (Central Visayas)", "Central Visayas"]
+      "aliases": ["VII - Central Visayas", "Region VII", "Region VII (Central Visayas)", "Central Visayas", "Region VII - Central Visayas"]
     },
     {
       "psgc": "0800000000",
@@ -109,7 +109,7 @@
       "short": "Region VIII",
       "islandGroup": "Visayas",
       "mapped": true,
-      "aliases": ["VIII - Eastern Visayas", "Region VIII", "Region VIII (Eastern Visayas)", "Eastern Visayas"]
+      "aliases": ["VIII - Eastern Visayas", "Region VIII", "Region VIII (Eastern Visayas)", "Eastern Visayas", "Region VIII - Eastern Visayas"]
     },
     {
       "psgc": "0900000000",
@@ -118,7 +118,7 @@
       "short": "Region IX",
       "islandGroup": "Mindanao",
       "mapped": true,
-      "aliases": ["IX - Zamboanga Peninsula", "Region IX", "Region IX (Zamboanga Peninsula)", "Zamboanga Peninsula"]
+      "aliases": ["IX - Zamboanga Peninsula", "Region IX", "Region IX (Zamboanga Peninsula)", "Zamboanga Peninsula", "Region IX - Zamboanga Peninsula"]
     },
     {
       "psgc": "1000000000",
@@ -127,7 +127,7 @@
       "short": "Region X",
       "islandGroup": "Mindanao",
       "mapped": true,
-      "aliases": ["X - Northern Mindanao", "Region X", "Region X (Northern Mindanao)", "Northern Mindanao"]
+      "aliases": ["X - Northern Mindanao", "Region X", "Region X (Northern Mindanao)", "Northern Mindanao", "Region X - Northern Mindanao"]
     },
     {
       "psgc": "1100000000",
@@ -136,7 +136,7 @@
       "short": "Region XI",
       "islandGroup": "Mindanao",
       "mapped": true,
-      "aliases": ["XI - Davao Region", "Region XI", "Region XI (Davao Region)", "Davao Region"]
+      "aliases": ["XI - Davao Region", "Region XI", "Region XI (Davao Region)", "Davao Region", "Region XI - Davao Region"]
     },
     {
       "psgc": "1200000000",
@@ -145,7 +145,7 @@
       "short": "Region XII",
       "islandGroup": "Mindanao",
       "mapped": true,
-      "aliases": ["XII - SOCCSKSARGEN", "Region XII", "Region XII (SOCCSKSARGEN)", "SOCCSKSARGEN"]
+      "aliases": ["XII - SOCCSKSARGEN", "Region XII", "Region XII (SOCCSKSARGEN)", "SOCCSKSARGEN", "Region XII - SOCCSKSARGEN"]
     },
     {
       "psgc": "1600000000",
@@ -154,7 +154,7 @@
       "short": "Region XIII",
       "islandGroup": "Mindanao",
       "mapped": true,
-      "aliases": ["XIII - Caraga", "Region XIII", "Region XIII (Caraga)", "Caraga"]
+      "aliases": ["XIII - Caraga", "Region XIII", "Region XIII (Caraga)", "Caraga", "Region XIII - Caraga"]
     },
     {
       "psgc": "1900000000",

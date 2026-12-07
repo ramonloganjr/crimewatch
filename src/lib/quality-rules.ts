@@ -32,6 +32,14 @@ export const QA_RULES = [
   'revised-count',
   'provisional-vs-official',
   'pdea-vs-official',
+  'survey-share-mismatch',
+  'survey-regional-sum',
+  'survey-base-disagreement',
+  'survey-subset-exceeds',
+  'transcription-total',
+  'statement-vs-table',
+  'offense-total-mismatch',
+  'cross-report-difference',
 ] as const;
 
 /** A rule's name in `lang`; the rule id itself if it has none. */

@@ -11,7 +11,7 @@
  * MINOR; corrected values, revised source figures and documentation are PATCH.
  */
 
-export const DATASET_VERSION = '1.1.0';
+export const DATASET_VERSION = '1.2.0';
 
 /** Repository and package name, and the title. The platform's name never takes a "PH" suffix (src/lib/brand.ts). */
 export const DATASET_NAME = 'crimewatch';
@@ -19,6 +19,16 @@ export const DATASET_TITLE = 'CrimeWatch: Philippine Public Safety Statistics';
 
 /** Releases, newest first. Shown in CHANGELOG.md and the dataset card. */
 export const CHANGELOG: { version: string; date: string; changes: string[] }[] = [
+  {
+    version: '1.2.0',
+    date: '2026-12-07',
+    changes: [
+      'Cybercrime: 11 new indicators. PSA 2024 National ICT Household Survey estimates (people who experienced a cybersecurity incident, reported it, or are aware of cybersecurity), national and by region, with national figures by type of incident and by population group.',
+      'Cybercrime: complaints received by the PNP Anti-Cybercrime Group, NBI Cybercrime Division and DOJ Office of Cybercrime for 2014 to 2016, by agency and offense, and PNP-ACG incidents for 2013 and 2014, transcribed from the DOJ Office of Cybercrime reports.',
+      'breakdowns: new dimension column (residence, sex, age or education) for survey estimates by population group.',
+      'datasets: new kinds manual-xlsx and manual-pdf for files downloaded by hand, which have no api_url.',
+    ],
+  },
   {
     version: '1.1.0',
     date: '2026-12-07',
@@ -76,6 +86,7 @@ export const VALUE_STATUSES = ['ok', 'zero'] as const;
 export const FLAGS = ['preliminary', 'series-break', 'large-change', 'derived', 'population-estimated', 'reclassified', 'regional-structure-pre-2024'] as const;
 export const UNITS = ['count', 'percent', 'per100k', 'per100k-month', 'persons'] as const;
 export const GEO_LEVELS = ['national', 'region'] as const;
+export const BREAKDOWN_DIMENSIONS = ['residence', 'sex', 'age', 'education'] as const;
 export const SEVERITIES = ['warning', 'info'] as const;
 export const PLACE_TYPES = ['province', 'huc', 'city', 'municipality', 'special-geographic-area'] as const;
 export const SOURCE_STATUSES = ['ingested', 'planned', 'reference', 'evaluated'] as const;
@@ -174,6 +185,7 @@ export const TABLES: TableDef[] = [
       fil('label_fil', 'name'),
       opt('category_id', 'string', 'Crime category in the classification (see `crime_categories`), when the breakdown maps to one.'),
       opt('parent_id', 'string', 'Breakdown this one is part of, within the same indicator.'),
+      opt('dimension', 'string', 'For survey estimates by population group: the dimension the group belongs to (residence, sex, age or education).', { enum: BREAKDOWN_DIMENSIONS }),
       req('sort_order', 'integer', 'Order used in the source and on the site.'),
     ],
   },
@@ -237,7 +249,7 @@ export const TABLES: TableDef[] = [
       s('dataset_id', 'Identifier used in `observations`.'),
       s('title', 'Title as published.'),
       opt('source_table', 'string', 'Table name, e.g. "Philippine Statistical Yearbook Table 17.1".'),
-      s('kind', 'How it is retrieved, e.g. pxweb (PSA OpenSTAT API), census, world-bank.'),
+      s('kind', 'How it is retrieved, e.g. pxweb (PSA OpenSTAT API), worldbank, file, manual-xlsx (spreadsheet downloaded by hand) or manual-pdf (figures transcribed by hand from a PDF).'),
       s('publisher_id', 'Organisation that publishes it (see `sources`).'),
       opt('originator_id', 'string', 'Organisation that compiled the figures, which may be the publisher itself (see `sources`).'),
       opt('origin_system', 'string', 'System the figures come from, e.g. the PNP Crime Information Reporting and Analysis System.'),

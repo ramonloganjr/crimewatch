@@ -38,6 +38,7 @@ test('every page, in both languages, shows only the disclaimer until it is ackno
     '/',
     '/dashboard/',
     '/national/',
+    '/cybercrime/',
     '/latest/',
     '/regions/ncr/',
     '/places/bangued-abra/',

@@ -143,8 +143,10 @@ const schema: [string, string][] = [
               {d.observations > 0 && <a href={`/data/v1/datasets/${d.id}.csv`} download>{t('data.ds.csvRows', { rows: count(d.observations) })}</a>}
               {d.observations > 0 && <a href={`/data/v1/datasets/${d.id}.json`} download>JSON</a>}
               <a href={d.webUrl} target="_blank" rel="noopener noreferrer">{t('common.originalTable')}<span class="visually-hidden"> {newTab}</span></a>
-              <a href={d.apiUrl} target="_blank" rel="noopener noreferrer">{t('data.ds.api')}<span class="visually-hidden"> {newTab}</span></a>
+              {d.kind === 'manual-pdf' && <a href={`/data/v1/transcribed/${d.id}.json`} download>{t('data.ds.transcription')}</a>}
+              {d.apiUrl && <a href={d.apiUrl} target="_blank" rel="noopener noreferrer">{t('data.ds.api')}<span class="visually-hidden"> {newTab}</span></a>}
             </div>
+            {d.kind.startsWith('manual-') && <p class="mt-2 font-sans-ed text-[13px] leading-relaxed text-ed-ink-3">{t('data.ds.manual')}</p>}
           </article>
         );
       })}
