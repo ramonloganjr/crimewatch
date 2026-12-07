@@ -52,7 +52,7 @@ Terms the translation keeps consistent. PNP and legal category names stay in Eng
 
 ## Status
 
-- Interface strings: 1198 — 0 reviewed, 1198 translated awaiting review, 0 drafts (not shown), 0 not yet translated.
+- Interface strings: 1199 — 0 reviewed, 1199 translated awaiting review, 0 drafts (not shown), 0 not yet translated.
 - Long-form pages shown in English: 0.
 
 ## 1. Not shown in Filipino
@@ -359,7 +359,7 @@ None: every interface string has a published translation.
 - [ ] `sources.missing` — “Know of an official dataset we have missed? &lt;a href="{url}">Tell us&lt;/a>, with a link to where it is published.” → **May alam ka bang opisyal na dataset na hindi namin naisama? &lt;a href="{url}">Sabihin sa amin&lt;/a>, kasama ang link kung saan ito inilathala.**
 - [ ] `about.bettergov.body` — “BetterGov.PH is a volunteer-driven civic technology movement that makes Philippine government data easier to find, understand and use. See who is behind it, what else it builds, and how you can take part.” → **Ang BetterGov.PH ay isang kilusan ng civic technology na pinatatakbo ng mga boluntaryo, na ginagawang mas madaling hanapin, unawain at gamitin ang datos ng pamahalaan ng Pilipinas. Alamin kung sino ang nasa likod nito, ano pa ang binubuo nito, at paano ka makikibahagi.**
 
-### Interface text (909)
+### Interface text (910)
 
 - [ ] `locale.intl` — “en-PH” → **fil-PH**
 - [ ] `statusShort.not_available` — “No data” → **Walang datos**
@@ -1063,6 +1063,7 @@ None: every interface string has a published translation.
 - [ ] `viz.heatmap.keys` — “Use the arrow keys to move between cells and Enter to show that year.” → **Gamitin ang mga arrow key para lumipat sa mga selda at Enter para ipakita ang taong iyon.**
 - [ ] `viz.heatmap.pick` — “Select to show {year} in every view” → **Piliin para ipakita ang {year} sa lahat ng tsart**
 - [ ] `viz.heatmap.showValues` — “Show values in cells” → **Ipakita ang mga halaga sa mga selda**
+- [ ] `viz.heatmap.years` — “Columns run from the first to the latest year with regional figures. National figures for other years, with any change in method marked, are in the {lines} view.” → **Mula sa unang taon hanggang sa pinakahuling taon na may numero ayon sa rehiyon ang mga hanay. Nasa tsart na {lines} ang mga pambansang numero para sa ibang taon, at minamarkahan doon ang anumang pagbabago sa paraan ng pagbilang.**
 - [ ] `viz.ridge.title` — “{indicator}: each region's trend” → **{indicator}: takbo ng bawat rehiyon**
 - [ ] `viz.ridge.subtitle` — “One ridge per region on a shared scale, so heights can be compared. A break in a ridge is a year with no published figure.” → **Isang ridge bawat rehiyon sa iisang sukat, kaya maihahambing ang taas. Ang putol sa ridge ay taong walang inilathalang numero.**
 - [ ] `viz.ridge.keys` — “Use the up and down arrow keys to move between regions, left and right between years.” → **Gamitin ang pataas at pababang arrow key para lumipat sa mga rehiyon, at ang kaliwa at kanan para sa mga taon.**
@@ -1128,7 +1129,7 @@ None: every interface string has a published translation.
 - [ ] `viz.standing.band` — “Middle half of regions and median” → **Gitnang kalahati ng mga rehiyon at median**
 - [ ] `viz.standing.note` — “Rates and percentages only, so regions of different size can be compared. Being above or below the median describes recorded figures, not how safe a place is.” → **Mga antas at porsiyento lamang, kaya maihahambing ang mga rehiyong magkakaiba ang laki. Inilalarawan ng pagiging mas mataas o mas mababa sa median ang mga naitalang numero, hindi kung gaano kaligtas ang isang lugar.**
 - [ ] `viz.mix.colType` — “Type” → **Uri**
-- [ ] `viz.ridge.tooShort` — “Ridgelines need at least three years of regional figures to show a trend; this indicator has {count}. The heatmap and lines show every year that is published.” → **Kailangan ng ridgeline ng hindi bababa sa tatlong taon ng numero ng rehiyon para makita ang takbo; {count} lamang ang mayroon ang indicator na ito. Ipinapakita ng heatmap at mga linya ang bawat taong may inilathalang numero.**
+- [ ] `viz.ridge.tooShort` — “Ridgelines need at least three years of regional figures to show a trend; this indicator has {count}. The heatmap shows those years, and the lines every year that is published.” → **Kailangan ng ridgeline ng hindi bababa sa tatlong taon ng numero ng rehiyon para makita ang takbo; {count} lamang ang mayroon ang indicator na ito. Ipinapakita ng heatmap ang mga taong iyon, at ng mga linya ang bawat taong may inilathalang numero.**
 - [ ] `viz.ridge.tryLongest` — “Show the murder rate, the longest regional series” → **Ipakita ang antas ng murder, ang pinakamahabang serye ng rehiyon**
 - [ ] `method.charts.h` — “How the charts work” → **Paano gumagana ang mga tsart**
 - [ ] `method.charts.intro` — “Every chart draws only published figures, says what it counts (recorded incidents, a rate per 100,000 people, a percentage or a survey estimate), and lists its source, period, coverage, dates and method under “About this chart”. Every chart can also be read as a table, and every interactive chart works with a keyboard.” → **Mga inilathalang numero lamang ang iginuguhit ng bawat tsart, sinasabi nito kung ano ang binibilang (naitalang insidente, antas bawat 100,000 katao, porsiyento o tantiya mula sa survey), at inililista nito ang pinagmulan, panahon, saklaw, petsa at paraan sa ilalim ng “Tungkol sa tsart na ito”. Mababasa rin bilang talahanayan ang bawat tsart, at gumagana sa keyboard ang bawat interactive na tsart.**

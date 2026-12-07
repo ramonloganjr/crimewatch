@@ -5246,6 +5246,12 @@
       "fil": "Ipakita ang mga halaga sa mga selda",
       "status": "translated"
     },
+    "viz.heatmap.years": {
+      "en": "Columns run from the first to the latest year with regional figures. National figures for other years, with any change in method marked, are in the {lines} view.",
+      "fil": "Mula sa unang taon hanggang sa pinakahuling taon na may numero ayon sa rehiyon ang mga hanay. Nasa tsart na {lines} ang mga pambansang numero para sa ibang taon, at minamarkahan doon ang anumang pagbabago sa paraan ng pagbilang.",
+      "status": "translated",
+      "note": "Methodology note under the dashboard heatmap; {lines} is the name of the Lines view (viz.time.lines)."
+    },
     "viz.ridge.title": {
       "en": "{indicator}: each region's trend",
       "fil": "{indicator}: takbo ng bawat rehiyon",
@@ -5572,8 +5578,8 @@
       "status": "translated"
     },
     "viz.ridge.tooShort": {
-      "en": "Ridgelines need at least three years of regional figures to show a trend; this indicator has {count}. The heatmap and lines show every year that is published.",
-      "fil": "Kailangan ng ridgeline ng hindi bababa sa tatlong taon ng numero ng rehiyon para makita ang takbo; {count} lamang ang mayroon ang indicator na ito. Ipinapakita ng heatmap at mga linya ang bawat taong may inilathalang numero.",
+      "en": "Ridgelines need at least three years of regional figures to show a trend; this indicator has {count}. The heatmap shows those years, and the lines every year that is published.",
+      "fil": "Kailangan ng ridgeline ng hindi bababa sa tatlong taon ng numero ng rehiyon para makita ang takbo; {count} lamang ang mayroon ang indicator na ito. Ipinapakita ng heatmap ang mga taong iyon, at ng mga linya ang bawat taong may inilathalang numero.",
       "status": "translated"
     },
     "viz.ridge.tryLongest": {

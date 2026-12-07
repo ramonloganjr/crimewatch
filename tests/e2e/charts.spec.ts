@@ -76,10 +76,71 @@ test.describe('dashboard views', () => {
   });
 
   test('missing regional figures are shown as missing, never as low values', async ({ page }) => {
+    // The safety survey was not run in 2021: its column stays, hatched.
+    await page.goto('/dashboard/?i=feel_safe&y=2024&v=heatmap');
+    await reveal(page, 'time-h');
+    const grid = page.getByRole('grid', { name: /by region and year/ });
+    await expect(grid.getByRole('columnheader')).toHaveText(['Region', '2019', '2020', '2021', '2022', '2023', '2024']);
+    const cell = page.getByRole('gridcell', { name: /National Capital Region: not available for 2021/i });
+    await expect(cell).toHaveClass(/no-data-swatch/);
+  });
+
+  test('the heatmap shows the years with regional figures, so neither its national row nor its legend reaches across a change in method', async ({ page }) => {
+    // The index crime rate changed method in 2019; regional figures start in 2023.
     await page.goto('/dashboard/?i=poi_index_rate&y=2024&v=heatmap');
     await reveal(page, 'time-h');
-    const cell = page.getByRole('gridcell', { name: /National Capital Region: not published by region for 2020/i });
-    await expect(cell).toHaveClass(/no-data-swatch/);
+    const figure = page.locator('figure[data-chart=chart-heatmap]');
+    const grid = figure.getByRole('grid', { name: /by region and year/ });
+    await expect(grid.getByRole('columnheader')).toHaveText(['Region', '2023', '2024']);
+    // 103.4 is the 2017 national rate, which used to stretch the top colour class.
+    const legend = figure.getByRole('list', { name: 'Legend' });
+    await expect(legend).toBeVisible();
+    await expect(legend).not.toContainText('103.4');
+    await expect(figure).toContainText('Columns run from the first to the latest year with regional figures.');
+
+    // All incidents: the change in what is counted is in 2020, the first column.
+    await page.selectOption('#dash-indicator', 'all_incidents_rate');
+    await expect(grid.getByRole('columnheader')).toHaveText(['Region', '2020', '2021', '2022', '2023', '2024']);
+    await expect(grid.getByRole('gridcell', { name: /^Philippines: [\d.,]+ in 2020$/ })).toHaveCount(1);
+  });
+
+  test('on a phone the region names stay in view while the years scroll, and the keyboard keeps cells clear of them', async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 800 });
+    await page.goto('/dashboard/?i=murder_rate&y=2024&v=heatmap');
+    await reveal(page, 'time-h');
+    const grid = page.getByRole('grid', { name: /by region and year/ });
+    const scroller = grid.locator('xpath=..');
+    // Wider than the screen, and scrolled to the latest years.
+    await expect.poll(() => scroller.evaluate(el => el.scrollWidth > el.clientWidth && el.scrollLeft > 0)).toBe(true);
+    const box = (await scroller.boundingBox())!;
+    const ncr = (await grid.getByRole('rowheader').filter({ hasText: 'NCR' }).boundingBox())!;
+    expect(ncr.x).toBeGreaterThanOrEqual(box.x - 1);
+    expect(ncr.x).toBeLessThan(box.x + 8);
+
+    // Walk back to the first year: every focused cell is fully clear of the names.
+    const national = grid.getByRole('rowheader').filter({ hasText: 'Philippines' });
+    await grid.locator('[role=gridcell][tabindex="0"]').focus();
+    for (let i = 0; i < 8; i++) {
+      await page.keyboard.press('ArrowLeft');
+      const cell = (await grid.locator('[role=gridcell]:focus').boundingBox())!;
+      const label = (await national.boundingBox())!;
+      expect(cell.x).toBeGreaterThanOrEqual(label.x + label.width);
+    }
+    await expect(grid.locator('[role=gridcell]:focus')).toContainText(/Philippines: [\d.]+ in 2016/);
+  });
+
+  test('the heatmap keeps one cell to tab to when another indicator has fewer years', async ({ page }) => {
+    await page.goto('/dashboard/?i=murder_rate&y=2024&v=heatmap');
+    await reveal(page, 'time-h');
+    const grid = page.getByRole('grid', { name: /by region and year/ });
+    await expect(grid.locator('[role=gridcell][tabindex="0"]')).toHaveCount(1);
+    await page.selectOption('#dash-indicator', 'poi_index_rate');
+    await expect(grid.getByRole('columnheader')).toHaveCount(3);
+    const stop = grid.locator('[role=gridcell][tabindex="0"]');
+    await expect(stop).toHaveCount(1);
+    await stop.focus();
+    await page.keyboard.press('ArrowLeft');
+    await expect(grid.locator('[role=gridcell]:focus')).toContainText(/Philippines: [\d.]+ in 2023/);
   });
 
   test('the ridgeline and the bubble chart respond to the keyboard', async ({ page }) => {

@@ -3,7 +3,8 @@
  * view: screen readers read it row by row, and the arrow keys move between
  * cells (one tab stop). Colour classes are shared with the map, so a colour
  * means the same value in both. Missing values are hatched and say why;
- * they are never coloured as "low".
+ * they are never coloured as "low". On a narrow screen the years scroll
+ * sideways under the region names, which stay in place.
  */
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { SEQUENTIAL, inkOn } from '../../lib/viz';
@@ -28,9 +29,12 @@ interface Props extends RegionPeriodData {
 export default function Heatmap({ rows, cols, get, national, describe, format, breaks, activeCol, hoverRow, onHoverRow, onPick, showValues, caption, lang: langProp }: Props) {
   const { lang, t } = getI18n(langProp);
   const wrap = useRef<HTMLDivElement>(null);
-  const [cursor, setCursor] = useState<{ r: number; c: number }>({ r: 0, c: Math.max(0, cols.length - 1) });
+  const [rawCursor, setCursor] = useState<{ r: number; c: number }>({ r: 0, c: Math.max(0, cols.length - 1) });
   const [tip, setTip] = useState<{ row: string; col: string; x: number; y: number } | null>(null);
   const allRows = [{ id: 'PH', label: t('geo.philippines'), short: t('geo.philippines') }, ...rows];
+  // Kept inside the grid when another indicator brings fewer years or
+  // regions, so there is always one cell to tab to.
+  const cursor = { r: Math.min(rawCursor.r, allRows.length - 1), c: Math.min(rawCursor.c, Math.max(0, cols.length - 1)) };
   const cellOf = (row: string, col: string): Cell | undefined => (row === 'PH' ? national(col) : get(row, col));
 
   const fillOf = (c?: Cell) => (hasValue(c) ? SEQUENTIAL[Math.min(SEQUENTIAL.length - 1, classOf(c.v, breaks))]! : null);
@@ -42,11 +46,22 @@ export default function Heatmap({ rows, cols, get, national, describe, format, b
     setTip({ row, col, x: r.left - box.left + r.width / 2 + (wrap.current?.scrollLeft ?? 0), y: r.bottom - box.top + 6 });
   };
 
+  // A cell scrolled in from the left can sit under the sticky region names,
+  // which scrolling "into view" does not know about: move it clear of them.
+  const clearOfLabels = (cell: HTMLElement) => {
+    const box = wrap.current;
+    const label = cell.parentElement?.querySelector('th');
+    if (!box || !label) return;
+    const hidden = label.getBoundingClientRect().right + 2 - cell.getBoundingClientRect().left;
+    if (hidden > 0) box.scrollLeft -= hidden;
+  };
+
   const focusCell = (r: number, c: number) => {
     const el = wrap.current?.querySelector<HTMLElement>(`[data-cell="${r}-${c}"]`);
     if (el) {
       el.focus();
       el.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
+      clearOfLabels(el);
     }
   };
 
@@ -82,6 +97,9 @@ export default function Heatmap({ rows, cols, get, national, describe, format, b
   const tipNat = tip && tip.row !== 'PH' ? national(tip.col) : undefined;
   const width = wrap.current?.clientWidth ?? 640;
   const th = 'px-1 pb-1.5 text-center font-mono-ed text-[10px] font-medium tracking-[0.06em] text-ed-ink-2';
+  // The region names stay put while the years scroll under them; the shadow
+  // fills the 2px cell spacing so no sliver of a cell shows beside a name.
+  const sticky = 'sticky left-0 z-[1] bg-ed-paper shadow-[2px_0_0_var(--color-ed-paper)]';
 
   return (
     <div ref={wrap} className="relative overflow-x-auto" onPointerLeave={() => setTip(null)}>
@@ -97,7 +115,7 @@ export default function Heatmap({ rows, cols, get, national, describe, format, b
         </caption>
         <thead>
           <tr>
-            <th scope="col" className={`${th} text-left`}>
+            <th scope="col" className={`${th} ${sticky} text-left`}>
               <span className="visually-hidden">{t('common.region')}</span>
             </th>
             {cols.map(c => (
@@ -116,7 +134,7 @@ export default function Heatmap({ rows, cols, get, national, describe, format, b
               <tr key={row.id} onPointerEnter={() => !isNat && onHoverRow(row.id)} onPointerLeave={() => onHoverRow(null)}>
                 <th
                   scope="row"
-                  className={`whitespace-nowrap py-0 pr-2 text-left font-sans-ed text-[12px] font-normal ${isNat ? 'pb-1 font-semibold text-ed-ink' : 'text-ed-ink-2'} ${isHover ? 'font-semibold text-ed-ink' : ''}`}
+                  className={`${sticky} whitespace-nowrap py-0 pr-2 text-left font-sans-ed text-[12px] font-normal ${isNat ? 'pb-1 font-semibold text-ed-ink' : 'text-ed-ink-2'} ${isHover ? 'font-semibold text-ed-ink' : ''}`}
                 >
                   <span className="inline-flex items-center gap-1.5">
                     {color && <span className="inline-block h-2 w-2 rounded-full" style={{ background: color }} aria-hidden="true" />}
@@ -139,6 +157,7 @@ export default function Heatmap({ rows, cols, get, national, describe, format, b
                       onPointerEnter={e => show(row.id, col, e.currentTarget)}
                       onFocus={e => {
                         setCursor({ r: ri, c: ci });
+                        clearOfLabels(e.currentTarget);
                         show(row.id, col, e.currentTarget);
                       }}
                       onBlur={() => setTip(null)}
