@@ -211,6 +211,33 @@ export function reclassifyUndisaggregated(
   return issues;
 }
 
+const NIR = '1800000000';
+const NEGROS_PARENTS = ['0600000000', '0700000000'];
+
+/**
+ * Republic Act No. 12000 (2024) moved the Negros provinces from Regions VI
+ * and VII into the Negros Island Region. A table that gives Regions VI and
+ * VII in years with no figure for NIR, and NIR in other years, changed
+ * structure: its VI and VII figures from before 2024 include the Negros
+ * provinces and are flagged, so they are not read as the same areas as the
+ * later ones. Tables restated to the new regions for every year (NIR given
+ * each year) and tables that never give NIR are left as they are.
+ * Returns the number of figures flagged.
+ */
+export function markNegrosStructure(observations: Observation[]): number {
+  const nirYears = new Map<string, Set<string>>();
+  const group = (o: Observation) => `${o.d}|${o.i}|${o.b ?? ''}`;
+  for (const o of observations) if (o.g === NIR && hasValue(o)) nirYears.set(group(o), (nirYears.get(group(o)) ?? new Set()).add(o.p));
+  let n = 0;
+  for (const o of observations) {
+    const years = nirYears.get(group(o));
+    if (!years || !NEGROS_PARENTS.includes(o.g) || !hasValue(o) || years.has(o.p) || Number(o.p) >= 2024) continue;
+    if (!o.f?.includes('regional-structure-pre-2024')) n++;
+    addFlag(o, 'regional-structure-pre-2024');
+  }
+  return n;
+}
+
 export function applySeriesBreaks(observations: Observation[], breaks: SeriesBreak[]): void {
   for (const o of observations) {
     for (const br of breaks) {

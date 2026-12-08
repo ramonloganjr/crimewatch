@@ -25,7 +25,9 @@ export const CHANGELOG: { version: string; date: string; changes: string[] }[] =
     changes: [
       'Corrections from a data audit (docs/QA-AUDIT-2026-12.md). observations: PSA NICTHS 2024 shares are published to the one decimal PSA prints (for example 1.9, not 1.95), so they no longer read 0.1 higher than PSA once rounded for display. Table 17.3 clearance efficiencies are published to the two decimals PSA shows, not the 12 stored in the source file.',
       'New flag revised: Table 17.4 marks Total Crime Incidents, Total Crimes Solved and the year 2020 as revised ("[r] - Revised"); the figures it covers now carry the flag.',
-      'series_breaks: budget-basis-2024 (Table 17.34 gives actual obligations for 2020–2023 and General Appropriations Act amounts for 2024–2025) and chr-scope-2024 (Table 17.10 notes that 2024 excludes requests for legal aid and other protection services).',
+      'series_breaks: budget-basis-2024 (Table 17.34 gives actual obligations for 2020–2023 and General Appropriations Act amounts for 2024–2025).',
+      'Flag regional-structure-pre-2024 now also marks Regions VI and VII in SDG 16.1.4 (feeling safe at night) for 2019–2022: the table gives the Negros Island Region separately from 2024, so the earlier figures for both regions include the Negros provinces.',
+      'Every release is now checked for totals that differ from their published parts (rule parts-do-not-add-up) and for agreement between all outputs.',
       'provisional_pnp_statements: four January 2026 crime-type figures from GMA News (26 February 2026). January 2026 rape is flagged conflicting-reports (331 and 400 reported), and the July–September 2025 figure a later report compares with is flagged subperiods-do-not-add-up (10,296 against 10,268 for its months).',
     ],
   },

@@ -26,6 +26,7 @@ import {
   checkSchema,
   completeness,
   flagLargeChanges,
+  markNegrosStructure,
   reclassifyUndisaggregated,
   reconcile,
   type SeriesBreak,
@@ -320,6 +321,7 @@ const published = [...kept, ...derived];
 
 // ----------------------------------------------------------- 3. QA and flags
 applySeriesBreaks(published, breaks);
+markNegrosStructure(published);
 issues.push(...flagLargeChanges(published, indicators));
 issues.push(...checkLogic(published));
 issues.push(...checkComponentSums(published, breakdowns));

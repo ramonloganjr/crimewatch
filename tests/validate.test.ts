@@ -7,6 +7,7 @@ import {
   checkPublishedRates,
   checkSchema,
   flagLargeChanges,
+  markNegrosStructure,
   reclassifyUndisaggregated,
   reconcile,
 } from '../scripts/lib/validate.ts';
@@ -206,5 +207,29 @@ describe('totals and their parts', () => {
     const murder = published.findIndex(x => x.i === 'poi_by_type' && x.b === 'murder' && x.g === 'PH' && x.p === '2024');
     const changed = published.map((x, n) => (n === murder ? { ...x, v: x.v! + 1 } : x));
     expect(checkComponentSums(changed, breakdowns).map(i => `${i.indicator} ${i.period}`)).toEqual(['poi_index 2024']);
+  });
+});
+
+describe('the Negros Island Region (Republic Act No. 12000, 2024)', () => {
+  const VI = '0600000000';
+  const VII = '0700000000';
+  const NIR = '1800000000';
+  const flagged = (rows: Observation[]) => rows.filter(r => r.f?.includes('regional-structure-pre-2024')).map(r => `${r.g} ${r.p}`);
+
+  it('flags earlier Region VI and VII figures in a table that starts giving NIR', () => {
+    // PSA SDG 16.1.4 (feeling safe at night): NIR from 2024 only.
+    const rows = [VI, VII].flatMap(g => ['2022', '2024'].map(p => o({ i: 'feel_safe', d: 'sdg-16-1-4', g, p })));
+    rows.push(o({ i: 'feel_safe', d: 'sdg-16-1-4', g: NIR, p: '2024' }), o({ i: 'feel_safe', d: 'sdg-16-1-4', g: VI, p: '2023', v: null, s: 'not_available' }));
+    expect(markNegrosStructure(rows)).toBe(2);
+    expect(flagged(rows)).toEqual([`${VI} 2022`, `${VII} 2022`]);
+    expect(markNegrosStructure(rows)).toBe(0); // flagged once
+  });
+
+  it('leaves tables restated to the new regions, and tables without NIR, as they are', () => {
+    // The 2024 census restates 2010-2020 to the 18 regions, NIR included.
+    const census = ['2020', '2024'].flatMap(p => [VI, VII, NIR].map(g => o({ i: 'population', d: 'census-population', g, p })));
+    const police = [VI, VII].map(g => o({ i: 'poi_total', d: 'psy-17-3', g, p: '2022' }));
+    expect(markNegrosStructure([...census, ...police])).toBe(0);
+    expect(flagged([...census, ...police])).toEqual([]);
   });
 });
