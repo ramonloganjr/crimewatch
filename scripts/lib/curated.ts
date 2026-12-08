@@ -153,6 +153,13 @@ const samePeriod = (a: Period, b: Period) => a.start === b.start && a.end === b.
 /** Every report a record's figures were read in. */
 const reportsOf = (r: Pick<PnpRecord, 'source' | 'alsoReportedBy'>) => [r.source, ...(r.alsoReportedBy ?? [])];
 const periodOk = (p: Period) => !!p.start && !!p.end && ISO.test(p.start) && ISO.test(p.end) && p.start <= p.end;
+/** One figure a report printed: a record's reported value, or the earlier value it was compared with. */
+interface Figure {
+  record: PnpRecord;
+  type: string | null;
+  period: Period;
+  value: number;
+}
 
 /** Statements read and not recorded: each needs a link, a date and a reason. */
 export function checkReviewed(dataset: string, reviewed: ReviewedStatement[] = []): QaIssue[] {
@@ -185,6 +192,17 @@ export function validatePnp(file: PnpFile): QaIssue[] {
     if (!Number.isInteger(r.value) || r.value < 0) out.push(issue('curated-value', 'error', ds, `${r.id}: value must be a non-negative whole number.`));
     if (!r.period.start || !r.period.end || !ISO.test(r.period.start) || !ISO.test(r.period.end) || r.period.start > r.period.end)
       out.push(issue('curated-period', 'error', ds, `${r.id}: period needs valid start and end dates.`));
+    // The earlier figure is held to the same rules as the reported one.
+    const cmp = r.comparison;
+    if (cmp.value !== null && (!Number.isInteger(cmp.value) || cmp.value < 0))
+      out.push(issue('curated-value', 'error', ds, `${r.id}: comparison value must be a non-negative whole number or null.`));
+    if ((cmp.period.start !== null || cmp.period.end !== null) && !periodOk(cmp.period))
+      out.push(issue('curated-period', 'error', ds, `${r.id}: the comparison period needs valid start and end dates, or neither when the report gives none.`));
+    if (cmp.statedDifference !== undefined) {
+      if (!Number.isInteger(cmp.statedDifference)) out.push(issue('curated-value', 'error', ds, `${r.id}: the stated difference must be a whole number.`));
+      else if (cmp.value !== null && r.value - cmp.value !== cmp.statedDifference)
+        out.push(issue('curated-field', 'error', ds, `${r.id}: the stated difference (${cmp.statedDifference}) does not match the counts (${r.value} − ${cmp.value}).`));
+    }
 
     const base = r.comparison.value;
     r.computedChangePct = base ? pct(r.value, base) : null;
@@ -203,29 +221,39 @@ export function validatePnp(file: PnpFile): QaIssue[] {
     }
   }
 
+  // Every figure a report prints: the reported one, and the earlier one it is
+  // compared with (a later report's "same period last year" is a figure too).
+  const figures: Figure[] = file.records.flatMap(r => [
+    { record: r, type: r.type, period: r.period, value: r.value },
+    ...(r.comparison.value !== null ? [{ record: r, type: r.type, period: r.comparison.period, value: r.comparison.value }] : []),
+  ]);
+  const flag = (r: PnpRecord, f: string) => {
+    if (!r.flags!.includes(f)) r.flags!.push(f);
+  };
+
   // Conflicting figures for the same crime type and period.
-  for (let i = 0; i < file.records.length; i++) {
-    for (let j = i + 1; j < file.records.length; j++) {
-      const a = file.records[i]!;
-      const b = file.records[j]!;
-      if (a.type === b.type && samePeriod(a.period, b.period) && a.value !== b.value) {
-        a.flags!.push('conflicting-reports');
-        b.flags!.push('conflicting-reports');
+  for (let i = 0; i < figures.length; i++) {
+    for (let j = i + 1; j < figures.length; j++) {
+      const a = figures[i]!;
+      const b = figures[j]!;
+      if (a.record !== b.record && a.type === b.type && samePeriod(a.period, b.period) && a.value !== b.value) {
+        flag(a.record, 'conflicting-reports');
+        flag(b.record, 'conflicting-reports');
         out.push(
           issue(
             'conflicting-reports',
             'warning',
             ds,
-            `${a.period.label}: two different totals were reported — ${a.value.toLocaleString('en-PH')} (${file.sources[a.source]?.outlet}, ${file.sources[a.source]?.published}) and ${b.value.toLocaleString('en-PH')} (${file.sources[b.source]?.outlet}, ${file.sources[b.source]?.published}). Neither is shown as correct.`,
+            `${a.period.label}: two different totals were reported — ${a.value.toLocaleString('en-PH')} (${file.sources[a.record.source]?.outlet}, ${file.sources[a.record.source]?.published}) and ${b.value.toLocaleString('en-PH')} (${file.sources[b.record.source]?.outlet}, ${file.sources[b.record.source]?.published}). Neither is shown as correct.`,
             a.period.label,
             {
               ...periodParams(a.period),
               a: a.value.toLocaleString('en-PH'),
-              outletA: file.sources[a.source]?.outlet ?? '',
-              dateA: file.sources[a.source]?.published ?? '',
+              outletA: file.sources[a.record.source]?.outlet ?? '',
+              dateA: file.sources[a.record.source]?.published ?? '',
               b: b.value.toLocaleString('en-PH'),
-              outletB: file.sources[b.source]?.outlet ?? '',
-              dateB: file.sources[b.source]?.published ?? '',
+              outletB: file.sources[b.record.source]?.outlet ?? '',
+              dateB: file.sources[b.record.source]?.published ?? '',
             }
           )
         );
@@ -233,13 +261,16 @@ export function validatePnp(file: PnpFile): QaIssue[] {
     }
   }
 
-  // Sub-periods that exactly tile a longer period must add up to it.
+  // Sub-periods that exactly tile a longer period must add up to it. Earlier
+  // figures count too: a report's "July–September last year" must equal the
+  // months other reports gave for those three months last year.
   const totals = file.records.filter(r => r.type === null);
-  for (const whole of totals) {
-    const parts = totals.filter(
+  const totalFigures = figures.filter(f => f.type === null && periodOk(f.period));
+  for (const whole of totalFigures) {
+    const parts = totalFigures.filter(
       p => p !== whole && p.period.start! >= whole.period.start! && p.period.end! <= whole.period.end! && !samePeriod(p.period, whole.period)
     );
-    const byPeriod = new Map<string, PnpRecord[]>();
+    const byPeriod = new Map<string, Figure[]>();
     for (const p of parts) byPeriod.set(`${p.period.start}|${p.period.end}`, [...(byPeriod.get(`${p.period.start}|${p.period.end}`) ?? []), p]);
     const periods = [...byPeriod.keys()].map(k => k.split('|') as [string, string]).sort((x, y) => x[0].localeCompare(y[0]));
     if (periods.length < 2 || periods[0]![0] !== whole.period.start || periods.at(-1)![1] !== whole.period.end) continue;
@@ -254,7 +285,7 @@ export function validatePnp(file: PnpFile): QaIssue[] {
     let sums = [0];
     for (const key of periods.map(p => p.join('|'))) sums = sums.flatMap(s => byPeriod.get(key)!.map(r => s + r.value));
     if (!sums.includes(whole.value)) {
-      whole.flags!.push('subperiods-do-not-add-up');
+      flag(whole.record, 'subperiods-do-not-add-up');
       out.push(
         issue(
           'subperiods-do-not-add-up',

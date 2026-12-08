@@ -58,6 +58,42 @@
       "source": "gma-2026-02-26"
     },
     {
+      "id": "2026-01-murder-mom",
+      "type": "murder",
+      "period": { "start": "2026-01-01", "end": "2026-01-31", "label": "January 2026" },
+      "value": 284,
+      "comparison": { "period": { "start": "2025-12-01", "end": "2025-12-31", "label": "December 2025" }, "value": 319 },
+      "statedChangePct": null,
+      "source": "gma-2026-02-26"
+    },
+    {
+      "id": "2026-01-physical-injury-mom",
+      "type": "physical-injury",
+      "period": { "start": "2026-01-01", "end": "2026-01-31", "label": "January 2026" },
+      "value": 299,
+      "comparison": { "period": { "start": "2025-12-01", "end": "2025-12-31", "label": "December 2025" }, "value": 427 },
+      "statedChangePct": null,
+      "source": "gma-2026-02-26"
+    },
+    {
+      "id": "2026-01-rape-mom",
+      "type": "rape",
+      "period": { "start": "2026-01-01", "end": "2026-01-31", "label": "January 2026" },
+      "value": 400,
+      "comparison": { "period": { "start": "2025-12-01", "end": "2025-12-31", "label": "December 2025" }, "value": 516 },
+      "statedChangePct": null,
+      "source": "gma-2026-02-26"
+    },
+    {
+      "id": "2026-01-carnapping-mc-mom",
+      "type": "carnapping-mc",
+      "period": { "start": "2026-01-01", "end": "2026-01-31", "label": "January 2026" },
+      "value": 149,
+      "comparison": { "period": { "start": "2025-12-01", "end": "2025-12-31", "label": "December 2025" }, "value": 162 },
+      "statedChangePct": null,
+      "source": "gma-2026-02-26"
+    },
+    {
       "id": "2026-01-02-yoy",
       "type": null,
       "period": { "start": "2026-01-01", "end": "2026-02-28", "label": "January–February 2026" },
