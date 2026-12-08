@@ -1,7 +1,9 @@
 /**
  * A small reader for Excel workbooks (.xlsx), enough to read the cell values
  * of a statistical table: shared and inline strings, numbers and the text
- * results of formulas. No styles, dates or charts. An .xlsx file is a zip
+ * results of formulas, and each cell's number format (so a figure can be
+ * published to the decimals the table prints). No other styles, no dates or
+ * charts. An .xlsx file is a zip
  * archive of XML parts, so this reads the zip directory, inflates the parts
  * it needs with node:zlib and pulls the cells out of the sheet XML.
  *
@@ -16,6 +18,36 @@ export interface Sheet {
   name: string;
   /** Rows by 1-based row number; cells by 0-based column index. */
   rows: Map<number, Map<number, CellValue>>;
+  /** Number format code of each cell with a value, keyed like `rows` ("General" when unstyled). */
+  formats?: Map<number, Map<number, string>>;
+}
+
+/** Excel's built-in number formats this reader names (ECMA-376 Part 1, 18.8.30). */
+const BUILT_IN_FORMATS: Record<number, string> = { 0: 'General', 1: '0', 2: '0.00', 3: '#,##0', 4: '#,##0.00', 9: '0%', 10: '0.00%', 49: '@' };
+
+/**
+ * Decimal places a number format prints, read from its first (positive)
+ * section: '_-* #,##0.0_-;\-* #,##0.0_-;…' gives 1. Null for General or
+ * text, which print no fixed number of decimals.
+ */
+export function formatDecimals(code: string): number | null {
+  const first = /^(?:"[^"]*"|\\.|[^;])*/.exec(code)?.[0] ?? '';
+  // Quoted text, escaped characters (\x), padding (_x) and fill (*x) print no digits.
+  const section = first.replace(/"[^"]*"|\\.|_.|\*./g, '');
+  if (!/[0#?]/.test(section)) return null;
+  const decimals = /\.([0#?]+)/.exec(section);
+  return decimals ? decimals[1]!.length : 0;
+}
+
+/** Number format codes by style index (a cell's s attribute), from xl/styles.xml. */
+function readFormats(styles: string | null): string[] {
+  if (!styles) return [];
+  const custom = new Map([...styles.matchAll(/<numFmt\b[^>]*>/g)].map(m => [Number(attr(m[0], 'numFmtId')), decodeXml(attr(m[0], 'formatCode') ?? '')]));
+  const xfs = /<cellXfs\b[^>]*>([\s\S]*?)<\/cellXfs>/.exec(styles)?.[1] ?? '';
+  return [...xfs.matchAll(/<xf\b[^>]*>/g)].map(m => {
+    const id = Number(attr(m[0], 'numFmtId') ?? 0);
+    return custom.get(id) ?? BUILT_IN_FORMATS[id] ?? `built-in:${id}`;
+  });
 }
 
 /** Read every entry of a zip archive into memory, by file name. */
@@ -88,6 +120,7 @@ export function readXlsx(bytes: Uint8Array): Sheet[] {
     return new TextDecoder('utf-8').decode(b);
   };
   const shared = parts.has('xl/sharedStrings.xml') ? [...text('xl/sharedStrings.xml').matchAll(/<si>([\s\S]*?)<\/si>/g)].map(m => textOf(m[1]!)) : [];
+  const formats = readFormats(parts.has('xl/styles.xml') ? text('xl/styles.xml') : null);
   const rels = new Map(
     [...text('xl/_rels/workbook.xml.rels').matchAll(/<Relationship\b[^>]*>/g)].map(m => [attr(m[0], 'Id')!, attr(m[0], 'Target')!])
   );
@@ -98,6 +131,7 @@ export function readXlsx(bytes: Uint8Array): Sheet[] {
     if (!target) throw new Error(`Sheet "${name}" has no part.`);
     const path = target.startsWith('/') ? target.slice(1) : `xl/${target}`;
     const rows = new Map<number, Map<number, CellValue>>();
+    const cellFormats = new Map<number, Map<number, string>>();
     for (const c of text(path).matchAll(/<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)) {
       const tag = c[1]!;
       const body = c[2] ?? '';
@@ -118,8 +152,10 @@ export function readXlsx(bytes: Uint8Array): Sheet[] {
       const row = Number(/\d+$/.exec(ref)![0]);
       if (!rows.has(row)) rows.set(row, new Map());
       rows.get(row)!.set(columnIndex(ref), value);
+      if (!cellFormats.has(row)) cellFormats.set(row, new Map());
+      cellFormats.get(row)!.set(columnIndex(ref), formats[Number(attr(tag, 's') ?? 0)] ?? BUILT_IN_FORMATS[0]!);
     }
-    sheets.push({ name, rows });
+    sheets.push({ name, rows, formats: cellFormats });
   }
   return sheets;
 }
