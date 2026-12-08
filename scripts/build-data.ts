@@ -13,6 +13,7 @@
 import { existsSync, readFileSync, rmSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { decodePx, parsePx, symbolMeanings } from './lib/px.ts';
+import { checkRawFile, rawFilePath } from './lib/raw-files.ts';
 import { RAW_DIR, readJson, registry, ROOT, writeJson, writeText } from './lib/io.ts';
 import {
   applyCategoryStarts,
@@ -105,7 +106,7 @@ const transcriptions: Record<string, Transcription> = {};
 function provenance(id: string) {
   const p = resolve(RAW_DIR, 'provenance', `${id}.json`);
   if (!existsSync(p)) throw new Error(`No archived snapshot for ${id}. Run \`npm run data:ingest\` first.`);
-  return readJson<{ url: string; retrievedAt: string; sha256: string; sourceLastUpdated: string | null }>(p);
+  return readJson<{ url: string; retrievedAt: string; sha256: string; bytes?: number; sourceLastUpdated: string | null }>(p);
 }
 
 /** PX "20260324 08:00" -> "2026-03-24" */
@@ -119,6 +120,8 @@ let census: ReturnType<typeof transformCensus> | null = null;
 
 for (const d of datasetList) {
   const prov = provenance(d.id);
+  // The archived file must be byte for byte what the source served.
+  issues.push(...checkRawFile(d.id, readFileSync(resolve(RAW_DIR, rawFilePath(d))), prov));
   const base = {
     id: d.id,
     kind: d.kind,

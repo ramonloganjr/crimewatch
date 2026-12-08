@@ -1,0 +1,6 @@
+# Files archived from the sources are kept byte for byte as they were served.
+# Their SHA-256 and size are recorded in data/raw/provenance and checked on
+# every build, so git must never convert their line endings (PSA serves PX
+# files with CRLF). The provenance sidecars are our own JSON: normal text.
+data/raw/** -text
+data/raw/provenance/** text
