@@ -19,6 +19,7 @@
   "change.points": "{value} pts",
   "date.notStated": "not stated",
   "flag.preliminary": "Preliminary",
+  "flag.revised": "Revised by the source",
   "flag.series-break": "Method changed this year",
   "flag.large-change": "Large change — check the source",
   "flag.derived": "Computed by CrimeWatch",

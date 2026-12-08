@@ -11,7 +11,7 @@
  * MINOR; corrected values, revised source figures and documentation are PATCH.
  */
 
-export const DATASET_VERSION = '1.2.0';
+export const DATASET_VERSION = '1.3.0';
 
 /** Repository and package name, and the title. The platform's name never takes a "PH" suffix (src/lib/brand.ts). */
 export const DATASET_NAME = 'crimewatch';
@@ -19,6 +19,16 @@ export const DATASET_TITLE = 'CrimeWatch: Philippine Public Safety Statistics';
 
 /** Releases, newest first. Shown in CHANGELOG.md and the dataset card. */
 export const CHANGELOG: { version: string; date: string; changes: string[] }[] = [
+  {
+    version: '1.3.0',
+    date: '2026-12-08',
+    changes: [
+      'Corrections from a data audit (docs/QA-AUDIT-2026-12.md). observations: PSA NICTHS 2024 shares are published to the one decimal PSA prints (for example 1.9, not 1.95), so they no longer read 0.1 higher than PSA once rounded for display. Table 17.3 clearance efficiencies are published to the two decimals PSA shows, not the 12 stored in the source file.',
+      'New flag revised: Table 17.4 marks Total Crime Incidents, Total Crimes Solved and the year 2020 as revised ("[r] - Revised"); the figures it covers now carry the flag.',
+      'series_breaks: budget-basis-2024 (Table 17.34 gives actual obligations for 2020–2023 and General Appropriations Act amounts for 2024–2025) and chr-scope-2024 (Table 17.10 notes that 2024 excludes requests for legal aid and other protection services).',
+      'provisional_pnp_statements: four January 2026 crime-type figures from GMA News (26 February 2026). January 2026 rape is flagged conflicting-reports (331 and 400 reported), and the July–September 2025 figure a later report compares with is flagged subperiods-do-not-add-up (10,296 against 10,268 for its months).',
+    ],
+  },
   {
     version: '1.2.0',
     date: '2026-12-07',
@@ -83,7 +93,7 @@ export interface TableDef {
 
 export const STATUSES = ['ok', 'zero', 'not_applicable', 'not_available', 'not_yet_available', 'not_disaggregated'] as const;
 export const VALUE_STATUSES = ['ok', 'zero'] as const;
-export const FLAGS = ['preliminary', 'series-break', 'large-change', 'derived', 'population-estimated', 'reclassified', 'regional-structure-pre-2024'] as const;
+export const FLAGS = ['preliminary', 'revised', 'series-break', 'large-change', 'derived', 'population-estimated', 'reclassified', 'regional-structure-pre-2024'] as const;
 export const UNITS = ['count', 'percent', 'per100k', 'per100k-month', 'persons'] as const;
 export const GEO_LEVELS = ['national', 'region'] as const;
 export const BREAKDOWN_DIMENSIONS = ['residence', 'sex', 'age', 'education'] as const;

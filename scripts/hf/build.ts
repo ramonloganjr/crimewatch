@@ -494,6 +494,7 @@ export function buildTables(src: Inputs): Tables {
 
 const FLAG_DEFINITION: Record<(typeof FLAGS)[number], string> = {
   preliminary: 'The source marks the figure as preliminary (for example "2024 p"); it may be revised in a later release.',
+  revised: 'The source marks the figure as revised ("[r] - Revised"). PSA attaches the mark to a row, a column or a year of its table, so it covers every figure in it.',
   'series-break': 'A documented change in what the series counts takes effect this year. Do not compare with earlier years (see series_breaks).',
   'large-change':
     'The change from the previous year is unusually large (counts: at least 100 and more than 35%; percentages: more than 15 points; rates: more than 35%) and no documented series break explains it. Kept as published; check the source before drawing conclusions.',

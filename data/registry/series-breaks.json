@@ -75,6 +75,15 @@
       "source": "PSA OpenSTAT Table 17.12",
       "reference": "https://lawphil.net/statutes/repacts/ra2022/ra_11648_2022.html",
       "startsInYear": true
+    },
+    {
+      "id": "budget-basis-2024",
+      "indicators": [
+        "cjs_budget"
+      ],
+      "year": 2024,
+      "note": "Table 17.34 gives actual obligations for 2020 to 2023 and the amounts in the General Appropriations Act (GAA) for 2024 and 2025. An appropriation is not money spent, so 2024 is not compared with 2023.",
+      "source": "PSA OpenSTAT Table 17.34, note 1/ and the notes on each year (\"Actual\", \"GAA\")"
     }
   ]
 }

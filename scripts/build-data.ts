@@ -12,13 +12,14 @@
  */
 import { existsSync, readFileSync, rmSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { decodePx, parsePx, symbolMeanings } from './lib/px.ts';
+import { decodePx, isRevisedNote, parsePx, symbolMeanings } from './lib/px.ts';
 import { checkRawFile, rawFilePath } from './lib/raw-files.ts';
 import { RAW_DIR, readJson, registry, ROOT, writeJson, writeText } from './lib/io.ts';
 import {
   applyCategoryStarts,
   applySeriesBreaks,
   checkLogic,
+  checkPrecision,
   checkPublishedRates,
   checkRegionalSums,
   checkSchema,
@@ -81,6 +82,8 @@ interface DatasetEntry {
   sourceLine?: string;
   release?: { title: string; reference: string; date: string };
   released?: string;
+  /** The date a point-in-time table describes (e.g. jail population as of 30 June 2025). */
+  referenceDate?: string;
 }
 
 const regionsReg = registry<RegionRegistry>('regions');
@@ -162,9 +165,16 @@ for (const d of datasetList) {
       sourceLastUpdated: pxDate(px.lastUpdated),
       sourceNextUpdate: pxDate(px.nextUpdate),
       symbols: symbolMeanings(px.notes),
+      ...(px.valueNotes.length ? { valueNotes: px.valueNotes } : {}),
+      ...(d.referenceDate ? { referenceDate: d.referenceDate } : {}),
       periods: [...new Set(produced.map(o => o.p))].sort(),
       observations: produced.length,
     });
+    // A table that marks figures as revised must have them flagged.
+    if (px.valueNotes.some(n => isRevisedNote(n.note)) && !produced.some(o => o.f?.includes('revised')))
+      issues.push({ rule: 'revised-not-carried', severity: 'error', dataset: d.id, message: 'The table marks figures as revised ("[r]"), but no observation from it carries the revised flag. Map the note in its transform.' });
+    // No figure more precise than the table publishes (computed figures aside).
+    if (px.decimals !== null) issues.push(...checkPrecision(produced, px.decimals, d.id));
   } else if (d.kind === 'worldbank') {
     const [meta, rows] = readJson<[{ lastupdated: string }, { date: string; value: number | null }[]]>(
       resolve(RAW_DIR, 'world-bank', `${d.id}.json`)

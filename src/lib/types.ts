@@ -25,6 +25,7 @@ export type Status =
 
 export type Flag =
   | 'preliminary'
+  | 'revised'
   | 'series-break'
   | 'large-change'
   | 'derived'
@@ -160,6 +161,10 @@ export interface DatasetMeta {
   retrievedAt: string;
   sha256: string;
   symbols: Record<string, string>;
+  /** Notes the source table attaches to values of a variable (PX VALUENOTE), e.g. "[r] - Revised" on a year; each covers every figure with that value. */
+  valueNotes?: { variable: string; value: string; note: string }[];
+  /** The date a point-in-time table describes. */
+  referenceDate?: string;
   periods: string[];
   observations: number;
 }

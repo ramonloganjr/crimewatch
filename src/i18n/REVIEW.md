@@ -52,7 +52,7 @@ Terms the translation keeps consistent. PNP and legal category names stay in Eng
 
 ## Status
 
-- Interface strings: 1370 — 0 reviewed, 1370 translated awaiting review, 0 drafts (not shown), 0 not yet translated.
+- Interface strings: 1371 — 0 reviewed, 1371 translated awaiting review, 0 drafts (not shown), 0 not yet translated.
 - Long-form pages shown in English: 0.
 
 ## 1. Not shown in Filipino
@@ -61,7 +61,7 @@ None: every interface string has a published translation.
 
 ## 2. Published translations awaiting native-speaker review
 
-### Statistical terms and explanations — review first (231)
+### Statistical terms and explanations — review first (232)
 
 - [ ] `status.ok` — “Published” → **Inilathala**
 - [ ] `status.zero` — “Zero (reported as nil)” → **Sero (iniulat na wala)**
@@ -76,6 +76,7 @@ None: every interface string has a published translation.
 - [ ] `unit.per100k-month` — “per 100,000 people per month” → **bawat 100,000 katao kada buwan**
 - [ ] `change.points` — “{value} pts” → **{value} puntos**
 - [ ] `flag.preliminary` — “Preliminary” → **Paunang datos**
+- [ ] `flag.revised` — “Revised by the source” → **Binago ng pinagmulan**
 - [ ] `flag.series-break` — “Method changed this year” → **Nagbago ang paraan ng pagbilang sa taong ito**
 - [ ] `flag.large-change` — “Large change — check the source” → **Malaking pagbabago — suriin ang pinagmulan**
 - [ ] `flag.derived` — “Computed by CrimeWatch” → **Kinuwenta ng CrimeWatch**
@@ -1947,7 +1948,7 @@ Published, awaiting native-speaker review (65):
 
 ### Changes in method (`src/i18n/data.fil.json → seriesBreaks`)
 
-Published, awaiting native-speaker review (7):
+Published, awaiting native-speaker review (8):
 
 - [ ] `psi-added-2020.note` — “From 2020 the PNP's total crime incidents include Public Safety Indicators (reckless imprudence, mostly road crashes). The jump from 2019 to 2020 reflects this change in what is counted, not a rise in crime.” → **Mula 2020, kasama na sa kabuuang bilang ng insidente ng krimen ng PNP ang Public Safety Indicators (reckless imprudence, na karamihan ay aksidente sa kalsada). Ang pagtalon mula 2019 hanggang 2020 ay dahil sa pagbabagong ito sa binibilang, hindi sa pagtaas ng krimen.**
 - [ ] `other-nonindex-2020.note` — “'Other non-index crimes' is published as a separate line from 2020. Before 2020 the source shows nil because these offenses were counted on other non-index lines (the non-index total equals its parts in 2018 and 2019), so earlier years are shown as not applicable, not as zero.” → **Inilalathala bilang hiwalay na linya ang “iba pang non-index crimes” mula 2020. Bago ang 2020, “wala” (nil) ang ipinapakita ng pinagmulan dahil binilang ang mga paglabag na ito sa ibang linya ng non-index (tugma sa kabuuan ng mga bahagi nito ang kabuuang non-index noong 2018 at 2019), kaya ipinapakitang hindi angkop ang mga naunang taon, hindi sero.**
@@ -1956,6 +1957,7 @@ Published, awaiting native-speaker review (7):
 - [ ] `focus-crimes-2019.note` — “The PNP treats index crimes as 'focus crimes' from 2019 onward. Figures for 2018 and earlier may not be fully comparable.” → **Itinuturing ng PNP ang index crimes bilang “focus crimes” mula 2019. Maaaring hindi lubos na maihahambing ang mga numero para sa 2018 at mga naunang taon.**
 - [ ] `safe-spaces-act-2019.note` — “The Safe Spaces Act (Republic Act No. 11313) was approved on 17 April 2019. The offense did not exist in law before then, so nil for earlier years is shown as not applicable.” → **Inaprubahan ang Safe Spaces Act (Republic Act No. 11313) noong Abril 17, 2019. Hindi pa umiiral sa batas ang paglabag bago noon, kaya ipinapakitang hindi angkop ang “wala” (nil) para sa mga naunang taon.**
 - [ ] `ra-11648-2022.note` — “Republic Act No. 11648, which raised the age for statutory rape to 16, was approved on 4 March 2022. Nil for earlier years is shown as not applicable, and the rise from 2022 partly reflects the new law.” → **Inaprubahan noong Marso 4, 2022 ang Republic Act No. 11648, na nagtaas sa 16 ng edad para sa statutory rape. Ipinapakitang hindi angkop ang “wala” (nil) para sa mga naunang taon, at bahagyang dulot ng bagong batas ang pagtaas mula 2022.**
+- [ ] `budget-basis-2024.note` — “Table 17.34 gives actual obligations for 2020 to 2023 and the amounts in the General Appropriations Act (GAA) for 2024 and 2025. An appropriation is not money spent, so 2024 is not compared with 2023.” → **Aktuwal na obligasyon para sa 2020 hanggang 2023 ang ibinibigay ng Table 17.34, at ang halaga sa General Appropriations Act (GAA) para sa 2024 at 2025. Hindi perang nagastos ang appropriation, kaya hindi inihahambing ang 2024 sa 2023.**
 
 ### Region notes (`src/i18n/data.fil.json → regions`)
 

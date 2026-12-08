@@ -36,6 +36,7 @@ const UNIT_KEY = {
 
 const FLAG_KEY = {
   preliminary: 'flag.preliminary',
+  revised: 'flag.revised',
   'series-break': 'flag.series-break',
   'large-change': 'flag.large-change',
   derived: 'flag.derived',

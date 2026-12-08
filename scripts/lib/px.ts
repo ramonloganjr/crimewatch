@@ -7,7 +7,16 @@
  * Spec reference: Statistics Sweden, "PX-file format specification" (2013).
  */
 
+import { decimalsOf, roundDecimal } from './round.ts';
+
 export type PxValue = number | { symbol: string };
+
+/** A note the table attaches to one value of a variable (VALUENOTE), e.g. "[r] - Revised" on a year. */
+export interface PxValueNote {
+  variable: string;
+  value: string;
+  note: string;
+}
 
 export interface PxFile {
   /** Every keyword, keyed as KEY or KEY("subkey"), with parsed values. */
@@ -25,6 +34,14 @@ export interface PxFile {
   variables: string[];
   values: Record<string, string[]>;
   codes: Record<string, string[]>;
+  /** Notes attached to values of a variable; they apply to every cell with that value. */
+  valueNotes: PxValueNote[];
+  /**
+   * Decimal places the figures are published with: SHOWDECIMALS where the
+   * file stores more digits than it shows (DECIMALS), else DECIMALS. Null when
+   * the file declares neither.
+   */
+  decimals: number | null;
   /** Flat data in row-major order over `variables` (last varies fastest). */
   data: PxValue[];
 }
@@ -130,7 +147,10 @@ export function parsePx(text: string): PxFile {
     codes[v] = keywords.get(`CODES("${v}")`) ?? values[v]!.map((_, idx) => String(idx));
   }
 
-  const data = parseDataBlock(dataBlock);
+  const stored = keywords.has('DECIMALS') ? Number(get('DECIMALS')) : null;
+  const shown = keywords.has('SHOWDECIMALS') ? Number(get('SHOWDECIMALS')) : null;
+  const places = shownPlaces(stored, shown);
+  const data = parseDataBlock(dataBlock, places);
   const expected = variables.reduce((acc, v) => acc * values[v]!.length, 1);
   if (data.length !== expected) {
     throw new Error(`PX data has ${data.length} cells; variables imply ${expected}`);
@@ -153,6 +173,11 @@ export function parsePx(text: string): PxFile {
     lastUpdated: get('LAST-UPDATED') || null,
     nextUpdate: get('NEXT-UPDATE') || null,
     notes: cleanNotes(rawNotes),
+    valueNotes: [...keywords].flatMap(([k, v]) => {
+      const m = /^VALUENOTEX?\("([^"]*)","([^"]*)"\)$/.exec(k);
+      return m ? [{ variable: m[1]!, value: m[2]!, note: cleanNotes(v.join('')) }] : [];
+    }),
+    decimals: places ?? stored,
     variables,
     values,
     codes,
@@ -165,7 +190,20 @@ function normalizeKey(key: string): string {
   return key.replace(/\[[a-z]{2}\]/g, '').trim();
 }
 
-function parseDataBlock(block: string): PxValue[] {
+/**
+ * The places a table's figures are published with, when the file stores
+ * more: Table 17.3 stores clearance efficiencies with 12 decimals
+ * (DECIMALS=12) and shows 2 (SHOWDECIMALS=2), so 87.324048697727 is
+ * published as 87.32. A SHOWDECIMALS of 0 is not applied: Table 17.4
+ * declares it beside DECIMALS=2, yet its rates and solution efficiencies
+ * carry two real decimals, which rounding to whole numbers would destroy.
+ */
+export function shownPlaces(stored: number | null, shown: number | null): number | null {
+  if (stored === null || shown === null || !Number.isInteger(stored) || !Number.isInteger(shown)) return null;
+  return shown > 0 && shown < stored ? shown : null;
+}
+
+function parseDataBlock(block: string, places: number | null = null): PxValue[] {
   const out: PxValue[] = [];
   const re = /"([^"]*)"|([^\s",]+)/g;
   let m: RegExpExecArray | null;
@@ -175,7 +213,8 @@ function parseDataBlock(block: string): PxValue[] {
     } else {
       const raw = m[2]!;
       const num = Number(raw);
-      out.push(Number.isFinite(num) ? num : { symbol: raw });
+      if (!Number.isFinite(num)) out.push({ symbol: raw });
+      else out.push(places !== null && decimalsOf(raw) > places ? roundDecimal(raw, places) : num);
     }
   }
   return out;
@@ -193,14 +232,24 @@ export function cleanNotes(raw: string): string {
     .trim();
 }
 
-/** Iterate every cell with its labels keyed by variable name. */
-export function* cells(px: PxFile): Generator<{ labels: Record<string, string>; value: PxValue }> {
+/**
+ * Iterate every cell with its labels keyed by variable name, and the value
+ * notes that apply to it (a note on a value applies to every cell with it).
+ */
+export function* cells(px: PxFile): Generator<{ labels: Record<string, string>; value: PxValue; notes: string[] }> {
   const sizes = px.variables.map(v => px.values[v]!.length);
   const idx = new Array(sizes.length).fill(0);
+  const noteKey = (variable: string, value: string) => JSON.stringify([variable, value]);
+  const notesOf = new Map<string, string[]>();
+  for (const n of px.valueNotes ?? []) notesOf.set(noteKey(n.variable, n.value), [...(notesOf.get(noteKey(n.variable, n.value)) ?? []), n.note]);
   for (let k = 0; k < px.data.length; k++) {
     const labels: Record<string, string> = {};
-    px.variables.forEach((v, j) => (labels[v] = px.values[v]![idx[j]]!));
-    yield { labels, value: px.data[k]! };
+    const notes: string[] = [];
+    px.variables.forEach((v, j) => {
+      labels[v] = px.values[v]![idx[j]]!;
+      notes.push(...(notesOf.get(noteKey(v, labels[v]!)) ?? []));
+    });
+    yield { labels, value: px.data[k]!, notes };
     for (let j = sizes.length - 1; j >= 0; j--) {
       idx[j]++;
       if (idx[j] < sizes[j]!) break;
@@ -208,6 +257,9 @@ export function* cells(px: PxFile): Generator<{ labels: Record<string, string>; 
     }
   }
 }
+
+/** A value note that marks figures as revised, e.g. "[r] - Revised". */
+export const isRevisedNote = (note: string) => /^\s*\[r\]|\brevised\b/i.test(note);
 
 /**
  * Read what each data symbol means from the table's own notes, e.g.

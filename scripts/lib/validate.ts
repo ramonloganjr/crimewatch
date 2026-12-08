@@ -4,6 +4,7 @@
  * published in /data/v1/quality.json and shown next to affected figures.
  */
 import type { Flag, Indicator, Observation, QaIssue } from '../../src/lib/types.ts';
+import { decimalsOf } from './round.ts';
 
 export const key = (o: Pick<Observation, 'i' | 'b' | 'g' | 'p'>) => `${o.i}|${o.b ?? ''}|${o.g}|${o.p}`;
 const hasValue = (o: Observation) => o.s === 'ok' || o.s === 'zero';
@@ -246,6 +247,29 @@ export function flagLargeChanges(observations: Observation[], indicators: Map<st
       period: o.p,
       message: `${o.b ? `[${o.b}] ` : ''}Changed from ${a} to ${b} (${(((b - a) / (a || 1)) * 100).toFixed(1)}%) with no documented change in method. Shown as published; check the source before drawing conclusions.`,
       params: { breakdown: o.b ?? '', from: a, to: b, pct: (((b - a) / (a || 1)) * 100).toFixed(1) },
+    });
+  }
+  return issues;
+}
+
+/**
+ * No figure is published with more decimals than its source shows: a value
+ * stored to 12 places but printed to 2 is published to 2, so the open data
+ * never claims precision the source does not. Figures CrimeWatch computes
+ * (flag `derived`) follow their own rounding and are not checked here.
+ */
+export function checkPrecision(observations: Observation[], places: number, dataset: string): QaIssue[] {
+  const issues: QaIssue[] = [];
+  for (const o of observations) {
+    if (o.v === null || o.f?.includes('derived') || decimalsOf(o.v) <= places) continue;
+    issues.push({
+      rule: 'precision',
+      severity: 'error',
+      dataset,
+      indicator: o.i,
+      geo: o.g,
+      period: o.p,
+      message: `${o.b ? `[${o.b}] ` : ''}${o.v} has more decimals than the source publishes (${places}).`,
     });
   }
   return issues;

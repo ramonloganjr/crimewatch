@@ -115,6 +115,12 @@
       "status": "translated",
       "note": "statistical"
     },
+    "flag.revised": {
+      "en": "Revised by the source",
+      "fil": "Binago ng pinagmulan",
+      "status": "translated",
+      "note": "statistical"
+    },
     "flag.series-break": {
       "en": "Method changed this year",
       "fil": "Nagbago ang paraan ng pagbilang sa taong ito",
