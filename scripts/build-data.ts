@@ -18,6 +18,7 @@ import { RAW_DIR, readJson, registry, ROOT, writeJson, writeText } from './lib/i
 import {
   applyCategoryStarts,
   applySeriesBreaks,
+  checkComponentSums,
   checkLogic,
   checkPrecision,
   checkPublishedRates,
@@ -321,6 +322,7 @@ const published = [...kept, ...derived];
 applySeriesBreaks(published, breaks);
 issues.push(...flagLargeChanges(published, indicators));
 issues.push(...checkLogic(published));
+issues.push(...checkComponentSums(published, breakdowns));
 issues.push(...checkPublishedRates(published));
 issues.push(
   ...checkRegionalSums(published, indicators, allRegions, {

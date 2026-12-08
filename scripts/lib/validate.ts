@@ -3,7 +3,7 @@
  * rule is unit-tested. Errors stop the build; warnings and notes are
  * published in /data/v1/quality.json and shown next to affected figures.
  */
-import type { Flag, Indicator, Observation, QaIssue } from '../../src/lib/types.ts';
+import type { Breakdown, Flag, Indicator, Observation, QaIssue } from '../../src/lib/types.ts';
 import { decimalsOf } from './round.ts';
 
 export const key = (o: Pick<Observation, 'i' | 'b' | 'g' | 'p'>) => `${o.i}|${o.b ?? ''}|${o.g}|${o.p}`;
@@ -271,6 +271,120 @@ export function checkPrecision(observations: Observation[], places: number, data
       period: o.p,
       message: `${o.b ? `[${o.b}] ` : ''}${o.v} has more decimals than the source publishes (${places}).`,
     });
+  }
+  return issues;
+}
+
+/**
+ * A total the source publishes with its parts, as `indicator` or
+ * `indicator:breakdown`. Each part lists alternatives, tried in order: the
+ * source replaced a line with finer lines in some years (attempted and
+ * frustrated focus crimes, one line to 2022 and two from 2023). An
+ * alternative joins several lines with `+`.
+ */
+export interface SumIdentity {
+  whole: string;
+  parts: string[][];
+}
+
+const INDEX_TYPES = ['murder', 'homicide', 'physical-injury', 'rape', 'robbery', 'theft', 'carnapping-mv', 'carnapping-mc', 'special-complex'];
+
+/** PSA Tables 17.1 to 17.4: crime totals and the lines they are made of. */
+export const SUM_IDENTITIES: SumIdentity[] = [
+  { whole: 'all_incidents', parts: [['poi_total'], ['psi_total']] },
+  { whole: 'poi_total', parts: [['poi_index'], ['poi_nonindex']] },
+  { whole: 'poi_cleared', parts: [['poi_index_cleared'], ['poi_nonindex_cleared']] },
+  { whole: 'poi_index', parts: INDEX_TYPES.map(b => [`poi_by_type:${b}`]) },
+  {
+    whole: 'poi_nonindex',
+    parts: [
+      ['poi_by_type:special-laws'],
+      ['poi_by_type:focus-attempted-frustrated', 'poi_by_type:focus-attempted+poi_by_type:focus-frustrated'],
+      ['poi_by_type:other-nonindex'],
+    ],
+  },
+  { whole: 'psi_total', parts: [['psi_by_type:rir-vehicular'], ['psi_by_type:quasi-other']] },
+];
+
+/**
+ * Indicators whose child lines (breakdowns with a `parent`) divide their
+ * parent line completely. Elsewhere a child can be an "of which" line, such
+ * as incestuous rape within cases under the Anti-Rape Law, and is not checked.
+ */
+export const PARTITIONED_BREAKDOWNS = ['psi_by_type', 'cjs_budget', 'cyber_complaints_by_offense'];
+
+/**
+ * Totals must equal the sum of the parts published with them. A part the
+ * source marks as not available or not applicable counts as nothing; a part
+ * with no line at all for that place and year (regional tables that leave
+ * out road accidents, say) means the total cannot be checked there. These
+ * identities all hold in the published tables, so a gap points to a mapping
+ * error on our side or a correction by the source: either needs a look
+ * before the figures are used.
+ */
+export function checkComponentSums(
+  observations: Observation[],
+  breakdowns: Pick<Breakdown, 'id' | 'indicator' | 'parent'>[],
+  identities: SumIdentity[] = SUM_IDENTITIES,
+  partitioned: string[] = PARTITIONED_BREAKDOWNS
+): QaIssue[] {
+  const rules = [...identities];
+  const children = new Map<string, string[]>();
+  for (const b of breakdowns) {
+    if (!b.parent || !partitioned.includes(b.indicator)) continue;
+    const k = `${b.indicator}:${b.parent}`;
+    children.set(k, [...(children.get(k) ?? []), `${b.indicator}:${b.id}`]);
+  }
+  for (const [whole, parts] of children) rules.push({ whole, parts: [[parts.join('+')]] });
+
+  const idx = new Map(observations.map(o => [key(o), o]));
+  const find = (spec: string, g: string, p: string) => {
+    const [i, b] = spec.split(':');
+    return idx.get(key({ i: i!, b, g, p }));
+  };
+  const places = new Map<string, Set<string>>();
+  for (const o of observations) places.set(`${o.i}:${o.b ?? ''}`, (places.get(`${o.i}:${o.b ?? ''}`) ?? new Set()).add(`${o.g}|${o.p}`));
+
+  const issues: QaIssue[] = [];
+  for (const rule of rules) {
+    const [wi, wb] = rule.whole.split(':');
+    for (const gp of places.get(`${wi}:${wb ?? ''}`) ?? []) {
+      const [g, p] = gp.split('|') as [string, string];
+      const whole = find(rule.whole, g, p);
+      if (!whole || !hasValue(whole)) continue;
+      let sum = 0;
+      let counted = 0;
+      let checkable = true;
+      let decimals = decimalsOf(whole.v!);
+      for (const alternatives of rule.parts) {
+        const lines = alternatives.map(a => a.split('+').map(s => find(s, g, p)));
+        const chosen = lines.find(ls => ls.some(o => o && hasValue(o)));
+        if (!chosen) {
+          // Nothing published for this part: fine if the source marks it, not if it is absent.
+          if (!lines.some(ls => ls.some(Boolean))) checkable = false;
+          continue;
+        }
+        for (const o of chosen)
+          if (o && hasValue(o)) {
+            sum += o.v!;
+            counted++;
+            decimals = Math.max(decimals, decimalsOf(o.v!));
+          }
+      }
+      if (!checkable || counted === 0) continue;
+      if (Math.abs(sum - whole.v!) < 0.5 * 10 ** -decimals) continue;
+      const fmt = (n: number) => n.toLocaleString('en-PH', { maximumFractionDigits: decimals });
+      issues.push({
+        rule: 'parts-do-not-add-up',
+        severity: 'warning',
+        dataset: whole.d,
+        indicator: whole.i,
+        geo: g,
+        period: p,
+        message: `${whole.b ? `[${whole.b}] ` : ''}Published as ${fmt(whole.v!)}, but the parts published with it add up to ${fmt(sum)}. Both are shown as published; check the source before using them.`,
+        params: { breakdown: whole.b ?? '', value: fmt(whole.v!), sum: fmt(sum) },
+      });
+    }
   }
   return issues;
 }

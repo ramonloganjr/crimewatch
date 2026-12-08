@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   applyCategoryStarts,
   applySeriesBreaks,
+  checkComponentSums,
   checkLogic,
   checkPublishedRates,
   checkSchema,
@@ -9,7 +10,8 @@ import {
   reclassifyUndisaggregated,
   reconcile,
 } from '../scripts/lib/validate.ts';
-import type { Indicator, Observation } from '../src/lib/types.ts';
+import { readFileSync } from 'node:fs';
+import type { Breakdown, Indicator, Observation } from '../src/lib/types.ts';
 
 const ind = (id: string, unit: Indicator['unit'], datasets: string[] = ['a', 'b']): Indicator => ({
   id,
@@ -145,5 +147,64 @@ describe('categories that begin in a given year', () => {
     const rows = [o({ i: 'vac', b: 'old-law', p: '2017', v: 0, s: 'zero' })];
     expect(applyCategoryStarts(rows, [...law, { ...law[0]!, id: 'x', indicators: ['vac:old-law'], startsInYear: undefined }])).toEqual([]);
     expect(rows[0]).toMatchObject({ s: 'zero' });
+  });
+});
+
+describe('totals and their parts', () => {
+  const bd = (id: string, indicator: string, parent?: string) => ({ id, indicator, ...(parent ? { parent } : {}) });
+
+  it('checks a total against its parts and reports the gap', () => {
+    const rows = [o({ i: 'poi_total', v: 300 }), o({ i: 'poi_index', v: 100 }), o({ i: 'poi_nonindex', v: 200 })];
+    expect(checkComponentSums(rows, [])).toEqual([]);
+    rows[2]!.v = 190;
+    const [issue, ...rest] = checkComponentSums(rows, []);
+    expect(rest).toEqual([]);
+    expect(issue).toMatchObject({ rule: 'parts-do-not-add-up', severity: 'warning', indicator: 'poi_total', geo: 'PH', period: '2024' });
+    expect(issue!.params).toEqual({ breakdown: '', value: '300', sum: '290' });
+    expect(issue!.message).toBe('Published as 300, but the parts published with it add up to 290. Both are shown as published; check the source before using them.');
+  });
+
+  it('counts a part the source marks as missing as nothing, and skips a total whose part is not published at all', () => {
+    // PSA published no public safety line before 2020; all incidents were peace and order.
+    const national = [o({ i: 'all_incidents', v: 100 }), o({ i: 'poi_total', v: 100 }), o({ i: 'psi_total', v: null, s: 'not_available' })];
+    expect(checkComponentSums(national, [])).toEqual([]);
+    // Regional tables give all incidents and peace and order, but no public safety line.
+    const regional = [o({ i: 'all_incidents', g: '0100000000', v: 150 }), o({ i: 'poi_total', g: '0100000000', v: 100 })];
+    expect(checkComponentSums(regional, [])).toEqual([]);
+    regional.push(o({ i: 'psi_total', g: '0100000000', v: 40 }));
+    expect(checkComponentSums(regional, []).map(i => i.params?.sum)).toEqual(['140']);
+  });
+
+  it('uses the finer lines when the source split one line in two', () => {
+    const t = (b: string, v: number | null) => o({ i: 'poi_by_type', b, v, s: v === null ? 'not_available' : 'ok' });
+    const to2022 = [o({ i: 'poi_nonindex', v: 60 }), t('special-laws', 40), t('focus-attempted-frustrated', 15), t('other-nonindex', 5)];
+    const from2023 = [o({ i: 'poi_nonindex', v: 60 }), t('special-laws', 40), t('focus-attempted-frustrated', null), t('focus-attempted', 9), t('focus-frustrated', 6), t('other-nonindex', 5)];
+    expect(checkComponentSums(to2022, [])).toEqual([]);
+    expect(checkComponentSums(from2023, [])).toEqual([]);
+    from2023[4]!.v = 5;
+    expect(checkComponentSums(from2023, []).map(i => i.params?.sum)).toEqual(['59']);
+  });
+
+  it('checks breakdown lines against their parent only where the children divide it', () => {
+    const budget = [o({ i: 'cjs_budget', b: 'prosecution', v: 3.3 }), o({ i: 'cjs_budget', b: 'napros', v: 1.1 }), o({ i: 'cjs_budget', b: 'omb', v: 2.2 })];
+    const tree = [bd('prosecution', 'cjs_budget'), bd('napros', 'cjs_budget', 'prosecution'), bd('omb', 'cjs_budget', 'prosecution')];
+    expect(checkComponentSums(budget, tree)).toEqual([]); // 1.1 + 2.2 is not exactly 3.3 in binary
+    budget[2]!.v = 2.3;
+    const [issue] = checkComponentSums(budget, tree);
+    expect(issue!.message).toMatch(/^\[prosecution\] Published as 3\.3, but the parts published with it add up to 3\.4\./);
+    expect(issue!.params).toMatchObject({ breakdown: 'prosecution', value: '3.3', sum: '3.4' });
+    // An "of which" line is a subset, not a division.
+    const vaw = [o({ i: 'vaw_cases', b: 'anti-rape', v: 2678 }), o({ i: 'vaw_cases', b: 'incestuous-rape', v: 198 })];
+    expect(checkComponentSums(vaw, [bd('anti-rape', 'vaw_cases'), bd('incestuous-rape', 'vaw_cases', 'anti-rape')])).toEqual([]);
+  });
+
+  it('finds every published total equal to its published parts', () => {
+    const published: Observation[] = JSON.parse(readFileSync('public/data/v1/observations.json', 'utf8'));
+    const breakdowns: Breakdown[] = JSON.parse(readFileSync('public/data/v1/breakdowns.json', 'utf8'));
+    expect(checkComponentSums(published, breakdowns)).toEqual([]);
+    // The check reaches the real lines: a murder count one too high breaks the national index total.
+    const murder = published.findIndex(x => x.i === 'poi_by_type' && x.b === 'murder' && x.g === 'PH' && x.p === '2024');
+    const changed = published.map((x, n) => (n === murder ? { ...x, v: x.v! + 1 } : x));
+    expect(checkComponentSums(changed, breakdowns).map(i => `${i.indicator} ${i.period}`)).toEqual(['poi_index 2024']);
   });
 });

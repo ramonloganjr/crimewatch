@@ -52,7 +52,7 @@ Terms the translation keeps consistent. PNP and legal category names stay in Eng
 
 ## Status
 
-- Interface strings: 1371 — 0 reviewed, 1371 translated awaiting review, 0 drafts (not shown), 0 not yet translated.
+- Interface strings: 1373 — 0 reviewed, 1373 translated awaiting review, 0 drafts (not shown), 0 not yet translated.
 - Long-form pages shown in English: 0.
 
 ## 1. Not shown in Filipino
@@ -400,7 +400,7 @@ None: every interface string has a published translation.
 - [ ] `viz.home.meterPrev` — “{change} from {year} ({value})” → **{change} mula {year} ({value})**
 - [ ] `viz.home.mapTable` — “{label}, {year}, by region” → **{label}, {year}, ayon sa rehiyon**
 
-### Interface text (1041)
+### Interface text (1043)
 
 - [ ] `locale.intl` — “en-PH” → **fil-PH**
 - [ ] `statusShort.not_available` — “No data” → **Walang datos**
@@ -827,6 +827,7 @@ None: every interface string has a published translation.
 - [ ] `qa.source-disagreement` — “Two tables publish different values for the same figure” → **Magkaibang halaga ang inilathala ng dalawang talahanayan para sa parehong numero**
 - [ ] `qa.ratio-mismatch` — “Published ratio does not match its counts” → **Hindi tugma ang inilathalang ratio sa mga bilang nito**
 - [ ] `qa.part-exceeds-whole` — “Cleared or solved exceeds recorded” → **Lumampas sa naitala ang na-clear o nalutas**
+- [ ] `qa.parts-do-not-add-up` — “Total does not equal its published parts” → **Hindi katumbas ng kabuuan ang mga inilathalang bahagi nito**
 - [ ] `qa.population-reaggregation` — “Population re-aggregation mismatch” → **Hindi pagtutugma sa muling pagsasama-sama ng populasyon**
 - [ ] `qa.zero-reclassified` — “Nil for every region while the national total is positive” → **“Wala” sa bawat rehiyon habang positibo ang pambansang kabuuan**
 - [ ] `qa.regional-sum` — “Regions do not add up to the national total” → **Hindi umaabot sa pambansang kabuuan ang pinagsamang mga rehiyon**
@@ -991,6 +992,7 @@ None: every interface string has a published translation.
 - [ ] `qa.msg.large-change` — “Changed from {from} to {to} ({pct}%) with no documented change in method. Shown as published; check the source before drawing conclusions.” → **Nagbago mula {from} patungong {to} ({pct}%) nang walang naitalang pagbabago sa paraan ng pagbilang. Ipinapakita ayon sa pagkakalathala; suriin ang pinagmulan bago gumawa ng konklusyon.**
 - [ ] `qa.msg.rate-inconsistent` — “Published rate is {value}, but the published counts and PSA census population give about {computed} per 100,000 per month ({gap}% apart). Treat this published rate with caution.” → **{value} ang inilathalang antas, pero mga {computed} bawat 100,000 katao kada buwan ang lumalabas mula sa mga inilathalang bilang at populasyon ayon sa senso ng PSA ({gap}% ang agwat). Basahin nang maingat ang inilathalang antas na ito.**
 - [ ] `qa.msg.regional-sum` — “Regions sum to {sum}, {diff}% from the national total of {national}.” → **{sum} ang kabuuan ng mga rehiyon, {diff}% ang layo sa pambansang kabuuang {national}.**
+- [ ] `qa.msg.parts-do-not-add-up` — “Published as {value}, but the parts published with it add up to {sum}. Both are shown as published; check the source before using them.” → **Inilathala bilang {value}, pero {sum} ang kabuuan ng mga bahaging inilathala kasama nito. Ipinapakita ang dalawa ayon sa pagkakalathala; suriin ang pinagmulan bago gamitin ang mga ito.**
 - [ ] `qa.explain.psy-17-12` — “Cases recorded by national PNP units (ACG, CIDG, WCPC) count toward the national total only.” → **Sa pambansang kabuuan lang ibinibilang ang mga kasong naitala ng mga pambansang yunit ng PNP (ACG, CIDG, WCPC).**
 - [ ] `qa.explain.psy-17-10` — “Cases handled by the CHR central investigation office count toward the national total only, and BARMM is not listed in this table.” → **Sa pambansang kabuuan lang ibinibilang ang mga kasong hinawakan ng sentral na tanggapan ng imbestigasyon ng CHR, at hindi nakalista ang BARMM sa talahanayang ito.**
 - [ ] `qa.msg.stated-change-mismatch` — “{period}: the report states {stated}% but its own counts ({value} vs {base}) give {computed}%.” → **{period}: {stated}% ang nakasaad sa ulat, pero {computed}% ang lumalabas sa sarili nitong mga bilang ({value} kumpara sa {base}).**
