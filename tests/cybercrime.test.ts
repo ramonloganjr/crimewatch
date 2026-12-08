@@ -5,7 +5,7 @@
  */
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { columnIndex, decodeXml, readXlsx, unzip, type CellValue, type Sheet } from '../scripts/lib/xlsx.ts';
+import { columnIndex, decodeXml, formatDecimals, readXlsx, unzip, type CellValue, type Sheet } from '../scripts/lib/xlsx.ts';
 import { makeGeoResolver } from '../scripts/transforms/common.ts';
 import { areaLabel, checkNicths, NICTHS_TABLES, parseNicthsTable, transformNicths, type ParsedRow } from '../scripts/transforms/nicths.ts';
 import { checkComplaintTotals, checkPnpAcgFigures, transformTranscription, type Transcription } from '../scripts/transforms/doj-ooc.ts';
@@ -64,7 +64,11 @@ const tinyWorkbook = (cells: string, flags = 0) =>
 
 /** A deep copy of a workbook, so a test can change cells. */
 const copy = (sheets: Sheet[]): Sheet[] =>
-  sheets.map(s => ({ name: s.name, rows: new Map([...s.rows].map(([r, cells]) => [r, new Map(cells)])) }));
+  sheets.map(s => ({
+    name: s.name,
+    rows: new Map([...s.rows].map(([r, cells]) => [r, new Map(cells)])),
+    formats: new Map([...(s.formats ?? [])].map(([r, cells]) => [r, new Map(cells)])),
+  }));
 const setCell = (sheets: Sheet[], name: string, r: number, c: number, v: CellValue) => sheets.find(s => s.name === name)!.rows.get(r)!.set(c, v);
 
 describe('xlsx reader', () => {
@@ -110,6 +114,47 @@ describe('xlsx reader', () => {
     expect(t3a.rows.get(10)!.get(0)).toBe('Region I - Ilocos Region');
     expect(t3a.rows.get(10)!.get(3)).toBe('*');
   });
+
+  it('reads how many decimals a number format prints', () => {
+    expect(formatDecimals('_-* #,##0.0_-;\\-* #,##0.0_-;_-* "-"??_-;_-@_-')).toBe(1);
+    expect(formatDecimals('_-* #,##0_-;\\-* #,##0_-;_-* "-"??_-;_-@_-')).toBe(0);
+    expect(formatDecimals('#,##0.00')).toBe(2);
+    expect(formatDecimals('0.000%')).toBe(3);
+    expect(formatDecimals('"Total: "0.0')).toBe(1);
+    expect(formatDecimals('General')).toBeNull();
+    expect(formatDecimals('@')).toBeNull();
+  });
+
+  it('reads the number format of each cell of an archived workbook', () => {
+    const t3a = workbook('nicths-2024-t3a').find(s => s.name === NICTHS_TABLES['nicths-2024-t3a']!.sheet)!;
+    // PHILIPPINES: the count (thousands) prints whole, the percentage to one decimal.
+    expect(formatDecimals(t3a.formats!.get(6)!.get(2)!)).toBe(0);
+    expect(formatDecimals(t3a.formats!.get(6)!.get(3)!)).toBe(1);
+  });
+});
+
+describe('PSA NICTHS 2024 shares, as printed', () => {
+  it('publishes every share to the decimals its own cell prints, never more', () => {
+    for (const id of NICTHS) {
+      const sheets = workbook(id);
+      const sheet = sheets.find(s => s.name === NICTHS_TABLES[id]!.sheet)!;
+      for (const row of parseNicthsTable(id, sheets, geo))
+        for (const [col, share] of Object.entries(row.shares)) {
+          if (share.v === null) continue;
+          const r = [...sheet.rows].find(([n, cells]) => n > 4 && String(cells.get(0) ?? '').replace(/\s+/g, ' ').trim() === row.label)![0];
+          const places = formatDecimals(sheet.formats!.get(r)!.get(Number(col))!)!;
+          expect(share.v, `${id} ${row.label} column ${col}`).toBe(Number(share.exact!.toFixed(places)));
+          expect(Math.abs(share.v - share.exact!), `${id} ${row.label}`).toBeLessThanOrEqual(0.5 / 10 ** places + 1e-9);
+        }
+    }
+  });
+
+  it('refuses a share whose cell prints no fixed number of decimals', () => {
+    const id = 'nicths-2024-t3a';
+    const sheets = copy(workbook(id));
+    sheets.find(s => s.name === NICTHS_TABLES[id]!.sheet)!.formats!.get(6)!.set(3, 'General');
+    expect(() => parseNicthsTable(id, sheets, geo)).toThrow(/no fixed number format/);
+  });
 });
 
 describe('PSA NICTHS 2024 tables', () => {
@@ -123,7 +168,8 @@ describe('PSA NICTHS 2024 tables', () => {
     const ilocos = r.observations.find(o => o.i === 'cyber_reported' && o.g === '0100000000');
     expect(ilocos).toMatchObject({ v: null, s: 'not_available', r: '*' });
     expect(r.observations.filter(o => o.r === '*').every(o => o.v === null && o.s === 'not_available')).toBe(true);
-    expect(r.observations.find(o => o.i === 'cyber_reported' && o.g === 'PH')?.v).toBe(1.95);
+    // The workbook stores 1.9489…; the table prints 1.9 (format #,##0.0), and so does CrimeWatch.
+    expect(r.observations.find(o => o.i === 'cyber_reported' && o.g === 'PH')?.v).toBe(1.9);
   });
 
   it('flags Regions VI and VII, which still include the Negros Island Region provinces', () => {
@@ -140,7 +186,7 @@ describe('PSA NICTHS 2024 tables', () => {
     const t3b = transformNicths('nicths-2024-t3b', workbook('nicths-2024-t3b'), geo);
     expect(t3b.breakdowns.map(b => b.id)).toEqual(['sms-fraud', 'hacking', 'phishing', 'cyberbullying']);
     expect(t3b.skipped).toHaveLength(1);
-    expect(t3b.observations.some(o => o.i === 'cyber_incident_types' && o.g === 'PH' && o.b === 'sms-fraud' && o.v === 57.09)).toBe(true);
+    expect(t3b.observations.some(o => o.i === 'cyber_incident_types' && o.g === 'PH' && o.b === 'sms-fraud' && o.v === 57.1)).toBe(true);
   });
 
   it('stops on a label, header or cell it does not know', () => {

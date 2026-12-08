@@ -71,6 +71,48 @@ describe('provisional statements', () => {
     expect(issues.filter(i => i.severity === 'error').map(i => i.rule).sort()).toEqual(['curated-period', 'curated-source-missing', 'curated-value']);
   });
 
+  it('holds the earlier figure to the same rules: a whole number, real dates, a difference that matches', () => {
+    const jan25 = { start: '2025-01-01', end: '2025-01-31', label: 'January 2025' };
+    const errors = (r: PnpRecord) => validatePnp(file([r])).filter(i => i.severity === 'error').map(i => i.rule);
+    expect(errors(rec({ comparison: { period: jan25, value: -5 }, statedChangePct: null }))).toEqual(['curated-value']);
+    expect(errors(rec({ comparison: { period: jan25, value: 12.5 }, statedChangePct: null }))).toEqual(['curated-value']);
+    expect(errors(rec({ comparison: { period: { start: '2025-01-01', end: null, label: 'x' }, value: 200 } }))).toEqual(['curated-period']);
+    expect(errors(rec({ comparison: { period: { start: '2025-02-01', end: '2025-01-01', label: 'x' }, value: 200 } }))).toEqual(['curated-period']);
+    // No dates at all is allowed: some reports do not say which period they compare with.
+    expect(errors(rec({ comparison: { period: { start: null, end: null, label: 'previous period' }, value: 200 } }))).toEqual([]);
+    // "566 fewer than February 2025": value minus the earlier figure.
+    expect(errors(rec({ value: 2269, comparison: { period: jan25, value: null, statedDifference: -566 }, statedChangePct: null }))).toEqual([]);
+    expect(errors(rec({ value: 2269, comparison: { period: jan25, value: 2835, statedDifference: -566 }, statedChangePct: null }))).toEqual([]);
+    expect(errors(rec({ value: 2269, comparison: { period: jan25, value: 2800, statedDifference: -566 }, statedChangePct: null }))).toEqual(['curated-field']);
+  });
+
+  it('flags a later report that gives a different figure for an earlier period', () => {
+    // Two reports compare with January 2025 but print different counts for it.
+    const a = rec({ value: 2449, comparison: { period: { start: '2025-01-01', end: '2025-01-31', label: 'January 2025' }, value: 3236 }, statedChangePct: null });
+    const b = rec({ value: 900, period: { start: '2025-01-01', end: '2025-01-31', label: 'January 2025' }, comparison: { period: { start: '2024-01-01', end: '2024-01-31', label: 'January 2024' }, value: 1000 }, statedChangePct: null, source: 's2' });
+    const issues = validatePnp(file([a, b])).filter(i => i.rule === 'conflicting-reports');
+    expect(issues).toHaveLength(1);
+    expect(issues[0]!.params).toMatchObject({ a: '3,236', b: '900', outletB: 'Other outlet' });
+    expect(a.flags).toEqual(['conflicting-reports']);
+    expect(b.flags).toEqual(['conflicting-reports']);
+  });
+
+  it('checks that the earlier months add up to the earlier quarter a report compares with', () => {
+    const month = (m: string, label: string, end: string, v: number, base: number) =>
+      rec({ value: v, period: { start: `2026-${m}-01`, end: `2026-${m}-${end}`, label: `${label} 2026` }, comparison: { period: { start: `2025-${m}-01`, end: `2025-${m}-${end}`, label: `${label} 2025` }, value: base }, statedChangePct: null });
+    const months = [month('07', 'July', '31', 2209, 3458), month('08', 'August', '31', 2087, 3584), month('09', 'September', '30', 2063, 3226)];
+    const quarter = (base: number) =>
+      rec({ value: 6359, period: { start: '2026-07-01', end: '2026-09-30', label: 'July–September 2026' }, comparison: { period: { start: '2025-07-01', end: '2025-09-30', label: 'July–September 2025' }, value: base }, statedChangePct: null });
+    const bad = quarter(10296);
+    const issues = validatePnp(file([...months, bad])).filter(i => i.rule === 'subperiods-do-not-add-up');
+    expect(issues).toHaveLength(1);
+    expect(issues[0]).toMatchObject({ period: 'July–September 2025', params: { value: '10,296', sums: '10,268' } });
+    expect(bad.flags).toEqual(['subperiods-do-not-add-up']);
+    const good = quarter(10268);
+    expect(validatePnp(file([...months, good])).filter(i => i.rule === 'subperiods-do-not-add-up')).toEqual([]);
+    expect(good.flags).toEqual([]);
+  });
+
   it('rejects unknown crime types and repeated corroborating reports', () => {
     const issues = validatePnp(file([rec({ type: 'arson' }), rec({ alsoReportedBy: ['s1'] }), rec({ alsoReportedBy: ['nope'] })]));
     expect(issues.filter(i => i.severity === 'error').map(i => i.rule).sort()).toEqual(['curated-field', 'curated-source-missing', 'curated-type']);
@@ -193,10 +235,23 @@ describe('curated files as committed', () => {
   it('surface the known problems in the reported figures', () => {
     validatePnp(pnp);
     const flagged = (flag: string) => pnp.records.filter(x => x.flags?.includes(flag)).map(x => x.id);
-    expect(flagged('conflicting-reports').sort()).toEqual(['2026-01-mom', '2026-01-yoy']);
+    // January 2026: GMA News gave 2,449 focus crimes and 331 rapes on 2 February, and 2,581 and 400 on 26 February.
+    expect(flagged('conflicting-reports').sort()).toEqual(['2026-01-mom', '2026-01-rape-mom', '2026-01-rape-yoy', '2026-01-yoy']);
     expect(flagged('stated-change-mismatch')).toEqual(['2026-q2-qoq']);
-    // July–September 2026 is reported as 7,233, but the monthly figures add up to 6,359.
+    // July–September 2026 is reported as 7,233, but the monthly figures add up to 6,359; and the
+    // July–September 2025 figure it is compared with (10,296) is not the sum of the months reported for 2025 (10,268).
     expect(flagged('subperiods-do-not-add-up').sort()).toEqual(['2026-01-02-yoy', '2026-q3-yoy']);
+    const subperiods = validatePnp(pnp).filter(i => i.rule === 'subperiods-do-not-add-up');
+    expect(subperiods.map(i => i.period)).toEqual(['January–February 2026', 'July–September 2026', 'July–September 2025']);
+    expect(subperiods.at(-1)!.params).toMatchObject({ value: '10,296', sums: '10,268' });
+  });
+
+  it('keep the crime types GMA News gave for January 2026 against December 2025 (26 February 2026)', () => {
+    const r = (id: string) => pnp.records.find(x => x.id === id)!;
+    expect(r('2026-01-murder-mom')).toMatchObject({ value: 284, comparison: { value: 319 }, source: 'gma-2026-02-26' });
+    expect(r('2026-01-physical-injury-mom')).toMatchObject({ value: 299, comparison: { value: 427 } });
+    expect(r('2026-01-rape-mom')).toMatchObject({ value: 400, comparison: { value: 516 } });
+    expect(r('2026-01-carnapping-mc-mom')).toMatchObject({ value: 149, comparison: { value: 162 } });
   });
 
   it('attribute every survey round and keep components within totals', () => {

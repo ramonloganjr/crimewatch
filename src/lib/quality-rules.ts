@@ -20,6 +20,7 @@ export const QA_RULES = [
   'source-disagreement',
   'ratio-mismatch',
   'part-exceeds-whole',
+  'parts-do-not-add-up',
   'population-reaggregation',
   'zero-reclassified',
   'regional-sum',

@@ -26,8 +26,8 @@ describe.skipIf(!site)('published figures match the official tables', () => {
   it('PSA 2024 NICTHS Tables 2, 3a and 3b: cybersecurity incidents, with suppressed cells never zero', () => {
     // Table 2, PHILIPPINES: 62.496688… percent; Table 3a: 1.948962…; Table 3b, SMS fraud: 57.090708…
     expect(find('cyber_incidents', 'PH', '2024')?.v).toBe(62.5);
-    expect(find('cyber_reported', 'PH', '2024')?.v).toBe(1.95);
-    expect(find('cyber_incident_types', 'PH', '2024', 'sms-fraud')?.v).toBe(57.09);
+    expect(find('cyber_reported', 'PH', '2024')?.v).toBe(1.9);
+    expect(find('cyber_incident_types', 'PH', '2024', 'sms-fraud')?.v).toBe(57.1);
     // Table 3a, Region I - Ilocos Region: "*" (fewer than 25 unweighted cases).
     expect(find('cyber_reported', '0100000000', '2024')).toMatchObject({ v: null, s: 'not_available', r: '*' });
   });

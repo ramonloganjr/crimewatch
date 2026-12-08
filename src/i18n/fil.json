@@ -115,6 +115,12 @@
       "status": "translated",
       "note": "statistical"
     },
+    "flag.revised": {
+      "en": "Revised by the source",
+      "fil": "Binago ng pinagmulan",
+      "status": "translated",
+      "note": "statistical"
+    },
     "flag.series-break": {
       "en": "Method changed this year",
       "fil": "Nagbago ang paraan ng pagbilang sa taong ito",
@@ -3855,6 +3861,11 @@
       "fil": "Lumampas sa naitala ang na-clear o nalutas",
       "status": "translated"
     },
+    "qa.parts-do-not-add-up": {
+      "en": "Total does not equal its published parts",
+      "fil": "Hindi katumbas ng kabuuan ang mga inilathalang bahagi nito",
+      "status": "translated"
+    },
     "qa.population-reaggregation": {
       "en": "Population re-aggregation mismatch",
       "fil": "Hindi pagtutugma sa muling pagsasama-sama ng populasyon",
@@ -4673,6 +4684,11 @@
     "qa.msg.regional-sum": {
       "en": "Regions sum to {sum}, {diff}% from the national total of {national}.",
       "fil": "{sum} ang kabuuan ng mga rehiyon, {diff}% ang layo sa pambansang kabuuang {national}.",
+      "status": "translated"
+    },
+    "qa.msg.parts-do-not-add-up": {
+      "en": "Published as {value}, but the parts published with it add up to {sum}. Both are shown as published; check the source before using them.",
+      "fil": "Inilathala bilang {value}, pero {sum} ang kabuuan ng mga bahaging inilathala kasama nito. Ipinapakita ang dalawa ayon sa pagkakalathala; suriin ang pinagmulan bago gamitin ang mga ito.",
       "status": "translated"
     },
     "qa.explain.psy-17-12": {

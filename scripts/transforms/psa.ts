@@ -3,7 +3,7 @@
  * Each table gets its own function with a hard-coded label map, so a change
  * in the source layout fails loudly instead of being silently misread.
  */
-import { cells, type PxFile, symbolMeanings } from '../lib/px.ts';
+import { cells, isRevisedNote, type PxFile, symbolMeanings } from '../lib/px.ts';
 import type { Breakdown } from '../../src/lib/types.ts';
 import {
   cleanLabel,
@@ -188,11 +188,14 @@ function t17_4(ctx: Ctx): TransformResult {
     'Total Crime Solution Efficiency (%)': 'all_cse',
     'Average Monthly Crime Rate': 'amcr',
   };
-  for (const { labels, value } of cells(ctx.px)) {
+  for (const { labels, value, notes } of cells(ctx.px)) {
     const i = lookup(map, labels['Total and Average']!);
     if (!i) throw new Error(`${ctx.id}: unmapped measure "${labels['Total and Average']}"`);
     const g = requireGeo(ctx, labels['Region']!);
     const { p, flags } = parsePeriod(labels['Year']!);
+    // The table marks "Total Crime Incidents", "Total Crimes Solved" and the
+    // year 2020 as "[r] - Revised"; a note on a value covers every cell with it.
+    if (notes.some(isRevisedNote)) flags.push('revised');
     out.observations.push(obs({ i, g, p, d: ctx.id }, toValue(value, meanings, `${ctx.id} ${i} ${g} ${p}`), flags));
   }
   return out;

@@ -52,7 +52,7 @@ Terms the translation keeps consistent. PNP and legal category names stay in Eng
 
 ## Status
 
-- Interface strings: 1370 — 0 reviewed, 1370 translated awaiting review, 0 drafts (not shown), 0 not yet translated.
+- Interface strings: 1373 — 0 reviewed, 1373 translated awaiting review, 0 drafts (not shown), 0 not yet translated.
 - Long-form pages shown in English: 0.
 
 ## 1. Not shown in Filipino
@@ -61,7 +61,7 @@ None: every interface string has a published translation.
 
 ## 2. Published translations awaiting native-speaker review
 
-### Statistical terms and explanations — review first (231)
+### Statistical terms and explanations — review first (232)
 
 - [ ] `status.ok` — “Published” → **Inilathala**
 - [ ] `status.zero` — “Zero (reported as nil)” → **Sero (iniulat na wala)**
@@ -76,6 +76,7 @@ None: every interface string has a published translation.
 - [ ] `unit.per100k-month` — “per 100,000 people per month” → **bawat 100,000 katao kada buwan**
 - [ ] `change.points` — “{value} pts” → **{value} puntos**
 - [ ] `flag.preliminary` — “Preliminary” → **Paunang datos**
+- [ ] `flag.revised` — “Revised by the source” → **Binago ng pinagmulan**
 - [ ] `flag.series-break` — “Method changed this year” → **Nagbago ang paraan ng pagbilang sa taong ito**
 - [ ] `flag.large-change` — “Large change — check the source” → **Malaking pagbabago — suriin ang pinagmulan**
 - [ ] `flag.derived` — “Computed by CrimeWatch” → **Kinuwenta ng CrimeWatch**
@@ -399,7 +400,7 @@ None: every interface string has a published translation.
 - [ ] `viz.home.meterPrev` — “{change} from {year} ({value})” → **{change} mula {year} ({value})**
 - [ ] `viz.home.mapTable` — “{label}, {year}, by region” → **{label}, {year}, ayon sa rehiyon**
 
-### Interface text (1041)
+### Interface text (1043)
 
 - [ ] `locale.intl` — “en-PH” → **fil-PH**
 - [ ] `statusShort.not_available` — “No data” → **Walang datos**
@@ -826,6 +827,7 @@ None: every interface string has a published translation.
 - [ ] `qa.source-disagreement` — “Two tables publish different values for the same figure” → **Magkaibang halaga ang inilathala ng dalawang talahanayan para sa parehong numero**
 - [ ] `qa.ratio-mismatch` — “Published ratio does not match its counts” → **Hindi tugma ang inilathalang ratio sa mga bilang nito**
 - [ ] `qa.part-exceeds-whole` — “Cleared or solved exceeds recorded” → **Lumampas sa naitala ang na-clear o nalutas**
+- [ ] `qa.parts-do-not-add-up` — “Total does not equal its published parts” → **Hindi katumbas ng kabuuan ang mga inilathalang bahagi nito**
 - [ ] `qa.population-reaggregation` — “Population re-aggregation mismatch” → **Hindi pagtutugma sa muling pagsasama-sama ng populasyon**
 - [ ] `qa.zero-reclassified` — “Nil for every region while the national total is positive” → **“Wala” sa bawat rehiyon habang positibo ang pambansang kabuuan**
 - [ ] `qa.regional-sum` — “Regions do not add up to the national total” → **Hindi umaabot sa pambansang kabuuan ang pinagsamang mga rehiyon**
@@ -990,6 +992,7 @@ None: every interface string has a published translation.
 - [ ] `qa.msg.large-change` — “Changed from {from} to {to} ({pct}%) with no documented change in method. Shown as published; check the source before drawing conclusions.” → **Nagbago mula {from} patungong {to} ({pct}%) nang walang naitalang pagbabago sa paraan ng pagbilang. Ipinapakita ayon sa pagkakalathala; suriin ang pinagmulan bago gumawa ng konklusyon.**
 - [ ] `qa.msg.rate-inconsistent` — “Published rate is {value}, but the published counts and PSA census population give about {computed} per 100,000 per month ({gap}% apart). Treat this published rate with caution.” → **{value} ang inilathalang antas, pero mga {computed} bawat 100,000 katao kada buwan ang lumalabas mula sa mga inilathalang bilang at populasyon ayon sa senso ng PSA ({gap}% ang agwat). Basahin nang maingat ang inilathalang antas na ito.**
 - [ ] `qa.msg.regional-sum` — “Regions sum to {sum}, {diff}% from the national total of {national}.” → **{sum} ang kabuuan ng mga rehiyon, {diff}% ang layo sa pambansang kabuuang {national}.**
+- [ ] `qa.msg.parts-do-not-add-up` — “Published as {value}, but the parts published with it add up to {sum}. Both are shown as published; check the source before using them.” → **Inilathala bilang {value}, pero {sum} ang kabuuan ng mga bahaging inilathala kasama nito. Ipinapakita ang dalawa ayon sa pagkakalathala; suriin ang pinagmulan bago gamitin ang mga ito.**
 - [ ] `qa.explain.psy-17-12` — “Cases recorded by national PNP units (ACG, CIDG, WCPC) count toward the national total only.” → **Sa pambansang kabuuan lang ibinibilang ang mga kasong naitala ng mga pambansang yunit ng PNP (ACG, CIDG, WCPC).**
 - [ ] `qa.explain.psy-17-10` — “Cases handled by the CHR central investigation office count toward the national total only, and BARMM is not listed in this table.” → **Sa pambansang kabuuan lang ibinibilang ang mga kasong hinawakan ng sentral na tanggapan ng imbestigasyon ng CHR, at hindi nakalista ang BARMM sa talahanayang ito.**
 - [ ] `qa.msg.stated-change-mismatch` — “{period}: the report states {stated}% but its own counts ({value} vs {base}) give {computed}%.” → **{period}: {stated}% ang nakasaad sa ulat, pero {computed}% ang lumalabas sa sarili nitong mga bilang ({value} kumpara sa {base}).**
@@ -1947,7 +1950,7 @@ Published, awaiting native-speaker review (65):
 
 ### Changes in method (`src/i18n/data.fil.json → seriesBreaks`)
 
-Published, awaiting native-speaker review (7):
+Published, awaiting native-speaker review (8):
 
 - [ ] `psi-added-2020.note` — “From 2020 the PNP's total crime incidents include Public Safety Indicators (reckless imprudence, mostly road crashes). The jump from 2019 to 2020 reflects this change in what is counted, not a rise in crime.” → **Mula 2020, kasama na sa kabuuang bilang ng insidente ng krimen ng PNP ang Public Safety Indicators (reckless imprudence, na karamihan ay aksidente sa kalsada). Ang pagtalon mula 2019 hanggang 2020 ay dahil sa pagbabagong ito sa binibilang, hindi sa pagtaas ng krimen.**
 - [ ] `other-nonindex-2020.note` — “'Other non-index crimes' is published as a separate line from 2020. Before 2020 the source shows nil because these offenses were counted on other non-index lines (the non-index total equals its parts in 2018 and 2019), so earlier years are shown as not applicable, not as zero.” → **Inilalathala bilang hiwalay na linya ang “iba pang non-index crimes” mula 2020. Bago ang 2020, “wala” (nil) ang ipinapakita ng pinagmulan dahil binilang ang mga paglabag na ito sa ibang linya ng non-index (tugma sa kabuuan ng mga bahagi nito ang kabuuang non-index noong 2018 at 2019), kaya ipinapakitang hindi angkop ang mga naunang taon, hindi sero.**
@@ -1956,6 +1959,7 @@ Published, awaiting native-speaker review (7):
 - [ ] `focus-crimes-2019.note` — “The PNP treats index crimes as 'focus crimes' from 2019 onward. Figures for 2018 and earlier may not be fully comparable.” → **Itinuturing ng PNP ang index crimes bilang “focus crimes” mula 2019. Maaaring hindi lubos na maihahambing ang mga numero para sa 2018 at mga naunang taon.**
 - [ ] `safe-spaces-act-2019.note` — “The Safe Spaces Act (Republic Act No. 11313) was approved on 17 April 2019. The offense did not exist in law before then, so nil for earlier years is shown as not applicable.” → **Inaprubahan ang Safe Spaces Act (Republic Act No. 11313) noong Abril 17, 2019. Hindi pa umiiral sa batas ang paglabag bago noon, kaya ipinapakitang hindi angkop ang “wala” (nil) para sa mga naunang taon.**
 - [ ] `ra-11648-2022.note` — “Republic Act No. 11648, which raised the age for statutory rape to 16, was approved on 4 March 2022. Nil for earlier years is shown as not applicable, and the rise from 2022 partly reflects the new law.” → **Inaprubahan noong Marso 4, 2022 ang Republic Act No. 11648, na nagtaas sa 16 ng edad para sa statutory rape. Ipinapakitang hindi angkop ang “wala” (nil) para sa mga naunang taon, at bahagyang dulot ng bagong batas ang pagtaas mula 2022.**
+- [ ] `budget-basis-2024.note` — “Table 17.34 gives actual obligations for 2020 to 2023 and the amounts in the General Appropriations Act (GAA) for 2024 and 2025. An appropriation is not money spent, so 2024 is not compared with 2023.” → **Aktuwal na obligasyon para sa 2020 hanggang 2023 ang ibinibigay ng Table 17.34, at ang halaga sa General Appropriations Act (GAA) para sa 2024 at 2025. Hindi perang nagastos ang appropriation, kaya hindi inihahambing ang 2024 sa 2023.**
 
 ### Region notes (`src/i18n/data.fil.json → regions`)
 

@@ -11,7 +11,8 @@
  * where the table prints "0" in the count column beside it.
  */
 import type { Breakdown, Flag, QaIssue, Status } from '../../src/lib/types.ts';
-import type { CellValue, Sheet } from '../lib/xlsx.ts';
+import { formatDecimals, type CellValue, type Sheet } from '../lib/xlsx.ts';
+import { roundDecimal } from '../lib/round.ts';
 import { cleanLabel, emptyResult, obs, type TransformResult } from './common.ts';
 
 type GeoResolver = (label: string) => string | null;
@@ -132,7 +133,16 @@ export interface ParsedRow {
   base: number;
   /** Count behind each share (in thousands), by column, or null where the table marks it suppressed. */
   parts: Record<number, number | null>;
-  shares: Record<number, { v: number | null; s: Status; r?: string }>;
+  shares: Record<number, Share>;
+}
+
+/** A share as published (v, to the printed decimals), with the workbook's full value for checks. */
+export interface Share {
+  v: number | null;
+  s: Status;
+  r?: string;
+  /** The value the workbook stores, before rounding to the printed decimals. */
+  exact?: number;
 }
 
 const norm = (s: string) => cleanLabel(s).toLowerCase();
@@ -141,11 +151,20 @@ const text = (v: CellValue | undefined) => (v === undefined ? '' : String(v).rep
 /** Region labels carry trailing footnote numbers ("BARMM 2") and spaces. */
 export const areaLabel = (label: string) => cleanLabel(label.replace(/\s+\d+\s*$/, ''));
 
-/** Percentages are kept to two decimal places; the workbooks carry more digits. */
-const round2 = (v: number) => Math.round(v * 100) / 100;
-
-function shareValue(cell: CellValue | undefined, ctx: string): { v: number | null; s: Status; r?: string } {
-  if (typeof cell === 'number') return cell === 0 ? { v: 0, s: 'zero' } : { v: round2(cell), s: 'ok' };
+/**
+ * A share as the table prints it. The workbooks store more digits than they
+ * show (1.9489… is printed as 1.9 by the cell's number format, #,##0.0), so
+ * the share is published to the decimals of its own cell's format, as PSA
+ * prints it, and the full value is kept only for the consistency checks.
+ * Publishing more digits would let a second rounding change the figure
+ * (1.95 shown to one decimal reads 2.0, against PSA's 1.9).
+ */
+function shareValue(cell: CellValue | undefined, format: string | undefined, ctx: string): Share {
+  if (typeof cell === 'number') {
+    const places = format === undefined ? null : formatDecimals(format);
+    if (places === null) throw new Error(`${ctx}: the share has no fixed number format (${JSON.stringify(format)}), so its printed precision is unknown.`);
+    return cell === 0 ? { v: 0, s: 'zero', exact: 0 } : { v: roundDecimal(cell, places), s: 'ok', exact: cell };
+  }
   if (cell === SUPPRESSED) return { v: null, s: 'not_available', r: SUPPRESSED };
   throw new Error(`${ctx}: unexpected percentage cell ${JSON.stringify(cell)}.`);
 }
@@ -192,7 +211,7 @@ export function parseNicthsTable(id: string, sheets: Sheet[], geo: GeoResolver):
     const shares: ParsedRow['shares'] = {};
     const parts: ParsedRow['parts'] = {};
     for (const s of spec.shares) {
-      shares[s.col] = shareValue(cell(r, s.col), `${ctx} column ${s.col}`);
+      shares[s.col] = shareValue(cell(r, s.col), sheet.formats?.get(r)?.get(s.col), `${ctx} column ${s.col}`);
       if (s.part === undefined) continue;
       const p = cell(r, s.part);
       if (typeof p === 'number') parts[s.col] = p;
@@ -263,7 +282,8 @@ export function checkNicths(tables: Record<string, ParsedRow[]>): QaIssue[] {
         const part = r.parts[s.col];
         if (share.v === null || part === null || part === undefined || r.base <= 0) continue;
         const computed = (part / r.base) * 100;
-        if (Math.abs(computed - share.v) <= 0.01) continue;
+        // Against the workbook's full value: the published one is rounded to the printed decimals.
+        if (Math.abs(computed - (share.exact ?? share.v)) <= 0.01) continue;
         issues.push({
           rule: 'survey-share-mismatch',
           severity: 'warning',

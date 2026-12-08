@@ -12,17 +12,21 @@
  */
 import { existsSync, readFileSync, rmSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { decodePx, parsePx, symbolMeanings } from './lib/px.ts';
+import { decodePx, isRevisedNote, parsePx, symbolMeanings } from './lib/px.ts';
+import { checkRawFile, rawFilePath } from './lib/raw-files.ts';
 import { RAW_DIR, readJson, registry, ROOT, writeJson, writeText } from './lib/io.ts';
 import {
   applyCategoryStarts,
   applySeriesBreaks,
+  checkComponentSums,
   checkLogic,
+  checkPrecision,
   checkPublishedRates,
   checkRegionalSums,
   checkSchema,
   completeness,
   flagLargeChanges,
+  markNegrosStructure,
   reclassifyUndisaggregated,
   reconcile,
   type SeriesBreak,
@@ -80,6 +84,8 @@ interface DatasetEntry {
   sourceLine?: string;
   release?: { title: string; reference: string; date: string };
   released?: string;
+  /** The date a point-in-time table describes (e.g. jail population as of 30 June 2025). */
+  referenceDate?: string;
 }
 
 const regionsReg = registry<RegionRegistry>('regions');
@@ -105,7 +111,7 @@ const transcriptions: Record<string, Transcription> = {};
 function provenance(id: string) {
   const p = resolve(RAW_DIR, 'provenance', `${id}.json`);
   if (!existsSync(p)) throw new Error(`No archived snapshot for ${id}. Run \`npm run data:ingest\` first.`);
-  return readJson<{ url: string; retrievedAt: string; sha256: string; sourceLastUpdated: string | null }>(p);
+  return readJson<{ url: string; retrievedAt: string; sha256: string; bytes?: number; sourceLastUpdated: string | null }>(p);
 }
 
 /** PX "20260324 08:00" -> "2026-03-24" */
@@ -119,6 +125,8 @@ let census: ReturnType<typeof transformCensus> | null = null;
 
 for (const d of datasetList) {
   const prov = provenance(d.id);
+  // The archived file must be byte for byte what the source served.
+  issues.push(...checkRawFile(d.id, readFileSync(resolve(RAW_DIR, rawFilePath(d))), prov));
   const base = {
     id: d.id,
     kind: d.kind,
@@ -159,9 +167,16 @@ for (const d of datasetList) {
       sourceLastUpdated: pxDate(px.lastUpdated),
       sourceNextUpdate: pxDate(px.nextUpdate),
       symbols: symbolMeanings(px.notes),
+      ...(px.valueNotes.length ? { valueNotes: px.valueNotes } : {}),
+      ...(d.referenceDate ? { referenceDate: d.referenceDate } : {}),
       periods: [...new Set(produced.map(o => o.p))].sort(),
       observations: produced.length,
     });
+    // A table that marks figures as revised must have them flagged.
+    if (px.valueNotes.some(n => isRevisedNote(n.note)) && !produced.some(o => o.f?.includes('revised')))
+      issues.push({ rule: 'revised-not-carried', severity: 'error', dataset: d.id, message: 'The table marks figures as revised ("[r]"), but no observation from it carries the revised flag. Map the note in its transform.' });
+    // No figure more precise than the table publishes (computed figures aside).
+    if (px.decimals !== null) issues.push(...checkPrecision(produced, px.decimals, d.id));
   } else if (d.kind === 'worldbank') {
     const [meta, rows] = readJson<[{ lastupdated: string }, { date: string; value: number | null }[]]>(
       resolve(RAW_DIR, 'world-bank', `${d.id}.json`)
@@ -306,8 +321,10 @@ const published = [...kept, ...derived];
 
 // ----------------------------------------------------------- 3. QA and flags
 applySeriesBreaks(published, breaks);
+markNegrosStructure(published);
 issues.push(...flagLargeChanges(published, indicators));
 issues.push(...checkLogic(published));
+issues.push(...checkComponentSums(published, breakdowns));
 issues.push(...checkPublishedRates(published));
 issues.push(
   ...checkRegionalSums(published, indicators, allRegions, {

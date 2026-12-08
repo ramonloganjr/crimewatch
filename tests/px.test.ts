@@ -33,7 +33,7 @@ describe('PX parser', () => {
   it('keeps numbers and symbols in row-major order', () => {
     expect(px.data).toEqual([10, 20, { symbol: '..' }, { symbol: '-' }, { symbol: '...' }, 5]);
     const all = [...cells(px)];
-    expect(all[3]).toEqual({ labels: { Region: '..NCR', Year: '2024 p' }, value: { symbol: '-' } });
+    expect(all[3]).toEqual({ labels: { Region: '..NCR', Year: '2024 p' }, value: { symbol: '-' }, notes: [] });
   });
 
   it('joins strings split across lines and cleans notes', () => {

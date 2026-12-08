@@ -494,6 +494,7 @@ export function buildTables(src: Inputs): Tables {
 
 const FLAG_DEFINITION: Record<(typeof FLAGS)[number], string> = {
   preliminary: 'The source marks the figure as preliminary (for example "2024 p"); it may be revised in a later release.',
+  revised: 'The source marks the figure as revised ("[r] - Revised"). PSA attaches the mark to a row, a column or a year of its table, so it covers every figure in it.',
   'series-break': 'A documented change in what the series counts takes effect this year. Do not compare with earlier years (see series_breaks).',
   'large-change':
     'The change from the previous year is unusually large (counts: at least 100 and more than 35%; percentages: more than 15 points; rates: more than 35%) and no documented series break explains it. Kept as published; check the source before drawing conclusions.',
@@ -502,7 +503,7 @@ const FLAG_DEFINITION: Record<(typeof FLAGS)[number], string> = {
   reclassified:
     'The source printed nil, but the cell is not read as zero: either the category did not exist yet (now not_applicable), or every region shows nil while the national total is positive (now not_disaggregated). See quality_issues.',
   'regional-structure-pre-2024':
-    'Region VI or VII as police statistics still report them, including the Negros provinces that form the Negros Island Region since 2024 (Republic Act No. 12000).',
+    'Region VI or VII including the Negros provinces that form the Negros Island Region since 2024 (Republic Act No. 12000): as police statistics and the 2024 ICT household survey still report them, and survey figures from before 2024 in tables that give the Negros Island Region separately later.',
 };
 const UNIT_DEFINITION: Record<(typeof UNITS)[number], string> = {
   count: 'A number of incidents, cases or other units, as counted by the source.',

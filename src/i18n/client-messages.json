@@ -21,6 +21,7 @@
     "change.points": "{value} pts",
     "date.notStated": "not stated",
     "flag.preliminary": "Preliminary",
+    "flag.revised": "Revised by the source",
     "flag.series-break": "Method changed this year",
     "flag.large-change": "Large change — check the source",
     "flag.derived": "Computed by CrimeWatch",
@@ -144,6 +145,7 @@
     "qa.source-disagreement": "Two tables publish different values for the same figure",
     "qa.ratio-mismatch": "Published ratio does not match its counts",
     "qa.part-exceeds-whole": "Cleared or solved exceeds recorded",
+    "qa.parts-do-not-add-up": "Total does not equal its published parts",
     "qa.population-reaggregation": "Population re-aggregation mismatch",
     "qa.zero-reclassified": "Nil for every region while the national total is positive",
     "qa.regional-sum": "Regions do not add up to the national total",
@@ -170,6 +172,7 @@
     "qa.msg.large-change": "Changed from {from} to {to} ({pct}%) with no documented change in method. Shown as published; check the source before drawing conclusions.",
     "qa.msg.rate-inconsistent": "Published rate is {value}, but the published counts and PSA census population give about {computed} per 100,000 per month ({gap}% apart). Treat this published rate with caution.",
     "qa.msg.regional-sum": "Regions sum to {sum}, {diff}% from the national total of {national}.",
+    "qa.msg.parts-do-not-add-up": "Published as {value}, but the parts published with it add up to {sum}. Both are shown as published; check the source before using them.",
     "qa.explain.psy-17-12": "Cases recorded by national PNP units (ACG, CIDG, WCPC) count toward the national total only.",
     "qa.explain.psy-17-10": "Cases handled by the CHR central investigation office count toward the national total only, and BARMM is not listed in this table.",
     "qa.msg.stated-change-mismatch": "{period}: the report states {stated}% but its own counts ({value} vs {base}) give {computed}%.",
@@ -433,6 +436,7 @@
     "change.points": "{value} puntos",
     "date.notStated": "hindi nakasaad",
     "flag.preliminary": "Paunang datos",
+    "flag.revised": "Binago ng pinagmulan",
     "flag.series-break": "Nagbago ang paraan ng pagbilang sa taong ito",
     "flag.large-change": "Malaking pagbabago — suriin ang pinagmulan",
     "flag.derived": "Kinuwenta ng CrimeWatch",
@@ -556,6 +560,7 @@
     "qa.source-disagreement": "Magkaibang halaga ang inilathala ng dalawang talahanayan para sa parehong numero",
     "qa.ratio-mismatch": "Hindi tugma ang inilathalang ratio sa mga bilang nito",
     "qa.part-exceeds-whole": "Lumampas sa naitala ang na-clear o nalutas",
+    "qa.parts-do-not-add-up": "Hindi katumbas ng kabuuan ang mga inilathalang bahagi nito",
     "qa.population-reaggregation": "Hindi pagtutugma sa muling pagsasama-sama ng populasyon",
     "qa.zero-reclassified": "“Wala” sa bawat rehiyon habang positibo ang pambansang kabuuan",
     "qa.regional-sum": "Hindi umaabot sa pambansang kabuuan ang pinagsamang mga rehiyon",
@@ -582,6 +587,7 @@
     "qa.msg.large-change": "Nagbago mula {from} patungong {to} ({pct}%) nang walang naitalang pagbabago sa paraan ng pagbilang. Ipinapakita ayon sa pagkakalathala; suriin ang pinagmulan bago gumawa ng konklusyon.",
     "qa.msg.rate-inconsistent": "{value} ang inilathalang antas, pero mga {computed} bawat 100,000 katao kada buwan ang lumalabas mula sa mga inilathalang bilang at populasyon ayon sa senso ng PSA ({gap}% ang agwat). Basahin nang maingat ang inilathalang antas na ito.",
     "qa.msg.regional-sum": "{sum} ang kabuuan ng mga rehiyon, {diff}% ang layo sa pambansang kabuuang {national}.",
+    "qa.msg.parts-do-not-add-up": "Inilathala bilang {value}, pero {sum} ang kabuuan ng mga bahaging inilathala kasama nito. Ipinapakita ang dalawa ayon sa pagkakalathala; suriin ang pinagmulan bago gamitin ang mga ito.",
     "qa.explain.psy-17-12": "Sa pambansang kabuuan lang ibinibilang ang mga kasong naitala ng mga pambansang yunit ng PNP (ACG, CIDG, WCPC).",
     "qa.explain.psy-17-10": "Sa pambansang kabuuan lang ibinibilang ang mga kasong hinawakan ng sentral na tanggapan ng imbestigasyon ng CHR, at hindi nakalista ang BARMM sa talahanayang ito.",
     "qa.msg.stated-change-mismatch": "{period}: {stated}% ang nakasaad sa ulat, pero {computed}% ang lumalabas sa sarili nitong mga bilang ({value} kumpara sa {base}).",
@@ -1708,6 +1714,10 @@
     "ra-11648-2022": {
       "en": "Republic Act No. 11648, which raised the age for statutory rape to 16, was approved on 4 March 2022. Nil for earlier years is shown as not applicable, and the rise from 2022 partly reflects the new law.",
       "fil": "Inaprubahan noong Marso 4, 2022 ang Republic Act No. 11648, na nagtaas sa 16 ng edad para sa statutory rape. Ipinapakitang hindi angkop ang “wala” (nil) para sa mga naunang taon, at bahagyang dulot ng bagong batas ang pagtaas mula 2022."
+    },
+    "budget-basis-2024": {
+      "en": "Table 17.34 gives actual obligations for 2020 to 2023 and the amounts in the General Appropriations Act (GAA) for 2024 and 2025. An appropriation is not money spent, so 2024 is not compared with 2023.",
+      "fil": "Aktuwal na obligasyon para sa 2020 hanggang 2023 ang ibinibigay ng Table 17.34, at ang halaga sa General Appropriations Act (GAA) para sa 2024 at 2025. Hindi perang nagastos ang appropriation, kaya hindi inihahambing ang 2024 sa 2023."
     }
   }
 }
